@@ -1,5 +1,7 @@
 # 支持的内容链接
 
+操作步骤见 [adding-videos.md](adding-videos.md)。
+
 三个菜单入口共用一个解析器：`bilimgr/bili/urls.py`。
 
 ## 已支持
