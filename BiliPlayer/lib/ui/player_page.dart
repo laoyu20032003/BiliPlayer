@@ -25,7 +25,7 @@ class PlayerPage extends ConsumerStatefulWidget {
   ConsumerState<PlayerPage> createState() => _PlayerPageState();
 }
 
-class _PlayerPageState extends ConsumerState<PlayerPage> {
+class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObserver {
   late final NativePlayerController _native;
   // 全屏切换时保持同一个 AndroidView，避免销毁/重建 ExoPlayer 表面导致黑屏暂停。
   final GlobalKey _surfaceKey = GlobalKey();
@@ -44,6 +44,7 @@ class _PlayerPageState extends ConsumerState<PlayerPage> {
   void initState() {
     super.initState();
     _index = widget.queue.isEmpty ? 0 : widget.initialIndex.clamp(0, widget.queue.length - 1);
+    WidgetsBinding.instance.addObserver(this);
     _native = NativePlayerController();
     if (_isAndroid) {
       _native.init();
@@ -53,11 +54,23 @@ class _PlayerPageState extends ConsumerState<PlayerPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _native.removeListener(_onNativeEvent);
     _native.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      if (_started && _native.playing) {
+        _native.pause();
+      }
+    }
   }
 
   Future<void> _setFullscreen(bool value) async {

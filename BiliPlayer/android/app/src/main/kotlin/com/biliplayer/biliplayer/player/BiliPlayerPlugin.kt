@@ -6,6 +6,8 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.FrameLayout
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
@@ -132,6 +134,14 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
             playerView,
             FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT),
         )
+        player.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(C.USAGE_MEDIA)
+                .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+                .build(),
+            true,
+        )
+        player.setHandleAudioBecomingNoisy(true)
         player.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 when (playbackState) {
@@ -142,6 +152,7 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                container.keepScreenOn = isPlaying
                 emit("state")
             }
 
@@ -200,6 +211,7 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
 
     override fun dispose() {
         handler.removeCallbacks(ticker)
+        container.keepScreenOn = false
         player.release()
         if (BiliPlayerPlugin.currentView === this) {
             BiliPlayerPlugin.currentView = null
