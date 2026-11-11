@@ -1571,14 +1571,46 @@ class MainWindow(QMainWindow):
         self.statusBar().clearMessage()
         if self.doc is None:
             return
+        pages = info.get("pages") or []
+        text = "添加视频"
+        payloads = [self._item_payload(info)]
+        if len(pages) > 1:
+            box = QMessageBox(self)
+            box.setWindowTitle("视频选集")
+            box.setIcon(QMessageBox.Icon.Question)
+            box.setText(f"该视频包含 {len(pages)} 个分P。要添加哪些？")
+            all_button = box.addButton("添加全部分P", QMessageBox.ButtonRole.AcceptRole)
+            current = int(info.get("page") or 1)
+            one_button = box.addButton(f"仅添加 P{current}", QMessageBox.ButtonRole.ActionRole)
+            box.addButton("取消", QMessageBox.ButtonRole.RejectRole)
+            box.exec()
+            clicked = box.clickedButton()
+            if clicked is all_button:
+                payloads = [self._page_payload(info, page) for page in pages]
+                title = str(info.get("baseTitle") or info.get("title") or "视频选集")
+                text = f"添加视频选集「{title}」({len(pages)} 个分P)"
+            elif clicked is one_button:
+                payloads = [self._item_payload(info)]
+            else:
+                return
         try:
             self.undo_stack.push(
-                AddItemsCommand(self, parent_id, [self._item_payload(info)], "添加视频")
+                AddItemsCommand(self, parent_id, payloads, text)
             )
         except DocumentError as exc:
             QMessageBox.warning(self, "添加失败", str(exc))
             return
-        self._log(f"已添加视频：{info.get('title') or info.get('bvid')}")
+        if len(payloads) > 1:
+            self._log(f"已添加视频选集：{len(payloads)} 个分P")
+        else:
+            self._log(f"已添加视频：{info.get('title') or info.get('bvid')}")
+
+    def _page_payload(self, info: dict[str, Any], page: dict[str, Any]) -> dict[str, Any]:
+        clone = dict(info)
+        clone["title"] = page.get("title") or info.get("title")
+        clone["cid"] = page.get("cid")
+        clone["durationSeconds"] = page.get("durationSeconds")
+        return self._item_payload(clone)
 
     def _on_batch_video_infos(self, result: dict[str, Any], parent_id: str) -> None:
         self.statusBar().clearMessage()
@@ -1788,7 +1820,22 @@ class MainWindow(QMainWindow):
         )
 
     def _item_payload(self, info: dict[str, Any]) -> dict[str, Any]:
-        payload = {key: value for key, value in info.items() if value not in (None, "", 0)}
+        allowed = {
+            "bvid",
+            "aid",
+            "cid",
+            "title",
+            "cover",
+            "durationSeconds",
+            "upName",
+            "upMid",
+            "publishedAt",
+        }
+        payload = {
+            key: value
+            for key, value in info.items()
+            if key in allowed and value not in (None, "", 0)
+        }
         payload["kind"] = "video"
         title = str(payload.get("title") or payload.get("bvid") or "未命名视频")
         payload["title"] = title[:120]

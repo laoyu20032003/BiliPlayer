@@ -130,7 +130,7 @@ cd BiliManager
 # 方式二：需要控制台日志时
 py -3.12 -m bilimgr
 
-py -3.12 -m pytest -q   # 85 个测试
+py -3.12 -m pytest -q   # 86 个测试
 
 # 运行日志（pythonw 模式）
 %LOCALAPPDATA%\BiliManager\manager.log
@@ -152,7 +152,7 @@ py -3.12 -m pytest -q   # 85 个测试
 | Android SDK | 36.0.0，debug APK 构建通过 |
 | 契约用例 | 8/8 |
 | Flutter 测试 | 24 |
-| Python 测试 | 85 |
+| Python 测试 | 86 |
 
 ---
 

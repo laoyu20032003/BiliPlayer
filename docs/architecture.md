@@ -374,7 +374,7 @@ Qt 信号：worker → 主线程
 - 拖放：从浏览器把单个视频拖到普通目录/root，解析后追加；合集节点/视频行不接受。
 - 可用性检查：`F5` 扫描所有视频与合集节点（目录忽略），树第 4 列显示
   `未检查 / 检查中 / 正常 / 失效 / 受限 / 错误`；结果只存内存。
-- **增加单个视频…**：单个视频/分 P → 一个 playItem。
+- **增加单个视频…**：单个视频/分 P → 一个 playItem；多 P 视频弹窗选择全部 P 或当前 P。
 - **增加单个合集…**：频道合集 → 可刷新合集节点（记录 `source`，保留 mid/seasonId）。
 - **从合集中添加多个视频…**：频道合集 → 扁平视频条目（快照，不跟随更新），追加到目录末尾。
 - **刷新合集**：重新拉取，按顺序替换分集；同一 `bvid` 复用节点 ID 与 `displayName`。
@@ -476,7 +476,7 @@ sequenceDiagram
 | UI | `album_view_test.dart`（渲染与点击） | `test_ui_smoke.py`（offscreen 构造、选中联动） |
 | 静态 | `flutter analyze` 0 issue | — |
 
-当前结果：`flutter test` 24 通过；`pytest` 85 通过；契约用例 8/8。
+当前结果：`flutter test` 24 通过；`pytest` 86 通过；契约用例 8/8。
 
 ```powershell
 cd BiliPlayer; flutter analyze; flutter test

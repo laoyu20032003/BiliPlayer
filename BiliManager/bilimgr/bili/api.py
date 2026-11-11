@@ -354,19 +354,35 @@ class BiliClient:
         if not isinstance(data, dict):
             raise BiliError("稿件信息响应异常")
         pages = data.get("pages") or []
-        selected = pages[0] if pages else {}
+        selected_index = 1
         if page is not None and 1 <= page <= len(pages):
-            selected = pages[page - 1]
+            selected_index = page
+        selected = pages[selected_index - 1] if pages else {}
         owner = data.get("owner") or {}
-        title = str(data.get("title", ""))
-        if page is not None and 0 < page <= len(pages) and len(pages) > 1:
-            part = str(selected.get("part") or "").strip()
-            title = f"{title} - {part}" if part else f"{title} P{page}"
+        base_title = str(data.get("title", ""))
+        page_list = []
+        for index, entry in enumerate(pages, start=1):
+            part = str(entry.get("part") or "").strip()
+            page_list.append(
+                {
+                    "page": index,
+                    "cid": int(entry.get("cid") or 0),
+                    "part": part,
+                    "durationSeconds": int(entry.get("duration") or 0),
+                    "title": f"{base_title} - {part}" if part else f"{base_title} P{index}",
+                }
+            )
+        title = base_title
+        if len(page_list) > 1 and selected_index <= len(page_list):
+            title = str(page_list[selected_index - 1]["title"])
         return {
             "bvid": str(data.get("bvid", "")),
             "aid": int(data.get("aid", 0)),
             "cid": int(selected.get("cid") or data.get("cid") or 0),
             "title": title,
+            "baseTitle": base_title,
+            "page": selected_index,
+            "pages": page_list,
             "cover": normalize_cover_url(str(data.get("pic", ""))),
             "durationSeconds": int(selected.get("duration") or data.get("duration", 0)),
             "upName": str(owner.get("name", "")) or None,

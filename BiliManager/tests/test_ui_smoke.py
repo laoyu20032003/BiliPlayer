@@ -278,3 +278,29 @@ def test_root_background_audio_setting(app) -> None:
     finally:
         window.undo_stack.setClean()
         window.close()
+
+
+def test_multi_p_payloads_are_clean(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        info = {
+            "bvid": "BV1ZY4y1L7Qy",
+            "aid": 1,
+            "cid": 222,
+            "title": "视频 P2",
+            "baseTitle": "视频",
+            "page": 2,
+            "pages": [
+                {"page": 1, "cid": 111, "title": "视频 P1", "durationSeconds": 10},
+                {"page": 2, "cid": 222, "title": "视频 P2", "durationSeconds": 20},
+            ],
+        }
+        payload = window._page_payload(info, info["pages"][1])
+        assert payload["cid"] == 222
+        assert payload["durationSeconds"] == 20
+        assert payload["title"] == "视频 P2"
+        assert "pages" not in payload
+        assert "baseTitle" not in payload
+    finally:
+        window.undo_stack.setClean()
+        window.close()

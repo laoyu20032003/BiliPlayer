@@ -9,6 +9,7 @@
 | 单个视频（完整链接） | `https://www.bilibili.com/video/BV1HtJe6DEyF?t=7.1` | 取 `view`，添加一个条目 |
 | 单个视频（BV/AV/纯数字） | `BV1HtJe6DEyF`、`av170001`、`170001` | 同上 |
 | 视频分 P | `https://www.bilibili.com/video/BV…?p=2` | 取第 2 P 的 `cid/时长`，标题追加分 P 名 |
+| 多 P 视频（无独立列表链接） | 上面的 `BV1ZY4y1L7Qy?p=2` | 读 `view.pages`；可只加当前 P，或一次加入全部 P |
 | 频道合集（collection） | `https://space.bilibili.com/385339128/channel/collectiondetail?sid=1315379` | 取合集全部视频，按顺序追加 |
 | 合集（list 形式） | `https://www.bilibili.com/list/385339128?sid=1315379` | 同上 |
 | 合集（lists 形式） | `https://space.bilibili.com/385339128/lists/1315379?type=season` | 同上 |
@@ -22,11 +23,27 @@ GET https://api.bilibili.com/x/polymer/web-space/seasons_archives_list
 
 未登录可用；返回 `meta.total`、`meta.name/title` 与 `archives[]`。客户端按 100 条分页，最多 500 条，按 `bvid` 去重。
 
+## 多 P 视频
+
+这类页面的“列表”不是合集，而是**同一个 BV 下的多个分 P**，没有单独的列表 URL：
+
+```text
+https://www.bilibili.com/video/BV1ZY4y1L7Qy/?p=2
+```
+
+- 列表来自 `GET /x/web-interface/view` 的 `data.pages`；
+- 每个分 P 的 `cid` 不同，`bvid` 相同；
+- 「增加单个视频…」检测到多 P 后会弹窗：
+  - **添加全部分P**：全部作为独立视频条目加入；
+  - **仅添加 P{n}**：只加当前分 P；
+- 加入后每条都有自己的 `cid/时长/标题`，播放时按各自 `cid` 取流；
+- 这不是合集，不需要 `source`，也不会出现在「刷新合集」逻辑里。
+
 ## 三种添加方式
 
 | 菜单 | 输入 | 语义 | 结果 | 后续更新 |
 | --- | --- | --- | --- | --- |
-| **增加单个视频…** | 单个视频 URL / BV / av / 分 P | 只加 1 个视频 | 一个普通视频条目 | — |
+| **增加单个视频…** | 单个视频 URL / BV / av / 分 P | 普通视频加 1 条；多 P 可选全部 P | 1 条或 N 条 | — |
 | **增加单个合集…** | 频道合集 URL | 只加 1 个合集 | 一个合集节点，记录 `source` 和当前快照 | ✅ 右键「刷新合集」 |
 | **从合集中添加多个视频…** | 频道合集 URL | 把合集平铺 | N 个视频条目 | ❌ 快照，不跟随 |
 
@@ -62,7 +79,7 @@ GET https://api.bilibili.com/x/polymer/web-space/seasons_archives_list
 | `b23.tv` 短链 | 明确提示“请粘贴跳转后的完整链接” |
 | 系列（`/channel/seriesdetail`） | 明确提示暂不支持；接口与合集不同 |
 | 收藏夹、番剧、直播 | 未接入；对话框提示“后续扩展” |
-| 多 P 整体导入 | 当前按 `?p=` 只取指定 P；整稿导入可后续加 |
+| 多 P 整体导入 | 已支持：检测到多 P 后可选全部或当前 P |
 
 ## 扩展点
 
