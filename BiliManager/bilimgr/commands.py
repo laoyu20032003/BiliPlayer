@@ -256,6 +256,35 @@ class MoveNodeCommand(EditorCommand):
         self._move(-self.delta)
 
 
+class PlaybackSettingsCommand(EditorCommand):
+    """修改 config.playback 顶层设置（不写进 root 节点）。"""
+
+    def __init__(
+        self,
+        window: Any,
+        before: dict[str, Any],
+        after: dict[str, Any],
+        text: str = "修改播放设置",
+    ) -> None:
+        super().__init__(window, text)
+        self.before = copy.deepcopy(before)
+        self.after = copy.deepcopy(after)
+
+    def _apply(self, snapshot: dict[str, Any]) -> None:
+        if snapshot:
+            self.doc.config["playback"] = copy.deepcopy(snapshot)
+        else:
+            self.doc.config.pop("playback", None)
+        self.doc.touch()
+        self.refresh("root")
+
+    def redo(self) -> None:
+        self._apply(self.after)
+
+    def undo(self) -> None:
+        self._apply(self.before)
+
+
 class EditNodeCommand(EditorCommand):
     def __init__(
         self,

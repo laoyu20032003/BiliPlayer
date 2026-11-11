@@ -64,6 +64,7 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (widget.config.playback.backgroundAudio) return;
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
@@ -159,7 +160,11 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
       );
       if (!mounted) return;
       setState(() => _started = true);
-      await _native.load(videoUrl: source.videoUrl, audioUrl: source.audioUrl);
+      await _native.load(
+        videoUrl: source.videoUrl,
+        audioUrl: source.audioUrl,
+        keepScreenOn: !widget.config.playback.backgroundAudio,
+      );
     } catch (e) {
       if (mounted) setState(() => _error = e.toString());
     } finally {

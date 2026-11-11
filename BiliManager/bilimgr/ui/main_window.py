@@ -12,6 +12,7 @@ from PyQt6.QtCore import QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QT
 from PyQt6.QtGui import QAction, QBrush, QColor, QIcon, QKeySequence, QPixmap, QUndoStack
 from PyQt6.QtWidgets import (
     QAbstractItemView,
+    QCheckBox,
     QComboBox,
     QDialog,
     QDockWidget,
@@ -52,6 +53,7 @@ from ..commands import (
     AddItemsCommand,
     DeleteNodesCommand,
     EditNodeCommand,
+    PlaybackSettingsCommand,
     MoveNodeCommand,
 )
 from ..document import DocumentError, LibraryDocument, utc_now
@@ -502,6 +504,8 @@ class MainWindow(QMainWindow):
         form.addRow("标题", self.title_edit)
         form.addRow("名称", self.name_edit)
         form.addRow("简介", self.desc_edit)
+        self.background_audio = QCheckBox("允许熄屏/后台播放音频")
+        form.addRow("后台音频", self.background_audio)
         form.addRow("封面", cover_row)
 
         layout.addLayout(form)
@@ -1005,6 +1009,9 @@ class MainWindow(QMainWindow):
             "由 B 站自动获取" if is_remote else "https://… 或点“选择…”导入"
         )
         self.item_box.setVisible(is_item)
+        playback = (self.doc.config.get("playback") or {}) if self.doc is not None else {}
+        self.background_audio.setVisible(is_root)
+        self.background_audio.setChecked(bool(playback.get("backgroundAudio", False)))
 
         is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
         self.collection_box.setVisible(is_collection)
@@ -1094,6 +1101,7 @@ class MainWindow(QMainWindow):
         self.cover_clear.setEnabled(False)
         self.item_box.setVisible(False)
         self.collection_box.setVisible(False)
+        self.background_audio.setVisible(False)
         self.collection_list.clear()
 
     def _browse_cover(self) -> None:
@@ -1210,19 +1218,43 @@ class MainWindow(QMainWindow):
                     after["cover"] = cover
                 else:
                     after.pop("cover", None)
+        is_root = kind == "album" and node.get("id") == "root"
+        before_playback = copy.deepcopy(self.doc.config.get("playback") or {})
+        after_playback = copy.deepcopy(before_playback)
+        if is_root:
+            if self.background_audio.isChecked():
+                after_playback["backgroundAudio"] = True
+            else:
+                after_playback.pop("backgroundAudio", None)
 
-        if after == before:
+        node_changed = after != before
+        playback_changed = after_playback != before_playback
+        if not node_changed and not playback_changed:
             self._log("属性没有变化")
             return
-        self.undo_stack.push(
-            EditNodeCommand(
-                self,
-                self._current_id,
-                before,
-                after,
-                "修改名称" if is_remote else "修改属性",
+        if node_changed and playback_changed:
+            self.undo_stack.beginMacro("修改属性")
+            self.undo_stack.push(
+                EditNodeCommand(self, self._current_id, before, after, "修改属性")
             )
-        )
+            self.undo_stack.push(
+                PlaybackSettingsCommand(self, before_playback, after_playback)
+            )
+            self.undo_stack.endMacro()
+        elif node_changed:
+            self.undo_stack.push(
+                EditNodeCommand(
+                    self,
+                    self._current_id,
+                    before,
+                    after,
+                    "修改名称" if is_remote else "修改属性",
+                )
+            )
+        else:
+            self.undo_stack.push(
+                PlaybackSettingsCommand(self, before_playback, after_playback)
+            )
 
     # ------------------------------------------------------------------ 文件操作
     def _maybe_save(self) -> bool:

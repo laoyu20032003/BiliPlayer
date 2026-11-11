@@ -261,7 +261,7 @@ Cookie 存 Android Keystore（`flutter_secure_storage`），键 `biliplayer.cook
 
 - 已实现：Kotlin 插件（`BiliPlayerPlugin.kt`）内置 media3 ExoPlayer，`MergingMediaSource(video, audio)` 合并 DASH 双轨；进度条/seek、播放/暂停、上一个/下一个、自动连播。
 - 全屏：`SystemChrome` 切到沉浸式 + 横屏；退出恢复竖屏；页面 dispose 也会恢复方向。
-- 生命周期：`WidgetsBindingObserver` 在 inactive/paused/hidden 时暂停；ExoPlayer 播放时 `keepScreenOn`，并启用音频焦点与耳机拔出监听。
+- 生命周期：默认 `WidgetsBindingObserver` 在 inactive/paused/hidden 时暂停，播放时 `keepScreenOn`；`playback.backgroundAudio=true` 时跳过暂停并关闭常亮，用 wake lock 支持熄屏音频。音频焦点/耳机拔出始终处理。
 - 取流：`nav` 取 WBI key（未登录时 `code=-101` 但 `data.wbi_img` 仍可用）→ 签名 `player/wbi/playurl` → 选 AVC 轨与最高码率音轨。
 - 游客最高约 480P；登录后实测 `quality=80`（1080P），选择 AVC 轨并合并最高码率音轨。
 - 待补：清晰度切换、弹幕、进度持久化、手势、backupUrl 回退。
@@ -476,7 +476,7 @@ sequenceDiagram
 | UI | `album_view_test.dart`（渲染与点击） | `test_ui_smoke.py`（offscreen 构造、选中联动） |
 | 静态 | `flutter analyze` 0 issue | — |
 
-当前结果：`flutter test` 24 通过；`pytest` 84 通过；契约用例 8/8。
+当前结果：`flutter test` 24 通过；`pytest` 85 通过；契约用例 8/8。
 
 ```powershell
 cd BiliPlayer; flutter analyze; flutter test

@@ -40,11 +40,13 @@ class NativePlayerController extends ChangeNotifier {
     required String videoUrl,
     String? audioUrl,
     int startPositionMs = 0,
+    bool keepScreenOn = true,
   }) {
     return _method.invokeMethod<void>('load', <String, dynamic>{
       'videoUrl': videoUrl,
       'audioUrl': audioUrl,
       'startPositionMs': startPositionMs,
+      'keepScreenOn': keepScreenOn,
     });
   }
 

@@ -121,6 +121,7 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
         setShutterBackgroundColor(Color.BLACK)
         this.player = this@BiliPlayerPlatformView.player
     }
+    private var keepScreenOnWhenPlaying = true
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
         override fun run() {
@@ -152,7 +153,7 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                container.keepScreenOn = isPlaying
+                container.keepScreenOn = isPlaying && keepScreenOnWhenPlaying
                 emit("state")
             }
 
@@ -167,6 +168,8 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
         val videoUrl = args["videoUrl"] as? String ?: throw IllegalArgumentException("videoUrl 为空")
         val audioUrl = args["audioUrl"] as? String
         val startPosition = (args["startPositionMs"] as? Number)?.toLong() ?: 0L
+        keepScreenOnWhenPlaying = args["keepScreenOn"] as? Boolean ?: true
+        player.setWakeMode(if (keepScreenOnWhenPlaying) C.WAKE_MODE_NONE else C.WAKE_MODE_NETWORK)
         val headers = mapOf(
             "Referer" to "https://www.bilibili.com/",
             "Origin" to "https://www.bilibili.com",

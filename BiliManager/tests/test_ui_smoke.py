@@ -260,3 +260,21 @@ def test_availability_column_targets_and_updates(app) -> None:
     finally:
         window.undo_stack.setClean()
         window.close()
+
+
+def test_root_background_audio_setting(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._select_node("root")
+        assert window.background_audio.isVisibleTo(window) is True
+        assert window.background_audio.isChecked() is False
+
+        window.background_audio.setChecked(True)
+        window._apply_changes()
+        assert window.doc.config["playback"]["backgroundAudio"] is True
+
+        window.undo_stack.undo()
+        assert window.doc.config.get("playback", {}).get("backgroundAudio") is not True
+    finally:
+        window.undo_stack.setClean()
+        window.close()

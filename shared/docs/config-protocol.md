@@ -284,6 +284,7 @@ my-library.bilicfg
 | `shuffle` | false | 是否打乱队列 |
 | `autoPlayNext` | true | 播完自动下一个 |
 | `resume` | true | 记住并恢复进度 |
+| `backgroundAudio` | false | 允许熄屏/切后台继续播放音频；默认 false，播放时保持屏幕常亮 |
 
 **depthFirst**（默认）：先播当前专辑的 `items`，再按 `albums` 数组顺序递归进入每个子专辑。
 

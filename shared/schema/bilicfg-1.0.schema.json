@@ -213,7 +213,12 @@
         "repeat": { "enum": ["off", "all", "one"], "default": "off" },
         "shuffle": { "type": "boolean", "default": false },
         "autoPlayNext": { "type": "boolean", "default": true },
-        "resume": { "type": "boolean", "default": true }
+        "resume": { "type": "boolean", "default": true },
+        "backgroundAudio": {
+          "type": "boolean",
+          "default": false,
+          "description": "允许熄屏/切后台继续播放音频；默认 false，视频播放保持屏幕常亮。"
+        }
       }
     },
 

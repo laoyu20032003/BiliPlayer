@@ -514,6 +514,7 @@ class PlaybackSettings {
     this.shuffle = false,
     this.autoPlayNext = true,
     this.resume = true,
+    this.backgroundAudio = false,
   });
 
   final String order;
@@ -521,6 +522,7 @@ class PlaybackSettings {
   final bool shuffle;
   final bool autoPlayNext;
   final bool resume;
+  final bool backgroundAudio;
 
   static final PlaybackSettings fallback = PlaybackSettings();
 
@@ -532,6 +534,7 @@ class PlaybackSettings {
       shuffle: _optionalBool(json, 'shuffle', '$pointer/shuffle') ?? false,
       autoPlayNext: _optionalBool(json, 'autoPlayNext', '$pointer/autoPlayNext') ?? true,
       resume: _optionalBool(json, 'resume', '$pointer/resume') ?? true,
+      backgroundAudio: _optionalBool(json, 'backgroundAudio', '$pointer/backgroundAudio') ?? false,
     );
   }
 }
