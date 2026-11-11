@@ -256,6 +256,34 @@ class MoveNodeCommand(EditorCommand):
         self._move(-self.delta)
 
 
+class MoveNodesCommand(EditorCommand):
+    """跨父目录移动节点：用移动前后的树快照保证撤销可靠。"""
+
+    def __init__(
+        self,
+        window: Any,
+        before_root: dict[str, Any],
+        after_root: dict[str, Any],
+        select_id: str | None,
+        text: str = "移动节点",
+    ) -> None:
+        super().__init__(window, text)
+        self.before_root = copy.deepcopy(before_root)
+        self.after_root = copy.deepcopy(after_root)
+        self.select_id = select_id
+
+    def _apply(self, root: dict[str, Any]) -> None:
+        self.doc.config["library"]["root"] = copy.deepcopy(root)
+        self.doc.touch()
+        self.refresh(self.select_id or "root")
+
+    def redo(self) -> None:
+        self._apply(self.after_root)
+
+    def undo(self) -> None:
+        self._apply(self.before_root)
+
+
 class PlaybackSettingsCommand(EditorCommand):
     """修改 config.playback 顶层设置（不写进 root 节点）。"""
 

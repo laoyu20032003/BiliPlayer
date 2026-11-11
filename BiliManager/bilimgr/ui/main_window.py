@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import os
 import copy
+import json
 
 from pathlib import Path
 from typing import Any, Callable
 
-from PyQt6.QtCore import QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QAction, QBrush, QColor, QIcon, QKeySequence, QPixmap, QUndoStack
+from PyQt6.QtCore import QMimeData, QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QAction, QBrush, QColor, QDrag, QIcon, QKeySequence, QPixmap, QUndoStack
 from PyQt6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -55,6 +56,7 @@ from ..commands import (
     EditNodeCommand,
     PlaybackSettingsCommand,
     MoveNodeCommand,
+    MoveNodesCommand,
 )
 from ..document import DocumentError, LibraryDocument, utc_now
 from ..settings import clear_last_file, last_file, remember_last_file
@@ -145,7 +147,10 @@ class AvailabilityWorker(QThread):
 class LibraryTree(QTreeWidget):
     """支持把 B 站链接拖到目录行：只接受目录作为目标。"""
 
+    NODE_MIME = "application/x-bilimgr-nodes"
+
     urlDropped = pyqtSignal(str, str)
+    nodesDropped = pyqtSignal(list, str)
     dropRejected = pyqtSignal(str)
     dropEntered = pyqtSignal(str)
     dropDebug = pyqtSignal(str)
@@ -154,8 +159,9 @@ class LibraryTree(QTreeWidget):
         super().__init__(parent)
         self.setAcceptDrops(True)
         self.viewport().setAcceptDrops(True)
-        self.setDragDropMode(QAbstractItemView.DragDropMode.DropOnly)
-        self.setDefaultDropAction(Qt.DropAction.CopyAction)
+        self.setDragEnabled(True)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
+        self.setDefaultDropAction(Qt.DropAction.MoveAction)
         self.setDropIndicatorShown(True)
 
     def _album_at(self, pos) -> str | None:  # noqa: ANN001
@@ -172,7 +178,40 @@ class LibraryTree(QTreeWidget):
             return str(node_id) if node_id else None
         return None
 
+    def _selected_node_ids(self) -> list[str]:
+        result: list[str] = []
+        iterator = QTreeWidgetItemIterator(self)
+        while iterator.value() is not None:
+            item = iterator.value()
+            if item.isSelected():
+                node_id = item.data(0, Qt.ItemDataRole.UserRole)
+                if node_id and node_id != "root":
+                    result.append(str(node_id))
+            iterator += 1
+        return result
+
+    def startDrag(self, supported_actions) -> None:  # noqa: N802
+        node_ids = self._selected_node_ids()
+        if not node_ids:
+            return
+        mime = QMimeData()
+        mime.setData(self.NODE_MIME, json.dumps(node_ids).encode("utf-8"))
+        mime.setText("BiliManager nodes")
+        drag = QDrag(self)
+        drag.setMimeData(mime)
+        drag.exec(Qt.DropAction.MoveAction)
+
     def dragEnterEvent(self, event) -> None:  # noqa: N802
+        if event.mimeData().hasFormat(self.NODE_MIME):
+            target = self._album_at(event.position().toPoint())
+            if target:
+                self.dropDebug.emit(f"internal drop target={target}")
+                event.setDropAction(Qt.DropAction.MoveAction)
+                event.accept()
+            else:
+                self.dropDebug.emit("internal drop rejected: no directory target")
+                event.ignore()
+            return
         pos = event.position().toPoint()
         item = self.itemAt(pos)
         target = self._album_at(pos)
@@ -189,6 +228,13 @@ class LibraryTree(QTreeWidget):
             event.ignore()
 
     def dragMoveEvent(self, event) -> None:  # noqa: N802
+        if event.mimeData().hasFormat(self.NODE_MIME):
+            if self._album_at(event.position().toPoint()):
+                event.setDropAction(Qt.DropAction.MoveAction)
+                event.accept()
+            else:
+                event.ignore()
+            return
         if self._album_at(event.position().toPoint()) and has_drop_payload(event.mimeData()):
             event.acceptProposedAction()
         else:
@@ -196,6 +242,19 @@ class LibraryTree(QTreeWidget):
 
     def dropEvent(self, event) -> None:  # noqa: N802
         target_id = self._album_at(event.position().toPoint())
+        if event.mimeData().hasFormat(self.NODE_MIME):
+            try:
+                node_ids = json.loads(bytes(event.mimeData().data(self.NODE_MIME)).decode("utf-8"))
+            except Exception:  # noqa: BLE001
+                node_ids = []
+            if target_id and node_ids:
+                self.nodesDropped.emit([str(v) for v in node_ids], target_id)
+                event.setDropAction(Qt.DropAction.MoveAction)
+                event.accept()
+            else:
+                self.dropRejected.emit("内部节点拖放缺少目标目录")
+                event.ignore()
+            return
         url = extract_drop_url(event.mimeData())
         if target_id and url:
             self.urlDropped.emit(url, target_id)
@@ -442,6 +501,7 @@ class MainWindow(QMainWindow):
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.tree.itemSelectionChanged.connect(self._on_selection_changed)
         self.tree.urlDropped.connect(self._on_tree_url_dropped)
+        self.tree.nodesDropped.connect(self._on_tree_nodes_dropped)
         self.tree.dropRejected.connect(self._on_tree_drop_rejected)
         self.tree.dropEntered.connect(self._on_tree_drag_entered)
         self.tree.dropDebug.connect(self._on_tree_drag_debug)
@@ -1523,6 +1583,100 @@ class MainWindow(QMainWindow):
     def _on_tree_drop_rejected(self, formats: str) -> None:
         self.statusBar().showMessage("拖放数据里没有可识别的 B 站链接", 5000)
         self._log(f"拖放未识别：formats={formats or '（空）'}")
+
+    def _on_tree_nodes_dropped(self, node_ids: list[str], target_id: str) -> None:
+        if self.doc is None or not node_ids:
+            return
+        found_target = self.doc.find(target_id)
+        if found_target is None or found_target[2] != "album":
+            QMessageBox.warning(self, "不能移动", "目标不是目录。")
+            return
+        target = found_target[0]
+        if (target.get("source") or {}).get("kind") == "collection":
+            QMessageBox.warning(
+                self,
+                "不能移动",
+                "合集节点只显示一行；请拖到普通目录，或用「刷新合集」。",
+            )
+            return
+
+        before = copy.deepcopy(self.doc.root)
+        after = copy.deepcopy(before)
+        nodes: dict[str, dict[str, Any]] = {}
+        parents: dict[str, dict[str, Any]] = {}
+        kinds: dict[str, str] = {}
+
+        def walk(album: dict[str, Any]) -> None:
+            for child in album.get("albums") or []:
+                cid = str(child.get("id") or "")
+                nodes[cid] = child
+                parents[cid] = album
+                kinds[cid] = "album"
+                walk(child)
+            for item in album.get("items") or []:
+                iid = str(item.get("id") or "")
+                nodes[iid] = item
+                parents[iid] = album
+                kinds[iid] = "item"
+
+        walk(after)
+        target_node = after if target_id == "root" else nodes.get(target_id)
+        if target_node is None:
+            return
+
+        def ancestors(node_id: str):
+            parent = parents.get(node_id)
+            while parent is not None:
+                yield str(parent.get("id") or "")
+                parent = parents.get(str(parent.get("id") or ""))
+
+        selected_set = {str(value) for value in node_ids if str(value) in nodes}
+        selected = [
+            str(value)
+            for value in node_ids
+            if str(value) in selected_set
+            and not any(str(a) in selected_set for a in ancestors(str(value)))
+        ]
+        if not selected:
+            return
+        target_ancestors = set(ancestors(target_id))
+        if target_id in selected_set or any(
+            target_id == value or value in target_ancestors for value in selected
+        ):
+            QMessageBox.warning(self, "不能移动", "不能把目录移动到自身或自己的子目录。")
+            return
+
+        def remove_from(album: dict[str, Any]) -> None:
+            album["albums"] = [
+                child for child in album.get("albums") or []
+                if str(child.get("id") or "") not in selected_set
+            ]
+            album["items"] = [
+                child for child in album.get("items") or []
+                if str(child.get("id") or "") not in selected_set
+            ]
+            for child in album.get("albums") or []:
+                remove_from(child)
+
+        remove_from(after)
+        for node_id in selected:
+            node = nodes[node_id]
+            bucket = "albums" if kinds[node_id] == "album" else "items"
+            target_node.setdefault(bucket, []).append(node)
+
+        if after == before:
+            self._log("移动没有变化")
+            return
+        self.undo_stack.push(
+            MoveNodesCommand(
+                self,
+                before,
+                after,
+                selected[0],
+                f"移动 {len(selected)} 个节点",
+            )
+        )
+        self._log(f"已移动 {len(selected)} 个节点")
 
     def _on_tree_url_dropped(self, url: str, target_id: str) -> None:
         if self.doc is None:

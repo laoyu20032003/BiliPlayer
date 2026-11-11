@@ -6,7 +6,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest  # noqa: E402
 from PyQt6.QtCore import Qt  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QSplitter, QToolBar  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMessageBox, QSplitter, QToolBar  # noqa: E402
 
 from bilimgr.bili.api import BiliError  # noqa: E402
 
@@ -301,6 +301,65 @@ def test_multi_p_payloads_are_clean(app) -> None:
         assert payload["title"] == "视频 P2"
         assert "pages" not in payload
         assert "baseTitle" not in payload
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_move_single_item_between_directories(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._on_tree_nodes_dropped(["vid_flutter_01"], "alb_hardware")
+        found = window.doc.find("vid_flutter_01")
+        assert found is not None
+        assert found[1]["id"] == "alb_hardware"
+        window.undo_stack.undo()
+        assert window.doc.find("vid_flutter_01")[1]["id"] == "alb_programming"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_move_multiple_items_keeps_order(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._on_tree_nodes_dropped(
+            ["vid_flutter_01", "vid_flutter_02"], "alb_hardware"
+        )
+        parent = window.doc.find("alb_hardware")[0]
+        assert [item["id"] for item in parent["items"]][-2:] == [
+            "vid_flutter_01",
+            "vid_flutter_02",
+        ]
+        window.undo_stack.undo()
+        assert len(window.doc.find("alb_hardware")[0]["items"]) == 1
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_move_album_between_directories(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._on_tree_nodes_dropped(["alb_programming"], "alb_music")
+        assert window.doc.find("alb_programming")[1]["id"] == "alb_music"
+        window.undo_stack.undo()
+        assert window.doc.find("alb_programming")[1]["id"] == "alb_tech"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_reject_move_album_into_descendant(app, monkeypatch) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        warnings: list[str] = []
+        monkeypatch.setattr(
+            QMessageBox, "warning", lambda *args, **kwargs: warnings.append(args[2])
+        )
+        window._on_tree_nodes_dropped(["alb_tech"], "alb_programming")
+        assert warnings
+        assert window.doc.find("alb_programming")[1]["id"] == "alb_tech"
     finally:
         window.undo_stack.setClean()
         window.close()
