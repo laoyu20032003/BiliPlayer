@@ -476,7 +476,7 @@ sequenceDiagram
 | UI | `album_view_test.dart`（渲染与点击） | `test_ui_smoke.py`（offscreen 构造、选中联动） |
 | 静态 | `flutter analyze` 0 issue | — |
 
-当前结果：`flutter test` 24 通过；`pytest` 90 通过；契约用例 8/8。
+当前结果：`flutter test` 24 通过；`pytest` 92 通过；契约用例 8/8。
 
 ```powershell
 cd BiliPlayer; flutter analyze; flutter test

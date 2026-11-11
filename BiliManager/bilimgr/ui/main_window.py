@@ -664,7 +664,7 @@ class MainWindow(QMainWindow):
         self._refresh_title()
 
     def _after_command(self, select_id: str | None = None) -> None:
-        self._rebuild_tree(select_id=select_id)
+        self._sync_tree(select_id=select_id)
         self._refresh_title()
         self._update_actions()
 
@@ -711,6 +711,11 @@ class MainWindow(QMainWindow):
             parent_item.addChild(self._make_tree_item(entry, "item"))
 
     def _make_tree_item(self, node: dict[str, Any], kind: str) -> QTreeWidgetItem:
+        tree_item = QTreeWidgetItem(["", "", "", ""])
+        self._apply_tree_item(tree_item, node, kind)
+        return tree_item
+
+    def _apply_tree_item(self, tree_item: QTreeWidgetItem, node: dict[str, Any], kind: str) -> None:
         cover = str(node.get("cover") or "")
         is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
         if kind == "album":
@@ -731,18 +736,16 @@ class MainWindow(QMainWindow):
         raw_title = str(node.get("title", "未命名"))
         title = str(node.get("displayName") or raw_title)
         avail, avail_tip, avail_color = self._availability_view(str(node.get("id") or ""), kind, node)
-        tree_item = QTreeWidgetItem(
-            [title, self._node_summary(node, kind), status, avail]
-        )
-        if title != raw_title:
-            tree_item.setToolTip(0, raw_title)
+        tree_item.setText(0, title)
+        tree_item.setText(1, self._node_summary(node, kind))
+        tree_item.setText(2, status)
+        tree_item.setText(3, avail)
+        tree_item.setToolTip(0, raw_title if title != raw_title else "")
         tree_item.setIcon(0, icon)
         tree_item.setTextAlignment(2, Qt.AlignmentFlag.AlignCenter)
         tree_item.setTextAlignment(3, Qt.AlignmentFlag.AlignCenter)
-        if avail_tip:
-            tree_item.setToolTip(3, avail_tip)
-        if avail_color:
-            tree_item.setForeground(3, QBrush(QColor(avail_color)))
+        tree_item.setToolTip(3, avail_tip or "")
+        tree_item.setForeground(3, QBrush(QColor(avail_color)) if avail_color else QBrush())
         tree_item.setToolTip(
             2,
             cover
@@ -756,8 +759,73 @@ class MainWindow(QMainWindow):
             "collection" if is_collection else kind,
         )
         if kind == "album" and not (node.get("albums") or node.get("items")):
-            tree_item.setForeground(0, Qt.GlobalColor.gray)
-        return tree_item
+            tree_item.setForeground(0, QBrush(QColor(Qt.GlobalColor.gray)))
+        else:
+            tree_item.setForeground(0, QBrush())
+
+    def _sync_tree(self, select_id: str | None = None) -> None:
+        """按 id 复用树节点，只更新内容；保留展开状态和滚动位置。"""
+        if self.doc is None:
+            return
+        root_item = self.tree.topLevelItem(0)
+        if root_item is None:
+            self._rebuild_tree(select_id=select_id)
+            return
+        target = select_id or self._current_id or "root"
+        expanded: dict[str, bool] = {}
+        pool: dict[str, QTreeWidgetItem] = {}
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            item = iterator.value()
+            node_id = item.data(0, Qt.ItemDataRole.UserRole)
+            if node_id:
+                expanded[str(node_id)] = item.isExpanded()
+                if item is not root_item:
+                    pool[str(node_id)] = item
+            iterator += 1
+
+        scroll = self.tree.verticalScrollBar().value()
+        self.tree.blockSignals(True)
+        self.tree.setUpdatesEnabled(False)
+        try:
+            for item in list(pool.values()):
+                parent = item.parent()
+                if parent is not None:
+                    index = parent.indexOfChild(item)
+                    if index >= 0:
+                        parent.takeChild(index)
+            while root_item.childCount():
+                root_item.takeChild(0)
+            self._apply_tree_item(root_item, self.doc.root, "album")
+            root_item.setExpanded(expanded.get("root", root_item.isExpanded()))
+
+            def attach(album: dict[str, Any], parent_item: QTreeWidgetItem) -> None:
+                for child in album.get("albums") or []:
+                    node_id = str(child.get("id") or "")
+                    item = pool.pop(node_id, None) or self._make_tree_item(child, "album")
+                    self._apply_tree_item(item, child, "album")
+                    parent_item.addChild(item)
+                    item.setExpanded(expanded.get(node_id, False))
+                    if (child.get("source") or {}).get("kind") == "collection":
+                        continue
+                    attach(child, item)
+                if (album.get("source") or {}).get("kind") == "collection":
+                    return
+                for entry in album.get("items") or []:
+                    node_id = str(entry.get("id") or "")
+                    item = pool.pop(node_id, None) or self._make_tree_item(entry, "item")
+                    self._apply_tree_item(item, entry, "item")
+                    parent_item.addChild(item)
+
+            attach(self.doc.root, root_item)
+        finally:
+            self.tree.setUpdatesEnabled(True)
+            self.tree.blockSignals(False)
+        if target:
+            self._select_node(target)
+        else:
+            self.tree.verticalScrollBar().setValue(scroll)
+        self._update_actions()
 
     def _availability_view(
         self, node_id: str, kind: str, node: dict[str, Any]
@@ -819,7 +887,7 @@ class MainWindow(QMainWindow):
         }
         self._availability_total = len(targets)
         self._availability_done = 0
-        self._rebuild_tree(select_id=self._current_id or "root")
+        self._sync_tree(select_id=self._current_id or "root")
         self.statusBar().showMessage(f"正在检查可用性 0/{self._availability_total}…")
         self._log(f"开始检查可用性：{self._availability_total} 项（目录忽略）")
 
@@ -894,7 +962,7 @@ class MainWindow(QMainWindow):
     def _clear_availability(self) -> None:
         self._stop_availability()
         self._availability.clear()
-        self._rebuild_tree(select_id=self._current_id)
+        self._sync_tree(select_id=self._current_id)
         self.act_check_availability.setEnabled(self.doc is not None)
         self._log("已清除可用性结果")
 

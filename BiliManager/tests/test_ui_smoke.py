@@ -6,7 +6,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest  # noqa: E402
 from PyQt6.QtCore import Qt  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QMessageBox, QSplitter, QToolBar  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMessageBox, QSplitter, QToolBar, QTreeWidgetItemIterator  # noqa: E402
 
 from bilimgr.bili.api import BiliError  # noqa: E402
 
@@ -360,6 +360,53 @@ def test_reject_move_album_into_descendant(app, monkeypatch) -> None:
         window._on_tree_nodes_dropped(["alb_tech"], "alb_programming")
         assert warnings
         assert window.doc.find("alb_programming")[1]["id"] == "alb_tech"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def _tree_item(window: MainWindow, node_id: str):
+    iterator = QTreeWidgetItemIterator(window.tree)
+    while iterator.value() is not None:
+        item = iterator.value()
+        if item.data(0, Qt.ItemDataRole.UserRole) == node_id:
+            return item
+        iterator += 1
+    return None
+
+
+def test_add_delete_preserves_other_expansion(app) -> None:
+    from bilimgr.commands import AddAlbumCommand, DeleteNodesCommand
+
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        _tree_item(window, "alb_music").setExpanded(False)
+        _tree_item(window, "alb_tech").setExpanded(True)
+        window._select_node("alb_tech")
+
+        window.undo_stack.push(AddAlbumCommand(window, "alb_tech", "新目录"))
+        assert _tree_item(window, "alb_music").isExpanded() is False
+        assert _tree_item(window, "alb_tech").isExpanded() is True
+        new_album = window.doc.find("alb_tech")[0]["albums"][-1]
+        new_id = new_album["id"]
+        assert _tree_item(window, new_id).isExpanded() is False
+
+        window.undo_stack.push(DeleteNodesCommand(window, [new_id]))
+        assert _tree_item(window, "alb_music").isExpanded() is False
+        assert _tree_item(window, "alb_tech").isExpanded() is True
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_move_preserves_unrelated_expansion(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        _tree_item(window, "alb_music").setExpanded(False)
+        _tree_item(window, "alb_programming").setExpanded(True)
+        window._on_tree_nodes_dropped(["vid_flutter_01"], "alb_hardware")
+        assert _tree_item(window, "alb_music").isExpanded() is False
+        assert _tree_item(window, "alb_programming").isExpanded() is True
     finally:
         window.undo_stack.setClean()
         window.close()
