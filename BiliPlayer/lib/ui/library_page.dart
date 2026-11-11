@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/config.dart';
 import '../state/app_state.dart';
+import '../state/collection_refresh.dart';
 import 'login_page.dart';
 import 'navigation.dart';
 import 'player_page.dart';
@@ -111,7 +112,7 @@ class LibraryPage extends ConsumerWidget {
   }
 }
 
-class AlbumPage extends StatelessWidget {
+class AlbumPage extends ConsumerStatefulWidget {
   const AlbumPage({
     super.key,
     required this.config,
@@ -124,31 +125,61 @@ class AlbumPage extends StatelessWidget {
   final List<Album> ancestors;
 
   @override
+  ConsumerState<AlbumPage> createState() => _AlbumPageState();
+}
+
+class _AlbumPageState extends ConsumerState<AlbumPage> {
+  bool _refreshing = false;
+
+  @override
   Widget build(BuildContext context) {
+    final source = widget.album.source;
+    final overrides = source == null
+        ? const <String, List<PlayItem>>{}
+        : ref.watch(collectionOverridesProvider);
+    final cached = source == null ? null : overrides[collectionKey(widget.album)];
+    final album = cached == null ? widget.album : widget.album.copyWith(items: cached);
     final total = album.totalItems;
+
     return Scaffold(
       appBar: AppBar(
         title: Text(album.displayTitle),
         actions: [
-          if (config.features.librarySearch)
+          if (widget.config.features.librarySearch)
             IconButton(
               tooltip: '在本目录搜索',
               icon: const Icon(Icons.search),
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => SearchPage(config: config, scope: album),
+                  builder: (_) => SearchPage(config: widget.config, scope: album),
                 ),
               ),
+            ),
+          if (source != null)
+            IconButton(
+              tooltip: '刷新本合集',
+              onPressed: _refreshing ? null : () => _refreshCollection(album),
+              icon: _refreshing
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh),
             ),
           if (total > 0)
             IconButton(
               tooltip: '播放本目录全部',
               icon: const Icon(Icons.play_circle_outline),
               onPressed: () {
-                final queue = album.flatten(order: config.playback.order);
+                final queue = album.flatten(order: widget.config.playback.order);
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => PlayerPage(config: config, queue: queue, initialIndex: 0),
+                    builder: (_) => PlayerPage(
+                      config: widget.config,
+                      queue: queue,
+                      initialIndex: 0,
+                    ),
                   ),
                 );
               },
@@ -156,21 +187,57 @@ class AlbumPage extends StatelessWidget {
         ],
       ),
       body: AlbumContentView(
-        config: config,
+        config: widget.config,
         album: album,
-        ancestors: ancestors,
+        ancestors: widget.ancestors,
         onOpenAlbum: (child) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => AlbumPage(
-              config: config,
+              config: widget.config,
               album: child,
-              ancestors: [...ancestors, album],
+              ancestors: [...widget.ancestors, album],
             ),
           ),
         ),
-        onOpenItem: (item) => openPlayer(context, config: config, scope: album, item: item),
+        onOpenItem: (item) =>
+            openPlayer(context, config: widget.config, scope: album, item: item),
       ),
     );
+  }
+
+  Future<void> _refreshCollection(Album album) async {
+    final source = widget.album.source;
+    if (source == null || _refreshing) return;
+    setState(() => _refreshing = true);
+    try {
+      final entries = await ref.read(biliApiProvider).fetchCollectionEntries(
+            mid: source.mid,
+            seasonId: source.seasonId,
+            cookies: ref.read(authControllerProvider).cookies,
+          );
+      if (!mounted) return;
+      final key = collectionKey(widget.album);
+      final current = ref.read(collectionOverridesProvider)[key] ?? widget.album.items;
+      final items = mergeCollectionEntries(
+        widget.album.copyWith(items: current),
+        entries,
+      );
+      if (items.isEmpty) {
+        throw Exception('合集当前没有视频');
+      }
+      await ref.read(collectionOverridesProvider.notifier).replace(key, items);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('合集已更新：${items.length} 个视频')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('合集刷新失败：$e')),
+      );
+    } finally {
+      if (mounted) setState(() => _refreshing = false);
+    }
   }
 }
 

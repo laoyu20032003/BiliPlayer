@@ -220,6 +220,25 @@ class Album {
 
   String get displayTitle => (displayName != null && displayName!.isNotEmpty) ? displayName! : title;
 
+  Album copyWith({
+    String? title,
+    String? displayName,
+    String? description,
+    String? cover,
+    List<PlayItem>? items,
+  }) {
+    return Album(
+      id: id,
+      title: title ?? this.title,
+      displayName: displayName ?? this.displayName,
+      description: description ?? this.description,
+      cover: cover ?? this.cover,
+      source: source,
+      albums: albums,
+      items: items ?? this.items,
+    );
+  }
+
   bool get isEmpty => albums.isEmpty && items.isEmpty;
 
   int get totalItems => items.length + albums.fold<int>(0, (sum, child) => sum + child.totalItems);
@@ -390,6 +409,26 @@ class PlayItem {
   String get displayTitle => (displayName != null && displayName!.isNotEmpty) ? displayName! : title;
 
   bool get isVideo => kind == 'video';
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'kind': kind,
+      'title': title,
+      if (displayName != null) 'displayName': displayName,
+      if (cover != null) 'cover': cover,
+      if (durationSeconds != null) 'durationSeconds': durationSeconds,
+      if (bvid != null) 'bvid': bvid,
+      if (aid != null) 'aid': aid,
+      if (cid != null) 'cid': cid,
+      if (epId != null) 'epId': epId,
+      if (seasonId != null) 'seasonId': seasonId,
+      if (roomId != null) 'roomId': roomId,
+      if (upName != null) 'upName': upName,
+      if (upMid != null) 'upMid': upMid,
+      if (publishedAt != null) 'publishedAt': publishedAt,
+    };
+  }
 
   String get targetLabel {
     if (bvid != null) return bvid!;

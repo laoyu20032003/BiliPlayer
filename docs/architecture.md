@@ -205,7 +205,7 @@ Platform      Android Keystore, ExoPlayer
 | `models/config.dart` | 严格解析（未知字段报错）、ID/资源引用校验、`flatten`/`pathTo`/`findAlbum` |
 | `ConfigValidator` | 重复 ID、深度 ≤ 6、节点 ≤ 3000 |
 | 配置加载 | `assets/config.json` → 解析 → 语义校验；失败显示诊断页，不白屏 |
-| 浏览 | 根目录/子目录页；目录与视频统一为单列行（封面 + 标题/简介/时长），面包屑、目录内搜索 |
+| 浏览 | 根目录/子目录页；单列行；合集页可只刷新当前合集分集（本地覆盖） |
 | 队列 | 「播放全部」按 `playback.order` 展开，播放页显示队列与上一个/下一个 |
 | 登录 | 二维码申请 + 2s 轮询 + 单手机「在 B 站中确认」+ ticket 换 Cookie + `nav` 校验 + 安全存储 |
 | 配置包 | 外置 `Android/data/…/files/MusicLibrary.json` 优先；否则 `assets/default.bilicfg`（manifest/sha256）；再回退 JSON |
@@ -268,6 +268,7 @@ Cookie 存 Android Keystore（`flutter_secure_storage`），键 `biliplayer.cook
 ### 7.6 配置包
 
 - 已实现：启动优先读取 `Android/data/<包名>/files/MusicLibrary.json`（外置 JSON）；缺失/无效时读内置 `assets/default.bilicfg`，失败再回退 `assets/config.json`。
+- 合集页刷新：只请求当前 `source.mid/seasonId`，结果写入 App 私有 `collection_overrides.json`；key 包含 `source.updatedAt`，管理器刷新后自动失效。
 - 首页 `⋮` 可查看配置来源/路径并「重新加载配置」，覆盖外置 JSON 后无需重装 APK。
 - 已实现：编辑器导出同名包，手机实测可正确显示包内标题、封面、时长。
 - 待补：外置 `.bilicfg` 导入与远程 URL 自动更新。
@@ -474,7 +475,7 @@ sequenceDiagram
 | UI | `album_view_test.dart`（渲染与点击） | `test_ui_smoke.py`（offscreen 构造、选中联动） |
 | 静态 | `flutter analyze` 0 issue | — |
 
-当前结果：`flutter test` 22 通过；`pytest` 84 通过；契约用例 8/8。
+当前结果：`flutter test` 24 通过；`pytest` 84 通过；契约用例 8/8。
 
 ```powershell
 cd BiliPlayer; flutter analyze; flutter test

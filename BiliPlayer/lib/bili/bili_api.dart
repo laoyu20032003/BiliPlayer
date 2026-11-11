@@ -112,6 +112,28 @@ class VideoInfo {
   final String? publishedAt;
 }
 
+class CollectionEntry {
+  const CollectionEntry({
+    required this.bvid,
+    required this.aid,
+    required this.title,
+    this.cover,
+    this.durationSeconds,
+    this.upName,
+    this.upMid,
+    this.publishedAt,
+  });
+
+  final String bvid;
+  final int aid;
+  final String title;
+  final String? cover;
+  final int? durationSeconds;
+  final String? upName;
+  final int? upMid;
+  final String? publishedAt;
+}
+
 class BiliApi {
   BiliApi({Dio? dio})
       : _dio = dio ??
@@ -256,6 +278,68 @@ class BiliApi {
           : DateTime.fromMillisecondsSinceEpoch((_asInt(map['pubdate']) ?? 0) * 1000, isUtc: true)
               .toIso8601String(),
     );
+  }
+
+  /// 取频道合集当前的分集列表（不含分 P 详情）。
+  Future<List<CollectionEntry>> fetchCollectionEntries({
+    required int mid,
+    required int seasonId,
+    Map<String, String>? cookies,
+    int maxItems = 500,
+  }) async {
+    const url = 'https://api.bilibili.com/x/polymer/web-space/seasons_archives_list';
+    final entries = <CollectionEntry>[];
+    final seen = <String>{};
+    var page = 1;
+    var total = 0;
+
+    while (entries.length < maxItems) {
+      final data = await _get(
+        url,
+        query: {
+          'mid': mid,
+          'season_id': seasonId,
+          'sort_reverse': 'false',
+          'page_num': page,
+          'page_size': 100,
+        },
+        cookies: cookies,
+      );
+      final map = _asMap(data);
+      final meta = _asMap(map['meta'] ?? const <String, dynamic>{});
+      total = _asInt(meta['total']) ?? total;
+      final archives = map['archives'];
+      if (archives is! List) break;
+
+      for (final raw in archives) {
+        if (entries.length >= maxItems) break;
+        final archive = _asMap(raw);
+        final bvid = archive['bvid']?.toString() ?? '';
+        if (bvid.isEmpty || !seen.add(bvid)) continue;
+        final cover = archive['pic']?.toString();
+        final pubdate = _asInt(archive['pubdate']);
+        entries.add(
+          CollectionEntry(
+            bvid: bvid,
+            aid: _asInt(archive['aid']) ?? 0,
+            title: archive['title']?.toString() ?? '',
+            cover: cover != null && cover.startsWith('http://')
+                ? 'https://${cover.substring(7)}'
+                : cover,
+            durationSeconds: _asInt(archive['duration']),
+            upName: meta['name']?.toString(),
+            upMid: _asInt(meta['mid']),
+            publishedAt: pubdate == null
+                ? null
+                : DateTime.fromMillisecondsSinceEpoch(pubdate * 1000, isUtc: true)
+                    .toIso8601String(),
+          ),
+        );
+      }
+      if (archives.length < 100 || (total > 0 && entries.length >= total)) break;
+      page += 1;
+    }
+    return entries;
   }
 
   Future<dynamic> _get(

@@ -28,3 +28,5 @@ dist/
 
 # BiliManager 本地快照
 BiliManager/cache/
+# 个人播放库配置（不提交）
+BiliManager/published/MusicLibrary.json

@@ -109,7 +109,7 @@ py -3.12 shared/tools/validate_config.py --cases
 cd BiliPlayer
 flutter pub get
 flutter analyze
-flutter test          # 22 个测试
+flutter test          # 24 个测试
 flutter run -d <device>
 ```
 
@@ -151,7 +151,7 @@ py -3.12 -m pytest -q   # 84 个测试
 | jsonschema | 4.26.0 |
 | Android SDK | 36.0.0，debug APK 构建通过 |
 | 契约用例 | 8/8 |
-| Flutter 测试 | 22 |
+| Flutter 测试 | 24 |
 | Python 测试 | 84 |
 
 ---
@@ -163,12 +163,13 @@ py -3.12 -m pytest -q   # 84 个测试
 3. [`shared/docs/bilibili-api.md`](shared/docs/bilibili-api.md)：扫码登录、WBI、取流、弹幕、错误码。
 4. [`docs/content-urls.md`](docs/content-urls.md)：单视频/合集链接与两种导入模式。
 5. [`docs/external-config.md`](docs/external-config.md)：手机外置 JSON、覆盖与重新加载。
-6. [`docs/manager-preview.md`](docs/manager-preview.md)：三列布局、预览模式、播放链路与限制。
-7. [`docs/undo-redo.md`](docs/undo-redo.md)：撤销/重做范围与设计。
-8. [`docs/publishing.md`](docs/publishing.md)：正式 JSON、导出与快照。
-9. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
-10. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
-11. 动手前先跑 `validate_config.py --cases`。
+6. [`docs/collection-refresh.md`](docs/collection-refresh.md)：播放器内刷新单个合集。
+7. [`docs/manager-preview.md`](docs/manager-preview.md)：三列布局、预览模式、播放链路与限制。
+8. [`docs/undo-redo.md`](docs/undo-redo.md)：撤销/重做范围与设计。
+9. [`docs/publishing.md`](docs/publishing.md)：正式 JSON、导出与快照。
+10. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
+11. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
+12. 动手前先跑 `validate_config.py --cases`。
 
 ---
 
