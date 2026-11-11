@@ -193,3 +193,6 @@ M1 剩余：管理器校验面板、跨目录拖拽移动、批量属性修改�
 - **只读 B 站**：不实现投稿、点赞、发弹幕、下载、付费绕过。
 - **凭据不出设备**：Keystore / DPAPI；不进配置包、不进日志。
 - **Qt 控件先设父再显示**：无父 `QLabel/QTextEdit` 先 `setVisible` 会闪顶层窗口；见 [manager-preview.md](docs/manager-preview.md#211-闪窗陷阱务必遵守)。
+## License
+
+[MIT](LICENSE)
