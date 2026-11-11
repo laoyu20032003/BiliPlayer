@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "demo-tree",
+    "name": "演示播放库",
+    "description": "三级目录 + 根级视频，覆盖专辑、条目、播放顺序与播放器设置。",
+    "author": "BiliManager",
+    "version": "1.2.0",
+    "createdAt": "2026-11-01T02:00:00Z",
+    "updatedAt": "2026-11-11T07:30:00Z",
+    "minPlayerVersion": "0.1.0",
+    "locale": "zh-CN"
+  },
+  "branding": {
+    "appName": "小破站书架",
+    "logo": "asset://assets/logo-7f3a1c02.png",
+    "splashImage": "asset://assets/splash-91c2a4d0.jpg",
+    "splashDurationMs": 600,
+    "accentColor": "#FB7299",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "我的播放库",
+      "description": "按主题归档，深度优先连播",
+      "cover": "asset://assets/library-cover-0a1b2c3d.jpg",
+      "albums": [
+        {
+          "id": "alb_tech",
+          "title": "科技",
+          "displayName": "科技（自定义）",
+          "cover": "https://i0.hdslb.com/bfs/archive/tech-cover.jpg",
+          "source": {
+            "kind": "collection",
+            "mid": 385339128,
+            "seasonId": 1315379,
+            "title": "科技合集",
+            "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1315379",
+            "updatedAt": "2026-11-11T08:00:00Z"
+          },
+          "albums": [
+            {
+              "id": "alb_programming",
+              "title": "编程",
+              "albums": [
+                {
+                  "id": "alb_flutter",
+                  "title": "Flutter 开发",
+                  "items": [
+                    {
+                      "id": "vid_flutter_01",
+                      "kind": "video",
+                      "title": "Flutter 布局从入门到精通",
+                      "displayName": "自定义：Flutter 布局",
+                      "cover": "asset://assets/cover-flutter-01.jpg",
+                      "bvid": "BV1xx411c7mD",
+                      "cid": 123456789,
+                      "durationSeconds": 1832,
+                      "upName": "示例 UP",
+                      "upMid": 946974,
+                      "publishedAt": "2026-10-01T12:00:00Z",
+                      "addedAt": "2026-11-02T08:00:00Z"
+                    },
+                    {
+                      "id": "vid_flutter_02",
+                      "kind": "video",
+                      "title": "状态管理实战：Riverpod",
+                      "bvid": "BV1ab411c7xY",
+                      "durationSeconds": 2450,
+                      "upName": "示例 UP",
+                      "upMid": 946974
+                    }
+                  ]
+                },
+                {
+                  "id": "alb_algorithm",
+                  "title": "算法",
+                  "items": [
+                    {
+                      "id": "vid_algo_01",
+                      "kind": "video",
+                      "title": "十分钟讲透动态规划",
+                      "aid": 170001,
+                      "bvid": "BV1cd411c7zW",
+                      "durationSeconds": 640,
+                      "upName": "算法小课堂",
+                      "upMid": 111222
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "alb_hardware",
+              "title": "硬件",
+              "items": [
+                {
+                  "id": "vid_hw_01",
+                  "kind": "video",
+                  "title": "自装一台小主机",
+                  "bvid": "BV1ef411c7qR",
+                  "durationSeconds": 1520,
+                  "upName": "装机日记",
+                  "upMid": 333444
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alb_music",
+          "title": "音乐现场",
+          "items": [
+            {
+              "id": "vid_music_01",
+              "kind": "video",
+              "title": "交响乐现场：行星组曲",
+              "bvid": "BV1gh411c7tP",
+              "durationSeconds": 3600,
+              "upName": "音乐厅",
+              "upMid": 555666
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "vid_root_01",
+          "kind": "video",
+          "title": "置顶：使用说明",
+          "bvid": "BV1ij411c7uN",
+          "durationSeconds": 180,
+          "upName": "BiliManager",
+          "upMid": 10001
+        }
+      ]
+    }
+  },
+  "playback": {
+    "order": "depthFirst",
+    "repeat": "all",
+    "shuffle": false,
+    "autoPlayNext": true,
+    "resume": true
+  },
+  "player": {
+    "qualityPreference": "highest",
+    "defaultQuality": 80,
+    "autoplay": true,
+    "seekStepSeconds": 10,
+    "longPressSpeed": 2.0,
+    "screenOrientation": "auto",
+    "gestures": {
+      "brightness": true,
+      "volume": true,
+      "doubleTapSeek": true
+    },
+    "danmaku": {
+      "enabled": true,
+      "opacity": 0.85,
+      "fontScale": 1.0,
+      "speed": 1.0,
+      "displayArea": 0.5,
+      "types": ["scroll", "top", "bottom"],
+      "blockKeywords": ["广告", "刷屏"]
+    }
+  },
+  "features": {
+    "librarySearch": true,
+    "history": true,
+    "breadcrumb": true,
+    "showUpName": true,
+    "showDuration": true
+  }
+}

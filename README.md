@@ -1,0 +1,195 @@
+# BiliPlayer × BiliManager
+
+一套以**多级目录树**组织播放内容的哔哩哔哩双端方案：
+
+- **BiliPlayer**（Android / Flutter，手机优先）：扫码登录 B 站 → 加载播放库配置 → 浏览目录树 → 遍历播放。
+- **BiliManager**（Windows / PyQt6）：扫码登录 B 站 → 编辑目录树 → 三列工作区（树 / 手机竖屏预览 / 固定宽度属性）→ 导出 `.bilicfg`。
+
+编辑器只产出配置，播放器只消费配置；两端通过共享 Schema、契约用例与接口文档保持行为一致。
+
+---
+
+## 当前状态
+
+**M0 完成，M1 主链路可用。**
+
+| 能力 | BiliPlayer | BiliManager |
+| --- | --- | --- |
+| 目录树解析与语义校验 | ✅ | ✅ 复用共享校验器 |
+| 目录浏览 / 搜索 / 面包屑 | ✅ | ✅ 树 + 三列预览 |
+| 播放队列遍历 | ✅ depth / breadth | ✅ 预览区可直接播放 |
+| 扫码登录 | ✅ 单手机确认 / 相册扫码 | ✅ 扫码 + 启动自动恢复 |
+| 凭据存储 | ✅ Keystore | ✅ DPAPI |
+| 配置编辑 | — | ✅ 增删改、移动、撤销/重做、右键菜单 |
+| 可用性检查 | — | ✅ 视频/合集节点，树内状态列 |
+| 外置配置 | ✅ 外置 JSON 优先 | — |
+| 拖放导入 | — | ✅ 浏览器单视频 → 普通目录 |
+| 内容导入 | — | ✅ 单视频 / 分 P / 可刷新合集 / 扁平合集 |
+| 封面 | 自动取 B 站封面 | ✅ 目录封面导入、去重、导出过滤 |
+| 本地改名 | ✅ `displayName` 优先显示 | ✅ 视频/合集只改名称 |
+| 读取 `.bilicfg` | ✅ 内置包 ZIP + sha256 | ✅ 导出 |
+| 真实播放 | ✅ ExoPlayer DASH（游客 480P / 登录 1080P） | ✅ 预览 360P MP4（QtMultimedia） |
+
+已落地细节：
+
+- **树模型**：album 可多层嵌套；playItem 支持 `video`（bvid/aid + cid）、`bangumi`（epId）、`live`（roomId）。
+- **增加入口**：「增加单个视频…」只加一条；「增加单个合集…」加一个可刷新合集节点；「从合集中添加多个视频…」把列表平铺为条目（快照）。
+- **合集单行**：合集目录在树中只占一行，选中后属性栏/预览显示分集。
+- **遍历**：`depthFirst` / `breadthFirst`，节点 ID 全局唯一，作为进度与缓存键。
+- **登录**：二维码 + 单手机「在 B 站中确认」+ ticket 换 Cookie + `nav` 校验；不保存账号密码。
+- **WBI**：Dart 与 Python 共用测试向量，逐字节一致。
+- **配置包**：manifest + 逐文件 sha256；播放器失败回退内置 JSON；导出只打包被引用的封面。
+- **撤销/重做**：目录/视频增删、移动、属性、封面、合集导入与刷新，100 步上限。
+- **预览播放**：QtMultimedia（FFmpeg 后端）+ 本地流代理补 Referer，播放 360P MP4；进度条、播放/暂停、全屏（横屏模拟）。
+- **无控制台**：默认 `pythonw` 启动；视频加载用 QThreadPool，外部命令统一 `CREATE_NO_WINDOW` + `SW_HIDE`。
+- **竖屏布局**：目录/视频单列展示，每行封面 + 标题/简介/时长；播放器控制条与 APK 一致。
+
+---
+
+## 仓库结构
+
+```text
+BiliPlayer/
+├─ README.md
+├─ docs/
+│  ├─ architecture.md                 # 总体架构
+│  ├─ manager-preview.md              # 管理器三列预览与播放
+│  ├─ undo-redo.md                    # 撤销/重做设计
+│  └─ content-urls.md                 # 支持的 B 站链接
+├─ shared/                            # 两端共享契约
+│  ├─ schema/bilicfg-1.0.schema.json
+│  ├─ fixtures/                       # 8 条契约用例
+│  ├─ contract/wbi-vectors.json
+│  ├─ contract/api-smoke.json
+│  ├─ docs/config-protocol.md
+│  ├─ docs/bilibili-api.md
+│  └─ tools/validate_config.py
+├─ BiliPlayer/                        # Flutter 工程
+│  ├─ lib/models/config.dart          # 树模型 + 严格解析 + 语义校验
+│  ├─ lib/bili/                       # 登录、WBI、内容接口
+│  ├─ lib/state/app_state.dart        # 配置/登录 provider
+│  ├─ lib/ui/                         # 目录、播放、登录、搜索
+│  ├─ assets/config.json              # 内置示例
+│  ├─ assets/default.bilicfg           # 内置配置包
+│  └─ test/                           # 契约 / WBI / 遍历 / Widget
+└─ BiliManager/                       # Python 工程
+   ├─ StartBiliManager.bat
+   ├─ bilimgr/document.py             # 树文档、原子保存、校验
+   ├─ bilimgr/commands.py             # 撤销命令
+   ├─ bilimgr/assets.py               # 封面导入/去重/清理
+   ├─ bilimgr/bundle.py               # .bilicfg 导出
+   ├─ bilimgr/bili/                   # 登录、WBI、URL 解析、取数
+   ├─ bilimgr/playback/proxy.py       # 本地流代理
+   ├─ bilimgr/proc.py                 # 隐藏子进程控制台
+   ├─ bilimgr/settings.py             # 上次文件等持久状态
+   ├─ bilimgr/snapshot.py             # 配置快照
+   ├─ bilimgr/ui/                     # 主窗口、预览、对话框
+   ├─ published/                      # 正式配置（library.json）
+   ├─ cache/                          # 快照（本地，不提交）
+   ├─ samples/demo.json
+   └─ tests/                          # 84 个测试
+```
+
+---
+
+## 快速开始
+
+### 1. 校验共享契约
+
+```powershell
+py -3.12 -m pip install "jsonschema>=4.20"
+py -3.12 shared/tools/validate_config.py --cases
+```
+
+预期：`契约用例全部通过（8/8）`。
+
+### 2. BiliPlayer（Flutter 3.24）
+
+```powershell
+cd BiliPlayer
+flutter pub get
+flutter analyze
+flutter test          # 22 个测试
+flutter run -d <device>
+```
+
+- 首次运行 Android 真机需接受 SDK licenses：`flutter doctor --android-licenses`。
+- 也可 `flutter run -d windows` 在桌面验证 UI。
+
+登录：首页右上角头像 → 二维码；同一台手机可点「在哔哩哔哩中确认」，或保存二维码到相册后扫描。
+
+### 3. BiliManager（Python 3.12）
+
+```powershell
+py -3.12 -m pip install PyQt6 httpx jsonschema segno
+cd BiliManager
+
+# 方式一：双击（pythonw 启动，无控制台窗口）
+.\StartBiliManager.bat
+
+# 方式二：需要控制台日志时
+py -3.12 -m bilimgr
+
+py -3.12 -m pytest -q   # 84 个测试
+
+# 运行日志（pythonw 模式）
+%LOCALAPPDATA%\BiliManager\manager.log
+```
+
+启动后自动打开 `samples/demo.json`。编辑树 → 中列预览 → 导出 `.bilicfg`。
+
+---
+
+## 测试与环境基线
+
+| 项 | 当前值 |
+| --- | --- |
+| Flutter | 3.24.0 / Dart 3.5.0（依赖已锁定） |
+| Python | 3.12.10（不要用默认的 3.14） |
+| PyQt6 | 6.11.0（QtWidgets / QtMultimedia / QtWebEngine 均可用） |
+| 媒体后端 | QtMultimedia FFmpeg 7.1.3 |
+| jsonschema | 4.26.0 |
+| Android SDK | 36.0.0，debug APK 构建通过 |
+| 契约用例 | 8/8 |
+| Flutter 测试 | 22 |
+| Python 测试 | 84 |
+
+---
+
+## 阅读顺序
+
+1. [`docs/architecture.md`](docs/architecture.md)：目标、选型、两端模块、里程碑。
+2. [`shared/docs/config-protocol.md`](shared/docs/config-protocol.md)：树模型、包格式、字段语义、错误码、版本兼容。
+3. [`shared/docs/bilibili-api.md`](shared/docs/bilibili-api.md)：扫码登录、WBI、取流、弹幕、错误码。
+4. [`docs/content-urls.md`](docs/content-urls.md)：单视频/合集链接与两种导入模式。
+5. [`docs/external-config.md`](docs/external-config.md)：手机外置 JSON、覆盖与重新加载。
+6. [`docs/manager-preview.md`](docs/manager-preview.md)：三列布局、预览模式、播放链路与限制。
+7. [`docs/undo-redo.md`](docs/undo-redo.md)：撤销/重做范围与设计。
+8. [`docs/publishing.md`](docs/publishing.md)：正式 JSON、导出与快照。
+9. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
+10. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
+11. 动手前先跑 `validate_config.py --cases`。
+
+---
+
+## 里程碑
+
+| 阶段 | 状态 | 内容 |
+| --- | --- | --- |
+| M0 设计与契约 | ✅ | 文档、Schema、fixtures、校验器、WBI 向量 |
+| M1 骨架 | 🟡 | 树编辑/三列预览/导出、登录、配置包、播放链路 |
+| M2 真实数据 | 🟡 | 视频/合集导入已通；搜索、收藏夹、番剧、直播选材待补 |
+| M3 播放 | 🟡 | 播放器 DASH + 登录 1080P；管理器预览 360P MP4 |
+| M4 分发与适配 | ⬜ | 播放器外部包导入、远端更新、pad/TV、release 签名 |
+
+M1 剩余：管理器校验面板、跨目录拖拽移动、批量属性修改。
+
+---
+
+## 约定
+
+- **先契约后实现**：改字段/错误码先改 schema 与 fixtures，再改两端。
+- **配置不可执行**：只有数据，没有脚本。
+- **只读 B 站**：不实现投稿、点赞、发弹幕、下载、付费绕过。
+- **凭据不出设备**：Keystore / DPAPI；不进配置包、不进日志。
+- **Qt 控件先设父再显示**：无父 `QLabel/QTextEdit` 先 `setVisible` 会闪顶层窗口；见 [manager-preview.md](docs/manager-preview.md#211-闪窗陷阱务必遵守)。

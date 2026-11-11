@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "device-demo",
+    "name": "手机实测播放库",
+    "description": "由 BiliManager 导出，供手机端验证配置包加载。",
+    "author": "BiliManager",
+    "version": "0.1.0",
+    "createdAt": "2026-11-11T07:50:00Z",
+    "updatedAt": "2026-11-11T07:50:00Z",
+    "locale": "zh-CN"
+  },
+  "branding": {
+    "appName": "手机实测书架",
+    "accentColor": "#FB7299",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "手机实测播放库",
+      "description": "验证 .bilicfg 加载与真实封面",
+      "albums": [
+        {
+          "id": "alb_live",
+          "title": "已上线目录",
+          "description": "从热门取的三个真实稿件",
+          "items": [
+            {
+              "id": "vid_pop_1",
+              "kind": "video",
+              "bvid": "BV1gHWg6GEqj",
+              "title": "《崩坏：星穹铁道》动画短片：「月下的欢快葬礼」",
+              "cover": "https://i2.hdslb.com/bfs/archive/c0a5a017af42394c23881e80777d9554d45de1fc.jpg",
+              "durationSeconds": 1500,
+              "upName": "崩坏星穹铁道",
+              "upMid": 1340190821
+            },
+            {
+              "id": "vid_pop_2",
+              "kind": "video",
+              "bvid": "BV1tKWu6YEka",
+              "title": "黄仁勋：我想挑战一下我的软肋",
+              "cover": "https://i1.hdslb.com/bfs/archive/16608ef66cea278fea73a493a146e8e692583c81.jpg",
+              "durationSeconds": 126,
+              "upName": "浅澄月",
+              "upMid": 8034163
+            }
+          ]
+        },
+        {
+          "id": "alb_later",
+          "title": "待看清单",
+          "items": [
+            {
+              "id": "vid_pop_3",
+              "kind": "video",
+              "bvid": "BV1X3WK6aEsu",
+              "title": "黄仁勋呐，出轨我们也认。",
+              "cover": "https://i0.hdslb.com/bfs/archive/34ec9b38b27e85e095a2e148b9af1017dcf39ce7.jpg",
+              "durationSeconds": 86,
+              "upName": "二哥他怕痒",
+              "upMid": 3546717408463187
+            }
+          ]
+        }
+      ],
+      "items": []
+    }
+  },
+  "playback": {
+    "order": "depthFirst",
+    "repeat": "off",
+    "shuffle": false,
+    "autoPlayNext": true,
+    "resume": true
+  },
+  "player": {
+    "qualityPreference": "highest",
+    "defaultQuality": 80,
+    "autoplay": true,
+    "seekStepSeconds": 10,
+    "longPressSpeed": 2.0,
+    "screenOrientation": "auto",
+    "danmaku": {
+      "enabled": true,
+      "opacity": 0.85,
+      "fontScale": 1.0,
+      "speed": 1.0,
+      "displayArea": 0.5,
+      "types": [
+        "scroll",
+        "top",
+        "bottom"
+      ],
+      "blockKeywords": []
+    }
+  },
+  "features": {
+    "librarySearch": true,
+    "history": true,
+    "breadcrumb": true,
+    "showUpName": true,
+    "showDuration": true
+  }
+}

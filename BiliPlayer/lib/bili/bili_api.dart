@@ -1,0 +1,453 @@
+/// B 站只读接口：扫码登录、用户信息、稿件信息。
+///
+/// 只实现骨架需要的三个接口；WBI 签名已就绪，播放取流在 M3 接入。
+library;
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
+import 'wbi.dart';
+
+const String kUserAgent =
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+const Map<String, String> kBrowserHeaders = {
+  'User-Agent': kUserAgent,
+  'Referer': 'https://www.bilibili.com/',
+  'Origin': 'https://www.bilibili.com',
+  'Accept': 'application/json, text/plain, */*',
+  'Accept-Language': 'zh-CN,zh;q=0.9',
+};
+
+class BiliException implements Exception {
+  BiliException(this.message, {this.code});
+
+  final String message;
+  final int? code;
+
+  @override
+  String toString() => 'BiliException($code): $message';
+}
+
+class QrSession {
+  const QrSession({required this.url, required this.key});
+
+  final String url;
+  final String key;
+}
+
+enum QrPollStatus { waiting, scanned, confirmed, expired }
+
+class QrPollResult {
+  const QrPollResult({required this.status, this.cookies, this.message});
+
+  final QrPollStatus status;
+  final Map<String, String>? cookies;
+  final String? message;
+}
+
+class BiliProfile {
+  const BiliProfile({
+    required this.mid,
+    required this.uname,
+    this.face,
+    this.vipStatus = 0,
+    this.level = 0,
+  });
+
+  final int mid;
+  final String uname;
+  final String? face;
+  final int vipStatus;
+  final int level;
+}
+
+class WbiKeys {
+  const WbiKeys({required this.imgKey, required this.subKey});
+
+  final String imgKey;
+  final String subKey;
+}
+
+class PlaySource {
+  const PlaySource({
+    required this.videoUrl,
+    required this.audioUrl,
+    required this.quality,
+    required this.availableQualities,
+    this.backupVideoUrl,
+  });
+
+  final String videoUrl;
+  final String? audioUrl;
+  final int quality;
+  final List<int> availableQualities;
+  final String? backupVideoUrl;
+}
+
+class VideoInfo {
+  const VideoInfo({
+    required this.bvid,
+    required this.aid,
+    required this.cid,
+    required this.title,
+    this.cover,
+    this.durationSeconds,
+    this.upName,
+    this.upMid,
+    this.publishedAt,
+  });
+
+  final String bvid;
+  final int aid;
+  final int cid;
+  final String title;
+  final String? cover;
+  final int? durationSeconds;
+  final String? upName;
+  final int? upMid;
+  final String? publishedAt;
+}
+
+class BiliApi {
+  BiliApi({Dio? dio})
+      : _dio = dio ??
+            Dio(
+              BaseOptions(
+                connectTimeout: const Duration(seconds: 10),
+                receiveTimeout: const Duration(seconds: 15),
+                headers: kBrowserHeaders,
+                validateStatus: (status) => status != null && status < 500,
+              ),
+            );
+
+  final Dio _dio;
+
+  /// 申请登录二维码。
+  Future<QrSession> requestQr() async {
+    final data = await _get(
+      'https://passport.bilibili.com/x/passport-login/web/qrcode/generate',
+      query: {'source': 'main-fe'},
+    );
+    final map = _asMap(data);
+    final url = map['url']?.toString() ?? '';
+    final key = map['qrcode_key']?.toString() ?? '';
+    if (url.isEmpty || key.isEmpty) {
+      throw BiliException('二维码申请失败：响应缺少 url/qrcode_key');
+    }
+    return QrSession(url: url, key: key);
+  }
+
+  /// 轮询扫码状态；成功时返回从回调 URL 解析出的 Cookie。
+  Future<QrPollResult> pollQr(String qrcodeKey) async {
+    final data = await _get(
+      'https://passport.bilibili.com/x/passport-login/web/qrcode/poll',
+      query: {'qrcode_key': qrcodeKey, 'source': 'main-fe'},
+    );
+    final map = _asMap(data);
+    final code = _asInt(map['code']) ?? -1;
+    switch (code) {
+      case 0:
+        final callback = map['url']?.toString() ?? '';
+        final cookies = await resolveLoginCookies(callback);
+        return QrPollResult(status: QrPollStatus.confirmed, cookies: cookies);
+      case 86090:
+        return const QrPollResult(status: QrPollStatus.scanned, message: '已扫码，请在手机上确认');
+      case 86038:
+        return const QrPollResult(status: QrPollStatus.expired, message: '二维码已失效');
+      case 86101:
+      default:
+        return const QrPollResult(status: QrPollStatus.waiting);
+    }
+  }
+
+  /// 登录成功后的回调 URL 现在只带 `ticket`，需要访问它、跟随跳转并收集
+  /// 各跳的 Set-Cookie，才能拿到 SESSDATA/bili_jct 等凭据。
+  Future<Map<String, String>> resolveLoginCookies(String callbackUrl) async {
+    final direct = parseCookies(callbackUrl);
+    if (direct.isNotEmpty) return direct;
+    if (callbackUrl.isEmpty) return const {};
+    final client = HttpClient();
+    try {
+      var uri = Uri.parse(callbackUrl);
+      final cookies = <String, String>{};
+      for (var hop = 0; hop < 6; hop++) {
+        final request = await client.getUrl(uri);
+        request.followRedirects = false;
+        request.headers.set(HttpHeaders.userAgentHeader, kUserAgent);
+        request.headers.set(HttpHeaders.refererHeader, 'https://www.bilibili.com/');
+        final response = await request.close();
+        for (final cookie in response.cookies) {
+          if (cookie.value.isNotEmpty) {
+            cookies.putIfAbsent(cookie.name, () => cookie.value);
+          }
+        }
+        final location = response.headers.value(HttpHeaders.locationHeader);
+        final redirect = response.isRedirect && location != null;
+        await response.drain<void>();
+        if (!redirect) break;
+        uri = uri.resolve(location);
+      }
+      final selected = {
+        for (final entry in cookies.entries)
+          if (kLoginCookieNames.contains(entry.key)) entry.key: entry.value,
+      };
+      debugPrint('[auth] login cookies: ${selected.keys.join(",")}');
+      return selected;
+    } on Exception {
+      return const {};
+    } finally {
+      client.close(force: true);
+    }
+  }
+
+  /// 用 Cookie 校验登录态并取用户信息。
+  Future<BiliProfile> fetchProfile(Map<String, String> cookies) async {
+    final data = await _get(
+      'https://api.bilibili.com/x/web-interface/nav',
+      cookies: cookies,
+    );
+    final map = _asMap(data);
+    if (map['isLogin'] != true) {
+      throw BiliException('登录态无效', code: -101);
+    }
+    return BiliProfile(
+      mid: _asInt(map['mid']) ?? 0,
+      uname: map['uname']?.toString() ?? '',
+      face: map['face']?.toString(),
+      vipStatus: _asInt(map['vipStatus']) ?? 0,
+      level: _asInt((map['level_info'] as Map?)?['current_level']) ?? 0,
+    );
+  }
+
+  /// 用 BV 号/AV 号取稿件信息；未登录也可用。
+  Future<VideoInfo> fetchVideo(String id, {Map<String, String>? cookies}) async {
+    final normalized = id.trim();
+    final query = <String, dynamic>{};
+    if (RegExp(r'^BV[0-9A-Za-z]{10}$').hasMatch(normalized)) {
+      query['bvid'] = normalized;
+    } else if (RegExp(r'^(av)?\d+$', caseSensitive: false).hasMatch(normalized)) {
+      query['aid'] = normalized.toLowerCase().replaceFirst('av', '');
+    } else {
+      throw BiliException('无法识别的视频 ID：$id');
+    }
+    final data = await _get(
+      'https://api.bilibili.com/x/web-interface/view',
+      query: query,
+      cookies: cookies,
+    );
+    final map = _asMap(data);
+    final pages = map['pages'];
+    final firstPage = pages is List && pages.isNotEmpty ? pages.first as Map : null;
+    return VideoInfo(
+      bvid: map['bvid']?.toString() ?? '',
+      aid: _asInt(map['aid']) ?? 0,
+      cid: _asInt(firstPage?['cid']) ?? _asInt(map['cid']) ?? 0,
+      title: map['title']?.toString() ?? '',
+      cover: map['pic']?.toString(),
+      durationSeconds: _asInt(map['duration']),
+      upName: (map['owner'] as Map?)?['name']?.toString(),
+      upMid: _asInt((map['owner'] as Map?)?['mid']),
+      publishedAt: _asInt(map['pubdate']) == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch((_asInt(map['pubdate']) ?? 0) * 1000, isUtc: true)
+              .toIso8601String(),
+    );
+  }
+
+  Future<dynamic> _get(
+    String url, {
+    Map<String, dynamic>? query,
+    Map<String, String>? cookies,
+  }) async {
+    final envelope = await _getEnvelope(url, query: query, cookies: cookies);
+    final code = _asInt(envelope['code']) ?? -1;
+    if (code != 0) {
+      throw BiliException(envelope['message']?.toString() ?? '请求失败', code: code);
+    }
+    return envelope['data'];
+  }
+
+  Future<Map<String, dynamic>> _getEnvelope(
+    String url, {
+    Map<String, dynamic>? query,
+    Map<String, String>? cookies,
+  }) async {
+    try {
+      final response = await _dio.get<dynamic>(
+        url,
+        queryParameters: query,
+        options: Options(
+          headers: {
+            if (cookies != null && cookies.isNotEmpty) 'Cookie': encodeCookieHeader(cookies),
+          },
+        ),
+      );
+      final body = response.data;
+      if (body is Map<String, dynamic>) return body;
+      if (body is String) return jsonDecode(body) as Map<String, dynamic>;
+      throw BiliException('响应格式异常');
+    } on DioException catch (e) {
+      throw BiliException('网络错误：${e.type.name}');
+    }
+  }
+
+  /// WBI key 在 nav 的 data 里；未登录时 envelope.code=-101，但 data 仍可用。
+  Future<WbiKeys> fetchWbiKeys({Map<String, String>? cookies}) async {
+    final envelope = await _getEnvelope(
+      'https://api.bilibili.com/x/web-interface/nav',
+      cookies: cookies,
+    );
+    final data = envelope['data'];
+    if (data is! Map) {
+      throw BiliException('nav 缺少 WBI 信息', code: _asInt(envelope['code']));
+    }
+    final wbi = data['wbi_img'];
+    if (wbi is! Map) {
+      throw BiliException('nav 缺少 wbi_img', code: _asInt(envelope['code']));
+    }
+    final img = WbiSigner.keyFromUrl(wbi['img_url']?.toString() ?? '');
+    final sub = WbiSigner.keyFromUrl(wbi['sub_url']?.toString() ?? '');
+    if (img.isEmpty || sub.isEmpty) {
+      throw BiliException('WBI key 为空');
+    }
+    return WbiKeys(imgKey: img, subKey: sub);
+  }
+
+  /// 取 DASH 播放地址：优先 AVC，清晰度不超过 qn。
+  Future<PlaySource> fetchPlaySource({
+    String? bvid,
+    int? aid,
+    required int cid,
+    required int qn,
+    Map<String, String>? cookies,
+  }) async {
+    if (bvid == null && aid == null) {
+      throw BiliException('缺少 bvid/aid');
+    }
+    final keys = await fetchWbiKeys(cookies: cookies);
+    final params = <String, dynamic>{
+      if (bvid != null) 'bvid': bvid,
+      if (aid != null) 'aid': aid,
+      'cid': cid,
+      'qn': qn,
+      'fnval': 4048,
+      'fourk': 1,
+    };
+    final signed = WbiSigner.sign(params, imgKey: keys.imgKey, subKey: keys.subKey);
+    final data = await _get(
+      'https://api.bilibili.com/x/player/wbi/playurl?${signed.fullQuery}',
+      cookies: cookies,
+    );
+    if (data is! Map) throw BiliException('playurl 响应异常');
+    final dash = data['dash'];
+    if (dash is! Map) throw BiliException('该稿件没有 DASH 流（可能需要登录）');
+
+    final rawVideos = (dash['video'] as List?) ?? const [];
+    final videos = rawVideos.whereType<Map>().toList(growable: false);
+    final rawAudios = (dash['audio'] as List?) ?? const [];
+    final audios = rawAudios.whereType<Map>().toList(growable: false);
+    if (videos.isEmpty) throw BiliException('没有可用的视频轨');
+
+    Map? chosen;
+    for (final codec in const [7, 12, 13]) {
+      final candidates = videos
+          .where((v) => _asInt(v['codecid']) == codec && (_asInt(v['id']) ?? 0) <= qn)
+          .toList()
+        ..sort((a, b) => (_asInt(b['id']) ?? 0).compareTo(_asInt(a['id']) ?? 0));
+      if (candidates.isNotEmpty) {
+        chosen = candidates.first;
+        break;
+      }
+    }
+    chosen ??= videos.first;
+
+    Map? audio;
+    for (final candidate in audios) {
+      if (audio == null ||
+          (_asInt(candidate['bandwidth']) ?? 0) > (_asInt(audio['bandwidth']) ?? 0)) {
+        audio = candidate;
+      }
+    }
+
+    final videoUrl = (chosen['baseUrl'] ?? chosen['base_url'])?.toString();
+    if (videoUrl == null || videoUrl.isEmpty) throw BiliException('视频轨地址为空');
+    final audioUrl = audio == null ? null : (audio['baseUrl'] ?? audio['base_url'])?.toString();
+    final backups = (chosen['backupUrl'] ?? chosen['backup_url']) as List?;
+    final qualities = ((data['accept_quality'] as List?) ?? const [])
+        .map((value) => _asInt(value) ?? 0)
+        .where((value) => value > 0)
+        .toList(growable: false);
+
+    return PlaySource(
+      videoUrl: videoUrl,
+      audioUrl: audioUrl,
+      quality: _asInt(data['quality']) ?? qn,
+      availableQualities: qualities,
+      backupVideoUrl: backups != null && backups.isNotEmpty ? backups.first.toString() : null,
+    );
+  }
+
+  static Map<String, dynamic> _asMap(dynamic value) {
+    if (value is Map<String, dynamic>) return value;
+    if (value is Map) return Map<String, dynamic>.from(value);
+    throw BiliException('响应 data 不是对象');
+  }
+
+  static int? _asInt(dynamic value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    if (value is String) return int.tryParse(value);
+    return null;
+  }
+}
+
+/// 从扫码回调 URL 的 query 中提取 Cookie。
+/// 只保留登录相关键，忽略 gourl 等参数。
+const Set<String> kLoginCookieNames = {
+  'SESSDATA',
+  'bili_jct',
+  'DedeUserID',
+  'DedeUserID__ckMd5',
+  'sid',
+  'buvid3',
+  'buvid4',
+  'b_nut',
+};
+
+Map<String, String> parseCookies(String callbackUrl) {
+  if (callbackUrl.isEmpty) return const {};
+  const allowed = kLoginCookieNames;
+  var query = '';
+  final question = callbackUrl.indexOf('?');
+  final hash = callbackUrl.indexOf('#');
+  if (question >= 0) {
+    final end = hash > question ? hash : callbackUrl.length;
+    query = callbackUrl.substring(question + 1, end);
+  } else if (hash >= 0) {
+    query = callbackUrl.substring(hash + 1);
+  } else {
+    query = callbackUrl;
+  }
+  final result = <String, String>{};
+  for (final part in query.split(RegExp(r'[&;]'))) {
+    final eq = part.indexOf('=');
+    if (eq <= 0) continue;
+    final String key;
+    final String value;
+    try {
+      key = Uri.decodeComponent(part.substring(0, eq)).trim();
+      value = Uri.decodeComponent(part.substring(eq + 1));
+    } on ArgumentError {
+      continue;
+    }
+    if (allowed.contains(key)) result[key] = value;
+  }
+  return result;
+}
+
+String encodeCookieHeader(Map<String, String> cookies) =>
+    cookies.entries.map((e) => '${e.key}=${e.value}').join('; ');

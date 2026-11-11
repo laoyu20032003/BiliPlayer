@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "minimal-demo",
+    "name": "极简播放库",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-11T07:30:00Z"
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "播放库",
+      "albums": [
+        {
+          "id": "alb_demo",
+          "title": "示例目录",
+          "items": [
+            {
+              "id": "vid_demo",
+              "kind": "video",
+              "title": "示例视频",
+              "bvid": "BV1xx411c7mD"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bilimgr"
+version = "0.1.0"
+description = "BiliPlayer 定制播放库编辑器（Windows / PyQt6）"
+requires-python = ">=3.12"
+dependencies = [
+  "PyQt6>=6.7",
+  "httpx>=0.27",
+  "jsonschema>=4.20",
+  "segno>=1.6",
+]
+
+[project.scripts]
+bilimgr = "bilimgr.app:main"
+
+[tool.setuptools.packages.find]
+include = ["bilimgr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

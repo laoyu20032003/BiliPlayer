@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "bad-bangumi",
+    "name": "番剧条目缺少 epId",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-11T07:30:00Z"
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "播放库",
+      "items": [
+        {
+          "id": "vid_bangumi",
+          "kind": "bangumi",
+          "title": "只有季 ID 的番剧",
+          "seasonId": 33643
+        }
+      ]
+    }
+  }
+}

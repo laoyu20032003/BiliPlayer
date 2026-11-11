@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "bad-too-deep",
+    "name": "目录层级过深",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-11T07:30:00Z"
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "第 1 层",
+      "albums": [
+        {
+          "id": "alb_l2",
+          "title": "第 2 层",
+          "albums": [
+            {
+              "id": "alb_l3",
+              "title": "第 3 层",
+              "albums": [
+                {
+                  "id": "alb_l4",
+                  "title": "第 4 层",
+                  "albums": [
+                    {
+                      "id": "alb_l5",
+                      "title": "第 5 层",
+                      "albums": [
+                        {
+                          "id": "alb_l6",
+                          "title": "第 6 层",
+                          "albums": [
+                            {
+                              "id": "alb_l7",
+                              "title": "第 7 层",
+                              "albums": [
+                                {
+                                  "id": "alb_l8",
+                                  "title": "第 8 层",
+                                  "items": []
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

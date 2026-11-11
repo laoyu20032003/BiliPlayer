@@ -1,0 +1,30 @@
+name: biliplayer
+description: "BiliPlayer：以目录树组织内容的定制哔哩哔哩客户端。"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  dio: ^5.7.0
+  qr_flutter: ^4.1.0
+  flutter_secure_storage: ^9.2.2
+  crypto: ^3.0.5
+  archive: ^3.6.1
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/config.json
+    - assets/default.bilicfg
+

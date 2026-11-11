@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "bad-item-target",
+    "name": "视频条目缺少 BV 号",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-11T07:30:00Z"
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "播放库",
+      "items": [
+        {
+          "id": "vid_no_target",
+          "kind": "video",
+          "title": "没有 BV 号"
+        }
+      ]
+    }
+  }
+}

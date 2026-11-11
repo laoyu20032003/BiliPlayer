@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "bad-asset",
+    "name": "非法封面协议",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-11T07:30:00Z"
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "播放库",
+      "items": [
+        {
+          "id": "vid_bad_cover",
+          "kind": "video",
+          "title": "封面协议错误",
+          "cover": "ftp://example.com/cover.jpg",
+          "bvid": "BV1xx411c7mD"
+        }
+      ]
+    }
+  }
+}

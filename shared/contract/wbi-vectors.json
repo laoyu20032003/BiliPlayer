@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "description": "BiliPlayer(Flutter) 与 BiliManager(Python) 的 WBI 签名一致性测试向量。两端单测都必须逐条通过。",
+  "algorithm": {
+    "mixinKeyTable": [
+      46,
+      47,
+      18,
+      2,
+      53,
+      8,
+      23,
+      32,
+      15,
+      50,
+      10,
+      31,
+      58,
+      3,
+      45,
+      35,
+      27,
+      43,
+      5,
+      49,
+      33,
+      9,
+      42,
+      19,
+      29,
+      28,
+      14,
+      39,
+      12,
+      38,
+      41,
+      13,
+      37,
+      48,
+      7,
+      16,
+      24,
+      55,
+      40,
+      61,
+      26,
+      17,
+      0,
+      1,
+      60,
+      51,
+      30,
+      4,
+      22,
+      25,
+      54,
+      21,
+      56,
+      59,
+      6,
+      63,
+      57,
+      62,
+      11,
+      36,
+      20,
+      34,
+      44,
+      52
+    ],
+    "imgKey": "7cd084941338484aae1ad9425b84077c",
+    "subKey": "4932caff0ff746eab6f01bf08b70ac45",
+    "expectedMixinKey": "ea1db124af3c7062474693fa704f4ff8",
+    "steps": [
+      "mixin_key = ''.join((img_key + sub_key)[i] for i in mixinKeyTable)[:32]",
+      "params 追加 wts（整数秒）",
+      "按 key 的 Unicode 码点升序排序",
+      "对每个 value 去掉字符 ! ' ( ) * 后转字符串",
+      "urlencode（quote_plus，UTF-8），得到 query",
+      "w_rid = md5(query + mixin_key) 的小写十六进制"
+    ]
+  },
+  "vectors": [
+    {
+      "name": "ascii",
+      "wts": 1730000000,
+      "params": {
+        "foo": "114",
+        "bar": "514",
+        "zab": "1919810"
+      },
+      "expectedQuery": "bar=514&foo=114&wts=1730000000&zab=1919810",
+      "expectedWRid": "b975cdae42beb07a9366fc5d6955e5aa"
+    },
+    {
+      "name": "utf8-space",
+      "wts": 1762767600,
+      "params": {
+        "keyword": "原神 攻略",
+        "page": 1,
+        "order": "totalrank"
+      },
+      "expectedQuery": "keyword=%E5%8E%9F%E7%A5%9E+%E6%94%BB%E7%95%A5&order=totalrank&page=1&wts=1762767600",
+      "expectedWRid": "1f60f20968508dba8ae700f182742f60"
+    },
+    {
+      "name": "filtered-chars",
+      "wts": 1700000000,
+      "params": {
+        "q": "hello!world's(test)*",
+        "type": "video"
+      },
+      "expectedQuery": "q=helloworldstest&type=video&wts=1700000000",
+      "expectedWRid": "6badfac912a8f820d2d0d30be2a90a48"
+    },
+    {
+      "name": "only-wts",
+      "wts": 1700000000,
+      "params": {},
+      "expectedQuery": "wts=1700000000",
+      "expectedWRid": "fa8bc5281f7826e95568a65f99b1e101"
+    }
+  ]
+}

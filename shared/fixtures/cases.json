@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "description": "跨端契约用例：Flutter 与 Python 实现必须给出相同的 valid 判定；semantic 用例的 rule 代码必须一致。路径相对于本文件。",
+  "cases": [
+    { "path": "valid/minimal.json", "valid": true },
+    { "path": "valid/full-tree.json", "valid": true },
+
+    { "path": "invalid/duplicate-node-id.json", "valid": false, "rule": "E_DUP_NODE_ID" },
+    { "path": "invalid/too-deep.json", "valid": false, "rule": "E_TOO_DEEP" },
+
+    { "path": "invalid/item-missing-target.json", "valid": false, "rule": "E_SCHEMA" },
+    { "path": "invalid/bangumi-missing-ep.json", "valid": false, "rule": "E_SCHEMA" },
+    { "path": "invalid/unknown-album-field.json", "valid": false, "rule": "E_SCHEMA" },
+    { "path": "invalid/bad-asset-ref.json", "valid": false, "rule": "E_SCHEMA" }
+  ]
+}

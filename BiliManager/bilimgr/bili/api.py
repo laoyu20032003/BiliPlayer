@@ -1,0 +1,375 @@
+"""B 站只读客户端（骨架）：扫码登录、nav、稿件信息。"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Any
+
+from .wbi import sign
+
+import httpx
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+BROWSER_HEADERS = {
+    "User-Agent": USER_AGENT,
+    "Referer": "https://www.bilibili.com/",
+    "Origin": "https://www.bilibili.com",
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "zh-CN,zh;q=0.9",
+}
+
+COOKIE_WHITELIST = {
+    "SESSDATA",
+    "bili_jct",
+    "DedeUserID",
+    "DedeUserID__ckMd5",
+    "sid",
+    "buvid3",
+    "buvid4",
+}
+
+BV_PATTERN = re.compile(r"BV[0-9A-Za-z]{10}")
+AV_PATTERN = re.compile(r"(?:^|[^a-zA-Z0-9])(av(\d+))", re.IGNORECASE)
+
+
+class BiliError(Exception):
+    def __init__(self, message: str, code: int | None = None) -> None:
+        super().__init__(message)
+        self.message = message
+        self.code = code
+
+
+@dataclass
+class QrPoll:
+    status: str  # waiting | scanned | expired | confirmed
+    cookies: dict[str, str] | None = None
+    message: str | None = None
+
+
+def parse_cookies(callback_url: str) -> dict[str, str]:
+    try:
+        params = httpx.URL(callback_url).params
+    except Exception:  # noqa: BLE001 - 非法 URL 直接返回空
+        return {}
+    return {key: value for key, value in params.multi_items() if key in COOKIE_WHITELIST}
+
+
+def cookie_header(cookies: dict[str, str]) -> str:
+    return "; ".join(f"{key}={value}" for key, value in cookies.items())
+
+
+def _wbi_key(url: str) -> str:
+    if not url:
+        return ""
+    name = url.rsplit("/", 1)[-1]
+    return name.split(".")[0]
+
+
+def _iso_from_timestamp(value: Any) -> str | None:
+    if not isinstance(value, (int, float)) or value <= 0:
+        return None
+    return (
+        datetime.fromtimestamp(value, tz=timezone.utc)
+        .replace(microsecond=0)
+        .isoformat()
+        .replace("+00:00", "Z")
+    )
+
+
+def normalize_cover_url(value: str | None) -> str | None:
+    """view 接口的 pic 常见为 http://，配置协议只允许 https 或 asset://。"""
+    text = (value or "").strip()
+    if not text:
+        return None
+    if text.startswith("http://"):
+        return "https://" + text[len("http://") :]
+    return text
+
+
+def normalize_video_id(raw: str) -> dict[str, str]:
+    """从 BV 号、av 号或完整链接中解析出 view 接口参数。"""
+    text = raw.strip()
+    bv = BV_PATTERN.search(text)
+    if bv:
+        return {"bvid": bv.group(0)}
+    av = AV_PATTERN.search(text)
+    if av:
+        return {"aid": av.group(2)}
+    if text.isdigit():
+        return {"aid": text}
+    raise BiliError(f"无法识别的视频 ID：{raw}")
+
+
+class BiliClient:
+    def __init__(
+        self,
+        cookies: dict[str, str] | None = None,
+        client: httpx.Client | None = None,
+    ) -> None:
+        self.cookies: dict[str, str] = dict(cookies or {})
+        self._client = client or httpx.Client(
+            headers=BROWSER_HEADERS,
+            timeout=httpx.Timeout(15.0, connect=10.0),
+            follow_redirects=True,
+        )
+
+    def close(self) -> None:
+        self._client.close()
+
+    def set_cookies(self, cookies: dict[str, str]) -> None:
+        self.cookies = dict(cookies)
+
+    def _get(self, url: str, params: dict[str, Any] | None = None) -> Any:
+        headers = {"Cookie": cookie_header(self.cookies)} if self.cookies else None
+        try:
+            response = self._client.get(url, params=params, headers=headers)
+        except httpx.HTTPError as exc:
+            raise BiliError(f"网络错误：{exc}") from exc
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise BiliError(f"响应不是 JSON（HTTP {response.status_code}）") from exc
+        code = payload.get("code", -1)
+        if code != 0:
+            raise BiliError(payload.get("message") or "请求失败", code=code)
+        return payload.get("data")
+
+    # ------------------------------------------------------------------ 登录
+    def request_qr(self) -> dict[str, str]:
+        data = self._get(
+            "https://passport.bilibili.com/x/passport-login/web/qrcode/generate",
+            {"source": "main-fe"},
+        )
+        if not isinstance(data, dict) or not data.get("url") or not data.get("qrcode_key"):
+            raise BiliError("二维码申请失败：响应缺少 url/qrcode_key")
+        return {"url": str(data["url"]), "qrcode_key": str(data["qrcode_key"])}
+
+    def poll_qr(self, qrcode_key: str) -> QrPoll:
+        data = self._get(
+            "https://passport.bilibili.com/x/passport-login/web/qrcode/poll",
+            {"qrcode_key": qrcode_key, "source": "main-fe"},
+        )
+        if not isinstance(data, dict):
+            raise BiliError("扫码状态响应异常")
+        code = int(data.get("code", -1))
+        if code == 0:
+            cookies = self.resolve_login_cookies(str(data.get("url", "")))
+            return QrPoll(status="confirmed", cookies=cookies)
+        if code == 86090:
+            return QrPoll(status="scanned", message="已扫码，请在手机上确认")
+        if code == 86038:
+            return QrPoll(status="expired", message="二维码已失效")
+        return QrPoll(status="waiting")
+
+    def resolve_login_cookies(self, callback_url: str) -> dict[str, str]:
+        """回调 URL 可能只带 ticket，需要访问并跟随跳转，从 Cookie Jar 里取凭据。"""
+        direct = parse_cookies(callback_url)
+        if direct:
+            return direct
+        if not callback_url:
+            return {}
+        try:
+            self._client.get(callback_url, follow_redirects=True)
+        except httpx.HTTPError as exc:
+            raise BiliError(f"登录回调换取 Cookie 失败：{exc}") from exc
+        # 注意：不能遍历 cookies.items()，同名 Cookie 在多个域下会抛
+        # CookieConflict（Multiple cookies exist with name=SESSDATA）。
+        result: dict[str, str] = {}
+        for cookie in self._client.cookies.jar:
+            if cookie.name in COOKIE_WHITELIST and cookie.value:
+                result.setdefault(cookie.name, cookie.value)
+        return result
+
+    def nav(self) -> dict[str, Any]:
+        data = self._get("https://api.bilibili.com/x/web-interface/nav")
+        if not isinstance(data, dict) or not data.get("isLogin"):
+            raise BiliError("登录态无效", code=-101)
+        return data
+
+    # ------------------------------------------------------------------ 预览播放
+    def wbi_keys(self) -> tuple[str, str]:
+        response = self._client.get(
+            "https://api.bilibili.com/x/web-interface/nav",
+            headers={"Cookie": cookie_header(self.cookies)} if self.cookies else None,
+        )
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise BiliError("nav 响应不是 JSON") from exc
+        data = payload.get("data") or {}
+        wbi = data.get("wbi_img") or {}
+        img = _wbi_key(str(wbi.get("img_url") or ""))
+        sub = _wbi_key(str(wbi.get("sub_url") or ""))
+        if not img or not sub:
+            raise BiliError("无法获取 WBI key")
+        return img, sub
+
+    def fetch_mp4(
+        self,
+        *,
+        cid: int,
+        bvid: str | None = None,
+        aid: int | None = None,
+        qn: int = 32,
+    ) -> dict[str, Any]:
+        """取 360P/480P 的 MP4 直链（durl），供桌面预览播放。"""
+        if not bvid and not aid:
+            raise BiliError("缺少 bvid/aid")
+        img_key, sub_key = self.wbi_keys()
+        params: dict[str, Any] = {
+            "cid": cid,
+            "qn": qn,
+            "fnval": 1,
+            "fourk": 0,
+        }
+        if bvid:
+            params["bvid"] = bvid
+        else:
+            params["aid"] = aid
+        signed = sign(params, img_key=img_key, sub_key=sub_key)
+        data = self._get(
+            f"https://api.bilibili.com/x/player/wbi/playurl?{signed.full_query}"
+        )
+        if not isinstance(data, dict):
+            raise BiliError("playurl 响应异常")
+        durl = data.get("durl") or []
+        if not durl:
+            raise BiliError("该稿件没有 MP4 直链（可能只有 DASH）")
+        first = durl[0]
+        url = str(first.get("url") or "")
+        if not url:
+            raise BiliError("MP4 直链为空")
+        return {
+            "url": url,
+            "backupUrls": [str(item) for item in (first.get("backup_url") or [])],
+            "quality": int(data.get("quality") or qn),
+            "headers": {
+                "User-Agent": USER_AGENT,
+                "Referer": "https://www.bilibili.com/",
+                "Origin": "https://www.bilibili.com",
+            },
+        }
+
+    # ------------------------------------------------------------------ 合集
+    def fetch_collection(
+        self,
+        mid: int,
+        season_id: int,
+        max_items: int = 500,
+    ) -> dict[str, Any]:
+        """取频道合集（collection）的全部视频，按合集顺序返回。"""
+        url = "https://api.bilibili.com/x/polymer/web-space/seasons_archives_list"
+        archives: list[dict[str, Any]] = []
+        meta: dict[str, Any] = {}
+        page = 1
+        while len(archives) < max_items:
+            data = self._get(
+                url,
+                {
+                    "mid": mid,
+                    "season_id": season_id,
+                    "sort_reverse": "false",
+                    "page_num": page,
+                    "page_size": 100,
+                },
+            )
+            if not isinstance(data, dict):
+                break
+            batch = data.get("archives") or []
+            meta = data.get("meta") or meta
+            for archive in batch:
+                if len(archives) >= max_items:
+                    break
+                archives.append(archive)
+            total = int(meta.get("total") or 0)
+            if not batch or (total and len(archives) >= total) or len(batch) < 100:
+                break
+            page += 1
+
+        items: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for archive in archives:
+            bvid = str(archive.get("bvid") or "")
+            if not bvid or bvid in seen:
+                continue
+            seen.add(bvid)
+            items.append(
+                {
+                    "bvid": bvid,
+                    "aid": int(archive.get("aid") or 0) or None,
+                    "title": str(archive.get("title") or ""),
+                    "cover": normalize_cover_url(str(archive.get("pic") or "")),
+                    "durationSeconds": int(archive.get("duration") or 0),
+                    "publishedAt": _iso_from_timestamp(archive.get("pubdate")),
+                    "upName": str(meta.get("name") or "") or None,
+                    "upMid": int(meta.get("mid") or 0) or mid,
+                }
+            )
+
+        title = str(meta.get("title") or meta.get("name") or f"合集 {season_id}")
+        return {
+            "kind": "collection",
+            "title": title,
+            "description": str(meta.get("description") or "") or None,
+            "cover": normalize_cover_url(str(meta.get("cover") or "")),
+            "mid": mid,
+            "seasonId": season_id,
+            "total": int(meta.get("total") or len(items)),
+            "items": items,
+            "truncated": len(archives) >= max_items,
+        }
+
+    def collection_info(self, mid: int, season_id: int) -> dict[str, Any]:
+        """只检查合集链接/元数据是否存在，不遍历或校验分集。"""
+        data = self._get(
+            "https://api.bilibili.com/x/polymer/web-space/seasons_archives_list",
+            {
+                "mid": mid,
+                "season_id": season_id,
+                "sort_reverse": "false",
+                "page_num": 1,
+                "page_size": 1,
+            },
+        )
+        if not isinstance(data, dict):
+            raise BiliError("合集信息响应异常")
+        meta = data.get("meta") or {}
+        if not meta:
+            raise BiliError("合集不存在或无法访问")
+        return {
+            "title": str(meta.get("title") or meta.get("name") or ""),
+            "total": int(meta.get("total") or 0),
+            "cover": normalize_cover_url(str(meta.get("cover") or "")),
+        }
+
+    # ------------------------------------------------------------------ 稿件
+    def video_info(self, ident: str, page: int | None = None) -> dict[str, Any]:
+        params = normalize_video_id(ident)
+        data = self._get("https://api.bilibili.com/x/web-interface/view", params)
+        if not isinstance(data, dict):
+            raise BiliError("稿件信息响应异常")
+        pages = data.get("pages") or []
+        selected = pages[0] if pages else {}
+        if page is not None and 1 <= page <= len(pages):
+            selected = pages[page - 1]
+        owner = data.get("owner") or {}
+        title = str(data.get("title", ""))
+        if page is not None and 0 < page <= len(pages) and len(pages) > 1:
+            part = str(selected.get("part") or "").strip()
+            title = f"{title} - {part}" if part else f"{title} P{page}"
+        return {
+            "bvid": str(data.get("bvid", "")),
+            "aid": int(data.get("aid", 0)),
+            "cid": int(selected.get("cid") or data.get("cid") or 0),
+            "title": title,
+            "cover": normalize_cover_url(str(data.get("pic", ""))),
+            "durationSeconds": int(selected.get("duration") or data.get("duration", 0)),
+            "upName": str(owner.get("name", "")) or None,
+            "upMid": int(owner.get("mid", 0)) or None,
+            "publishedAt": _iso_from_timestamp(data.get("pubdate")),
+        }

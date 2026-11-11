@@ -1,0 +1,262 @@
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+import pytest  # noqa: E402
+from PyQt6.QtCore import Qt  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QSplitter, QToolBar  # noqa: E402
+
+from bilimgr.bili.api import BiliError  # noqa: E402
+
+from bilimgr.ui.main_window import MainWindow  # noqa: E402
+from bilimgr.ui.preview_pane import PreviewRow  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def app(qapp):
+    return qapp
+
+
+def test_main_window_loads_sample(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        assert window.tree.topLevelItemCount() == 1
+        root = window.tree.topLevelItem(0)
+        assert root is not None
+        assert root.text(0) == "我的播放库"
+        assert root.childCount() >= 1
+        assert window.doc is not None
+        assert window.doc.validate() == []
+        assert window.tree.topLevelItem(0).text(1) == ""
+        alignment = window.tree.headerItem().textAlignment(2)
+        assert alignment & Qt.AlignmentFlag.AlignHCenter
+        assert window.property_panel.width() == 400
+        assert window.preview.phone.width() == 380
+        assert window.preview.mode == "directory"
+        assert window.preview.directory_list.count() == 3
+        window._select_node("alb_tech")
+        assert window.preview.directory_list.count() == 2
+
+        central_layout = window.centralWidget().layout()
+        assert central_layout.count() == 2
+        splitter = central_layout.itemAt(0).widget()
+        assert isinstance(splitter, QSplitter)
+        assert splitter.orientation() == Qt.Orientation.Horizontal
+        assert splitter.count() == 2
+        toolbar = window.findChild(QToolBar)
+        assert toolbar is not None
+        assert window.act_login not in toolbar.actions()
+        for action in (window.act_add_album, window.act_add_single_video, window.act_delete):
+            assert action not in toolbar.actions()
+        window.doc.root["albums"][0].pop("cover", None)
+        window._rebuild_tree(select_id="alb_tech")
+        assert window.preview.title_label.text() == "科技"
+        album_item = window.tree.currentItem()
+        assert album_item is not None
+        assert album_item.text(2) == "无"
+        assert window.tree.topLevelItem(0).text(2) == "—"
+
+        window.doc.root["albums"][0]["cover"] = "https://example.com/cover.jpg"
+        window._rebuild_tree(select_id="alb_tech")
+        assert window.tree.currentItem().text(2) == "有"
+
+        window._select_node("vid_flutter_01")
+        assert window.tree.currentItem().text(2) == "无"
+    finally:
+        window.close()
+
+
+def test_inspector_shows_item_fields(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._select_node("vid_flutter_01")
+        assert window.item_box.isVisibleTo(window)
+        assert window.bvid_edit.text() == "BV1xx411c7mD"
+        assert window.kind_combo.currentText() == "video"
+        assert window.title_edit.isReadOnly() is True
+        assert window.cover_edit.isReadOnly() is True
+        assert window.bvid_edit.isReadOnly() is True
+        assert window.name_edit.isEnabled() is True
+        assert window.preview.mode == "player"
+        assert "Flutter" in window.preview.player_title.text()
+    finally:
+        window.close()
+
+
+class _FakeStore:
+    def __init__(self, cookies: dict[str, str]) -> None:
+        self.cookies = dict(cookies)
+        self.cleared = False
+
+    def load(self):
+        return dict(self.cookies)
+
+    def save(self, cookies) -> None:
+        self.cookies = dict(cookies)
+
+    def clear(self) -> None:
+        self.cookies = {}
+        self.cleared = True
+
+
+class _OkClient:
+    def __init__(self) -> None:
+        self.cookies = {}
+
+    def set_cookies(self, cookies) -> None:
+        self.cookies = dict(cookies)
+
+    def nav(self):
+        return {"mid": 42, "uname": "测试用户", "face": "", "vipStatus": 0}
+
+
+class _ExpiredClient(_OkClient):
+    def nav(self):
+        raise BiliError("账号未登录", code=-101)
+
+
+def test_auto_login_restores_session(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window.client = _OkClient()
+        window.store = _FakeStore({"SESSDATA": "x"})
+        window._run_task = lambda fn, ok, err: ok(fn())
+        window._restore_session()
+        assert window.login_label.text() == "已登录：测试用户"
+        assert window.act_logout.isEnabled()
+    finally:
+        window.close()
+
+
+def test_expired_session_clears_and_disables_logout(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._relogin_prompted = True
+        window.client = _ExpiredClient()
+        window.store = _FakeStore({"SESSDATA": "x"})
+        window._run_task = lambda fn, ok, err: ok(fn())
+        window._restore_session()
+        assert "过期" in window.login_label.text()
+        assert window.store.cleared is True
+        assert window.act_logout.isEnabled() is False
+    finally:
+        window.close()
+
+
+def test_display_name_overrides_tree_title_and_is_undoable(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._select_node("vid_flutter_01")
+        window.name_edit.setText("我的视频名称")
+        window._apply_changes()
+        assert window.tree.currentItem().text(0) == "我的视频名称"
+        assert window.doc.find("vid_flutter_01")[0]["title"] == "Flutter 布局从入门到精通"
+
+        window.undo_stack.undo()
+        assert window.tree.currentItem().text(0) == "Flutter 布局从入门到精通"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_normal_album_keeps_remote_editing_rules(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._select_node("alb_tech")
+        assert window.title_edit.isReadOnly() is False
+        assert window.cover_edit.isReadOnly() is False
+        assert window.name_edit.isEnabled() is False
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_preview_single_column_rows_and_player_controls(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._select_node("alb_tech")
+        entry = window.preview.directory_list.item(0)
+        row = window.preview.directory_list.itemWidget(entry)
+        assert isinstance(row, PreviewRow)
+        assert "编程" in row.title_label.text()
+        assert "个视频" in row.meta_label.text()
+
+        window._select_node("vid_flutter_01")
+        assert window.preview.mode == "player"
+        assert window.preview.play_button.text() == "播放"
+        assert window.preview.fullscreen_button.text() == "全屏"
+        assert window.preview.progress.maximum() == 0
+
+        window.preview._toggle_fullscreen()
+        assert window.preview.phone.width() == 520
+        assert window.preview.fullscreen_button.text() == "退出全屏"
+        window.preview._toggle_fullscreen()
+        assert window.preview.phone.width() == 380
+        assert window.preview.fullscreen_button.text() == "全屏"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_preview_rows_do_not_flash_top_level_windows(app) -> None:
+    from bilimgr.ui.preview_pane import PreviewRow
+
+    before = {(type(w).__name__, w.windowTitle()) for w in app.topLevelWidgets() if w.isVisible()}
+    rows = [
+        PreviewRow(title=f"视频 {i}", description="UP 主", meta="1:00", badge="1")
+        for i in range(20)
+    ]
+    app.processEvents()
+    after = {(type(w).__name__, w.windowTitle()) for w in app.topLevelWidgets() if w.isVisible()}
+    assert after == before
+    assert rows[0].isVisible() is False
+    assert rows[0].badge.parent() is rows[0].cover
+    assert rows[0].description_label.parent() is rows[0]
+    assert rows[0].meta_label.parent() is rows[0]
+
+
+def test_snapshot_action_writes_cache_without_touching_document(app, tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("BILIMGR_CACHE_DIR", str(tmp_path / "cache"))
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        before = window.doc.config["meta"]["updatedAt"]
+        window._save_snapshot()
+        files = sorted((tmp_path / "cache").glob("*.json"))
+        assert len(files) == 1
+        assert files[0].name.startswith("demo-")
+        assert files[0].name.endswith("-001.json")
+        assert window.doc.config["meta"]["updatedAt"] == before
+        assert window.undo_stack.isClean() is True
+        assert window.act_snapshot.shortcut().toString() == "Ctrl+Alt+S"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_availability_column_targets_and_updates(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        assert window.tree.columnCount() == 4
+        assert window.tree.headerItem().text(3) == "可用性"
+        root_item = window.tree.topLevelItem(0)
+        assert root_item.text(3) == "—"
+
+        window._select_node("vid_flutter_01")
+        assert window.tree.currentItem().text(3) == "未检查"
+
+        targets = window._availability_targets()
+        assert len(targets) == 5
+        assert all(kind in {"video", "collection"} for _id, kind, _node in targets)
+
+        window._availability["vid_flutter_01"] = {"state": "ok", "message": ""}
+        window._update_availability_item("vid_flutter_01")
+        assert window.tree.currentItem().text(3) == "正常"
+
+        window._clear_availability()
+        assert window.tree.currentItem().text(3) == "未检查"
+        assert window.act_check_availability.shortcut().toString() == "F5"
+    finally:
+        window.undo_stack.setClean()
+        window.close()

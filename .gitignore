@@ -1,0 +1,30 @@
+# OS / IDE
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Flutter / Dart
+BiliPlayer/.dart_tool/
+BiliPlayer/build/
+BiliPlayer/.flutter-plugins
+BiliPlayer/.flutter-plugins-dependencies
+BiliPlayer/android/.gradle/
+BiliPlayer/android/local.properties
+BiliPlayer/ios/Pods/
+
+# 构建产物
+build/
+dist/
+*.bilicfg.bak
+
+# BiliManager 本地快照
+BiliManager/cache/

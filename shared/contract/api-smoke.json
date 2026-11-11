@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-11-11T10:25:00Z",
+  "client": "BiliManager 0.1.0 (httpx) / BiliPlayer 0.1.0 (dio + HttpClient)",
+  "network": "中国大陆家宽 + 移动 5G",
+  "endpoints": [
+    {
+      "name": "扫码申请",
+      "request": "GET https://passport.bilibili.com/x/passport-login/web/qrcode/generate?source=main-fe",
+      "http": 200,
+      "code": 0,
+      "result": "ok",
+      "notes": "返回 url（账号域名）与 32 位 qrcode_key；二维码有效约 180 秒"
+    },
+    {
+      "name": "扫码轮询",
+      "request": "GET https://passport.bilibili.com/x/passport-login/web/qrcode/poll?qrcode_key=…&source=main-fe",
+      "http": 200,
+      "code": 0,
+      "dataCode": 86101,
+      "result": "ok",
+      "notes": "未扫码时 data.code=86101；已扫码未确认=86090；失效=86038；成功=0"
+    },
+    {
+      "name": "登录成功回调（ticket）",
+      "request": "poll 返回 data.url = https://passport.biligame.com/x/passport-login/web/crossDomain?ticket=…&gourl=…",
+      "http": 200,
+      "result": "ok",
+      "notes": "回调不再直接带 SESSDATA，而是 ticket；需访问并跟随 302，从每跳 Set-Cookie 收集凭据"
+    },
+    {
+      "name": "ticket 换 Cookie",
+      "request": "GET crossDomain?ticket=…（跟随跳转）",
+      "http": 200,
+      "result": "ok",
+      "notes": "拿到 SESSDATA / bili_jct / DedeUserID / DedeUserID__ckMd5 / sid / buvid3 / b_nut；nav 校验 isLogin=true"
+    },
+    {
+      "name": "BiliManager 扫码登录",
+      "request": "桌面端二维码 + 手机 B 站扫描确认",
+      "result": "ok",
+      "notes": "轮询 confirmed 后 ticket 换 Cookie；修复了跨域同名 Cookie 导致的 CookieConflict，nav 校验通过"
+    },
+    {
+      "name": "单手机确认",
+      "request": "Intent ACTION_VIEW + CATEGORY_BROWSABLE → tv.danmaku.bili 确认页",
+      "result": "ok",
+      "notes": "必须带 BROWSABLE；不带时只会打开 B 站首页。确认后轮询返回 code=0"
+    },
+    {
+      "name": "导航 / WBI key（游客）",
+      "request": "GET https://api.bilibili.com/x/web-interface/nav",
+      "http": 200,
+      "code": -101,
+      "result": "partial",
+      "notes": "外层 code=-101，但 data.wbi_img 可用；取 key 时不能因 code 非 0 丢弃 data"
+    },
+    {
+      "name": "稿件信息",
+      "request": "GET https://api.bilibili.com/x/web-interface/view?bvid=BV1xx411c7mD",
+      "http": 200,
+      "code": 0,
+      "result": "ok",
+      "notes": "返回 aid=2、cid=62131、duration=2055，无需登录"
+    },
+    {
+      "name": "播放地址（游客）",
+      "request": "GET https://api.bilibili.com/x/player/wbi/playurl?bvid=…&cid=…&qn=80&fnval=4048&fourk=1&w_rid=…",
+      "http": 200,
+      "code": 0,
+      "result": "ok",
+      "notes": "data.quality=64，accept_quality=[112,80,64,32,16]，DASH 实际只有 480P/360P 轨"
+    },
+    {
+      "name": "播放地址（登录后）",
+      "request": "同上，携带登录 Cookie",
+      "http": 200,
+      "code": 0,
+      "result": "ok",
+      "notes": "data.quality=80（1080P），视频轨含 AVC/HEVC/AV1 多档；播放器选 AVC 1080P + 最高码率音轨"
+    },
+    {
+      "name": "MP4 直链（桌面预览）",
+      "request": "GET https://api.bilibili.com/x/player/wbi/playurl?cid=…&qn=32&fnval=1&fourk=0&w_rid=…",
+      "http": 200,
+      "code": 0,
+      "result": "ok",
+      "notes": "durl[0] 为 MP4（H.264+AAC），quality=16/640x360/size≈17.6MB；带 Range 返回 206；CDN 无 Referer 返回 403"
+    }
+  ],
+  "devicePlayback": {
+    "device": "HUAWEI ELS-AN00 (Android 12)",
+    "player": "media3 ExoPlayer 1.4.1 + MergingMediaSource",
+    "result": "ok",
+    "notes": "登录后 quality=80，画面/音频/进度正常；游客态 480P 亦正常；登录态经重装 APK 后仍保持；管理器预览另走 QtMultimedia + 本地代理，实测 PlayingState / 14.6s"
+  },
+  "notVerifiedYet": [
+    "大会员 1080P+ / 4K / HDR",
+    "直播 / 番剧取流",
+    "弹幕 seg.so",
+    "DASH-only 稿件的桌面预览",
+    "清晰度切换与进度持久化"
+  ]
+}

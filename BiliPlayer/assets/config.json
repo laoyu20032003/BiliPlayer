@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "builtin-demo",
+    "name": "内置示例播放库",
+    "description": "BiliPlayer 启动时加载的示例配置，可在 BiliManager 中替换。",
+    "version": "0.1.0",
+    "updatedAt": "2026-11-11T07:30:00Z"
+  },
+  "branding": {
+    "appName": "小破站书架",
+    "accentColor": "#FB7299",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "我的播放库",
+      "description": "示例目录：科技 / 音乐",
+      "albums": [
+        {
+          "id": "alb_tech",
+          "title": "科技",
+          "description": "编程、硬件与数码",
+          "albums": [
+            {
+              "id": "alb_programming",
+              "title": "编程",
+              "items": [
+                {
+                  "id": "vid_flutter_01",
+                  "kind": "video",
+                  "title": "Flutter 布局从入门到精通",
+                  "bvid": "BV1xx411c7mD",
+                  "durationSeconds": 1832,
+                  "upName": "示例 UP"
+                },
+                {
+                  "id": "vid_flutter_02",
+                  "kind": "video",
+                  "title": "状态管理实战：Riverpod",
+                  "bvid": "BV1ab411c7xY",
+                  "durationSeconds": 2450,
+                  "upName": "示例 UP"
+                }
+              ]
+            },
+            {
+              "id": "alb_hardware",
+              "title": "硬件",
+              "items": [
+                {
+                  "id": "vid_hw_01",
+                  "kind": "video",
+                  "title": "自装一台小主机",
+                  "bvid": "BV1ef411c7qR",
+                  "durationSeconds": 1520,
+                  "upName": "装机日记"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alb_music",
+          "title": "音乐现场",
+          "items": [
+            {
+              "id": "vid_music_01",
+              "kind": "video",
+              "title": "交响乐现场：行星组曲",
+              "bvid": "BV1gh411c7tP",
+              "durationSeconds": 3600,
+              "upName": "音乐厅"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "vid_root_01",
+          "kind": "video",
+          "title": "置顶：使用说明",
+          "bvid": "BV1ij411c7uN",
+          "durationSeconds": 180,
+          "upName": "BiliManager"
+        }
+      ]
+    }
+  },
+  "playback": {
+    "order": "depthFirst",
+    "repeat": "all",
+    "shuffle": false,
+    "autoPlayNext": true,
+    "resume": true
+  },
+  "player": {
+    "qualityPreference": "highest",
+    "defaultQuality": 80,
+    "autoplay": true,
+    "seekStepSeconds": 10,
+    "longPressSpeed": 2.0,
+    "screenOrientation": "auto",
+    "danmaku": {
+      "enabled": true,
+      "opacity": 0.85,
+      "fontScale": 1.0,
+      "speed": 1.0,
+      "displayArea": 0.5,
+      "types": ["scroll", "top", "bottom"],
+      "blockKeywords": ["广告", "刷屏"]
+    }
+  },
+  "features": {
+    "librarySearch": true,
+    "history": true,
+    "breadcrumb": true,
+    "showUpName": true,
+    "showDuration": true
+  }
+}

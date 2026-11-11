@@ -1,0 +1,2001 @@
+"""BiliManager 主窗口：目录树编辑 + 属性面板 + 手机预览 + 扫码登录 + 导出。"""
+
+from __future__ import annotations
+
+import os
+import copy
+
+from pathlib import Path
+from typing import Any, Callable
+
+from PyQt6.QtCore import QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QAction, QBrush, QColor, QIcon, QKeySequence, QPixmap, QUndoStack
+from PyQt6.QtWidgets import (
+    QAbstractItemView,
+    QComboBox,
+    QDialog,
+    QDockWidget,
+    QFileDialog,
+    QFormLayout,
+    QGroupBox,
+    QHBoxLayout,
+    QInputDialog,
+    QLabel,
+    QLineEdit,
+    QListWidget,
+    QListWidgetItem,
+    QMainWindow,
+    QMenu,
+    QMessageBox,
+    QPlainTextEdit,
+    QPushButton,
+    QSpinBox,
+    QSplitter,
+    QStyle,
+    QTextEdit,
+    QToolBar,
+    QTreeWidget,
+    QTreeWidgetItem,
+    QTreeWidgetItemIterator,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..assets import AssetError, asset_path, import_image, unused_assets
+from ..bili.api import BiliClient, BiliError
+from ..bili.urls import BiliUrlError, parse_bilibili_url
+from ..bili.session import SessionStore
+from ..bundle import BundleError, export_bundle
+from ..commands import (
+    AddAlbumCommand,
+    AddAlbumWithContentCommand,
+    AddItemsCommand,
+    DeleteNodesCommand,
+    EditNodeCommand,
+    MoveNodeCommand,
+)
+from ..document import DocumentError, LibraryDocument, utc_now
+from ..settings import clear_last_file, last_file, remember_last_file
+from ..snapshot import save_snapshot
+from .add_content_dialog import AddContentDialog
+from .drop_urls import extract_drop_url, has_drop_payload
+from .login_dialog import LoginDialog
+from .preview_pane import PreviewPane, format_duration
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PUBLISHED_DIR = PROJECT_ROOT / "published"
+
+
+class _TaskSignals(QObject):
+    ok = pyqtSignal(object)
+    error = pyqtSignal(str)
+
+
+class _Task(QRunnable):
+    def __init__(self, fn: Callable[[], Any]) -> None:
+        super().__init__()
+        self.fn = fn
+        self.signals = _TaskSignals()
+
+    def run(self) -> None:  # noqa: D401
+        try:
+            result = self.fn()
+        except Exception as exc:  # noqa: BLE001 - 统一回传错误
+            self.signals.error.emit(str(exc))
+        else:
+            self.signals.ok.emit(result)
+
+
+class AvailabilityWorker(QThread):
+    progress = pyqtSignal(str, str, str)
+    finished_all = pyqtSignal(int, int, int)
+
+    def __init__(self, targets: list[tuple[str, str, dict[str, Any]]], cookies: dict[str, str]) -> None:
+        super().__init__()
+        self.targets = targets
+        self.cookies = cookies
+
+    def run(self) -> None:  # noqa: D401
+        import time
+
+        ok = bad = error = 0
+        client = BiliClient(cookies=self.cookies)
+        try:
+            for node_id, kind, payload in self.targets:
+                if self.isInterruptionRequested():
+                    break
+                try:
+                    if kind == "video":
+                        ident = str(payload.get("bvid") or f"av{payload.get('aid') or ''}")
+                        if ident in ("", "av"):
+                            raise BiliError("缺少 bvid/aid")
+                        client.video_info(ident)
+                    else:
+                        source = payload.get("source") or {}
+                        client.collection_info(
+                            int(source.get("mid") or 0),
+                            int(source.get("seasonId") or 0),
+                        )
+                    self.progress.emit(node_id, "ok", "")
+                    ok += 1
+                except BiliError as exc:
+                    code = getattr(exc, "code", None)
+                    if code in (-404, 62002, 62004, 62012):
+                        state = "bad"
+                    elif code in (-403, -101, 87007, 87008):
+                        state = "restricted"
+                    else:
+                        state = "error"
+                    self.progress.emit(node_id, state, str(exc))
+                    if state == "error":
+                        error += 1
+                    else:
+                        bad += 1
+                except Exception as exc:  # noqa: BLE001
+                    self.progress.emit(node_id, "error", str(exc))
+                    error += 1
+                time.sleep(0.08)
+        finally:
+            client.close()
+            self.finished_all.emit(ok, bad, error)
+
+
+class LibraryTree(QTreeWidget):
+    """支持把 B 站链接拖到目录行：只接受目录作为目标。"""
+
+    urlDropped = pyqtSignal(str, str)
+    dropRejected = pyqtSignal(str)
+    dropEntered = pyqtSignal(str)
+    dropDebug = pyqtSignal(str)
+
+    def __init__(self, parent=None) -> None:  # noqa: ANN001
+        super().__init__(parent)
+        self.setAcceptDrops(True)
+        self.viewport().setAcceptDrops(True)
+        self.setDragDropMode(QAbstractItemView.DragDropMode.DropOnly)
+        self.setDefaultDropAction(Qt.DropAction.CopyAction)
+        self.setDropIndicatorShown(True)
+
+    def _album_at(self, pos) -> str | None:  # noqa: ANN001
+        item = self.itemAt(pos)
+        if item is None:
+            return None
+        if item.data(0, Qt.ItemDataRole.UserRole + 1) == "album":
+            node_id = item.data(0, Qt.ItemDataRole.UserRole)
+            return str(node_id) if node_id else None
+        # 落在视频行：归入其父目录；空白区域仍然不接受。
+        parent = item.parent()
+        if parent is not None and parent.data(0, Qt.ItemDataRole.UserRole + 1) == "album":
+            node_id = parent.data(0, Qt.ItemDataRole.UserRole)
+            return str(node_id) if node_id else None
+        return None
+
+    def dragEnterEvent(self, event) -> None:  # noqa: N802
+        pos = event.position().toPoint()
+        item = self.itemAt(pos)
+        target = self._album_at(pos)
+        kind = item.data(0, Qt.ItemDataRole.UserRole + 1) if item is not None else None
+        formats = ", ".join(event.mimeData().formats())
+        self.dropDebug.emit(
+            f"pos=({pos.x()},{pos.y()}) item={item.text(0) if item else '-'} "
+            f"kind={kind} target={target} formats={formats}"
+        )
+        if target and has_drop_payload(event.mimeData()):
+            self.dropEntered.emit(formats)
+            event.acceptProposedAction()
+        else:
+            event.ignore()
+
+    def dragMoveEvent(self, event) -> None:  # noqa: N802
+        if self._album_at(event.position().toPoint()) and has_drop_payload(event.mimeData()):
+            event.acceptProposedAction()
+        else:
+            event.ignore()
+
+    def dropEvent(self, event) -> None:  # noqa: N802
+        target_id = self._album_at(event.position().toPoint())
+        url = extract_drop_url(event.mimeData())
+        if target_id and url:
+            self.urlDropped.emit(url, target_id)
+            event.acceptProposedAction()
+        else:
+            formats = ", ".join(event.mimeData().formats())
+            self.dropRejected.emit(formats)
+            event.ignore()
+
+
+class MainWindow(QMainWindow):
+    def __init__(
+        self,
+        load_sample: bool = True,
+        restore_session: bool = True,
+        restore_last_file: bool = True,
+    ) -> None:
+        super().__init__()
+        self.setWindowTitle("BiliManager")
+        self.resize(1320, 840)
+
+        self.pool = QThreadPool(self)
+        self.pool.setMaxThreadCount(4)
+        self._tasks: set[_Task] = set()
+
+        self.undo_stack = QUndoStack(self)
+        self.undo_stack.setUndoLimit(100)
+        self.undo_stack.cleanChanged.connect(self._on_clean_changed)
+
+        self.client = BiliClient()
+        self.store = SessionStore()
+        self.doc: LibraryDocument | None = None
+        self._current_id: str | None = None
+        self._profile: dict[str, Any] | None = None
+        self._relogin_prompted = False
+        self._availability: dict[str, dict[str, str]] = {}
+        self._availability_worker: AvailabilityWorker | None = None
+        self._availability_total = 0
+        self._availability_done = 0
+
+        self._build_actions()
+        self._build_menus()
+        self._build_toolbar()
+        self._build_central()
+        self._build_status()
+
+        restored = False
+        if (
+            load_sample
+            and restore_last_file
+            and os.environ.get("BILIMGR_DISABLE_LAST_FILE") != "1"
+        ):
+            restored = self._restore_last_file()
+        if load_sample and not restored:
+            configured = os.environ.get("BILIMGR_SAMPLE_PATH")
+            sample = Path(configured) if configured else PROJECT_ROOT / "samples" / "demo.json"
+            if not sample.exists():
+                sample = PROJECT_ROOT / "samples" / "demo.json"
+            if sample.is_file():
+                try:
+                    self._set_document(LibraryDocument.load(sample))
+                except DocumentError as exc:
+                    self._log(f"示例配置加载失败：{exc}")
+                    self._set_document(LibraryDocument.new())
+            else:
+                self._set_document(LibraryDocument.new())
+        self._update_actions()
+        if restore_session:
+            self._restore_session()
+
+    def _restore_last_file(self) -> bool:
+        path = last_file()
+        if path is None:
+            return False
+        try:
+            doc = LibraryDocument.load(path)
+        except (DocumentError, OSError) as exc:
+            clear_last_file()
+            self._log(f"上次文件无法打开，已回退示例：{path}（{exc}）")
+            return False
+        self._set_document(doc)
+        self._log(f"已恢复上次文件：{path}")
+        return True
+
+    # ------------------------------------------------------------------ 构建 UI
+    def _build_actions(self) -> None:
+        style = self.style()
+        self.act_new = QAction(style.standardIcon(QStyle.StandardPixmap.SP_FileIcon), "新建", self)
+        self.act_new.setShortcut(QKeySequence.StandardKey.New)
+        self.act_new.triggered.connect(self._new_document)
+
+        self.act_open = QAction(style.standardIcon(QStyle.StandardPixmap.SP_DialogOpenButton), "打开…", self)
+        self.act_open.setShortcut(QKeySequence.StandardKey.Open)
+        self.act_open.triggered.connect(self._open_document)
+
+        self.act_save = QAction(style.standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton), "保存", self)
+        self.act_save.setShortcut(QKeySequence.StandardKey.Save)
+        self.act_save.triggered.connect(self._save_document)
+
+        self.act_save_as = QAction("另存为…", self)
+        self.act_save_as.setShortcut(QKeySequence.StandardKey.SaveAs)
+        self.act_save_as.triggered.connect(self._save_document_as)
+
+        self.act_snapshot = QAction("保存快照到 cache", self)
+        self.act_snapshot.setShortcut(QKeySequence("Ctrl+Alt+S"))
+        self.act_snapshot.triggered.connect(self._save_snapshot)
+
+        self.act_undo = self.undo_stack.createUndoAction(self, "撤销")
+        self.act_undo.setShortcut(QKeySequence.StandardKey.Undo)
+        self.act_redo = self.undo_stack.createRedoAction(self, "重做")
+        self.act_redo.setShortcut(QKeySequence.StandardKey.Redo)
+
+        self.act_add_album = QAction("添加目录", self)
+        self.act_add_album.triggered.connect(self._add_album)
+
+        self.act_add_single_video = QAction("增加单个视频…", self)
+        self.act_add_single_video.setToolTip("只添加这一个视频，不展开它所在的合集")
+        self.act_add_single_video.triggered.connect(self._add_single_video)
+
+        self.act_add_single_collection = QAction("增加单个合集…", self)
+        self.act_add_single_collection.setToolTip("只创建一个合集节点，可右键刷新跟随更新")
+        self.act_add_single_collection.triggered.connect(self._add_single_collection)
+
+        self.act_add_collection_items = QAction("从合集中添加多个视频…", self)
+        self.act_add_collection_items.setToolTip("把合集里的视频平铺追加到当前目录（快照）")
+        self.act_add_collection_items.triggered.connect(self._add_collection_items)
+
+        self.act_add_videos_batch = QAction("批量添加视频…", self)
+        self.act_add_videos_batch.triggered.connect(self._add_videos_batch)
+
+        self.act_delete = QAction("删除节点", self)
+        self.act_delete.setShortcut(QKeySequence.StandardKey.Delete)
+        self.act_delete.triggered.connect(self._delete_node)
+
+        self.act_move_up = QAction("上移", self)
+        self.act_move_up.triggered.connect(lambda: self._move_node(-1))
+
+        self.act_move_down = QAction("下移", self)
+        self.act_move_down.triggered.connect(lambda: self._move_node(1))
+
+        self.act_validate = QAction("校验配置", self)
+        self.act_validate.triggered.connect(self._validate_document)
+
+        self.act_login = QAction("扫码登录", self)
+        self.act_login.triggered.connect(self._login)
+
+        self.act_logout = QAction("退出登录", self)
+        self.act_logout.triggered.connect(self._logout)
+
+        self.act_check_availability = QAction(
+            self.style().standardIcon(QStyle.StandardPixmap.SP_BrowserReload),
+            "检查视频/合集可用性",
+            self,
+        )
+        self.act_check_availability.setShortcut(QKeySequence("F5"))
+        self.act_check_availability.setToolTip("扫描所有视频和合集链接；普通目录忽略")
+        self.act_check_availability.triggered.connect(self._check_availability)
+
+        self.act_clear_availability = QAction("清除可用性结果", self)
+        self.act_clear_availability.triggered.connect(self._clear_availability)
+
+        self.act_export = QAction("导出配置包…", self)
+        self.act_export.triggered.connect(self._export_bundle)
+
+        self.act_clean_assets = QAction("清理未使用封面…", self)
+        self.act_clean_assets.triggered.connect(self._clean_assets)
+
+        self.act_about = QAction("关于", self)
+        self.act_about.triggered.connect(self._about)
+
+    def _build_menus(self) -> None:
+        file_menu = self.menuBar().addMenu("文件(&F)")
+        file_menu.addAction(self.act_new)
+        file_menu.addAction(self.act_open)
+        file_menu.addSeparator()
+        file_menu.addAction(self.act_save)
+        file_menu.addAction(self.act_save_as)
+        file_menu.addAction(self.act_snapshot)
+        file_menu.addSeparator()
+        file_menu.addAction(self.act_clean_assets)
+        file_menu.addAction(self.act_export)
+
+        edit_menu = self.menuBar().addMenu("编辑(&E)")
+        edit_menu.addAction(self.act_undo)
+        edit_menu.addAction(self.act_redo)
+        edit_menu.addSeparator()
+        edit_menu.addAction(self.act_add_album)
+        edit_menu.addAction(self.act_add_single_video)
+        edit_menu.addAction(self.act_add_single_collection)
+        edit_menu.addAction(self.act_add_collection_items)
+        edit_menu.addAction(self.act_add_videos_batch)
+        edit_menu.addSeparator()
+        edit_menu.addAction(self.act_move_up)
+        edit_menu.addAction(self.act_move_down)
+        edit_menu.addAction(self.act_delete)
+
+        tool_menu = self.menuBar().addMenu("工具(&T)")
+        tool_menu.addAction(self.act_check_availability)
+        tool_menu.addAction(self.act_clear_availability)
+
+        bili_menu = self.menuBar().addMenu("哔哩哔哩(&B)")
+        bili_menu.addAction(self.act_login)
+        bili_menu.addAction(self.act_logout)
+
+        help_menu = self.menuBar().addMenu("帮助(&H)")
+        help_menu.addAction(self.act_validate)
+        help_menu.addAction(self.act_about)
+
+    def _build_toolbar(self) -> None:
+        toolbar = QToolBar("主工具栏", self)
+        toolbar.setMovable(False)
+        toolbar.addAction(self.act_new)
+        toolbar.addAction(self.act_open)
+        toolbar.addAction(self.act_save)
+        toolbar.addAction(self.act_undo)
+        toolbar.addAction(self.act_redo)
+        toolbar.addSeparator()
+        toolbar.addAction(self.act_move_up)
+        toolbar.addAction(self.act_move_down)
+        toolbar.addSeparator()
+        toolbar.addAction(self.act_validate)
+        toolbar.addAction(self.act_check_availability)
+        toolbar.addAction(self.act_export)
+        self.addToolBar(toolbar)
+
+    def _build_central(self) -> None:
+        splitter = QSplitter(Qt.Orientation.Horizontal)
+
+        left = QWidget()
+        left_layout = QVBoxLayout(left)
+        left_layout.setContentsMargins(8, 8, 4, 8)
+        caption = QLabel("播放库结构")
+        caption.setStyleSheet("color: #666; font-weight: 600;")
+        self.tree = LibraryTree()
+        self.tree.setHeaderLabels(["标题", "信息", "封面", "可用性"])
+        self.tree.headerItem().setTextAlignment(2, Qt.AlignmentFlag.AlignCenter)
+        self.tree.headerItem().setTextAlignment(3, Qt.AlignmentFlag.AlignCenter)
+        self.tree.setColumnWidth(0, 220)
+        self.tree.setColumnWidth(1, 100)
+        self.tree.setColumnWidth(2, 50)
+        self.tree.setColumnWidth(3, 72)
+        self.tree.setIconSize(QSize(48, 27))
+        self.tree.setAlternatingRowColors(True)
+        self.tree.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.tree.itemSelectionChanged.connect(self._on_selection_changed)
+        self.tree.urlDropped.connect(self._on_tree_url_dropped)
+        self.tree.dropRejected.connect(self._on_tree_drop_rejected)
+        self.tree.dropEntered.connect(self._on_tree_drag_entered)
+        self.tree.dropDebug.connect(self._on_tree_drag_debug)
+        self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.tree.customContextMenuRequested.connect(self._show_tree_context_menu)
+        left_layout.addWidget(caption)
+        left_layout.addWidget(self.tree, 1)
+
+        self.preview = PreviewPane()
+        self.preview.albumActivated.connect(self._on_preview_album_activated)
+        self.preview.playbackRequested.connect(self._on_preview_playback_requested)
+
+        splitter.addWidget(left)
+        splitter.addWidget(self.preview)
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([460, 780])
+
+        self.property_panel = self._build_inspector()
+        self.property_panel.setFixedWidth(400)
+
+        central = QWidget()
+        central_layout = QHBoxLayout(central)
+        central_layout.setContentsMargins(0, 0, 0, 0)
+        central_layout.setSpacing(0)
+        central_layout.addWidget(splitter, 1)
+        central_layout.addWidget(self.property_panel)
+        self.setCentralWidget(central)
+
+    def _build_inspector(self) -> QWidget:
+        box = QGroupBox("属性")
+        layout = QVBoxLayout(box)
+        layout.setContentsMargins(12, 12, 12, 12)
+
+        form = QFormLayout()
+        form.setLabelAlignment(Qt.AlignmentFlag.AlignRight)
+        self.id_value = QLabel("-")
+        self.id_value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.title_edit = QLineEdit()
+        self.title_edit.setPlaceholderText("目录或视频标题")
+        self.name_edit = QLineEdit()
+        self.name_edit.setPlaceholderText("本地名称（可选，非空时覆盖原标题）")
+        self.desc_edit = QTextEdit()
+        self.desc_edit.setFixedHeight(64)
+        self.desc_edit.setPlaceholderText("目录简介（可选）")
+        self.cover_edit = QLineEdit()
+        self.cover_edit.setPlaceholderText("https://… 或点“选择…”导入")
+        self.cover_browse = QPushButton("选择…")
+        self.cover_browse.clicked.connect(self._browse_cover)
+        self.cover_clear = QPushButton("清除")
+        self.cover_clear.clicked.connect(self._clear_cover)
+        cover_row = QWidget()
+        cover_layout = QHBoxLayout(cover_row)
+        cover_layout.setContentsMargins(0, 0, 0, 0)
+        cover_layout.addWidget(self.cover_edit, 1)
+        cover_layout.addWidget(self.cover_browse)
+        cover_layout.addWidget(self.cover_clear)
+
+        form.addRow("ID", self.id_value)
+        form.addRow("标题", self.title_edit)
+        form.addRow("名称", self.name_edit)
+        form.addRow("简介", self.desc_edit)
+        form.addRow("封面", cover_row)
+
+        layout.addLayout(form)
+
+        self.item_box = QGroupBox("视频信息（B 站自动获取）")
+        item_form = QFormLayout(self.item_box)
+        self.kind_combo = QComboBox()
+        self.kind_combo.addItems(["video", "bangumi", "live"])
+        self.kind_combo.setEnabled(False)
+        self.bvid_edit = QLineEdit()
+        self.bvid_edit.setPlaceholderText("BV 号")
+        self.bvid_edit.setReadOnly(True)
+        self.duration_spin = QSpinBox()
+        self.duration_spin.setRange(0, 86400)
+        self.duration_spin.setSuffix(" 秒")
+        self.duration_spin.setReadOnly(True)
+        self.up_edit = QLineEdit()
+        self.up_edit.setReadOnly(True)
+        item_form.addRow("类型", self.kind_combo)
+        item_form.addRow("BV 号", self.bvid_edit)
+        item_form.addRow("时长", self.duration_spin)
+        item_form.addRow("UP 主", self.up_edit)
+        layout.addWidget(self.item_box)
+
+        self.collection_box = QGroupBox("合集内容")
+        collection_layout = QVBoxLayout(self.collection_box)
+        self.collection_list = QListWidget()
+        self.collection_list.setMaximumHeight(180)
+        collection_layout.addWidget(self.collection_list)
+        self.collection_box.setVisible(False)
+        layout.addWidget(self.collection_box)
+
+        buttons = QHBoxLayout()
+        self.apply_button = QPushButton("应用修改")
+        self.apply_button.clicked.connect(self._apply_changes)
+        buttons.addStretch(1)
+        buttons.addWidget(self.apply_button)
+        layout.addLayout(buttons)
+        layout.addStretch(1)
+        return box
+
+    def _build_status(self) -> None:
+        self.path_label = QLabel("未打开文件")
+        self.login_label = QLabel("未登录")
+        self.statusBar().addWidget(self.path_label, 1)
+        self.statusBar().addPermanentWidget(self.login_label)
+
+        self.log_view = QPlainTextEdit()
+        self.log_view.setReadOnly(True)
+        self.log_view.setMaximumBlockCount(500)
+        dock = QDockWidget("日志", self)
+        dock.setWidget(self.log_view)
+        dock.setAllowedAreas(
+            Qt.DockWidgetArea.BottomDockWidgetArea | Qt.DockWidgetArea.RightDockWidgetArea
+        )
+        dock.setMinimumHeight(100)
+        dock.setMaximumHeight(190)
+        self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, dock)
+        self.resizeDocks([dock], [150], Qt.Orientation.Vertical)
+        self.log_dock = dock
+
+    # ------------------------------------------------------------------ 文档
+    def _set_document(self, doc: LibraryDocument) -> None:
+        self.undo_stack.clear()
+        self.undo_stack.setClean()
+        self._stop_availability()
+        self._availability.clear()
+        self.doc = doc
+        self._sync_preview_asset_root()
+        self._current_id = None
+        self._rebuild_tree(select_id=doc.root.get("id"))
+        self._refresh_title()
+        self.path_label.setText(str(doc.path) if doc.path else "未保存的新配置")
+        issues = doc.validate()
+        if issues:
+            self._log(f"配置存在 {len(issues)} 个问题，导出前请先修复。")
+            for issue in issues[:10]:
+                self._log(f"  {issue.render()}")
+        else:
+            self._log("配置校验通过")
+        self._update_actions()
+
+    def _sync_preview_asset_root(self) -> None:
+        if self.doc is None or self.doc.path is None:
+            self.preview.set_asset_root(None)
+            return
+        candidate = Path(self.doc.path).parent
+        if (candidate / "assets").is_dir():
+            self.preview.set_asset_root(candidate)
+        elif (candidate.parent / "assets").is_dir():
+            self.preview.set_asset_root(candidate.parent)
+        else:
+            self.preview.set_asset_root(None)
+
+    def _on_clean_changed(self, clean: bool) -> None:
+        self._refresh_title()
+
+    def _after_command(self, select_id: str | None = None) -> None:
+        self._rebuild_tree(select_id=select_id)
+        self._refresh_title()
+        self._update_actions()
+
+    def _selected_ids(self) -> list[str]:
+        result: list[str] = []
+        for item in self.tree.selectedItems():
+            value = item.data(0, Qt.ItemDataRole.UserRole)
+            if value is not None:
+                result.append(str(value))
+        return result
+
+    def _refresh_title(self) -> None:
+        suffix = ""
+        if self.doc is not None:
+            self.doc.dirty = not self.undo_stack.isClean()
+            if self.doc.dirty:
+                suffix = " *"
+        name = "BiliManager"
+        if self.doc is not None and self.doc.path:
+            name = f"BiliManager - {self.doc.path.name}"
+        self.setWindowTitle(f"{name}{suffix}")
+
+    def _rebuild_tree(self, select_id: str | None = None) -> None:
+        self.tree.clear()
+        if self.doc is None:
+            return
+        root_item = self._make_tree_item(self.doc.root, "album")
+        self.tree.addTopLevelItem(root_item)
+        self._populate_children(root_item, self.doc.root)
+        self.tree.expandToDepth(2)
+        if select_id:
+            self._select_node(select_id)
+            self._expand_ancestors(self.tree.currentItem())
+
+    def _populate_children(self, parent_item: QTreeWidgetItem, album: dict[str, Any]) -> None:
+        for child in album.get("albums") or []:
+            item = self._make_tree_item(child, "album")
+            parent_item.addChild(item)
+            self._populate_children(item, child)
+        if (album.get("source") or {}).get("kind") == "collection":
+            # 合集只显示一行，内容在属性栏/预览里看。
+            return
+        for entry in album.get("items") or []:
+            parent_item.addChild(self._make_tree_item(entry, "item"))
+
+    def _make_tree_item(self, node: dict[str, Any], kind: str) -> QTreeWidgetItem:
+        cover = str(node.get("cover") or "")
+        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
+        if kind == "album":
+            if is_collection:
+                icon = self.style().standardIcon(QStyle.StandardPixmap.SP_DirLinkIcon)
+            else:
+                icon = self._cover_icon(cover) or self.style().standardIcon(
+                    QStyle.StandardPixmap.SP_DirIcon
+                )
+            if node.get("id") == "root":
+                status = "—"
+            else:
+                status = "有" if cover else "无"
+        else:
+            icon = self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay)
+            status = "自动" if cover else "无"
+
+        raw_title = str(node.get("title", "未命名"))
+        title = str(node.get("displayName") or raw_title)
+        avail, avail_tip, avail_color = self._availability_view(str(node.get("id") or ""), kind, node)
+        tree_item = QTreeWidgetItem(
+            [title, self._node_summary(node, kind), status, avail]
+        )
+        if title != raw_title:
+            tree_item.setToolTip(0, raw_title)
+        tree_item.setIcon(0, icon)
+        tree_item.setTextAlignment(2, Qt.AlignmentFlag.AlignCenter)
+        tree_item.setTextAlignment(3, Qt.AlignmentFlag.AlignCenter)
+        if avail_tip:
+            tree_item.setToolTip(3, avail_tip)
+        if avail_color:
+            tree_item.setForeground(3, QBrush(QColor(avail_color)))
+        tree_item.setToolTip(
+            2,
+            cover
+            or ("视频封面由 B 站自动获取" if kind == "item" else "未设置封面"),
+        )
+        tree_item.setData(0, Qt.ItemDataRole.UserRole, node.get("id"))
+        tree_item.setData(0, Qt.ItemDataRole.UserRole + 1, kind)
+        tree_item.setData(
+            0,
+            Qt.ItemDataRole.UserRole + 2,
+            "collection" if is_collection else kind,
+        )
+        if kind == "album" and not (node.get("albums") or node.get("items")):
+            tree_item.setForeground(0, Qt.GlobalColor.gray)
+        return tree_item
+
+    def _availability_view(
+        self, node_id: str, kind: str, node: dict[str, Any]
+    ) -> tuple[str, str, str]:
+        entry = self._availability.get(node_id)
+        if entry:
+            state = entry.get("state", "error")
+            labels = {
+                "checking": "检查中…",
+                "ok": "正常",
+                "bad": "失效",
+                "restricted": "受限",
+                "error": "错误",
+            }
+            colors = {
+                "checking": "#1565C0",
+                "ok": "#2E7D32",
+                "bad": "#C62828",
+                "restricted": "#EF6C00",
+                "error": "#6A1B9A",
+            }
+            return (
+                labels.get(state, "错误"),
+                entry.get("message", ""),
+                colors.get(state, "#6A1B9A"),
+            )
+        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
+        if kind == "item" or is_collection:
+            return "未检查", "尚未检查可用性", "#9E9E9E"
+        return "—", "", ""
+
+    def _availability_targets(self) -> list[tuple[str, str, dict[str, Any]]]:
+        if self.doc is None:
+            return []
+        targets: list[tuple[str, str, dict[str, Any]]] = []
+        for album, _parent in self.doc.iter_albums():
+            source = album.get("source") or {}
+            if source.get("kind") == "collection":
+                targets.append((str(album.get("id")), "collection", album))
+                continue
+            for item in album.get("items") or []:
+                if str(item.get("kind") or "video") == "video":
+                    targets.append((str(item.get("id")), "video", item))
+        return targets
+
+    def _check_availability(self) -> None:
+        if self.doc is None:
+            return
+        worker = self._availability_worker
+        if worker is not None and worker.isRunning():
+            return
+        targets = self._availability_targets()
+        if not targets:
+            QMessageBox.information(self, "没有可检查项", "配置里没有视频或合集。")
+            return
+        self._availability = {
+            node_id: {"state": "checking", "message": ""}
+            for node_id, _kind, _payload in targets
+        }
+        self._availability_total = len(targets)
+        self._availability_done = 0
+        self._rebuild_tree(select_id=self._current_id or "root")
+        self.statusBar().showMessage(f"正在检查可用性 0/{self._availability_total}…")
+        self._log(f"开始检查可用性：{self._availability_total} 项（目录忽略）")
+
+        worker = AvailabilityWorker(targets, dict(self.client.cookies))
+        worker.progress.connect(
+            lambda node_id, state, message, w=worker: self._on_availability_progress(
+                w, node_id, state, message
+            )
+        )
+        worker.finished_all.connect(
+            lambda ok, bad, error, w=worker: self._on_availability_finished(w, ok, bad, error)
+        )
+        worker.finished.connect(worker.deleteLater)
+        self._availability_worker = worker
+        self.act_check_availability.setEnabled(False)
+        worker.start()
+
+    def _on_availability_progress(
+        self,
+        worker: AvailabilityWorker,
+        node_id: str,
+        state: str,
+        message: str,
+    ) -> None:
+        if worker is not self._availability_worker:
+            return
+        self._availability[node_id] = {"state": state, "message": message}
+        self._update_availability_item(node_id)
+        self._availability_done += 1
+        if self._availability_total:
+            self.statusBar().showMessage(
+                f"正在检查可用性 {self._availability_done}/{self._availability_total}…"
+            )
+
+    def _on_availability_finished(
+        self,
+        worker: AvailabilityWorker,
+        ok: int,
+        bad: int,
+        error: int,
+    ) -> None:
+        if worker is not self._availability_worker:
+            return
+        self._availability_worker = None
+        self.act_check_availability.setEnabled(self.doc is not None)
+        self.statusBar().clearMessage()
+        self._log(f"可用性检查完成：正常 {ok}，失效/受限 {bad}，错误 {error}")
+
+    def _update_availability_item(self, node_id: str) -> None:
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            item = iterator.value()
+            if item.data(0, Qt.ItemDataRole.UserRole) == node_id:
+                node = self._find_node_dict(node_id)
+                if node is None:
+                    return
+                kind = "item" if item.data(0, Qt.ItemDataRole.UserRole + 1) == "item" else "album"
+                label, tip, color = self._availability_view(node_id, kind, node)
+                item.setText(3, label)
+                item.setToolTip(3, tip)
+                if color:
+                    item.setForeground(3, QBrush(QColor(color)))
+                return
+            iterator += 1
+
+    def _find_node_dict(self, node_id: str) -> dict[str, Any] | None:
+        if self.doc is None:
+            return None
+        found = self.doc.find(node_id)
+        return found[0] if found else None
+
+    def _clear_availability(self) -> None:
+        self._stop_availability()
+        self._availability.clear()
+        self._rebuild_tree(select_id=self._current_id)
+        self.act_check_availability.setEnabled(self.doc is not None)
+        self._log("已清除可用性结果")
+
+    def _stop_availability(self) -> None:
+        worker = self._availability_worker
+        if worker is not None and worker.isRunning():
+            worker.requestInterruption()
+            worker.wait(1500)
+        self._availability_worker = None
+
+    def _cover_icon(self, cover: str) -> QIcon | None:
+        path = asset_path(cover) if cover else None
+        if path is None or not path.is_file():
+            return None
+        pixmap = QPixmap(str(path))
+        if pixmap.isNull():
+            return None
+        return QIcon(
+            pixmap.scaled(
+                48,
+                27,
+                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+        )
+
+    def _node_summary(self, node: dict[str, Any], kind: str) -> str:
+        if kind == "album":
+            return ""
+        target = node.get("bvid") or node.get("epId") or node.get("roomId") or ""
+        duration = node.get("durationSeconds")
+        return f"{target}" + (f" · {duration}s" if duration else "")
+
+    def _select_node(self, node_id: str) -> None:
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            tree_item = iterator.value()
+            if tree_item.data(0, Qt.ItemDataRole.UserRole) == node_id:
+                self.tree.setCurrentItem(tree_item)
+                self.tree.scrollToItem(tree_item)
+                return
+            iterator += 1
+        root = self.tree.topLevelItem(0)
+        if root is not None:
+            self.tree.setCurrentItem(root)
+
+    def _expand_ancestors(self, item: QTreeWidgetItem | None) -> None:
+        if item is None:
+            return
+        parent = item.parent()
+        while parent is not None:
+            parent.setExpanded(True)
+            parent = parent.parent()
+
+    def _load_collection_content(self, album: dict[str, Any]) -> None:
+        items = album.get("items") or []
+        self.collection_box.setTitle(f"合集内容（{len(items)}）")
+        self.collection_list.clear()
+        for index, item in enumerate(items, start=1):
+            duration = format_duration(item.get("durationSeconds"))
+            suffix = f"    · {duration}" if duration else ""
+            item_title = str(item.get("displayName") or item.get("title") or "")
+            entry = QListWidgetItem(f"{index}. {item_title}{suffix}")
+            entry.setToolTip(str(item.get("bvid") or ""))
+            self.collection_list.addItem(entry)
+
+    def _selected_id(self) -> str | None:
+        item = self.tree.currentItem()
+        if item is None:
+            return None
+        value = item.data(0, Qt.ItemDataRole.UserRole)
+        return str(value) if value is not None else None
+
+    def _context_menu_labels(self, node_id: str) -> list[str]:
+        if self.doc is None:
+            return []
+        found = self.doc.find(node_id)
+        if found is None:
+            return []
+        node, _parent, kind = found
+        if kind == "item":
+            return ["删除"]
+        labels = [
+            "添加目录…",
+            "增加单个视频…",
+            "增加单个合集…",
+            "从合集中添加多个视频…",
+        ]
+        if (node.get("source") or {}).get("kind") == "collection":
+            labels.append("刷新合集")
+        if node.get("id") == "root":
+            return labels
+        labels.append("删除")
+        return labels
+
+    def _show_tree_context_menu(self, pos) -> None:  # noqa: ANN001 - QPoint
+        if self.doc is None:
+            return
+        item = self.tree.itemAt(pos)
+        if item is None:
+            return
+        value = item.data(0, Qt.ItemDataRole.UserRole)
+        if value is None:
+            return
+        node_id = str(value)
+
+        if not item.isSelected():
+            self.tree.clearSelection()
+            item.setSelected(True)
+            self.tree.setCurrentItem(item)
+
+        labels = self._context_menu_labels(node_id)
+        if not labels:
+            return
+
+        menu = QMenu(self)
+        actions: dict[QAction, str] = {}
+        for label in labels:
+            if label == "删除" and actions:
+                menu.addSeparator()
+            action = menu.addAction(label)
+            actions[action] = label
+
+        chosen = menu.exec(self.tree.viewport().mapToGlobal(pos))
+        if chosen is None:
+            return
+        label = actions.get(chosen)
+        if label == "添加目录…":
+            self._add_album_to(node_id)
+        elif label == "增加单个视频…":
+            self._prompt_add_single_video(node_id)
+        elif label == "增加单个合集…":
+            self._prompt_add_collection(node_id, live=True)
+        elif label == "从合集中添加多个视频…":
+            self._prompt_add_collection(node_id, live=False)
+        elif label == "刷新合集":
+            self._refresh_collection(node_id)
+        elif label == "删除":
+            self._delete_node()
+
+    def _on_selection_changed(self) -> None:
+        node_id = self._selected_id()
+        self._current_id = node_id
+        if self.doc is None or node_id is None:
+            self._clear_inspector()
+            self._update_actions()
+            return
+        found = self.doc.find(node_id)
+        if found is None:
+            return
+        node, parent, kind = found
+        self.id_value.setText(str(node.get("id", "")))
+        self.title_edit.setText(str(node.get("title", "")))
+        self.desc_edit.setPlainText(str(node.get("description", "")))
+        self.cover_edit.setText(str(node.get("cover", "")))
+
+        is_item = kind == "item"
+        is_root = kind == "album" and node.get("id") == "root"
+        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
+        is_remote = is_item or is_collection
+
+        self.name_edit.setText(str(node.get("displayName") or ""))
+        self.name_edit.setEnabled(is_remote)
+        self.title_edit.setReadOnly(is_remote)
+        self.desc_edit.setReadOnly(is_remote)
+        self.cover_edit.setReadOnly(is_remote or is_root)
+        self.cover_browse.setEnabled(kind == "album" and not is_root and not is_collection)
+        self.cover_clear.setEnabled(
+            kind == "album" and not is_root and not is_collection and bool(node.get("cover"))
+        )
+        self.cover_edit.setPlaceholderText(
+            "由 B 站自动获取" if is_remote else "https://… 或点“选择…”导入"
+        )
+        self.item_box.setVisible(is_item)
+
+        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
+        self.collection_box.setVisible(is_collection)
+        if is_collection:
+            self._load_collection_content(node)
+        if is_item:
+            self.kind_combo.setCurrentText(str(node.get("kind", "video")))
+            self.bvid_edit.setText(str(node.get("bvid", "")))
+            self.duration_spin.setValue(int(node.get("durationSeconds") or 0))
+            self.up_edit.setText(str(node.get("upName") or ""))
+            album = parent
+            highlight = node_id
+        else:
+            album = node
+            highlight = None
+
+        if is_item:
+            self.preview.show_item(node)
+        elif is_collection:
+            self.preview.show_collection(node)
+        elif album is not None:
+            path = self._album_path(album)
+            self.preview.show_album(album, path[:-1])
+        self._update_actions()
+
+    def _on_preview_album_activated(self, album_id: str) -> None:
+        self._select_node(album_id)
+        self._expand_ancestors(self.tree.currentItem())
+
+    def _on_preview_playback_requested(self, item: dict[str, Any]) -> None:
+        self.statusBar().showMessage("正在解析预览播放地址…")
+        self._run_task(
+            lambda: self._resolve_preview_media(item),
+            lambda source: self._on_preview_media_ready(item, source),
+            self._on_preview_playback_error,
+        )
+
+    def _on_preview_media_ready(
+        self, item: dict[str, Any], source: dict[str, Any]
+    ) -> None:
+        self.statusBar().clearMessage()
+        self.preview.start_playback(item, source)
+
+    def _on_preview_playback_error(self, message: str) -> None:
+        self.statusBar().clearMessage()
+        self.preview.show_playback_error(f"预览失败：{message}")
+
+    def _resolve_preview_media(self, item: dict[str, Any]) -> dict[str, Any]:
+        kind = str(item.get("kind") or "video")
+        if kind != "video":
+            raise BiliError("预览暂只支持普通视频")
+        bvid = item.get("bvid")
+        aid = item.get("aid")
+        if not bvid and not aid:
+            raise BiliError("缺少 bvid/aid")
+        cid = item.get("cid")
+        if not cid:
+            info = self.client.video_info(str(bvid) if bvid else f"av{aid}")
+            cid = int(info.get("cid") or 0)
+        if not cid:
+            raise BiliError("无法确定分 P（cid）")
+        return self.client.fetch_mp4(bvid=bvid, aid=aid, cid=cid, qn=32)
+
+    def _album_path(self, album: dict[str, Any]) -> list[dict[str, Any]]:
+        if self.doc is None:
+            return [album]
+        path: list[dict[str, Any]] = [album]
+        current = album
+        while True:
+            found = self.doc.find(str(current.get("id")))
+            if found is None or found[1] is None:
+                break
+            current = found[1]
+            path.append(current)
+        path.reverse()
+        return path
+
+    def _clear_inspector(self) -> None:
+        self.id_value.setText("-")
+        self.title_edit.clear()
+        self.name_edit.clear()
+        self.name_edit.setEnabled(False)
+        self.desc_edit.clear()
+        self.cover_edit.clear()
+        self.cover_edit.setReadOnly(True)
+        self.cover_browse.setEnabled(False)
+        self.cover_clear.setEnabled(False)
+        self.item_box.setVisible(False)
+        self.collection_box.setVisible(False)
+        self.collection_list.clear()
+
+    def _browse_cover(self) -> None:
+        if self.doc is None or self._current_id is None:
+            return
+        found = self.doc.find(self._current_id)
+        if found is None:
+            return
+        node, _parent, kind = found
+        if (
+            kind != "album"
+            or node.get("id") == "root"
+            or (node.get("source") or {}).get("kind") == "collection"
+        ):
+            return
+        filename, _ = QFileDialog.getOpenFileName(
+            self,
+            "选择目录封面",
+            str(PROJECT_ROOT),
+            "图片 (*.png *.jpg *.jpeg *.webp *.bmp)",
+        )
+        if not filename:
+            return
+        try:
+            ref, _path = import_image(filename)
+        except AssetError as exc:
+            QMessageBox.warning(self, "封面导入失败", str(exc))
+            return
+        before = copy.deepcopy(node)
+        after = copy.deepcopy(node)
+        after["cover"] = ref
+        self.undo_stack.push(
+            EditNodeCommand(self, self._current_id, before, after, "设置封面")
+        )
+        self._log(f"已设置封面：{node.get('title')} -> {ref}")
+
+    def _clear_cover(self) -> None:
+        if self.doc is None or self._current_id is None:
+            return
+        found = self.doc.find(self._current_id)
+        if found is None:
+            return
+        node, _parent, kind = found
+        if (
+            kind != "album"
+            or node.get("id") == "root"
+            or (node.get("source") or {}).get("kind") == "collection"
+        ):
+            return
+        before = copy.deepcopy(node)
+        after = copy.deepcopy(node)
+        after.pop("cover", None)
+        self.undo_stack.push(
+            EditNodeCommand(self, self._current_id, before, after, "清除封面")
+        )
+        self._log(f"已清除封面：{node.get('title')}")
+
+    def _clean_assets(self) -> None:
+        if self.doc is None:
+            return
+        unused = unused_assets(self.doc.config)
+        if not unused:
+            QMessageBox.information(self, "没有冗余封面", "assets/ 下没有被配置引用的封面文件。")
+            return
+        names = "\n".join(path.name for path in unused[:20])
+        answer = QMessageBox.question(
+            self,
+            "清理未使用封面",
+            f"以下 {len(unused)} 个文件没有被当前配置引用，是否删除？\n\n{names}",
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        removed = 0
+        for path in unused:
+            try:
+                path.unlink()
+                removed += 1
+            except OSError:
+                continue
+        self._log(f"已清理 {removed} 个未使用封面文件")
+
+    def _apply_changes(self) -> None:
+        if self.doc is None or self._current_id is None:
+            return
+        found = self.doc.find(self._current_id)
+        if found is None:
+            return
+        node, _parent, kind = found
+        before = copy.deepcopy(node)
+        after = copy.deepcopy(node)
+
+        is_item = kind == "item"
+        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
+        is_remote = is_item or is_collection
+
+        if is_remote:
+            name = self.name_edit.text().strip()
+            if name:
+                after["displayName"] = name
+            else:
+                after.pop("displayName", None)
+        else:
+            title = self.title_edit.text().strip()
+            if title:
+                after["title"] = title
+            description = self.desc_edit.toPlainText().strip()
+            if description:
+                after["description"] = description
+            else:
+                after.pop("description", None)
+            if kind == "album":
+                cover = self.cover_edit.text().strip()
+                if cover:
+                    after["cover"] = cover
+                else:
+                    after.pop("cover", None)
+
+        if after == before:
+            self._log("属性没有变化")
+            return
+        self.undo_stack.push(
+            EditNodeCommand(
+                self,
+                self._current_id,
+                before,
+                after,
+                "修改名称" if is_remote else "修改属性",
+            )
+        )
+
+    # ------------------------------------------------------------------ 文件操作
+    def _maybe_save(self) -> bool:
+        if self.doc is None or self.undo_stack.isClean():
+            return True
+        answer = QMessageBox.question(
+            self,
+            "未保存的修改",
+            "当前配置有未保存的修改，是否先保存？",
+            QMessageBox.StandardButton.Save
+            | QMessageBox.StandardButton.Discard
+            | QMessageBox.StandardButton.Cancel,
+        )
+        if answer == QMessageBox.StandardButton.Save:
+            return self._save_document()
+        return answer == QMessageBox.StandardButton.Discard
+
+    def _new_document(self) -> None:
+        if not self._maybe_save():
+            return
+        self._set_document(LibraryDocument.new())
+
+    def _open_document(self) -> None:
+        if not self._maybe_save():
+            return
+        start_dir = PUBLISHED_DIR if PUBLISHED_DIR.is_dir() else PROJECT_ROOT
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "打开播放库配置", str(start_dir), "播放库配置 (*.json);;所有文件 (*)"
+        )
+        if not filename:
+            return
+        try:
+            doc = LibraryDocument.load(filename)
+        except DocumentError as exc:
+            QMessageBox.critical(self, "打开失败", str(exc))
+            return
+        self._set_document(doc)
+        remember_last_file(filename)
+        self._log(f"已打开：{filename}")
+
+    def _save_document(self) -> bool:
+        if self.doc is None:
+            return False
+        if self.doc.path is None:
+            return self._save_document_as()
+        try:
+            self.doc.save()
+        except (OSError, DocumentError) as exc:
+            QMessageBox.critical(self, "保存失败", str(exc))
+            return False
+        self.undo_stack.setClean()
+        self._refresh_title()
+        self.path_label.setText(str(self.doc.path))
+        remember_last_file(self.doc.path)
+        self._log(f"已保存：{self.doc.path}")
+        return True
+
+    def _save_snapshot(self) -> None:
+        if self.doc is None:
+            return
+        try:
+            path = save_snapshot(self.doc.config, self.doc.path)
+        except OSError as exc:
+            QMessageBox.critical(self, "快照失败", str(exc))
+            return
+        issues = self.doc.validate()
+        self._log(f"已保存快照：{path}")
+        if issues:
+            self._log(f"快照包含 {len(issues)} 个校验问题")
+        self.statusBar().showMessage(f"快照已保存：{path.name}", 5000)
+
+    def _save_document_as(self) -> bool:
+        if self.doc is None:
+            return False
+        PUBLISHED_DIR.mkdir(parents=True, exist_ok=True)
+        filename, _ = QFileDialog.getSaveFileName(
+            self, "保存播放库配置", str(PUBLISHED_DIR / "library.json"), "播放库配置 (*.json)"
+        )
+        if not filename:
+            return False
+        try:
+            self.doc.save(filename)
+        except (OSError, DocumentError) as exc:
+            QMessageBox.critical(self, "保存失败", str(exc))
+            return False
+        self.undo_stack.setClean()
+        self._refresh_title()
+        self.path_label.setText(str(self.doc.path))
+        remember_last_file(self.doc.path)
+        self._log(f"已保存：{self.doc.path}")
+        return True
+
+    # ------------------------------------------------------------------ 编辑操作
+    def _context_album(self) -> dict[str, Any] | None:
+        if self.doc is None:
+            return None
+        node_id = self._selected_id()
+        if node_id is None:
+            return self.doc.root
+        return self.doc.album_of(node_id) or self.doc.root
+
+    def _add_album(self) -> None:
+        if self.doc is None:
+            return
+        context = self._context_album() or self.doc.root
+        self._add_album_to(str(context["id"]))
+
+    def _add_album_to(self, parent_id: str) -> None:
+        if self.doc is None:
+            return
+        if self.doc.album_of(parent_id) is None:
+            return
+        title, ok = QInputDialog.getText(self, "添加目录", "目录名称：")
+        if not ok:
+            return
+        self.undo_stack.push(AddAlbumCommand(self, parent_id, title))
+        self._log(f"已添加目录：{title.strip() or '未命名目录'}")
+
+    def _add_single_video(self) -> None:
+        if self.doc is None:
+            return
+        context = self._context_album() or self.doc.root
+        self._prompt_add_single_video(str(context["id"]))
+
+    def _prompt_add_single_video(self, parent_id: str) -> None:
+        dialog = AddContentDialog(self, mode="video")
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        raw = dialog.value()
+        if not raw:
+            return
+        try:
+            target = parse_bilibili_url(raw)
+        except BiliUrlError as exc:
+            QMessageBox.warning(self, "无法识别链接", str(exc))
+            return
+
+        if target.kind != "video":
+            QMessageBox.warning(
+                self, "需要单个视频",
+                "这里只接受单个视频；合集请用「增加单个合集」或「从合集中添加多个视频」。",
+            )
+            return
+        self.statusBar().showMessage("正在获取视频信息…")
+        self._run_task(
+            lambda: self.client.video_info(target.video_id, page=target.page),
+            lambda info: self._on_video_info(info, parent_id),
+            self._on_video_error,
+        )
+
+    def _prompt_add_collection(self, parent_id: str, *, live: bool = True) -> None:
+        mode = "collection_live" if live else "collection_flat"
+        dialog = AddContentDialog(self, mode=mode)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        raw = dialog.value()
+        if not raw:
+            return
+        try:
+            target = parse_bilibili_url(raw)
+        except BiliUrlError as exc:
+            QMessageBox.warning(self, "无法识别链接", str(exc))
+            return
+        if target.kind != "collection":
+            QMessageBox.warning(
+                self, "需要合集链接",
+                "这里只接受合集链接；单个视频请用「增加单个视频」。",
+            )
+            return
+        raw_url = raw if raw.lower().startswith("http") else ""
+        if live:
+            self.statusBar().showMessage("正在获取合集信息…")
+            self._run_task(
+                lambda: self.client.fetch_collection(target.mid, target.season_id),
+                lambda result: self._on_live_collection_loaded(result, parent_id, raw_url),
+                self._on_video_error,
+            )
+        else:
+            self.statusBar().showMessage("正在下载合集视频列表…")
+            self._run_task(
+                lambda: self.client.fetch_collection(target.mid, target.season_id),
+                lambda result: self._on_collection_loaded(result, parent_id),
+                self._on_video_error,
+            )
+
+    def _on_collection_loaded(self, result: dict[str, Any], parent_id: str) -> None:
+        self.statusBar().clearMessage()
+        if self.doc is None:
+            return
+        items = result.get("items") or []
+        if not items:
+            QMessageBox.information(self, "合集为空", "没有获取到合集内的视频。")
+            return
+        title = str(result.get("title") or "合集")
+        payloads = [self._item_payload(info) for info in items]
+        self.undo_stack.push(
+            AddItemsCommand(
+                self,
+                parent_id,
+                payloads,
+                f"从合集添加多个视频「{title}」({len(payloads)} 个视频)",
+            )
+        )
+        self._log(f"已从合集平铺视频「{title}」：{len(payloads)} 个视频")
+        if result.get("truncated"):
+            QMessageBox.warning(
+                self,
+                "合集较大",
+                f"仅添加了前 {len(payloads)} 个视频（当前上限 500）。",
+            )
+
+    def _add_single_collection(self) -> None:
+        if self.doc is None:
+            return
+        context = self._context_album() or self.doc.root
+        self._prompt_add_collection(str(context["id"]), live=True)
+
+    def _add_collection_items(self) -> None:
+        if self.doc is None:
+            return
+        context = self._context_album() or self.doc.root
+        self._prompt_add_collection(str(context["id"]), live=False)
+
+    def _add_videos_batch(self) -> None:
+        if self.doc is None:
+            return
+        context = self._context_album() or self.doc.root
+        text, ok = QInputDialog.getMultiLineText(
+            self,
+            "批量添加视频",
+            "每行一个 BV 号 / av 号 / 视频链接：",
+        )
+        if not ok:
+            return
+        idents: list[str] = []
+        for line in text.splitlines():
+            value = line.strip()
+            if value and value not in idents:
+                idents.append(value)
+        if not idents:
+            return
+        parent_id = str(context["id"])
+        self.statusBar().showMessage(f"正在获取 {len(idents)} 个视频信息…")
+        self._run_task(
+            lambda: self._fetch_video_infos(idents),
+            lambda result: self._on_batch_video_infos(result, parent_id),
+            self._on_video_error,
+        )
+
+    def _fetch_video_infos(self, idents: list[str]) -> dict[str, Any]:
+        items: list[dict[str, Any]] = []
+        errors: list[str] = []
+        for ident in idents:
+            try:
+                items.append(self.client.video_info(ident))
+            except BiliError as exc:
+                errors.append(f"{ident}: {exc.message}")
+        return {"items": items, "errors": errors}
+
+    def _on_tree_drag_debug(self, detail: str) -> None:
+        self._log(f"拖放检测：{detail}")
+
+    def _on_tree_drag_entered(self, formats: str) -> None:
+        self._log(f"收到拖放数据：formats={formats or '（空）'}")
+
+    def _on_tree_drop_rejected(self, formats: str) -> None:
+        self.statusBar().showMessage("拖放数据里没有可识别的 B 站链接", 5000)
+        self._log(f"拖放未识别：formats={formats or '（空）'}")
+
+    def _on_tree_url_dropped(self, url: str, target_id: str) -> None:
+        if self.doc is None:
+            return
+        target_album = self.doc.album_of(target_id)
+        if target_album is None:
+            return
+        if (target_album.get("source") or {}).get("kind") == "collection":
+            QMessageBox.information(
+                self,
+                "不能放入合集节点",
+                "合集节点只显示一行；请拖到普通目录，或用「刷新合集」。",
+            )
+            return
+        try:
+            target = parse_bilibili_url(url)
+        except BiliUrlError as exc:
+            QMessageBox.warning(self, "无法识别拖入链接", str(exc))
+            return
+        if target.kind == "collection":
+            raw_url = url if url.lower().startswith("http") else ""
+            self.statusBar().showMessage("正在获取拖入合集信息…")
+            self._log(f"拖入合集到目录：{target.mid}/{target.season_id} → {target_id}")
+            self._run_task(
+                lambda: self.client.fetch_collection(target.mid, target.season_id),
+                lambda result: self._on_live_collection_loaded(result, target_id, raw_url),
+                self._on_video_error,
+            )
+            return
+        if target.kind != "video":
+            QMessageBox.information(
+                self,
+                "不支持的拖放类型",
+                "拖放支持单个视频或合集链接；番剧/直播请用右键菜单。",
+            )
+            return
+        self.statusBar().showMessage("正在获取拖入视频信息…")
+        self._log(f"拖入视频到目录：{target.video_id} → {target_id}")
+        self._run_task(
+            lambda: self.client.video_info(target.video_id, page=target.page),
+            lambda info: self._on_video_info(info, target_id),
+            self._on_video_error,
+        )
+
+    def _on_video_info(self, info: dict[str, Any], parent_id: str) -> None:
+        self.statusBar().clearMessage()
+        if self.doc is None:
+            return
+        try:
+            self.undo_stack.push(
+                AddItemsCommand(self, parent_id, [self._item_payload(info)], "添加视频")
+            )
+        except DocumentError as exc:
+            QMessageBox.warning(self, "添加失败", str(exc))
+            return
+        self._log(f"已添加视频：{info.get('title') or info.get('bvid')}")
+
+    def _on_batch_video_infos(self, result: dict[str, Any], parent_id: str) -> None:
+        self.statusBar().clearMessage()
+        if self.doc is None:
+            return
+        errors = result.get("errors") or []
+        infos = result.get("items") or []
+        if errors:
+            QMessageBox.warning(
+                self,
+                "部分视频获取失败",
+                "\n".join(errors[:10]),
+            )
+        if not infos:
+            return
+        payloads = [self._item_payload(info) for info in infos]
+        try:
+            self.undo_stack.push(
+                AddItemsCommand(
+                    self,
+                    parent_id,
+                    payloads,
+                    f"批量添加 {len(payloads)} 个视频",
+                )
+            )
+        except DocumentError as exc:
+            QMessageBox.warning(self, "批量添加失败", str(exc))
+            return
+        self._log(f"已批量添加 {len(payloads)} 个视频")
+
+    def _on_live_collection_loaded(
+        self,
+        result: dict[str, Any],
+        parent_id: str,
+        source_url: str,
+    ) -> None:
+        self.statusBar().clearMessage()
+        if self.doc is None:
+            return
+        items = result.get("items") or []
+        if not items:
+            QMessageBox.information(self, "合集为空", "没有获取到合集内的视频。")
+            return
+
+        mid = int(result.get("mid") or 0)
+        season_id = int(result.get("seasonId") or 0)
+        existing = self._find_source_album(parent_id, mid, season_id)
+        if existing is not None:
+            self._apply_collection_refresh(str(existing["id"]), result, source_url)
+            self._log(f"合集已存在，已刷新：{result.get('title')}")
+            return
+
+        raw_title = str(result.get("title") or "合集").strip() or "合集"
+        title = raw_title[:40]
+        payloads = [self._item_payload(info) for info in items]
+        album = self.doc.make_album(title)
+        album["source"] = {
+            "kind": "collection",
+            "mid": mid,
+            "seasonId": season_id,
+            "title": raw_title[:80],
+            "url": source_url or None,
+            "updatedAt": utc_now(),
+        }
+        album["source"] = {key: value for key, value in album["source"].items() if value is not None}
+        if result.get("cover"):
+            album["cover"] = result["cover"]
+        if result.get("description"):
+            album["description"] = str(result["description"])[:300]
+        album["items"] = [self.doc.make_item(payload) for payload in payloads]
+
+        self.undo_stack.push(
+            AddAlbumWithContentCommand(
+                self,
+                parent_id,
+                album,
+                f"增加单个合集「{title}」({len(payloads)} 个视频)",
+            )
+        )
+        self._log(f"已创建可刷新合集目录「{title}」：{len(payloads)} 个视频")
+        if result.get("truncated"):
+            QMessageBox.warning(
+                self,
+                "合集较大",
+                f"仅包含前 {len(payloads)} 个视频（当前上限 500）。",
+            )
+
+    def _find_source_album(
+        self, parent_id: str, mid: int, season_id: int
+    ) -> dict[str, Any] | None:
+        if self.doc is None:
+            return None
+        parent = self.doc.album_of(parent_id)
+        if parent is None:
+            return None
+        for child in parent.get("albums", []):
+            source = child.get("source") or {}
+            if (
+                source.get("kind") == "collection"
+                and int(source.get("mid") or 0) == mid
+                and int(source.get("seasonId") or 0) == season_id
+            ):
+                return child
+        return None
+
+    def _apply_collection_refresh(
+        self,
+        album_id: str,
+        result: dict[str, Any],
+        source_url: str | None = None,
+    ) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        items = result.get("items") or []
+        if not items:
+            QMessageBox.information(self, "合集为空", "合集当前没有视频，未做修改。")
+            return
+
+        album = found[0]
+        before = copy.deepcopy(album)
+        after = copy.deepcopy(album)
+
+        # 同一 bvid 复用原节点 ID，刷新后播放进度/缓存键不丢。
+        existing_items = {
+            str(item.get("bvid")): item
+            for item in album.get("items", [])
+            if item.get("bvid") and item.get("id")
+        }
+        refreshed_items: list[dict[str, Any]] = []
+        for info in items:
+            payload = self._item_payload(info)
+            bvid = str(payload.get("bvid") or "")
+            if bvid and bvid in existing_items:
+                previous = existing_items.pop(bvid)
+                payload["id"] = previous["id"]
+                if previous.get("displayName"):
+                    payload["displayName"] = previous["displayName"]
+            else:
+                payload = self.doc.make_item(payload)
+            refreshed_items.append(payload)
+        after["items"] = refreshed_items
+        source = after.setdefault("source", {})
+        source.update(
+            {
+                "kind": "collection",
+                "mid": int(result.get("mid") or 0),
+                "seasonId": int(result.get("seasonId") or 0),
+                "title": str(result.get("title") or "")[:80],
+                "updatedAt": utc_now(),
+            }
+        )
+        if source_url:
+            source["url"] = source_url
+        if result.get("cover"):
+            after["cover"] = result["cover"]
+        if result.get("description"):
+            after["description"] = str(result["description"])[:300]
+        if result.get("title"):
+            after["title"] = str(result["title"])[:40]
+
+        self.undo_stack.push(
+            EditNodeCommand(
+                self,
+                album_id,
+                before,
+                after,
+                f"刷新合集「{after.get('title', '')}」",
+            )
+        )
+        self._log(f"已刷新合集「{after.get('title', '')}」：{len(items)} 个视频")
+
+    def _refresh_collection(self, album_id: str) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        album = found[0]
+        source = album.get("source") or {}
+        if source.get("kind") != "collection":
+            return
+        count = len(album.get("items") or [])
+        if count:
+            answer = QMessageBox.question(
+                self,
+                "刷新合集",
+                f"将用频道当前内容替换「{album.get('title')}」下的 {count} 个条目，"
+                "手工添加的条目也会被覆盖。确定继续？",
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+        mid = int(source.get("mid") or 0)
+        season_id = int(source.get("seasonId") or 0)
+        if not mid or not season_id:
+            QMessageBox.warning(self, "合集信息缺失", "该目录没有有效的 mid/seasonId。")
+            return
+        self.statusBar().showMessage("正在刷新合集…")
+        self._run_task(
+            lambda: self.client.fetch_collection(mid, season_id),
+            lambda result: self._apply_collection_refresh(
+                album_id, result, str(source.get("url") or "")
+            ),
+            self._on_video_error,
+        )
+
+    def _item_payload(self, info: dict[str, Any]) -> dict[str, Any]:
+        payload = {key: value for key, value in info.items() if value not in (None, "", 0)}
+        payload["kind"] = "video"
+        title = str(payload.get("title") or payload.get("bvid") or "未命名视频")
+        payload["title"] = title[:120]
+        if payload.get("upName"):
+            payload["upName"] = str(payload["upName"])[:40]
+        return payload
+
+    def _on_video_error(self, message: str) -> None:
+        self.statusBar().clearMessage()
+        QMessageBox.warning(self, "获取视频信息失败", message)
+
+    def _delete_node(self) -> None:
+        if self.doc is None:
+            return
+        node_ids = [node_id for node_id in self._selected_ids() if node_id != "root"]
+        if not node_ids:
+            return
+        found = self.doc.find(node_ids[0])
+        if found is None:
+            return
+        node, _parent, kind = found
+        if len(node_ids) == 1:
+            label = "目录" if kind == "album" else "视频"
+            message = f"确定删除{label}「{node.get('title')}」？子目录会一并删除。"
+        else:
+            message = f"确定删除选中的 {len(node_ids)} 个节点？目录内的内容会一并删除。"
+        answer = QMessageBox.question(self, "删除确认", message)
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        command = DeleteNodesCommand(self, node_ids)
+        if not command.entries:
+            return
+        self.undo_stack.push(command)
+        self._log(command.text())
+
+    def _move_node(self, delta: int) -> None:
+        if self.doc is None:
+            return
+        node_ids = self._selected_ids()
+        if len(node_ids) != 1:
+            return
+        node_id = node_ids[0]
+        found = self.doc.find(node_id)
+        if found is None or found[1] is None:
+            return
+        _node, parent, kind = found
+        siblings = parent.get("albums" if kind == "album" else "items", [])
+        index = next(
+            (i for i, child in enumerate(siblings) if child.get("id") == node_id),
+            -1,
+        )
+        if index < 0 or index + delta < 0 or index + delta >= len(siblings):
+            return
+        self.undo_stack.push(MoveNodeCommand(self, node_id, delta))
+
+    # ------------------------------------------------------------------ 校验 / 导出
+    def _validate_document(self) -> bool:
+        if self.doc is None:
+            return False
+        issues = self.doc.validate()
+        if not issues:
+            QMessageBox.information(self, "校验通过", "配置结构合法，可以导出。")
+            self._log("校验通过")
+            return True
+        text = "\n".join(issue.render() for issue in issues[:20])
+        QMessageBox.warning(self, "校验失败", f"发现 {len(issues)} 个问题：\n\n{text}")
+        self._log(f"校验失败，共 {len(issues)} 个问题")
+        return False
+
+    def _export_bundle(self) -> None:
+        if self.doc is None:
+            return
+        if not self._validate_document():
+            return
+        default = PROJECT_ROOT / "build" / "library.bilicfg"
+        default.parent.mkdir(parents=True, exist_ok=True)
+        filename, _ = QFileDialog.getSaveFileName(
+            self, "导出配置包", str(default), "BiliPlayer 配置包 (*.bilicfg)"
+        )
+        if not filename:
+            return
+        unused = unused_assets(self.doc.config)
+        if unused:
+            self._log(f"有 {len(unused)} 个未使用的封面文件，不会打包：{', '.join(p.name for p in unused[:5])}")
+        try:
+            result = export_bundle(self.doc.config, filename, assets_dir=PROJECT_ROOT)
+        except BundleError as exc:
+            QMessageBox.critical(self, "导出失败", str(exc))
+            return
+        self._log(f"已导出：{result.path}（{result.size} 字节，{len(result.files)} 个文件）")
+        QMessageBox.information(
+            self,
+            "导出完成",
+            f"{result.path}\n\n{result.size} 字节，{len(result.files)} 个文件",
+        )
+
+    # ------------------------------------------------------------------ 会话恢复
+    def _restore_session(self) -> None:
+        cookies = self.store.load()
+        if not cookies:
+            return
+        self.client.set_cookies(cookies)
+        self.login_label.setText("正在恢复登录…")
+        self._run_task(self._probe_session, self._on_session_probed, self._on_session_probe_error)
+
+    def _probe_session(self) -> dict[str, Any]:
+        try:
+            return {"ok": True, "data": self.client.nav()}
+        except BiliError as exc:
+            return {"ok": False, "code": exc.code, "message": exc.message}
+
+    def _on_session_probed(self, result: dict[str, Any]) -> None:
+        if result.get("ok"):
+            data = result.get("data") or {}
+            self._profile = {
+                "mid": data.get("mid"),
+                "uname": data.get("uname"),
+                "face": data.get("face"),
+                "vipStatus": data.get("vipStatus", 0),
+            }
+            name = self._profile.get("uname") or "已登录"
+            self.login_label.setText(f"已登录：{name}")
+            self._log(f"已恢复登录：{name}（UID {self._profile.get('mid')}）")
+            self._update_actions()
+            return
+
+        if result.get("code") == -101:
+            self.store.clear()
+            self.client.set_cookies({})
+            self._profile = None
+            self.login_label.setText("登录已过期，请重新登录")
+            self._log("登录已过期，本地凭据已清除")
+            self._update_actions()
+            if not self._relogin_prompted:
+                self._relogin_prompted = True
+                QTimer.singleShot(0, self._prompt_relogin)
+            return
+
+        self.login_label.setText("登录态校验失败")
+        self._log(f"登录态校验失败：{result.get('message')}")
+
+    def _on_session_probe_error(self, message: str) -> None:
+        self.login_label.setText("登录态校验失败")
+        self._log(f"登录态校验失败：{message}")
+
+    def _prompt_relogin(self) -> None:
+        box = QMessageBox(self)
+        box.setWindowTitle("登录已过期")
+        box.setText("哔哩哔哩登录已过期，需要重新扫码登录。")
+        login_button = box.addButton("现在登录", QMessageBox.ButtonRole.AcceptRole)
+        box.addButton("稍后", QMessageBox.ButtonRole.RejectRole)
+        box.exec()
+        if box.clickedButton() is login_button:
+            self._login()
+
+    # ------------------------------------------------------------------ 登录
+    def _login(self) -> None:
+        dialog = LoginDialog(self._run_task, self.client, self.store, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted and dialog.profile:
+            self._profile = dialog.profile
+            name = dialog.profile.get("uname") or "已登录"
+            self.login_label.setText(f"已登录：{name}")
+            self._log(f"登录成功：{name}（UID {dialog.profile.get('mid')}）")
+            self._update_actions()
+
+    def _logout(self) -> None:
+        self.store.clear()
+        self.client.set_cookies({})
+        self._profile = None
+        self.login_label.setText("未登录")
+        self._log("已退出登录，本地凭据已删除")
+        self._update_actions()
+
+    # ------------------------------------------------------------------ 异步
+    def _run_task(
+        self,
+        fn: Callable[[], Any],
+        on_ok: Callable[[Any], None],
+        on_error: Callable[[str], None],
+    ) -> None:
+        task = _Task(fn)
+        self._tasks.add(task)
+
+        def handle_ok(value: Any) -> None:
+            self._tasks.discard(task)
+            on_ok(value)
+
+        def handle_error(message: str) -> None:
+            self._tasks.discard(task)
+            on_error(message)
+
+        task.signals.ok.connect(handle_ok)
+        task.signals.error.connect(handle_error)
+        self.pool.start(task)
+
+    # ------------------------------------------------------------------ 杂项
+    def _update_actions(self) -> None:
+        has_doc = self.doc is not None
+        selected = self._selected_ids()
+        has_selection = bool(selected)
+        single = len(selected) == 1
+        self.act_save.setEnabled(has_doc)
+        self.act_snapshot.setEnabled(has_doc)
+        self.act_save_as.setEnabled(has_doc)
+        self.act_add_album.setEnabled(has_doc)
+        self.act_add_single_video.setEnabled(has_doc)
+        self.act_add_single_collection.setEnabled(has_doc)
+        self.act_add_collection_items.setEnabled(has_doc)
+        self.act_add_videos_batch.setEnabled(has_doc)
+        self.act_delete.setEnabled(has_selection and "root" not in selected)
+        self.act_move_up.setEnabled(single and selected[0] != "root")
+        self.act_move_down.setEnabled(single and selected[0] != "root")
+        checking = (
+            self._availability_worker is not None
+            and self._availability_worker.isRunning()
+        )
+        self.act_check_availability.setEnabled(has_doc and not checking)
+        self.act_clear_availability.setEnabled(has_doc)
+        self.act_export.setEnabled(has_doc)
+        self.act_clean_assets.setEnabled(has_doc)
+        self.act_logout.setEnabled(self._profile is not None)
+
+    def _log(self, message: str) -> None:
+        self.log_view.appendPlainText(message)
+
+    def _about(self) -> None:
+        QMessageBox.about(
+            self,
+            "关于 BiliManager",
+            "BiliManager 0.1.0\n\n"
+            "以多级目录树组织 B 站播放内容，导出 .bilicfg 供 BiliPlayer 遍历播放。\n"
+            "仅用于个人学习与自用。",
+        )
+
+    def closeEvent(self, event) -> None:  # noqa: N802 - Qt 命名
+        self._stop_availability()
+        self.preview.shutdown()
+        if not self._maybe_save():
+            event.ignore()
+            return
+        self.pool.waitForDone(2000)
+        super().closeEvent(event)
