@@ -26,12 +26,15 @@ def test_context_menu_labels_by_node_type(app) -> None:
             "增加单个视频…",
             "增加单个合集…",
             "从合集中添加多个视频…",
+            "重新统计视频数",
         ]
         assert window._context_menu_labels("alb_tech") == [
             "添加目录…",
             "增加单个视频…",
             "增加单个合集…",
             "从合集中添加多个视频…",
+            "排序",
+            "设为圆形封面",
             "删除",
         ]
         assert window._context_menu_labels("vid_flutter_01") == ["删除"]
@@ -112,3 +115,72 @@ def test_flat_collection_dialog_requires_collection(app) -> None:
     assert ok_button.isEnabled() is True
     assert "平铺" in dialog.type_label.text()
     dialog.close()
+
+
+def test_sort_children_sorts_albums_then_items(app) -> None:
+    from bilimgr.ui.main_window import _natural_sort_key
+
+    # 自然排序键：数字按数值、中文按拼音
+    assert sorted(["第10集", "第2集", "第1集"], key=_natural_sort_key) == [
+        "第1集",
+        "第2集",
+        "第10集",
+    ]
+    assert sorted(["陈奕迅", "安室奈美惠", "贝多芬"], key=_natural_sort_key) == [
+        "安室奈美惠",
+        "贝多芬",
+        "陈奕迅",
+    ]
+
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        tech = window.doc.find("alb_tech")[0]
+        tech["albums"] = [
+            window.doc.make_album("陈奕迅"),
+            window.doc.make_album("安室奈美惠"),
+        ]
+        tech["items"] = [
+            window.doc.make_item({"title": "第10集"}),
+            window.doc.make_item({"title": "第2集"}),
+        ]
+
+        window._sort_children("alb_tech")
+
+        tech = window.doc.find("alb_tech")[0]
+        assert [a["title"] for a in tech["albums"]] == ["安室奈美惠", "陈奕迅"]
+        assert [i["title"] for i in tech["items"]] == ["第2集", "第10集"]
+        # 目录仍在文件之前（albums 列表排在 items 列表之前）
+        assert [a["title"] for a in tech["albums"]] == ["安室奈美惠", "陈奕迅"]
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_set_circular_cover_flag(app) -> None:
+    from PyQt6.QtCore import Qt
+    from PyQt6.QtWidgets import QTreeWidgetItemIterator
+
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        tech = window.doc.find("alb_tech")[0]
+        assert "circularCover" not in tech
+
+        iterator = QTreeWidgetItemIterator(window.tree)
+        while iterator.value() is not None:
+            item = iterator.value()
+            if item.data(0, Qt.ItemDataRole.UserRole) == "alb_tech":
+                item.setSelected(True)
+                window.tree.setCurrentItem(item)
+                break
+            iterator += 1
+
+        window._set_circular_cover(True)
+        tech = window.doc.find("alb_tech")[0]
+        assert tech.get("circularCover") is True
+
+        window._set_circular_cover(False)
+        tech = window.doc.find("alb_tech")[0]
+        assert "circularCover" not in tech
+    finally:
+        window.undo_stack.setClean()
+        window.close()

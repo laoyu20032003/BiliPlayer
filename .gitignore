@@ -17,6 +17,8 @@ BiliPlayer/.dart_tool/
 BiliPlayer/build/
 # 各 flavor 的内置配置（由 build_apks.ps1 从 BiliManager/BiliPlayerData 复制，属个人数据）
 BiliPlayer/assets/configs/
+# 封面资源（由 build_apks.ps1 从 BiliManager/assets 复制，属个人数据）
+BiliPlayer/assets/cover-*.jpg
 BiliPlayer/.flutter-plugins
 BiliPlayer/.flutter-plugins-dependencies
 BiliPlayer/android/.gradle/

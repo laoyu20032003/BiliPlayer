@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from PyQt6.QtCore import QSettings
@@ -9,11 +10,14 @@ from PyQt6.QtCore import QSettings
 ORG = "BiliPlayer"
 APP = "BiliManager"
 RECENT_FILES_KEY = "recentFiles"
+TREE_EXPANDED_KEY = "treeExpanded"
 MAX_RECENT_FILES = 10
 
 
 def _store() -> QSettings:
-    return QSettings(ORG, APP)
+    # 显式使用 IniFormat + UserScope，这样测试里可用 setPath() 重定向到临时目录，
+    # 避免测试的 clear 操作误删真实用户数据（旧实现用默认 NativeFormat 写注册表，会被测试清空）。
+    return QSettings(QSettings.Format.IniFormat, QSettings.Scope.UserScope, ORG, APP)
 
 
 def _resolve(path: Path | str) -> Path:
@@ -78,3 +82,35 @@ def remember_last_file(path: Path | str) -> None:
 
 def clear_last_file() -> None:
     clear_recent_files()
+
+
+# --------------------------------------------------------------------------
+# 目录树展开状态（按文档路径保存，重启后恢复）
+# --------------------------------------------------------------------------
+
+
+def _tree_expanded_map() -> dict[str, list[str]]:
+    raw = _store().value(TREE_EXPANDED_KEY, "")
+    if not raw:
+        return {}
+    try:
+        data = json.loads(str(raw))
+    except (ValueError, TypeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def save_tree_expanded(path: Path | str, expanded_ids: list[str]) -> None:
+    key = str(_resolve(path))
+    data = _tree_expanded_map()
+    if expanded_ids:
+        data[key] = [str(v) for v in expanded_ids]
+    else:
+        data.pop(key, None)
+    _store().setValue(TREE_EXPANDED_KEY, json.dumps(data, ensure_ascii=False))
+    _store().sync()
+
+
+def tree_expanded(path: Path | str) -> list[str]:
+    key = str(_resolve(path))
+    return [str(v) for v in _tree_expanded_map().get(key, [])]

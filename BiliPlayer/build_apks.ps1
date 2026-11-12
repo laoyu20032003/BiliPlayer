@@ -19,6 +19,17 @@ $variants = @(
 
 New-Item -ItemType Directory -Force $configsDir | Out-Null
 
+# 复制本地封面资源（asset://assets/... 引用）到 Flutter 资源目录
+$coversSrc = "$repoRoot\BiliManager\assets"
+if (Test-Path $coversSrc) {
+    Copy-Item "$coversSrc\*" "$PSScriptRoot\assets" -Force
+    Write-Host "==> 已复制封面资源：$coversSrc -> $PSScriptRoot\assets"
+}
+
+Write-Host "==> flutter clean"
+flutter clean
+if ($LASTEXITCODE -ne 0) { Write-Error "flutter clean 失败"; exit 1 }
+
 Write-Host "==> flutter pub get"
 flutter pub get
 if ($LASTEXITCODE -ne 0) { Write-Error "flutter pub get 失败"; exit 1 }

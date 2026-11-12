@@ -13,6 +13,8 @@ from bilimgr.settings import (
     recent_files,
     remember_last_file,
     remember_recent_file,
+    save_tree_expanded,
+    tree_expanded,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -104,3 +106,20 @@ def test_recent_files_skips_missing(tmp_path) -> None:
 
     assert recent_files() == [ok.resolve()]
     assert last_file() == ok.resolve()
+
+
+def test_tree_expanded_roundtrip(tmp_path) -> None:
+    doc = tmp_path / "library.json"
+    doc.write_text("{}\n", encoding="utf-8")
+
+    assert tree_expanded(doc) == []
+    save_tree_expanded(doc, ["root", "alb_1", "alb_2"])
+    assert tree_expanded(doc) == ["root", "alb_1", "alb_2"]
+
+    # 再次保存覆盖旧值
+    save_tree_expanded(doc, ["root", "alb_3"])
+    assert tree_expanded(doc) == ["root", "alb_3"]
+
+    # 传空列表则清除该文档的展开记录
+    save_tree_expanded(doc, [])
+    assert tree_expanded(doc) == []

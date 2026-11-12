@@ -342,3 +342,46 @@ class EditNodeCommand(EditorCommand):
 
     def undo(self) -> None:
         self._apply(self.before)
+
+
+class SortChildrenCommand(EditorCommand):
+    """排序某目录的直接子项：目录在上、文件在下，各按名称自然排序（不递归）。"""
+
+    def __init__(
+        self,
+        window: Any,
+        parent_id: str,
+        before_albums: list[dict[str, Any]],
+        before_items: list[dict[str, Any]],
+        after_albums: list[dict[str, Any]],
+        after_items: list[dict[str, Any]],
+    ) -> None:
+        super().__init__(window, "排序")
+        self.parent_id = parent_id
+        self.before = (
+            copy.deepcopy(before_albums),
+            copy.deepcopy(before_items),
+        )
+        self.after = (
+            copy.deepcopy(after_albums),
+            copy.deepcopy(after_items),
+        )
+
+    def _apply(
+        self,
+        albums: list[dict[str, Any]],
+        items: list[dict[str, Any]],
+    ) -> None:
+        parent = self._parent(self.parent_id)
+        if parent is None:
+            return
+        parent["albums"] = copy.deepcopy(albums)
+        parent["items"] = copy.deepcopy(items)
+        self.doc.touch()
+        self.refresh(self.parent_id)
+
+    def redo(self) -> None:
+        self._apply(*self.after)
+
+    def undo(self) -> None:
+        self._apply(*self.before)

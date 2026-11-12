@@ -29,7 +29,7 @@ def test_main_window_loads_sample(app) -> None:
         assert root.childCount() >= 1
         assert window.doc is not None
         assert window.doc.validate() == []
-        assert window.tree.topLevelItem(0).text(1) == "2 目录 · 1 视频"
+        assert window.tree.topLevelItem(0).text(1) == "2 目录 · 5 视频"
         alignment = window.tree.headerItem().textAlignment(2)
         assert alignment & Qt.AlignmentFlag.AlignHCenter
         assert window.property_panel.width() == 400

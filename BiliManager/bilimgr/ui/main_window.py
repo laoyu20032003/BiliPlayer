@@ -5,6 +5,8 @@ from __future__ import annotations
 import os
 import copy
 import json
+import locale
+import re
 
 from pathlib import Path
 from typing import Any, Callable
@@ -57,14 +59,48 @@ from ..commands import (
     PlaybackSettingsCommand,
     MoveNodeCommand,
     MoveNodesCommand,
+    SortChildrenCommand,
 )
 from ..document import DocumentError, LibraryDocument, utc_now
-from ..settings import forget_recent_file, most_recent_file, recent_files, remember_recent_file
+from ..settings import (
+    forget_recent_file,
+    most_recent_file,
+    recent_files,
+    remember_recent_file,
+    save_tree_expanded,
+    tree_expanded,
+)
 from ..snapshot import save_snapshot
 from .add_content_dialog import AddContentDialog
 from .drop_urls import extract_drop_url, has_drop_payload
 from .login_dialog import LoginDialog
 from .preview_pane import PreviewPane, format_duration
+
+# 中文名称按拼音排序（与 Windows 资源管理器一致）
+try:
+    locale.setlocale(locale.LC_COLLATE, "")
+except locale.Error:
+    pass
+
+_NUMBER_SPLIT_RE = re.compile(r"(\d+)")
+
+
+def _natural_sort_key(name: str) -> tuple:
+    """Windows 风格自然排序键：数字按数值、其余按拼音/不区分大小写。"""
+    key: list[tuple[int, Any]] = []
+    for part in _NUMBER_SPLIT_RE.split(name):
+        if part == "":
+            continue
+        if part.isdigit():
+            key.append((1, int(part)))
+        else:
+            key.append((0, locale.strxfrm(part.lower())))
+    return tuple(key)
+
+
+def _node_sort_name(node: dict[str, Any]) -> str:
+    return str(node.get("displayName") or node.get("title") or "")
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PUBLISHED_DIR = PROJECT_ROOT / "published"
@@ -163,6 +199,7 @@ class LibraryTree(QTreeWidget):
         self.setDragDropMode(QAbstractItemView.DragDropMode.DragDrop)
         self.setDefaultDropAction(Qt.DropAction.MoveAction)
         self.setDropIndicatorShown(True)
+        self.setAutoScroll(True)  # 拖拽到边缘时自动滚动
 
     def _album_at(self, pos) -> str | None:  # noqa: ANN001
         item = self.itemAt(pos)
@@ -228,6 +265,8 @@ class LibraryTree(QTreeWidget):
             event.ignore()
 
     def dragMoveEvent(self, event) -> None:  # noqa: N802
+        # 先交给基类，保证拖到视口边缘时触发自动滚动（autoScroll）
+        super().dragMoveEvent(event)
         if event.mimeData().hasFormat(self.NODE_MIME):
             if self._album_at(event.position().toPoint()):
                 event.setDropAction(Qt.DropAction.MoveAction)
@@ -579,6 +618,8 @@ class MainWindow(QMainWindow):
         self.background_audio = QCheckBox("允许熄屏/后台播放音频")
         form.addRow("后台音频", self.background_audio)
         form.addRow("封面", cover_row)
+        self.circular_cover = QCheckBox("封面显示为圆形（歌手头像等）")
+        form.addRow("圆形封面", self.circular_cover)
 
         self.bili_link_value = QLabel("-")
         self.bili_link_value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -724,10 +765,45 @@ class MainWindow(QMainWindow):
         root_item = self._make_tree_item(self.doc.root, "album")
         self.tree.addTopLevelItem(root_item)
         self._populate_children(root_item, self.doc.root)
-        self.tree.expandToDepth(2)
+        self._restore_expanded_state()
         if select_id:
             self._select_node(select_id)
             self._expand_ancestors(self.tree.currentItem())
+
+    def _expanded_node_ids(self) -> list[str]:
+        result: list[str] = []
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            item = iterator.value()
+            if item.isExpanded():
+                node_id = item.data(0, Qt.ItemDataRole.UserRole)
+                if node_id:
+                    result.append(str(node_id))
+            iterator += 1
+        return result
+
+    def _persist_tree_expanded(self) -> None:
+        if self.doc is None or self.doc.path is None:
+            return
+        save_tree_expanded(self.doc.path, self._expanded_node_ids())
+
+    def _restore_expanded_state(self) -> None:
+        root_item = self.tree.topLevelItem(0)
+        if root_item is not None:
+            root_item.setExpanded(True)
+        saved: set[str] = set()
+        if self.doc is not None and self.doc.path is not None:
+            saved = set(tree_expanded(self.doc.path))
+        if not saved:
+            self.tree.expandToDepth(2)
+            return
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            item = iterator.value()
+            node_id = item.data(0, Qt.ItemDataRole.UserRole)
+            if node_id and str(node_id) in saved:
+                item.setExpanded(True)
+            iterator += 1
 
     def _populate_children(self, parent_item: QTreeWidgetItem, album: dict[str, Any]) -> None:
         for child in album.get("albums") or []:
@@ -1019,6 +1095,16 @@ class MainWindow(QMainWindow):
             )
         )
 
+    def _count_videos(self, node: dict[str, Any]) -> int:
+        """由下而上累计视频数量：合集取 x-total 缓存，目录取直接视频 + 子目录累计。"""
+        if (node.get("source") or {}).get("kind") == "collection":
+            total = node.get("x-total")
+            return total if isinstance(total, int) else 0
+        total = len(node.get("items") or [])
+        for child in node.get("albums") or []:
+            total += self._count_videos(child)
+        return total
+
     def _node_summary(self, node: dict[str, Any], kind: str) -> str:
         if kind == "album":
             if (node.get("source") or {}).get("kind") == "collection":
@@ -1031,14 +1117,14 @@ class MainWindow(QMainWindow):
                     colls += 1
                 else:
                     subdirs += 1
-            vids = len(node.get("items") or [])
+            total = self._count_videos(node)
             parts = []
             if subdirs:
                 parts.append(f"{subdirs} 目录")
             if colls:
                 parts.append(f"{colls} 合集")
-            if vids:
-                parts.append(f"{vids} 视频")
+            if total:
+                parts.append(f"{total} 视频")
             return " · ".join(parts) if parts else ""
         target = node.get("bvid") or node.get("epId") or node.get("roomId") or ""
         duration = node.get("durationSeconds")
@@ -1202,7 +1288,11 @@ class MainWindow(QMainWindow):
         if (node.get("source") or {}).get("kind") == "collection":
             labels.append("刷新合集")
         if node.get("id") == "root":
+            labels.append("重新统计视频数")
             return labels
+        labels.append("排序")
+        if (node.get("source") or {}).get("kind") != "collection":
+            labels.append("取消圆形封面" if node.get("circularCover") else "设为圆形封面")
         labels.append("删除")
         return labels
 
@@ -1248,8 +1338,136 @@ class MainWindow(QMainWindow):
             self._prompt_add_collection(node_id, live=False)
         elif label == "刷新合集":
             self._refresh_collection(node_id)
+        elif label == "排序":
+            self._sort_children(node_id)
+        elif label in ("设为圆形封面", "取消圆形封面"):
+            self._set_circular_cover(label == "设为圆形封面")
+        elif label == "重新统计视频数":
+            self._recount_videos(force=False)
         elif label == "删除":
             self._delete_node()
+
+    def _selected_editable_album_ids(self) -> list[str]:
+        result: list[str] = []
+        if self.doc is None:
+            return result
+        for node_id in self._selected_ids():
+            found = self.doc.find(node_id)
+            if found is None or found[2] != "album":
+                continue
+            node = found[0]
+            if node.get("id") == "root":
+                continue
+            if (node.get("source") or {}).get("kind") == "collection":
+                continue
+            result.append(node_id)
+        return result
+
+    def _set_circular_cover(self, enabled: bool) -> None:
+        if self.doc is None:
+            return
+        node_ids = self._selected_editable_album_ids()
+        if not node_ids:
+            return
+        for node_id in node_ids:
+            found = self.doc.find(node_id)
+            if found is None or found[2] != "album":
+                continue
+            node = found[0]
+            if enabled:
+                node["circularCover"] = True
+            else:
+                node.pop("circularCover", None)
+        self.doc.touch()
+        self._after_command(select_id=self._current_id)
+
+    def _collections_needing_scan(self, force: bool) -> list[dict[str, Any]]:
+        result: list[dict[str, Any]] = []
+        if self.doc is None:
+            return result
+
+        def walk(node: dict[str, Any]) -> None:
+            for child in node.get("albums") or []:
+                source = child.get("source") or {}
+                if source.get("kind") == "collection":
+                    mid = int(source.get("mid") or 0)
+                    season_id = int(source.get("seasonId") or 0)
+                    if mid and season_id and (
+                        force or not isinstance(child.get("x-total"), int)
+                    ):
+                        result.append(
+                            {"id": str(child.get("id")), "mid": mid, "season_id": season_id}
+                        )
+                walk(child)
+
+        walk(self.doc.root)
+        return result
+
+    def _fetch_collection_totals(self, collections: list[dict[str, Any]]) -> dict[str, int]:
+        totals: dict[str, int] = {}
+        for coll in collections:
+            try:
+                info = self.client.collection_info(coll["mid"], coll["season_id"])
+                total = info.get("total")
+                if isinstance(total, int) and total > 0:
+                    totals[str(coll["id"])] = total
+            except Exception:  # noqa: BLE001 - 单个合集失败不阻塞整体
+                continue
+        return totals
+
+    def _on_totals_fetched(self, totals: dict[str, int]) -> None:
+        if not totals:
+            self.statusBar().showMessage("没有需要更新的合集数量", 5000)
+            return
+        if self.doc is None:
+            return
+        for node_id, total in totals.items():
+            found = self.doc.find(node_id)
+            if found is not None and found[2] == "album":
+                found[0]["x-total"] = total
+        self.doc.touch()
+        self._after_command(select_id=self._current_id)
+        self._log(f"已重新统计：更新 {len(totals)} 个合集的数量")
+
+    def _recount_videos(self, force: bool = False) -> None:
+        if self.doc is None:
+            return
+        collections = self._collections_needing_scan(force)
+        if not collections:
+            self._log("所有合集都已有数量缓存，无需联网")
+            return
+        self.statusBar().showMessage(f"正在统计 {len(collections)} 个合集的数量…")
+        self._run_task(
+            lambda: self._fetch_collection_totals(collections),
+            self._on_totals_fetched,
+            self._on_collection_content_error,
+        )
+
+    def _sort_children(self, node_id: str) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(node_id)
+        if found is None or found[2] != "album":
+            return
+        node = found[0]
+        before_albums = node.get("albums") or []
+        before_items = node.get("items") or []
+        after_albums = sorted(
+            before_albums, key=lambda n: _natural_sort_key(_node_sort_name(n))
+        )
+        after_items = sorted(
+            before_items, key=lambda n: _natural_sort_key(_node_sort_name(n))
+        )
+        self.undo_stack.push(
+            SortChildrenCommand(
+                self,
+                node_id,
+                before_albums,
+                before_items,
+                after_albums,
+                after_items,
+            )
+        )
 
     def _on_selection_changed(self) -> None:
         node_id = self._selected_id()
@@ -1284,6 +1502,8 @@ class MainWindow(QMainWindow):
         self.cover_edit.setPlaceholderText(
             "由 B 站自动获取" if is_remote else "https://… 或点“选择…”导入"
         )
+        self.circular_cover.setVisible(kind == "album" and not is_root and not is_collection)
+        self.circular_cover.setChecked(bool(node.get("circularCover", False)))
         self._current_link = self._node_link(node, kind)
         self.bili_link_row.setVisible(self._current_link is not None)
         self.bili_link_value.setText(self._current_link or "")
@@ -1455,6 +1675,8 @@ class MainWindow(QMainWindow):
         self.cover_edit.setReadOnly(True)
         self.cover_browse.setEnabled(False)
         self.cover_clear.setEnabled(False)
+        self.circular_cover.setVisible(False)
+        self.circular_cover.setChecked(False)
         self.item_box.setVisible(False)
         self.collection_box.setVisible(False)
         self.background_audio.setVisible(False)
@@ -1578,6 +1800,11 @@ class MainWindow(QMainWindow):
                     after["cover"] = cover
                 else:
                     after.pop("cover", None)
+                if not is_collection and node.get("id") != "root":
+                    if self.circular_cover.isChecked():
+                        after["circularCover"] = True
+                    else:
+                        after.pop("circularCover", None)
         is_root = kind == "album" and node.get("id") == "root"
         before_playback = copy.deepcopy(self.doc.config.get("playback") or {})
         after_playback = copy.deepcopy(before_playback)
@@ -1695,6 +1922,7 @@ class MainWindow(QMainWindow):
         self.path_label.setText(str(self.doc.path))
         remember_recent_file(self.doc.path)
         self._refresh_recent_menu()
+        self._persist_tree_expanded()
         self._log(f"已保存：{self.doc.path}")
         return True
 
@@ -1731,6 +1959,7 @@ class MainWindow(QMainWindow):
         self.path_label.setText(str(self.doc.path))
         remember_recent_file(self.doc.path)
         self._refresh_recent_menu()
+        self._persist_tree_expanded()
         self._log(f"已保存：{self.doc.path}")
         return True
 
@@ -2518,5 +2747,6 @@ class MainWindow(QMainWindow):
         if not self._maybe_save():
             event.ignore()
             return
+        self._persist_tree_expanded()
         self.pool.waitForDone(2000)
         super().closeEvent(event)

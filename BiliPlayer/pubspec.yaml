@@ -25,7 +25,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/config.json
-    - assets/default.bilicfg
+    - assets/
     - assets/configs/
 

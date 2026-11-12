@@ -203,6 +203,8 @@ class Album {
     this.displayName,
     this.description,
     this.cover,
+    this.circularCover = false,
+    this.cachedTotal,
     this.source,
     List<Album>? albums,
     List<PlayItem>? items,
@@ -214,6 +216,8 @@ class Album {
   final String? displayName;
   final String? description;
   final String? cover;
+  final bool circularCover;
+  final int? cachedTotal;
   final AlbumSource? source;
   final List<Album> albums;
   final List<PlayItem> items;
@@ -225,6 +229,8 @@ class Album {
     String? displayName,
     String? description,
     String? cover,
+    bool? circularCover,
+    int? cachedTotal,
     List<PlayItem>? items,
   }) {
     return Album(
@@ -233,6 +239,8 @@ class Album {
       displayName: displayName ?? this.displayName,
       description: description ?? this.description,
       cover: cover ?? this.cover,
+      circularCover: circularCover ?? this.circularCover,
+      cachedTotal: cachedTotal ?? this.cachedTotal,
       source: source,
       albums: albums,
       items: items ?? this.items,
@@ -241,12 +249,19 @@ class Album {
 
   bool get isEmpty => albums.isEmpty && items.isEmpty;
 
-  int get totalItems => items.length + albums.fold<int>(0, (sum, child) => sum + child.totalItems);
+  int get totalItems {
+    final childTotal = albums.fold<int>(0, (sum, child) => sum + child.totalItems);
+    if (source != null && albums.isEmpty) {
+      // 叶子合集：内容运行时动态加载，取缓存的数量（x-total）
+      return cachedTotal ?? items.length;
+    }
+    return items.length + childTotal;
+  }
 
   factory Album.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
     _checkKeys(
       json,
-      {'id', 'title', 'displayName', 'description', 'cover', 'source', 'albums', 'items'},
+      {'id', 'title', 'displayName', 'description', 'cover', 'circularCover', 'source', 'albums', 'items'},
       pointer,
       strict,
     );
@@ -284,6 +299,8 @@ class Album {
       displayName: _optionalString(json, 'displayName', '$pointer/displayName'),
       description: _optionalString(json, 'description', '$pointer/description'),
       cover: _optionalAssetRef(json, 'cover', '$pointer/cover'),
+      circularCover: json['circularCover'] == true,
+      cachedTotal: _optionalInt(json, 'x-total', '$pointer/x-total'),
       source: json.containsKey('source')
           ? AlbumSource.fromJson(_map(json, 'source', '$pointer/source'), '$pointer/source', strict: strict)
           : null,

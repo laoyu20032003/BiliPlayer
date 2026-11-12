@@ -18,12 +18,14 @@ class CoverImage extends StatelessWidget {
     required this.cover,
     this.aspectRatio = 16 / 9,
     this.radius = 8,
+    this.circular = false,
     this.icon = Icons.movie_outlined,
   });
 
   final String? cover;
   final double aspectRatio;
   final double radius;
+  final bool circular;
   final IconData icon;
 
   @override
@@ -35,15 +37,25 @@ class CoverImage extends StatelessWidget {
       child: Icon(icon, color: scheme.onSurfaceVariant, size: 28),
     );
     Widget child = placeholder;
-    final coverUrl = _thumbnailUrl(cover);
-    if (coverUrl != null && coverUrl.startsWith('https://')) {
+    final coverUrl = cover;
+    if (coverUrl != null && coverUrl.startsWith('asset://')) {
+      child = Image.asset(
+        coverUrl.substring('asset://'.length),
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stack) => placeholder,
+      );
+    } else if (coverUrl != null && coverUrl.startsWith('https://')) {
+      final thumb = _thumbnailUrl(coverUrl);
       child = Image.network(
-        coverUrl,
+        thumb!,
         fit: BoxFit.cover,
         errorBuilder: (context, error, stack) => placeholder,
         loadingBuilder: (context, widget, progress) =>
             progress == null ? widget : placeholder,
       );
+    }
+    if (circular) {
+      return ClipOval(child: AspectRatio(aspectRatio: 1, child: child));
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
@@ -81,7 +93,11 @@ class AlbumCard extends StatelessWidget {
         children: [
           Stack(
             children: [
-              CoverImage(cover: album.cover, icon: Icons.folder_outlined),
+              CoverImage(
+                cover: album.cover,
+                circular: album.circularCover,
+                icon: Icons.folder_outlined,
+              ),
               Positioned(
                 right: 6,
                 bottom: 6,
@@ -145,7 +161,7 @@ class ItemTile extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
               width: 132,
@@ -215,6 +231,7 @@ class ContentRow extends StatelessWidget {
     this.meta,
     this.badge,
     this.coverIcon = Icons.movie_outlined,
+    this.circular = false,
     this.onTap,
   });
 
@@ -224,6 +241,7 @@ class ContentRow extends StatelessWidget {
   final String? meta;
   final String? badge;
   final IconData coverIcon;
+  final bool circular;
   final VoidCallback? onTap;
 
   @override
@@ -236,13 +254,13 @@ class ContentRow extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 7),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
-              width: 118,
+              width: circular ? 59 : 118,
               child: Stack(
                 children: [
-                  CoverImage(cover: cover, radius: 8, icon: coverIcon),
+                  CoverImage(cover: cover, radius: 8, circular: circular, icon: coverIcon),
                   if (badge != null && badge!.isNotEmpty)
                     Positioned(
                       right: 4,

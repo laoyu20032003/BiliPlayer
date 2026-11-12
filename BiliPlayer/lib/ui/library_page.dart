@@ -371,10 +371,10 @@ class AlbumContentView extends StatelessWidget {
           ContentRow(
             cover: child.cover,
             coverIcon: Icons.folder_outlined,
+            circular: child.circularCover,
             title: child.displayTitle,
             description: child.description,
             meta: '${child.totalItems} 个视频',
-            badge: '${child.totalItems}',
             onTap: () => onOpenAlbum(child),
           ),
         const SizedBox(height: 8),

@@ -126,6 +126,11 @@
         },
         "description": { "type": "string", "maxLength": 300 },
         "cover": { "$ref": "#/$defs/assetRef" },
+        "circularCover": {
+          "type": "boolean",
+          "default": false,
+          "description": "封面以圆形显示（歌手头像等），默认 false 为方形。"
+        },
         "source": { "$ref": "#/$defs/albumSource" },
         "albums": {
           "type": "array",
