@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/config.dart';
 import '../state/app_state.dart';
 import '../state/collection_refresh.dart';
+import '../bili/bili_api.dart' show VideoPart;
 import 'login_page.dart';
 import 'navigation.dart';
 import 'player_page.dart';
@@ -130,6 +131,29 @@ class AlbumPage extends ConsumerStatefulWidget {
 
 class _AlbumPageState extends ConsumerState<AlbumPage> {
   bool _refreshing = false;
+  String? _loadError;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.album.source != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _loadCollectionIfNeeded());
+    }
+  }
+
+  Future<void> _loadCollectionIfNeeded() async {
+    final source = widget.album.source;
+    if (source == null || !mounted) return;
+    try {
+      await ref.read(collectionOverridesProvider.notifier).ready;
+    } catch (_) {
+      // 缓存读取失败时继续走联网拉取。
+    }
+    if (!mounted) return;
+    if (ref.read(collectionOverridesProvider)[collectionKey(widget.album)] == null) {
+      await _refreshCollection(widget.album, silent: true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -186,29 +210,84 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
             ),
         ],
       ),
-      body: AlbumContentView(
-        config: widget.config,
-        album: album,
-        ancestors: widget.ancestors,
-        onOpenAlbum: (child) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => AlbumPage(
-              config: widget.config,
-              album: child,
-              ancestors: [...widget.ancestors, album],
+      body: _buildBody(album),
+    );
+  }
+
+  Widget _buildBody(Album album) {
+    final source = widget.album.source;
+    if (source != null && album.items.isEmpty) {
+      if (_refreshing) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      if (_loadError != null) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('合集加载失败', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Text(
+                  _loadError!,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () => _refreshCollection(widget.album),
+                  child: const Text('重试'),
+                ),
+              ],
             ),
           ),
+        );
+      }
+    }
+    return AlbumContentView(
+      config: widget.config,
+      album: album,
+      ancestors: widget.ancestors,
+      onOpenAlbum: (child) => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => AlbumPage(
+            config: widget.config,
+            album: child,
+            ancestors: [...widget.ancestors, album],
+          ),
         ),
-        onOpenItem: (item) =>
-            openPlayer(context, config: widget.config, scope: album, item: item),
+      ),
+      onOpenItem: (item) {
+        if (source != null && item.bvid != null) {
+          _openCollectionEntry(item);
+        } else {
+          openPlayer(context, config: widget.config, scope: album, item: item);
+        }
+      },
+    );
+  }
+
+  void _openCollectionEntry(PlayItem item) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VideoPartsPage(
+          config: widget.config,
+          bvid: item.bvid!,
+          title: item.displayTitle,
+          cover: item.cover,
+        ),
       ),
     );
   }
 
-  Future<void> _refreshCollection(Album album) async {
+  Future<void> _refreshCollection(Album album, {bool silent = false}) async {
     final source = widget.album.source;
     if (source == null || _refreshing) return;
-    setState(() => _refreshing = true);
+    setState(() {
+      _refreshing = true;
+      _loadError = null;
+    });
     try {
       final entries = await ref.read(biliApiProvider).fetchCollectionEntries(
             mid: source.mid,
@@ -227,14 +306,19 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
       }
       await ref.read(collectionOverridesProvider.notifier).replace(key, items);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('合集已更新：${items.length} 个视频')),
-      );
+      if (!silent) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('合集已更新：${items.length} 个视频')),
+        );
+      }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('合集刷新失败：$e')),
-      );
+      setState(() => _loadError = e.toString());
+      if (!silent) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('合集加载失败：$e')),
+        );
+      }
     } finally {
       if (mounted) setState(() => _refreshing = false);
     }
@@ -362,6 +446,124 @@ class _AccountAction extends ConsumerWidget {
       icon: auth.isLoggedIn && profile?.face != null && profile!.face!.isNotEmpty
           ? CircleAvatar(radius: 14, backgroundImage: NetworkImage(profile.face!))
           : const Icon(Icons.account_circle_outlined),
+    );
+  }
+}
+
+/// 视频组（多 P 视频）的分 P 列表页；单 P 也会显示一条。
+class VideoPartsPage extends ConsumerStatefulWidget {
+  const VideoPartsPage({
+    super.key,
+    required this.config,
+    required this.bvid,
+    required this.title,
+    this.cover,
+  });
+
+  final LibraryConfig config;
+  final String bvid;
+  final String title;
+  final String? cover;
+
+  @override
+  ConsumerState<VideoPartsPage> createState() => _VideoPartsPageState();
+}
+
+class _VideoPartsPageState extends ConsumerState<VideoPartsPage> {
+  List<VideoPart>? _parts;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _parts = null;
+      _error = null;
+    });
+    try {
+      final parts = await ref.read(biliApiProvider).fetchVideoParts(
+            widget.bvid,
+            cookies: ref.read(authControllerProvider).cookies,
+          );
+      if (!mounted) return;
+      setState(() => _parts = parts);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = e.toString());
+    }
+  }
+
+  void _play(int index) {
+    final parts = _parts ?? const <VideoPart>[];
+    if (parts.isEmpty) return;
+    final queue = <PlayItem>[
+      for (final part in parts)
+        PlayItem(
+          id: 'vid_part_${part.cid}',
+          kind: 'video',
+          title: part.title,
+          cover: widget.cover,
+          durationSeconds: part.durationSeconds,
+          bvid: widget.bvid,
+          cid: part.cid,
+        ),
+    ];
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PlayerPage(
+          config: widget.config,
+          queue: queue,
+          initialIndex: index,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final parts = _parts;
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.title)),
+      body: _error != null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('加载失败', style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton(onPressed: _load, child: const Text('重试')),
+                  ],
+                ),
+              ),
+            )
+          : parts == null
+              ? const Center(child: CircularProgressIndicator())
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  itemCount: parts.length,
+                  itemBuilder: (context, index) {
+                    final part = parts[index];
+                    return ContentRow(
+                      cover: widget.cover,
+                      title: part.title,
+                      meta: formatDuration(part.durationSeconds),
+                      onTap: () => _play(index),
+                    );
+                  },
+                ),
     );
   }
 }

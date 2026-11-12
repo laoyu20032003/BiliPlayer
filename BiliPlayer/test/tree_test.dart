@@ -74,4 +74,17 @@ void main() {
     expect(config.playback.repeat, 'all');
     expect(config.player.defaultQuality, 80);
   });
+
+  test('播放设置接受 backgroundAudio 字段', () {
+    const source = '''
+{
+  "schemaVersion": "1.0",
+  "meta": {"id": "t", "name": "t", "version": "1.0.0", "updatedAt": "2026-01-01T00:00:00Z"},
+  "library": {"root": {"id": "root", "title": "r", "albums": [], "items": []}},
+  "playback": {"backgroundAudio": true}
+}
+''';
+    final parsed = LibraryConfig.decode(source);
+    expect(parsed.playback.backgroundAudio, isTrue);
+  });
 }

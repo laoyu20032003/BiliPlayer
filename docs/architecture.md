@@ -117,7 +117,7 @@ Flutter 依赖：`flutter_riverpod 2.6`、`dio 5.7`、`qr_flutter 4.1`、`flutte
 ```text
 BiliPlayer/
 ├─ README.md
-├─ docs/{architecture.md,manager-preview.md,undo-redo.md,content-urls.md}
+├─ docs/{architecture.md,manager-preview.md,undo-redo.md,content-urls.md,adding-videos.md,external-config.md,collection-refresh.md,publishing.md,availability.md,drag-drop.md}
 ├─ shared/
 │  ├─ schema/bilicfg-1.0.schema.json
 │  ├─ fixtures/{cases.json,valid/,invalid/}
@@ -150,7 +150,7 @@ BiliPlayer/
    ├─ published/              # 正式配置
    ├─ cache/                  # 快照（gitignore）
    ├─ samples/demo.json
-   └─ tests/                   # 84 个测试
+   └─ tests/                   # 97 个测试
 ```
 
 ---
@@ -205,7 +205,7 @@ Platform      Android Keystore, ExoPlayer
 | `models/config.dart` | 严格解析（未知字段报错）、ID/资源引用校验、`flatten`/`pathTo`/`findAlbum` |
 | `ConfigValidator` | 重复 ID、深度 ≤ 6、节点 ≤ 3000 |
 | 配置加载 | `assets/config.json` → 解析 → 语义校验；失败显示诊断页，不白屏 |
-| 浏览 | 根目录/子目录页；单列行；合集页可只刷新当前合集分集（本地覆盖） |
+| 浏览 | 根目录/子目录页；单列行；合集页打开时动态拉取（本地缓存） |
 | 队列 | 「播放全部」按 `playback.order` 展开，播放页显示队列与上一个/下一个 |
 | 登录 | 二维码申请 + 2s 轮询 + 单手机「在 B 站中确认」+ ticket 换 Cookie + `nav` 校验 + 安全存储 |
 | 配置包 | 外置 `Android/data/…/files/MusicLibrary.json` 优先；否则 `assets/default.bilicfg`（manifest/sha256）；再回退 JSON |
@@ -269,7 +269,7 @@ Cookie 存 Android Keystore（`flutter_secure_storage`），键 `biliplayer.cook
 ### 7.6 配置包
 
 - 已实现：启动优先读取 `Android/data/<包名>/files/MusicLibrary.json`（外置 JSON）；缺失/无效时读内置 `assets/default.bilicfg`，失败再回退 `assets/config.json`。
-- 合集页刷新：只请求当前 `source.mid/seasonId`，结果写入 App 私有 `collection_overrides.json`；key 包含 `source.updatedAt`，管理器刷新后自动失效。
+- 合集页动态加载：打开合集时按 `source.mid/seasonId` 拉取，结果缓存到 App 私有 `collection_overrides.json`；「刷新」按钮强制重拉。
 - 首页 `⋮` 可查看配置来源/路径并「重新加载配置」，覆盖外置 JSON 后无需重装 APK。
 - 已实现：编辑器导出同名包，手机实测可正确显示包内标题、封面、时长。
 - 待补：外置 `.bilicfg` 导入与远程 URL 自动更新。
@@ -377,7 +377,7 @@ Qt 信号：worker → 主线程
 - **增加单个视频…**：单个视频/分 P → 一个 playItem；多 P 视频弹窗选择全部 P 或当前 P。
 - **增加单个合集…**：频道合集 → 可刷新合集节点（记录 `source`，保留 mid/seasonId）。
 - **从合集中添加多个视频…**：频道合集 → 扁平视频条目（快照，不跟随更新），追加到目录末尾。
-- **刷新合集**：重新拉取，按顺序替换分集；同一 `bvid` 复用节点 ID 与 `displayName`。
+- **刷新合集**：更新 `source` 元信息（title/cover/updatedAt）；内容由播放器运行时拉取。
 - 合集目录在树中只占一行，选中后属性栏/预览显示分集。
 - 视频的 title/cover/时长/UP/cid 由 `view` 自动写入；无需登录即可取公开稿件。
 - 目录封面由编辑器本地导入（内容寻址、去重）；视频封面保持远程 URL。
@@ -476,7 +476,7 @@ sequenceDiagram
 | UI | `album_view_test.dart`（渲染与点击） | `test_ui_smoke.py`（offscreen 构造、选中联动） |
 | 静态 | `flutter analyze` 0 issue | — |
 
-当前结果：`flutter test` 24 通过；`pytest` 92 通过；契约用例 8/8。
+当前结果：`flutter test` 25 通过；`pytest` 97 通过；契约用例 8/8。
 
 ```powershell
 cd BiliPlayer; flutter analyze; flutter test
@@ -498,12 +498,12 @@ py -3.12 shared/tools/validate_config.py --cases
 
 M1 余项：
 
-1. 管理器跨目录拖拽移动、批量属性修改。
+1. 管理器批量属性修改。
 2. 编辑器校验面板（点击定位）与警告项。
 3. 播放器外置 `.bilicfg` 导入与远程更新。
 4. 预览播放：清晰度选择、DASH-only 稿件、番剧/直播。
 
-M1 已完成（本轮之前属于余项）：目录封面导入/去重/清理、撤销/重做、右键菜单、合集导入与刷新、`displayName`。
+M1 已完成（本轮之前属于余项）：目录封面导入/去重/清理、撤销/重做、右键菜单、合集导入与刷新、跨目录拖拽移动、`displayName`。
 
 ---
 
@@ -526,7 +526,7 @@ M1 已完成（本轮之前属于余项）：目录封面导入/去重/清理、
 
 ## 15. 下一步
 
-1. **管理器完整性**：校验面板、拖拽移动、批量属性。
+1. **管理器完整性**：校验面板、批量属性。
 2. **预览播放**：480P/720P、DASH-only 稿件、番剧/直播。
 3. **播放器体验**：清晰度切换、进度记忆、弹幕、backupUrl 回退。
 4. **外置配置**：外置 `.bilicfg`、远程 URL 更新与回滚。

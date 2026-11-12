@@ -33,6 +33,8 @@ class ConfigRepository {
   static const String bundleAsset = 'assets/default.bilicfg';
   static const String jsonAsset = 'assets/config.json';
   static const String externalFileName = 'MusicLibrary.json';
+  /// 构建期通过 `--dart-define=CONFIG_ASSET=assets/configs/story.json` 指定内置配置。
+  static const String configAssetOverride = String.fromEnvironment('CONFIG_ASSET');
 
   final Directory? _externalDirectory;
 
@@ -104,6 +106,9 @@ class ConfigRepository {
   }
 
   Future<LoadedConfig> _loadBundled() async {
+    if (configAssetOverride.isNotEmpty) {
+      return _loadJsonAsset(configAssetOverride);
+    }
     try {
       final data = await rootBundle.load(bundleAsset);
       final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
@@ -117,6 +122,16 @@ class ConfigRepository {
     } on BundleException catch (e) {
       return _fallback('配置包校验失败（${e.code}）：${e.message}');
     }
+  }
+
+  Future<LoadedConfig> _loadJsonAsset(String assetPath) async {
+    final raw = await rootBundle.loadString(assetPath);
+    final config = LibraryConfig.decode(raw);
+    final issues = ConfigValidator.validate(config);
+    if (issues.isNotEmpty) {
+      throw ConfigFormatException(issues.first.code, issues.first.pointer, issues.first.message);
+    }
+    return LoadedConfig(config: config, source: '内置配置');
   }
 
   Future<LoadedConfig> _fallback(String reason) async {

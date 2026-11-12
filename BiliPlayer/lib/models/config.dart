@@ -527,7 +527,7 @@ class PlaybackSettings {
   static final PlaybackSettings fallback = PlaybackSettings();
 
   factory PlaybackSettings.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
-    _checkKeys(json, {'order', 'repeat', 'shuffle', 'autoPlayNext', 'resume'}, pointer, strict);
+    _checkKeys(json, {'order', 'repeat', 'shuffle', 'autoPlayNext', 'resume', 'backgroundAudio'}, pointer, strict);
     return PlaybackSettings(
       order: _optionalString(json, 'order', '$pointer/order') ?? 'depthFirst',
       repeat: _optionalString(json, 'repeat', '$pointer/repeat') ?? 'off',

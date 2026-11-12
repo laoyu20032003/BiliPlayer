@@ -27,4 +27,5 @@ flutter:
   assets:
     - assets/config.json
     - assets/default.bilicfg
+    - assets/configs/
 

@@ -30,6 +30,22 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions = ["app"]
+    productFlavors {
+        story {
+            dimension "app"
+            applicationIdSuffix ".story"
+        }
+        music {
+            dimension "app"
+            applicationIdSuffix ".music"
+        }
+        drama {
+            dimension "app"
+            applicationIdSuffix ".drama"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -55,7 +55,13 @@ BiliPlayer/
 │  ├─ architecture.md                 # 总体架构
 │  ├─ manager-preview.md              # 管理器三列预览与播放
 │  ├─ undo-redo.md                    # 撤销/重做设计
-│  └─ content-urls.md                 # 支持的 B 站链接
+│  ├─ content-urls.md                 # 支持的 B 站链接
+│  ├─ adding-videos.md                # 增加视频/合集/多P 操作
+│  ├─ external-config.md              # 手机外置 JSON
+│  ├─ collection-refresh.md           # 播放器内刷新合集
+│  ├─ publishing.md                   # 发布配置与快照
+│  ├─ availability.md                 # 可用性检查
+│  └─ drag-drop.md                    # 拖放导入与树内移动
 ├─ shared/                            # 两端共享契约
 │  ├─ schema/bilicfg-1.0.schema.json
 │  ├─ fixtures/                       # 8 条契约用例
@@ -87,7 +93,7 @@ BiliPlayer/
    ├─ published/                      # 正式配置（library.json）
    ├─ cache/                          # 快照（本地，不提交）
    ├─ samples/demo.json
-   └─ tests/                          # 84 个测试
+   └─ tests/                          # 97 个测试
 ```
 
 ---
@@ -109,7 +115,7 @@ py -3.12 shared/tools/validate_config.py --cases
 cd BiliPlayer
 flutter pub get
 flutter analyze
-flutter test          # 24 个测试
+flutter test          # 25 个测试
 flutter run -d <device>
 ```
 
@@ -130,7 +136,7 @@ cd BiliManager
 # 方式二：需要控制台日志时
 py -3.12 -m bilimgr
 
-py -3.12 -m pytest -q   # 92 个测试
+py -3.12 -m pytest -q   # 97 个测试
 
 # 运行日志（pythonw 模式）
 %LOCALAPPDATA%\BiliManager\manager.log
@@ -151,8 +157,8 @@ py -3.12 -m pytest -q   # 92 个测试
 | jsonschema | 4.26.0 |
 | Android SDK | 36.0.0，debug APK 构建通过 |
 | 契约用例 | 8/8 |
-| Flutter 测试 | 24 |
-| Python 测试 | 92 |
+| Flutter 测试 | 25 |
+| Python 测试 | 97 |
 
 ---
 
@@ -184,7 +190,7 @@ py -3.12 -m pytest -q   # 92 个测试
 | M3 播放 | 🟡 | 播放器 DASH + 登录 1080P；管理器预览 360P MP4 |
 | M4 分发与适配 | ⬜ | 播放器外部包导入、远端更新、pad/TV、release 签名 |
 
-M1 剩余：管理器校验面板、跨目录拖拽移动、批量属性修改。
+M1 剩余：管理器校验面板、批量属性修改。
 
 ---
 

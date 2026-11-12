@@ -58,17 +58,18 @@ https://www.bilibili.com/video/BV1ZY4y1L7Qy/?p=2
 
 ## 4. 个人文件位置
 
-正式配置、素材链接、带个人库的 bundle 等不再放仓库：
+正式配置、素材链接、带个人库的 bundle 等放在仓库内的本地目录，通过 `.gitignore` 排除、不提交 Git：
 
 ```text
-D:\BiliPlayerData\
-├─ MusicLibrary.json
-├─ BilibiliUrl.txt
-├─ default.bilicfg
-└─ cache\
+BiliManager/BiliPlayerData/          # 绝对路径：D:\GitHub\BiliPlayer\BiliManager\BiliPlayerData
+├─ MusicLibrary.json                 # 正式播放库配置
+├─ BilibiliUrl.txt                   # 素材链接草稿
+├─ default.bilicfg                   # 带个人库的播放器内置包（本地构建时临时用）
+├─ cache/                            # 管理器快照
+└─ README.md                         # 目录说明（可提交）
 ```
 
-管理器打开 `D:\BiliPlayerData\MusicLibrary.json` 即可；仓库只保留代码和 demo。
+管理器打开 `BiliManager/BiliPlayerData/MusicLibrary.json` 即可；目录内个人文件由 `.gitignore` 忽略，仓库只提交代码、demo 与文档。
 
 ## 5. 相关代码
 

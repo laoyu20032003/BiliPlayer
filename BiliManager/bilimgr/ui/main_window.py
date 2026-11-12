@@ -9,8 +9,8 @@ import json
 from pathlib import Path
 from typing import Any, Callable
 
-from PyQt6.QtCore import QMimeData, QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QAction, QBrush, QColor, QDrag, QIcon, QKeySequence, QPixmap, QUndoStack
+from PyQt6.QtCore import QMimeData, QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, QUrl, pyqtSignal
+from PyQt6.QtGui import QAction, QBrush, QColor, QDesktopServices, QDrag, QIcon, QKeySequence, QPixmap, QUndoStack
 from PyQt6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -59,7 +59,7 @@ from ..commands import (
     MoveNodesCommand,
 )
 from ..document import DocumentError, LibraryDocument, utc_now
-from ..settings import clear_last_file, last_file, remember_last_file
+from ..settings import forget_recent_file, most_recent_file, recent_files, remember_recent_file
 from ..snapshot import save_snapshot
 from .add_content_dialog import AddContentDialog
 from .drop_urls import extract_drop_url, has_drop_payload
@@ -288,6 +288,11 @@ class MainWindow(QMainWindow):
         self.store = SessionStore()
         self.doc: LibraryDocument | None = None
         self._current_id: str | None = None
+        self._current_link: str | None = None
+        self._page_cache: dict[tuple[str, int], int | None] = {}
+        self._collection_cache: dict[str, list[dict[str, Any]]] = {}
+        self._collection_album: dict[str, Any] | None = None
+        self._collection_items: list[dict[str, Any]] = []
         self._profile: dict[str, Any] | None = None
         self._relogin_prompted = False
         self._availability: dict[str, dict[str, str]] = {}
@@ -326,13 +331,14 @@ class MainWindow(QMainWindow):
             self._restore_session()
 
     def _restore_last_file(self) -> bool:
-        path = last_file()
+        path = most_recent_file()
         if path is None:
             return False
         try:
             doc = LibraryDocument.load(path)
         except (DocumentError, OSError) as exc:
-            clear_last_file()
+            forget_recent_file(path)
+            self._refresh_recent_menu()
             self._log(f"上次文件无法打开，已回退示例：{path}（{exc}）")
             return False
         self._set_document(doc)
@@ -430,6 +436,9 @@ class MainWindow(QMainWindow):
         file_menu.addAction(self.act_new)
         file_menu.addAction(self.act_open)
         file_menu.addSeparator()
+        self.recent_menu = file_menu.addMenu("最近打开")
+        self._refresh_recent_menu()
+        file_menu.addSeparator()
         file_menu.addAction(self.act_save)
         file_menu.addAction(self.act_save_as)
         file_menu.addAction(self.act_snapshot)
@@ -500,6 +509,7 @@ class MainWindow(QMainWindow):
         self.tree.setAlternatingRowColors(True)
         self.tree.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
         self.tree.itemSelectionChanged.connect(self._on_selection_changed)
+        self.tree.itemDoubleClicked.connect(self._on_tree_item_double_clicked)
         self.tree.urlDropped.connect(self._on_tree_url_dropped)
         self.tree.nodesDropped.connect(self._on_tree_nodes_dropped)
         self.tree.dropRejected.connect(self._on_tree_drop_rejected)
@@ -513,6 +523,8 @@ class MainWindow(QMainWindow):
         self.preview = PreviewPane()
         self.preview.albumActivated.connect(self._on_preview_album_activated)
         self.preview.playbackRequested.connect(self._on_preview_playback_requested)
+        self.preview.collectionItemActivated.connect(self._on_collection_item_activated)
+        self.preview.collectionBackRequested.connect(self._on_collection_back_requested)
 
         splitter.addWidget(left)
         splitter.addWidget(self.preview)
@@ -568,6 +580,21 @@ class MainWindow(QMainWindow):
         form.addRow("后台音频", self.background_audio)
         form.addRow("封面", cover_row)
 
+        self.bili_link_value = QLabel("-")
+        self.bili_link_value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.bili_link_value.setWordWrap(True)
+        self.bili_link_value.setStyleSheet("color: #4A9EFF;")
+        self.bili_link_row = QWidget()
+        link_layout = QHBoxLayout(self.bili_link_row)
+        link_layout.setContentsMargins(0, 0, 0, 0)
+        link_layout.setSpacing(6)
+        link_layout.addWidget(self.bili_link_value, 1)
+        self.bili_open_button = QPushButton("浏览器打开")
+        self.bili_open_button.clicked.connect(self._open_node_link)
+        link_layout.addWidget(self.bili_open_button)
+        form.addRow("B 站链接", self.bili_link_row)
+        self.bili_link_row.setVisible(False)
+
         layout.addLayout(form)
 
         self.item_box = QGroupBox("视频信息（B 站自动获取）")
@@ -595,6 +622,9 @@ class MainWindow(QMainWindow):
         self.collection_list = QListWidget()
         self.collection_list.setMaximumHeight(180)
         collection_layout.addWidget(self.collection_list)
+        self.collection_load_button = QPushButton("加载合集内容")
+        self.collection_load_button.clicked.connect(self._on_collection_load_clicked)
+        collection_layout.addWidget(self.collection_load_button)
         self.collection_box.setVisible(False)
         layout.addWidget(self.collection_box)
 
@@ -991,7 +1021,25 @@ class MainWindow(QMainWindow):
 
     def _node_summary(self, node: dict[str, Any], kind: str) -> str:
         if kind == "album":
-            return ""
+            if (node.get("source") or {}).get("kind") == "collection":
+                total = node.get("x-total")
+                return f"{total} 个视频" if isinstance(total, int) else "合集"
+            subdirs = 0
+            colls = 0
+            for child in node.get("albums") or []:
+                if (child.get("source") or {}).get("kind") == "collection":
+                    colls += 1
+                else:
+                    subdirs += 1
+            vids = len(node.get("items") or [])
+            parts = []
+            if subdirs:
+                parts.append(f"{subdirs} 目录")
+            if colls:
+                parts.append(f"{colls} 合集")
+            if vids:
+                parts.append(f"{vids} 视频")
+            return " · ".join(parts) if parts else ""
         target = node.get("bvid") or node.get("epId") or node.get("roomId") or ""
         duration = node.get("durationSeconds")
         return f"{target}" + (f" · {duration}s" if duration else "")
@@ -1017,17 +1065,117 @@ class MainWindow(QMainWindow):
             parent.setExpanded(True)
             parent = parent.parent()
 
-    def _load_collection_content(self, album: dict[str, Any]) -> None:
-        items = album.get("items") or []
-        self.collection_box.setTitle(f"合集内容（{len(items)}）")
+    def _load_collection_content(
+        self, album: dict[str, Any], items: list[dict[str, Any]] | None = None
+    ) -> None:
+        items = items if items is not None else (album.get("items") or [])
         self.collection_list.clear()
-        for index, item in enumerate(items, start=1):
-            duration = format_duration(item.get("durationSeconds"))
-            suffix = f"    · {duration}" if duration else ""
-            item_title = str(item.get("displayName") or item.get("title") or "")
-            entry = QListWidgetItem(f"{index}. {item_title}{suffix}")
-            entry.setToolTip(str(item.get("bvid") or ""))
+        if items:
+            self.collection_box.setTitle(f"合集内容（{len(items)}）")
+            for index, item in enumerate(items, start=1):
+                duration = format_duration(item.get("durationSeconds"))
+                suffix = f"    · {duration}" if duration else ""
+                item_title = str(item.get("displayName") or item.get("title") or "")
+                entry = QListWidgetItem(f"{index}. {item_title}{suffix}")
+                entry.setToolTip(str(item.get("bvid") or ""))
+                self.collection_list.addItem(entry)
+        else:
+            self.collection_box.setTitle("合集内容（未加载）")
+            entry = QListWidgetItem("点击下方「加载合集内容」按钮从 B 站拉取")
+            entry.setFlags(Qt.ItemFlag.NoItemFlags)
             self.collection_list.addItem(entry)
+
+    def _show_collection_content(self, node_id: str, album: dict[str, Any]) -> None:
+        items = self._collection_cache.get(node_id)
+        if items is None:
+            self._collection_album = album
+            self._collection_items = []
+            self._load_collection_content(album, None)
+            self.preview.show_collection(album, None)
+            return
+        self._collection_album = album
+        self._collection_items = items
+        self._load_collection_content(album, items)
+        self.preview.show_collection(album, items)
+
+    def _fetch_collection_content(self, node_id: str, album: dict[str, Any]) -> None:
+        source = album.get("source") or {}
+        mid = int(source.get("mid") or 0)
+        season_id = int(source.get("seasonId") or 0)
+        if not mid or not season_id:
+            return
+        self._run_task(
+            lambda: self.client.fetch_collection(mid, season_id),
+            lambda result: self._on_collection_content_loaded(node_id, album, result),
+            self._on_collection_content_error,
+        )
+
+    def _load_collection_now(self, node_id: str) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(node_id)
+        if found is None or found[2] != "album":
+            return
+        album = found[0]
+        if (album.get("source") or {}).get("kind") != "collection":
+            return
+        self._collection_cache.pop(node_id, None)
+        self._load_collection_content(album, None)
+        self.preview.show_collection(album, None)
+        self.statusBar().showMessage("正在加载合集内容…")
+        self._fetch_collection_content(node_id, album)
+
+    def _on_collection_load_clicked(self) -> None:
+        if self._current_id:
+            self._load_collection_now(self._current_id)
+
+    def _on_tree_item_double_clicked(self, item, _column: int) -> None:
+        node_id = item.data(0, Qt.ItemDataRole.UserRole)
+        if node_id:
+            self._load_collection_now(str(node_id))
+
+    def _on_collection_content_loaded(self, node_id: str, album: dict[str, Any], result: dict[str, Any]) -> None:
+        if node_id != self._current_id:
+            return
+        items = result.get("items") or []
+        self._collection_cache[node_id] = items
+        self._collection_album = album
+        self._collection_items = items
+        self._load_collection_content(album, items)
+        self.preview.show_collection(album, items)
+
+    def _on_collection_item_activated(self, item: dict[str, Any]) -> None:
+        bvid = item.get("bvid")
+        if not bvid:
+            return
+        self.statusBar().showMessage("正在加载视频组…")
+        self._run_task(
+            lambda: self.client.video_info(str(bvid)),
+            lambda info: self._on_collection_item_view(item, info),
+            self._on_collection_content_error,
+        )
+
+    def _on_collection_item_view(self, item: dict[str, Any], info: dict[str, Any]) -> None:
+        self.statusBar().clearMessage()
+        pages = info.get("pages") or []
+        if len(pages) > 1:
+            group_title = str(info.get("baseTitle") or info.get("title") or item.get("title") or "视频组")
+            parts = [self._page_payload(info, page) for page in pages]
+            self.preview.show_collection_parts(group_title, parts)
+        else:
+            self.preview.show_item(self._item_payload(info))
+
+    def _on_collection_back_requested(self) -> None:
+        if self._collection_album is not None:
+            self.preview.show_collection(self._collection_album, self._collection_items)
+
+    def _on_collection_content_error(self, message: str) -> None:
+        self.statusBar().showMessage(f"合集加载失败：{message}", 8000)
+        self.collection_box.setTitle("合集内容（加载失败）")
+        self.collection_list.clear()
+        entry = QListWidgetItem(f"加载失败：{message}")
+        entry.setFlags(Qt.ItemFlag.NoItemFlags)
+        self.collection_list.addItem(entry)
 
     def _selected_id(self) -> str | None:
         item = self.tree.currentItem()
@@ -1136,6 +1284,18 @@ class MainWindow(QMainWindow):
         self.cover_edit.setPlaceholderText(
             "由 B 站自动获取" if is_remote else "https://… 或点“选择…”导入"
         )
+        self._current_link = self._node_link(node, kind)
+        self.bili_link_row.setVisible(self._current_link is not None)
+        self.bili_link_value.setText(self._current_link or "")
+        self.bili_open_button.setEnabled(self._current_link is not None)
+        if (
+            is_item
+            and str(node.get("kind") or "video") == "video"
+            and node.get("cid")
+            and not node.get("x-page")
+            and " - " in str(node.get("title") or "")
+        ):
+            self._resolve_page_number(node_id, node)
         self.item_box.setVisible(is_item)
         playback = (self.doc.config.get("playback") or {}) if self.doc is not None else {}
         self.background_audio.setVisible(is_root)
@@ -1144,7 +1304,7 @@ class MainWindow(QMainWindow):
         is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
         self.collection_box.setVisible(is_collection)
         if is_collection:
-            self._load_collection_content(node)
+            self._show_collection_content(node_id, node)
         if is_item:
             self.kind_combo.setCurrentText(str(node.get("kind", "video")))
             self.bvid_edit.setText(str(node.get("bvid", "")))
@@ -1158,9 +1318,7 @@ class MainWindow(QMainWindow):
 
         if is_item:
             self.preview.show_item(node)
-        elif is_collection:
-            self.preview.show_collection(node)
-        elif album is not None:
+        elif album is not None and not is_collection:
             path = self._album_path(album)
             self.preview.show_album(album, path[:-1])
         self._update_actions()
@@ -1217,6 +1375,76 @@ class MainWindow(QMainWindow):
         path.reverse()
         return path
 
+    def _node_link(self, node: dict[str, Any], kind: str) -> str | None:
+        """构造视频/合集节点的 B 站链接；没有可打开的链接时返回 None。"""
+        if kind == "item":
+            item_kind = str(node.get("kind") or "video")
+            if item_kind == "video":
+                base = None
+                if node.get("bvid"):
+                    base = f"https://www.bilibili.com/video/{node['bvid']}"
+                elif node.get("aid"):
+                    base = f"https://www.bilibili.com/video/av{node['aid']}"
+                if base is None:
+                    return None
+                page = node.get("x-page")
+                if isinstance(page, int) and page > 1:
+                    return f"{base}?p={page}"
+                return base
+            elif item_kind == "bangumi" and node.get("epId"):
+                return f"https://www.bilibili.com/bangumi/play/ep{node['epId']}"
+            elif item_kind == "live" and node.get("roomId"):
+                return f"https://live.bilibili.com/{node['roomId']}"
+            return None
+        source = node.get("source") or {}
+        if source.get("kind") != "collection":
+            return None
+        if source.get("url"):
+            return str(source["url"])
+        mid = source.get("mid")
+        season_id = source.get("seasonId")
+        if mid and season_id:
+            return f"https://space.bilibili.com/{mid}/channel/collectiondetail?sid={season_id}"
+        return None
+
+    def _open_node_link(self) -> None:
+        if self._current_link:
+            QDesktopServices.openUrl(QUrl(self._current_link))
+
+    def _resolve_page_number(self, node_id: str, node: dict[str, Any]) -> None:
+        """旧数据缺 x-page：按 cid 从 view 接口反查分 P 序号，补齐 ?p=N。"""
+        bvid = node.get("bvid")
+        aid = node.get("aid")
+        cid = node.get("cid")
+        if not cid or (not bvid and not aid):
+            return
+        ident = str(bvid) if bvid else f"av{aid}"
+        key = (ident, int(cid))
+        if key in self._page_cache:
+            self._apply_resolved_page(node_id, self._page_cache[key])
+            return
+
+        def resolve() -> int | None:
+            info = self.client.video_info(ident)
+            for page in info.get("pages") or []:
+                if int(page.get("cid") or 0) == int(cid):
+                    return page.get("page")
+            return None
+
+        def on_ok(page: int | None) -> None:
+            self._page_cache[key] = page
+            self._apply_resolved_page(node_id, page)
+
+        self._run_task(resolve, on_ok, lambda _msg: None)
+
+    def _apply_resolved_page(self, node_id: str, page: int | None) -> None:
+        if node_id != self._current_id or not isinstance(page, int) or page <= 1:
+            return
+        base = self._current_link or ""
+        if base and "?p=" not in base:
+            self._current_link = f"{base}?p={page}"
+            self.bili_link_value.setText(self._current_link)
+
     def _clear_inspector(self) -> None:
         self.id_value.setText("-")
         self.title_edit.clear()
@@ -1231,6 +1459,10 @@ class MainWindow(QMainWindow):
         self.collection_box.setVisible(False)
         self.background_audio.setVisible(False)
         self.collection_list.clear()
+        self._current_link = None
+        self.bili_link_row.setVisible(False)
+        self.bili_link_value.setText("")
+        self.bili_open_button.setEnabled(False)
 
     def _browse_cover(self) -> None:
         if self.doc is None or self._current_id is None:
@@ -1405,6 +1637,38 @@ class MainWindow(QMainWindow):
             return
         self._set_document(LibraryDocument.new())
 
+    def _refresh_recent_menu(self) -> None:
+        self.recent_menu.clear()
+        files = recent_files()
+        if not files:
+            placeholder = self.recent_menu.addAction("（暂无最近文件）")
+            placeholder.setEnabled(False)
+            return
+        for path in files:
+            action = self.recent_menu.addAction(str(path))
+            action.triggered.connect(
+                lambda _checked=False, p=path: self._open_recent_file(p)
+            )
+
+    def _open_recent_file(self, path: Path) -> None:
+        if not self._maybe_save():
+            return
+        self._open_path(path)
+
+    def _open_path(self, path: Path) -> bool:
+        try:
+            doc = LibraryDocument.load(path)
+        except (DocumentError, OSError) as exc:
+            forget_recent_file(path)
+            self._refresh_recent_menu()
+            QMessageBox.critical(self, "打开失败", f"{path}\n{exc}")
+            return False
+        self._set_document(doc)
+        remember_recent_file(path)
+        self._refresh_recent_menu()
+        self._log(f"已打开：{path}")
+        return True
+
     def _open_document(self) -> None:
         if not self._maybe_save():
             return
@@ -1414,14 +1678,7 @@ class MainWindow(QMainWindow):
         )
         if not filename:
             return
-        try:
-            doc = LibraryDocument.load(filename)
-        except DocumentError as exc:
-            QMessageBox.critical(self, "打开失败", str(exc))
-            return
-        self._set_document(doc)
-        remember_last_file(filename)
-        self._log(f"已打开：{filename}")
+        self._open_path(Path(filename))
 
     def _save_document(self) -> bool:
         if self.doc is None:
@@ -1436,7 +1693,8 @@ class MainWindow(QMainWindow):
         self.undo_stack.setClean()
         self._refresh_title()
         self.path_label.setText(str(self.doc.path))
-        remember_last_file(self.doc.path)
+        remember_recent_file(self.doc.path)
+        self._refresh_recent_menu()
         self._log(f"已保存：{self.doc.path}")
         return True
 
@@ -1471,7 +1729,8 @@ class MainWindow(QMainWindow):
         self.undo_stack.setClean()
         self._refresh_title()
         self.path_label.setText(str(self.doc.path))
-        remember_last_file(self.doc.path)
+        remember_recent_file(self.doc.path)
+        self._refresh_recent_menu()
         self._log(f"已保存：{self.doc.path}")
         return True
 
@@ -1556,8 +1815,10 @@ class MainWindow(QMainWindow):
         if live:
             self.statusBar().showMessage("正在获取合集信息…")
             self._run_task(
-                lambda: self.client.fetch_collection(target.mid, target.season_id),
-                lambda result: self._on_live_collection_loaded(result, parent_id, raw_url),
+                lambda: self.client.collection_info(target.mid, target.season_id),
+                lambda result: self._on_collection_info_loaded(
+                    result, parent_id, target.mid, target.season_id, raw_url
+                ),
                 self._on_video_error,
             )
         else:
@@ -1769,8 +2030,10 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("正在获取拖入合集信息…")
             self._log(f"拖入合集到目录：{target.mid}/{target.season_id} → {target_id}")
             self._run_task(
-                lambda: self.client.fetch_collection(target.mid, target.season_id),
-                lambda result: self._on_live_collection_loaded(result, target_id, raw_url),
+                lambda: self.client.collection_info(target.mid, target.season_id),
+                lambda result: self._on_collection_info_loaded(
+                    result, target_id, target.mid, target.season_id, raw_url
+                ),
                 self._on_video_error,
             )
             return
@@ -1832,6 +2095,7 @@ class MainWindow(QMainWindow):
         clone["title"] = page.get("title") or info.get("title")
         clone["cid"] = page.get("cid")
         clone["durationSeconds"] = page.get("durationSeconds")
+        clone["page"] = page.get("page")
         return self._item_payload(clone)
 
     def _on_batch_video_infos(self, result: dict[str, Any], parent_id: str) -> None:
@@ -1863,31 +2127,25 @@ class MainWindow(QMainWindow):
             return
         self._log(f"已批量添加 {len(payloads)} 个视频")
 
-    def _on_live_collection_loaded(
+    def _on_collection_info_loaded(
         self,
         result: dict[str, Any],
         parent_id: str,
+        mid: int,
+        season_id: int,
         source_url: str,
     ) -> None:
         self.statusBar().clearMessage()
         if self.doc is None:
             return
-        items = result.get("items") or []
-        if not items:
-            QMessageBox.information(self, "合集为空", "没有获取到合集内的视频。")
-            return
-
-        mid = int(result.get("mid") or 0)
-        season_id = int(result.get("seasonId") or 0)
-        existing = self._find_source_album(parent_id, mid, season_id)
-        if existing is not None:
-            self._apply_collection_refresh(str(existing["id"]), result, source_url)
-            self._log(f"合集已存在，已刷新：{result.get('title')}")
-            return
-
         raw_title = str(result.get("title") or "合集").strip() or "合集"
         title = raw_title[:40]
-        payloads = [self._item_payload(info) for info in items]
+        existing = self._find_source_album(parent_id, mid, season_id)
+        if existing is not None:
+            self._apply_collection_meta(str(existing["id"]), result, source_url)
+            self._log(f"合集已存在，已刷新信息：{raw_title}")
+            return
+
         album = self.doc.make_album(title)
         album["source"] = {
             "kind": "collection",
@@ -1900,25 +2158,20 @@ class MainWindow(QMainWindow):
         album["source"] = {key: value for key, value in album["source"].items() if value is not None}
         if result.get("cover"):
             album["cover"] = result["cover"]
-        if result.get("description"):
-            album["description"] = str(result["description"])[:300]
-        album["items"] = [self.doc.make_item(payload) for payload in payloads]
+        album["items"] = []
+        total = result.get("total")
+        if isinstance(total, int) and total > 0:
+            album["x-total"] = total
 
         self.undo_stack.push(
             AddAlbumWithContentCommand(
                 self,
                 parent_id,
                 album,
-                f"增加单个合集「{title}」({len(payloads)} 个视频)",
+                f"增加单个合集「{title}」",
             )
         )
-        self._log(f"已创建可刷新合集目录「{title}」：{len(payloads)} 个视频")
-        if result.get("truncated"):
-            QMessageBox.warning(
-                self,
-                "合集较大",
-                f"仅包含前 {len(payloads)} 个视频（当前上限 500）。",
-            )
+        self._log(f"已创建合集目录「{title}」（内容运行时动态加载）")
 
     def _find_source_album(
         self, parent_id: str, mid: int, season_id: int
@@ -1938,7 +2191,7 @@ class MainWindow(QMainWindow):
                 return child
         return None
 
-    def _apply_collection_refresh(
+    def _apply_collection_meta(
         self,
         album_id: str,
         result: dict[str, Any],
@@ -1949,53 +2202,27 @@ class MainWindow(QMainWindow):
         found = self.doc.find(album_id)
         if found is None or found[2] != "album":
             return
-        items = result.get("items") or []
-        if not items:
-            QMessageBox.information(self, "合集为空", "合集当前没有视频，未做修改。")
-            return
-
         album = found[0]
         before = copy.deepcopy(album)
         after = copy.deepcopy(album)
 
-        # 同一 bvid 复用原节点 ID，刷新后播放进度/缓存键不丢。
-        existing_items = {
-            str(item.get("bvid")): item
-            for item in album.get("items", [])
-            if item.get("bvid") and item.get("id")
-        }
-        refreshed_items: list[dict[str, Any]] = []
-        for info in items:
-            payload = self._item_payload(info)
-            bvid = str(payload.get("bvid") or "")
-            if bvid and bvid in existing_items:
-                previous = existing_items.pop(bvid)
-                payload["id"] = previous["id"]
-                if previous.get("displayName"):
-                    payload["displayName"] = previous["displayName"]
-            else:
-                payload = self.doc.make_item(payload)
-            refreshed_items.append(payload)
-        after["items"] = refreshed_items
         source = after.setdefault("source", {})
-        source.update(
-            {
-                "kind": "collection",
-                "mid": int(result.get("mid") or 0),
-                "seasonId": int(result.get("seasonId") or 0),
-                "title": str(result.get("title") or "")[:80],
-                "updatedAt": utc_now(),
-            }
-        )
+        source.update({"kind": "collection", "updatedAt": utc_now()})
+        if result.get("title"):
+            source["title"] = str(result["title"])[:80]
+            after["title"] = str(result["title"])[:40]
         if source_url:
             source["url"] = source_url
         if result.get("cover"):
             after["cover"] = result["cover"]
-        if result.get("description"):
-            after["description"] = str(result["description"])[:300]
-        if result.get("title"):
-            after["title"] = str(result["title"])[:40]
+        after["items"] = []
+        total = result.get("total")
+        if isinstance(total, int) and total > 0:
+            after["x-total"] = total
 
+        if after == before:
+            self._log("合集信息没有变化")
+            return
         self.undo_stack.push(
             EditNodeCommand(
                 self,
@@ -2005,7 +2232,7 @@ class MainWindow(QMainWindow):
                 f"刷新合集「{after.get('title', '')}」",
             )
         )
-        self._log(f"已刷新合集「{after.get('title', '')}」：{len(items)} 个视频")
+        self._log(f"已刷新合集信息「{after.get('title', '')}」（内容运行时动态加载）")
 
     def _refresh_collection(self, album_id: str) -> None:
         if self.doc is None:
@@ -2017,16 +2244,6 @@ class MainWindow(QMainWindow):
         source = album.get("source") or {}
         if source.get("kind") != "collection":
             return
-        count = len(album.get("items") or [])
-        if count:
-            answer = QMessageBox.question(
-                self,
-                "刷新合集",
-                f"将用频道当前内容替换「{album.get('title')}」下的 {count} 个条目，"
-                "手工添加的条目也会被覆盖。确定继续？",
-            )
-            if answer != QMessageBox.StandardButton.Yes:
-                return
         mid = int(source.get("mid") or 0)
         season_id = int(source.get("seasonId") or 0)
         if not mid or not season_id:
@@ -2034,8 +2251,8 @@ class MainWindow(QMainWindow):
             return
         self.statusBar().showMessage("正在刷新合集…")
         self._run_task(
-            lambda: self.client.fetch_collection(mid, season_id),
-            lambda result: self._apply_collection_refresh(
+            lambda: self.client.collection_info(mid, season_id),
+            lambda result: self._apply_collection_meta(
                 album_id, result, str(source.get("url") or "")
             ),
             self._on_video_error,
@@ -2058,6 +2275,9 @@ class MainWindow(QMainWindow):
             for key, value in info.items()
             if key in allowed and value not in (None, "", 0)
         }
+        page = info.get("page")
+        if isinstance(page, int) and page > 1:
+            payload["x-page"] = page
         payload["kind"] = "video"
         title = str(payload.get("title") or payload.get("bvid") or "未命名视频")
         payload["title"] = title[:120]

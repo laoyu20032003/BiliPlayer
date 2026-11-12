@@ -1,0 +1,6 @@
+# 个人本地数据目录：整体不提交 Git（说明见本目录 README.md）
+*
+
+# 保留目录说明与忽略规则本身
+!.gitignore
+!README.md

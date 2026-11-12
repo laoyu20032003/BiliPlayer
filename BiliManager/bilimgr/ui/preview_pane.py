@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from typing import Any, Callable
 
-from PyQt6.QtCore import QSize, Qt, QUrl, pyqtSignal
+from PyQt6.QtCore import QSize, Qt, QTimer, QUrl, pyqtSignal
 from PyQt6.QtGui import QDesktopServices, QPixmap
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest
 from PyQt6.QtWidgets import (
@@ -117,6 +117,8 @@ class PreviewPane(QWidget):
     albumActivated = pyqtSignal(str)
     itemActivated = pyqtSignal(str)
     playbackRequested = pyqtSignal(object)
+    collectionItemActivated = pyqtSignal(object)  # 点击合集内的“视频组”
+    collectionBackRequested = pyqtSignal()        # 返回合集列表
 
     def __init__(self, parent: QWidget | None = None, player_enabled: bool | None = None) -> None:
         super().__init__(parent)
@@ -133,6 +135,7 @@ class PreviewPane(QWidget):
         self._current_url: str | None = None
         self._browser_url: str | None = None
         self._mode = "empty"
+        self._collection_showing_parts = False
         self._fullscreen = False
         self._asset_root: Path | None = None
         self._nam: QNetworkAccessManager | None = None
@@ -199,6 +202,11 @@ class PreviewPane(QWidget):
         page = QWidget()
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(6)
+        self.collection_back_button = QPushButton("← 返回合集", page)
+        self.collection_back_button.clicked.connect(self._on_collection_back_clicked)
+        self.collection_back_button.hide()
+        layout.addWidget(self.collection_back_button)
         self.collection_list = QListWidget()
         self._style_list(self.collection_list)
         self.collection_list.itemClicked.connect(self._on_collection_clicked)
@@ -330,14 +338,40 @@ class PreviewPane(QWidget):
             self.directory_list.addItem(entry)
         self.stack.setCurrentIndex(0)
 
-    def show_collection(self, album: dict[str, Any]) -> None:
+    def show_collection(self, album: dict[str, Any], items: list[dict[str, Any]] | None = None) -> None:
         self._stop_playback()
         self._mode = "collection"
+        self._collection_showing_parts = False
+        self.collection_back_button.setVisible(False)
         self.title_label.setText(display_title(album))
-        items = album.get("items") or []
-        self.subtitle_label.setText(f"合集 · {len(items)} 个视频")
+        items = items if items is not None else (album.get("items") or [])
         self.collection_list.clear()
-        for index, item in enumerate(items, start=1):
+        if items:
+            self.subtitle_label.setText(f"合集 · {len(items)} 个视频")
+            for index, item in enumerate(items, start=1):
+                self._add_row(
+                    self.collection_list,
+                    item,
+                    title=f"{index}. {display_title(item)}",
+                    description=str(item.get("upName") or ""),
+                    meta=format_duration(item.get("durationSeconds")),
+                    badge="",
+                    cover=str(item.get("cover") or ""),
+                )
+        else:
+            self.subtitle_label.setText("合集 · 未加载")
+            entry = QListWidgetItem("点击属性栏「加载合集内容」从 B 站拉取")
+            entry.setFlags(Qt.ItemFlag.NoItemFlags)
+            self.collection_list.addItem(entry)
+        self.stack.setCurrentIndex(1)
+
+    def show_collection_parts(self, group_title: str, parts: list[dict[str, Any]]) -> None:
+        self._mode = "collection"
+        self._collection_showing_parts = True
+        self.collection_back_button.setVisible(True)
+        self.subtitle_label.setText(f"{group_title} · {len(parts)} 分P")
+        self.collection_list.clear()
+        for index, item in enumerate(parts, start=1):
             self._add_row(
                 self.collection_list,
                 item,
@@ -393,6 +427,9 @@ class PreviewPane(QWidget):
             return
         if not ref.startswith("https://"):
             return
+        # 请求 480x270 缩略图，显著减少下载量（原图约 44KB，缩略图约 17KB）
+        if "@" not in ref:
+            ref = f"{ref}@480w_270h_1c_1s.webp"
         cached = self._cover_cache.get(ref)
         if cached is not None:
             row.set_cover(cached)
@@ -406,12 +443,17 @@ class PreviewPane(QWidget):
             pending.append(row)
         if len(pending) > 1:
             return
+        self._fetch_cover(ref, attempt=0)
+
+    def _fetch_cover(self, ref: str, attempt: int) -> None:
         request = QNetworkRequest(QUrl(ref))
         request.setRawHeader(b"Referer", b"https://www.bilibili.com/")
         request.setRawHeader(
             b"User-Agent",
-            b"Mozilla/5.0 (Windows NT 10.0; Win64; x64) BiliManager/1.0",
+            b"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+            b"(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         )
+        request.setTransferTimeout(12000)
         reply = self._nam.get(request)
 
         def done() -> None:
@@ -421,6 +463,9 @@ class PreviewPane(QWidget):
             pixmap.loadFromData(data)
             rows = self._cover_pending.pop(ref, [])
             if pixmap.isNull():
+                if attempt == 0:
+                    # 失败/超时：稍后重试一次
+                    QTimer.singleShot(800, lambda: self._retry_cover(ref, rows))
                 return
             self._cover_cache[ref] = pixmap
             for target in rows:
@@ -430,6 +475,24 @@ class PreviewPane(QWidget):
                     pass
 
         reply.finished.connect(done)
+
+    def _retry_cover(self, ref: str, rows: list["PreviewRow"]) -> None:
+        if ref in self._cover_cache or not rows:
+            if ref in self._cover_cache:
+                pixmap = self._cover_cache[ref]
+                for target in rows:
+                    try:
+                        target.set_cover(pixmap)
+                    except RuntimeError:
+                        pass
+            return
+        pending = self._cover_pending.setdefault(ref, [])
+        for target in rows:
+            if target not in pending:
+                pending.append(target)
+        if len(pending) > 1:
+            return
+        self._fetch_cover(ref, attempt=1)
 
     # ------------------------------------------------------------------ 点击
     def _on_directory_clicked(self, entry: QListWidgetItem) -> None:
@@ -446,9 +509,17 @@ class PreviewPane(QWidget):
 
     def _on_collection_clicked(self, entry: QListWidgetItem) -> None:
         node = entry.data(Qt.ItemDataRole.UserRole) or {}
-        if isinstance(node, dict) and node.get("id"):
+        if not isinstance(node, dict):
+            return
+        if self._collection_showing_parts:
+            # 正在看某个“视频组”的分 P：点击直接播放该分 P
             self._play_item(node)
-            self.itemActivated.emit(str(node["id"]))
+        else:
+            # 正在看合集列表：点击“视频组”交给主窗口展开/播放
+            self.collectionItemActivated.emit(node)
+
+    def _on_collection_back_clicked(self, _checked: bool = False) -> None:
+        self.collectionBackRequested.emit()
 
     # ------------------------------------------------------------------ 播放
     def _browser_url_for(self, item: dict[str, Any]) -> str | None:

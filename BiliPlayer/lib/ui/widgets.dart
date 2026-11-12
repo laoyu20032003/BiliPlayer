@@ -35,7 +35,7 @@ class CoverImage extends StatelessWidget {
       child: Icon(icon, color: scheme.onSurfaceVariant, size: 28),
     );
     Widget child = placeholder;
-    final coverUrl = cover;
+    final coverUrl = _thumbnailUrl(cover);
     if (coverUrl != null && coverUrl.startsWith('https://')) {
       child = Image.network(
         coverUrl,
@@ -50,6 +50,12 @@ class CoverImage extends StatelessWidget {
       child: AspectRatio(aspectRatio: aspectRatio, child: child),
     );
   }
+}
+
+/// 请求 480x270 缩略图，显著减少封面下载量（原图约 44KB，缩略图约 17KB）。
+String? _thumbnailUrl(String? url) {
+  if (url == null || url.isEmpty || url.contains('@')) return url;
+  return '$url@480w_270h_1c_1s.webp';
 }
 
 class AlbumCard extends StatelessWidget {

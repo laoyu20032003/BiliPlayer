@@ -46,11 +46,15 @@ List<PlayItem> mergeCollectionEntries(Album album, List<CollectionEntry> entries
 
 class CollectionOverrides extends StateNotifier<Map<String, List<PlayItem>>> {
   CollectionOverrides() : super(const {}) {
-    _load();
+    _ready = _load();
   }
 
   static const _fileName = 'collection_overrides.json';
   bool _saving = false;
+  late final Future<void> _ready;
+
+  /// 等本地缓存加载完成后再决定是否需要联网拉取。
+  Future<void> get ready => _ready;
 
   Future<File?> _file() async {
     try {

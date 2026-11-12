@@ -134,6 +134,14 @@ class CollectionEntry {
   final String? publishedAt;
 }
 
+class VideoPart {
+  const VideoPart({required this.cid, required this.title, this.durationSeconds});
+
+  final int cid;
+  final String title;
+  final int? durationSeconds;
+}
+
 class BiliApi {
   BiliApi({Dio? dio})
       : _dio = dio ??
@@ -340,6 +348,47 @@ class BiliApi {
       page += 1;
     }
     return entries;
+  }
+
+  /// 取一个视频的全部分 P（含 cid / 标题 / 时长），用于「视频组」展开。
+  Future<List<VideoPart>> fetchVideoParts(String id, {Map<String, String>? cookies}) async {
+    final normalized = id.trim();
+    final query = <String, dynamic>{};
+    if (RegExp(r'^BV[0-9A-Za-z]{10}$').hasMatch(normalized)) {
+      query['bvid'] = normalized;
+    } else if (RegExp(r'^(av)?\d+$', caseSensitive: false).hasMatch(normalized)) {
+      query['aid'] = normalized.toLowerCase().replaceFirst('av', '');
+    } else {
+      throw BiliException('无法识别的视频 ID：$id');
+    }
+    final data = await _get(
+      'https://api.bilibili.com/x/web-interface/view',
+      query: query,
+      cookies: cookies,
+    );
+    final map = _asMap(data);
+    final baseTitle = map['title']?.toString() ?? '';
+    final pages = map['pages'];
+    if (pages is! List) return const [];
+    final result = <VideoPart>[];
+    for (var i = 0; i < pages.length; i++) {
+      final page = pages[i];
+      if (page is! Map) continue;
+      final part = page['part']?.toString() ?? '';
+      final cid = _asInt(page['cid']) ?? 0;
+      if (cid <= 0) continue;
+      final title = part.isNotEmpty
+          ? (baseTitle.isNotEmpty ? '$baseTitle - $part' : part)
+          : '$baseTitle P${i + 1}';
+      result.add(
+        VideoPart(
+          cid: cid,
+          title: title,
+          durationSeconds: _asInt(page['duration']),
+        ),
+      );
+    }
+    return result;
   }
 
   Future<dynamic> _get(

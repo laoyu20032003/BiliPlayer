@@ -29,7 +29,7 @@ def test_main_window_loads_sample(app) -> None:
         assert root.childCount() >= 1
         assert window.doc is not None
         assert window.doc.validate() == []
-        assert window.tree.topLevelItem(0).text(1) == ""
+        assert window.tree.topLevelItem(0).text(1) == "2 目录 · 1 视频"
         alignment = window.tree.headerItem().textAlignment(2)
         assert alignment & Qt.AlignmentFlag.AlignHCenter
         assert window.property_panel.width() == 400
@@ -82,6 +82,113 @@ def test_inspector_shows_item_fields(app) -> None:
         assert window.preview.mode == "player"
         assert "Flutter" in window.preview.player_title.text()
     finally:
+        window.close()
+
+
+def test_bili_link_in_inspector(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._run_task = lambda fn, ok, err: None  # 选中合集时不自动联网
+        # 视频：属性栏显示可复制的链接 + 可用的浏览器打开按钮
+        window._select_node("vid_flutter_01")
+        assert window.bili_link_row.isVisibleTo(window) is True
+        assert window.bili_link_value.text() == "https://www.bilibili.com/video/BV1xx411c7mD"
+        assert window.bili_open_button.isEnabled() is True
+
+        # 普通目录：无 B 站链接，整行隐藏
+        window._select_node("alb_tech")
+        assert window.bili_link_row.isVisibleTo(window) is False
+        assert window.bili_open_button.isEnabled() is False
+
+        # 链接构造逻辑
+        assert window._node_link(
+            {"kind": "video", "bvid": "BV1ab411c7xY"}, "item"
+        ) == "https://www.bilibili.com/video/BV1ab411c7xY"
+        assert window._node_link(
+            {"kind": "video", "bvid": "BV1HHeC62E4w", "x-page": 5}, "item"
+        ) == "https://www.bilibili.com/video/BV1HHeC62E4w?p=5"
+        assert window._node_link(
+            {"kind": "video", "aid": 170001}, "item"
+        ) == "https://www.bilibili.com/video/av170001"
+        assert window._node_link(
+            {"kind": "bangumi", "epId": 123}, "item"
+        ) == "https://www.bilibili.com/bangumi/play/ep123"
+        assert window._node_link(
+            {"kind": "live", "roomId": 888}, "item"
+        ) == "https://live.bilibili.com/888"
+        assert window._node_link({"id": "root"}, "album") is None
+
+        # 合集：优先 source.url，否则用 mid/seasonId 重建
+        assert window._node_link(
+            {
+                "id": "alb_col",
+                "source": {"kind": "collection", "mid": 385339128, "seasonId": 1315379},
+            },
+            "album",
+        ) == "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1315379"
+        assert window._node_link(
+            {
+                "id": "alb_col",
+                "source": {
+                    "kind": "collection",
+                    "mid": 1,
+                    "seasonId": 2,
+                    "url": "https://space.bilibili.com/1/channel/collectiondetail?sid=2",
+                },
+            },
+            "album",
+        ) == "https://space.bilibili.com/1/channel/collectiondetail?sid=2"
+
+        # 选中合集节点后走同一套 UI
+        window.doc.root.setdefault("albums", []).append(
+            {
+                "id": "alb_col_test",
+                "title": "合集",
+                "source": {"kind": "collection", "mid": 1, "seasonId": 2},
+                "albums": [],
+                "items": [],
+            }
+        )
+        window._rebuild_tree()
+        window._select_node("alb_col_test")
+        assert window.bili_link_row.isVisibleTo(window) is True
+        assert window.bili_link_value.text() == "https://space.bilibili.com/1/channel/collectiondetail?sid=2"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_legacy_multipart_video_link_resolves_page(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window.doc.root.setdefault("items", []).append(
+            {
+                "id": "vid_legacy_p3",
+                "kind": "video",
+                "title": "长篇评书 - 白眉大侠003",
+                "bvid": "BV1HHeC62E4w",
+                "cid": 41989964011,
+            }
+        )
+
+        class _LegacyClient:
+            def video_info(self, ident: str):
+                return {
+                    "bvid": ident,
+                    "pages": [
+                        {"page": 1, "cid": 111, "title": "长篇评书 - 白眉大侠001", "durationSeconds": 1},
+                        {"page": 2, "cid": 222, "title": "长篇评书 - 白眉大侠002", "durationSeconds": 1},
+                        {"page": 3, "cid": 41989964011, "title": "长篇评书 - 白眉大侠003", "durationSeconds": 1},
+                    ],
+                }
+
+        window.client = _LegacyClient()
+        window._run_task = lambda fn, ok, err: ok(fn())
+        window._rebuild_tree()
+        window._select_node("vid_legacy_p3")
+        assert window.bili_link_value.text() == "https://www.bilibili.com/video/BV1HHeC62E4w?p=3"
+    finally:
+        window.undo_stack.setClean()
         window.close()
 
 
@@ -299,6 +406,7 @@ def test_multi_p_payloads_are_clean(app) -> None:
         assert payload["cid"] == 222
         assert payload["durationSeconds"] == 20
         assert payload["title"] == "视频 P2"
+        assert payload["x-page"] == 2
         assert "pages" not in payload
         assert "baseTitle" not in payload
     finally:

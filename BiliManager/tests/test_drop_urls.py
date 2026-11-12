@@ -134,17 +134,7 @@ def test_drop_collection_adds_single_collection_node(qapp, monkeypatch) -> None:
     window = MainWindow(load_sample=True, restore_session=False)
     try:
         before = len(window.doc.find("alb_tech")[0]["albums"])
-        result = {
-            "kind": "collection",
-            "title": "拖入合集",
-            "mid": 666971647,
-            "seasonId": 6442634,
-            "cover": "",
-            "items": [
-                {"bvid": "BV1HtJe6DEyF", "aid": 1, "title": "视频 1", "durationSeconds": 60},
-                {"bvid": "BV1AdWu6FEL5", "aid": 2, "title": "视频 2", "durationSeconds": 90},
-            ],
-        }
+        result = {"title": "拖入合集", "total": 2, "cover": ""}
 
         def fake_run(_fn, on_ok, _on_error):
             on_ok(result)
@@ -157,7 +147,7 @@ def test_drop_collection_adds_single_collection_node(qapp, monkeypatch) -> None:
         children = window.doc.find("alb_tech")[0]["albums"]
         assert len(children) == before + 1
         assert children[-1]["source"]["seasonId"] == 6442634
-        assert len(children[-1]["items"]) == 2
+        assert children[-1]["items"] == []
     finally:
         window.undo_stack.setClean()
         window.close()
