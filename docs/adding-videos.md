@@ -8,13 +8,30 @@
 增加单个视频…
 增加单个合集…
 从合集中添加多个视频…
+选择用户视频…
 ```
 
 - **增加单个视频…**：视频链接 / BV / av / 分 P；
 - **增加单个合集…**：合集链接，创建可刷新合集节点；
-- **从合集中添加多个视频…**：合集链接，平铺为独立视频条目。
+- **从合集中添加多个视频…**：合集链接，平铺为独立视频条目（有 tab 分组时按 tab 建子目录，见 §1.2）；
+- **选择用户视频…**：输入 UP 主空间链接，分页勾选视频导入（见 §1.1）。
 
 添加内容一律追加到目标目录末尾，单次操作是一个撤销步骤。
+
+### 1.1 选择用户视频
+
+- 输入 `https://space.bilibili.com/<mid>`（或纯数字 mid），每页加载 40 个视频；
+- 视频以卡片展示（封面 + 标题 + 发布日期），支持翻页、全选/取消选择、点击卡片任意位置勾选；
+- 点「导入选中」追加到目录，窗口不关闭，可继续翻页多次导入；
+- 已存在的视频（按 bvid 去重）灰显 `[已存在]`。
+
+### 1.2 从合集中添加多个视频（tab 分组）
+
+合集可能带多个 tab（`ugc_season.sections`），例如「Kpop Playlist」下有「女团 / 男团 / 专场…」：
+
+- 有多个 tab：建「合集名」目录，下面每个 tab 一个子目录，视频放入对应 tab；
+- 无 tab / 只有 1 个 tab：回退为平铺导入；
+- 整次导入是一个撤销步骤（undo 宏）。
 
 ## 2. 多 P 视频（没有独立列表链接）
 
@@ -34,10 +51,10 @@ https://www.bilibili.com/video/BV1ZY4y1L7Qy/?p=2
 
 1. 右键目录 →「增加单个视频…」；
 2. 粘贴上面的 URL；
-3. 如果检测到多个分 P，弹窗选择：
+3. 如果检测到多个分 P，弹窗三选：
 
 ```text
-[添加全部分P]  [仅添加 P2]  [取消]
+[添加全部分P]  [作为视频组添加（1 条）]  [仅添加 P2]  [取消]
 ```
 
 4. 选择「添加全部分P」后：
@@ -47,14 +64,18 @@ https://www.bilibili.com/video/BV1ZY4y1L7Qy/?p=2
    - 播放时按各自 `cid` 取流；
    - 整个 61 条是一个撤销步骤。
 
+5. 选择「作为视频组添加」后：
+   - 只加 1 条「视频组」目录：`source.kind=videoGroup`，`source.bvid` + `source.pages=61`；
+   - 内容**不展开进配置**；双击（编辑器）/ 打开（播放器）时按 `view.pages` 懒加载展开 61 个分 P；
+   - 标题用主标题（不带 `- 分P标题`）。
+
 选择「仅添加 P2」则只加当前页。
 
 ## 3. 批量与拖放
 
 - 「批量添加视频…」每行一个视频，仍然每条只取当前 P；
-- 从浏览器拖入多 P 视频 URL，也会走同样的“全部/当前”选择；
-- 多 P 视频没有 `source`，不会出现在「刷新合集」逻辑里；
-- 若想把 61 P 作为一个目录整体管理，可在后续增加“创建选集子目录”。
+- 从浏览器拖入多 P 视频 URL，也会走同样的「全部/视频组/当前」选择；
+- 「视频组」（`source.kind=videoGroup`）有 source，会出现在「刷新视频组」逻辑里；「添加全部分P」产生的普通条目没有 source。
 
 ## 4. 个人文件位置
 
@@ -75,5 +96,7 @@ BiliManager/BiliPlayerData/          # 绝对路径：D:\GitHub\BiliPlayer\BiliM
 
 - 链接解析：`BiliManager/bilimgr/bili/urls.py`
 - 稿件与分 P：`BiliManager/bilimgr/bili/api.py` 的 `video_info()`
-- 添加弹窗：`BiliManager/bilimgr/ui/main_window.py` 的 `_on_video_info()`
+- 合集 tab 分组：`BiliManager/bilimgr/bili/api.py` 的 `fetch_collection_sections()`
+- 用户视频选择：`BiliManager/bilimgr/ui/user_videos_dialog.py`
+- 添加弹窗：`BiliManager/bilimgr/ui/main_window.py` 的 `_on_video_info()` / `_video_group_album()` / `_episode_video_group_album()`
 - 播放器按 `cid` 取流：`BiliPlayer/lib/ui/player_page.dart`

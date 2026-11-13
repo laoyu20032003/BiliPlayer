@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/config.dart';
 import '../state/app_state.dart';
 import '../state/collection_refresh.dart';
-import '../bili/bili_api.dart' show VideoPart;
+import '../bili/bili_api.dart' show CollectionEntry, VideoPart;
 import 'login_page.dart';
 import 'navigation.dart';
 import 'player_page.dart';
@@ -259,8 +259,9 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
         ),
       ),
       onOpenItem: (item) {
-        if (source != null && item.bvid != null) {
-          _openCollectionEntry(item);
+        if (item.bvid != null && item.cid == null) {
+          // 合集条目 / 视频组（多 P）：懒加载分 P
+          _openLazyItem(item, album);
         } else {
           openPlayer(context, config: widget.config, scope: album, item: item);
         }
@@ -268,17 +269,35 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
     );
   }
 
-  void _openCollectionEntry(PlayItem item) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => VideoPartsPage(
-          config: widget.config,
-          bvid: item.bvid!,
-          title: item.displayTitle,
-          cover: item.cover,
+  Future<void> _openLazyItem(PlayItem item, Album album) async {
+    final bvid = item.bvid;
+    if (bvid == null) return;
+    List<VideoPart> parts;
+    try {
+      parts = await ref.read(biliApiProvider).fetchVideoParts(
+            bvid,
+            cookies: ref.read(authControllerProvider).cookies,
+          );
+    } catch (_) {
+      parts = const [];
+    }
+    if (!mounted) return;
+    if (parts.length > 1) {
+      // 视频组：进分 P 列表
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => VideoPartsPage(
+            config: widget.config,
+            bvid: bvid,
+            title: item.displayTitle,
+            cover: item.cover,
+          ),
         ),
-      ),
-    );
+      );
+    } else {
+      // 单 P：直接播放
+      openPlayer(context, config: widget.config, scope: album, item: item);
+    }
   }
 
   Future<void> _refreshCollection(Album album, {bool silent = false}) async {
@@ -289,11 +308,24 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
       _loadError = null;
     });
     try {
-      final entries = await ref.read(biliApiProvider).fetchCollectionEntries(
-            mid: source.mid,
-            seasonId: source.seasonId,
-            cookies: ref.read(authControllerProvider).cookies,
-          );
+      final List<CollectionEntry> entries;
+      if (source.kind == 'videoGroup') {
+        entries = await ref.read(biliApiProvider).fetchVideoGroupEntries(
+              source.bvid ?? '',
+              cookies: ref.read(authControllerProvider).cookies,
+            );
+      } else {
+        final mid = source.mid;
+        final seasonId = source.seasonId;
+        if (mid == null || seasonId == null) {
+          throw Exception('合集缺少 mid/seasonId');
+        }
+        entries = await ref.read(biliApiProvider).fetchCollectionEntries(
+              mid: mid,
+              seasonId: seasonId,
+              cookies: ref.read(authControllerProvider).cookies,
+            );
+      }
       if (!mounted) return;
       final key = collectionKey(widget.album);
       final current = ref.read(collectionOverridesProvider)[key] ?? widget.album.items;
@@ -383,14 +415,13 @@ class AlbumContentView extends StatelessWidget {
         _SectionHeader(title: '视频', count: album.items.length),
         for (final item in album.items)
           ContentRow(
-            cover: item.cover,
+            cover: item.cover ?? album.cover,
             title: item.displayTitle,
-            description: config.features.showUpName ? item.upName : null,
-            meta: [
-              if (config.features.showDuration) formatDuration(item.durationSeconds),
-              item.targetLabel,
-            ].where((part) => part.isNotEmpty).join(' · '),
-            badge: config.features.showDuration ? formatDuration(item.durationSeconds) : null,
+            badge: config.features.showDuration
+                ? formatDuration(item.durationSeconds)
+                : null,
+            showChevron: item.partCount > 1,
+            titleMaxLines: 3,
             onTap: () => onOpenItem(item),
           ),
       ],
@@ -559,7 +590,9 @@ class _VideoPartsPageState extends ConsumerState<VideoPartsPage> {
                     return ContentRow(
                       cover: widget.cover,
                       title: part.title,
-                      meta: formatDuration(part.durationSeconds),
+                      badge: formatDuration(part.durationSeconds),
+                      showChevron: false,
+                      titleMaxLines: 3,
                       onTap: () => _play(index),
                     );
                   },

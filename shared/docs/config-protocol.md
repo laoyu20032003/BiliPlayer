@@ -181,14 +181,16 @@ my-library.bilicfg
 | `description` | 否 | ≤ 300 字 |
 | `cover` | 否 | 资源引用；建议 16:9。目录封面由编辑器设置，root 不使用 |
 | `source` | 否 | 合集来源；`kind=collection` 时可刷新，见 §4.2 |
-| `albums` | 否 | 子专辑，≤ 100 个 |
+| `albums` | 否 | 子专辑，≤ 500 个 |
 | `items` | 否 | 视频条目，≤ 500 个 |
 
 `albums` 与 `items` 可以同时存在、也可以为空。空目录合法，编辑器以 `W_EMPTY_ALBUM` 提醒。
 
-### 4.2 合集来源（source）
+### 4.2 来源（source）
 
-带 `source` 的目录表示“可刷新的频道合集目录”：
+带 `source` 的目录表示「内容懒加载」的节点，`kind` 有两种：`collection`（频道合集）与 `videoGroup`（多 P 视频组）。
+
+#### collection（频道合集）
 
 ```json
 {
@@ -208,16 +210,41 @@ my-library.bilicfg
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
-| `kind` | 是 | 当前仅 `collection` |
+| `kind` | 是 | `collection` |
 | `mid` | 是 | UP 主 ID |
 | `seasonId` | 是 | 合集 ID |
 | `title` | 否 | 合集标题快照 |
 | `url` | 否 | 来源链接（https） |
 | `updatedAt` | 否 | 最近一次刷新时间 |
 
-- `items` 保持为空（合集内容**不展开进配置**）；播放器打开该合集时按 `source.mid/seasonId` 从 B 站动态拉取内容，并本地缓存。
-- 编辑器「刷新合集」只更新 `source.title/cover/updatedAt` 等元信息，不写回内容。
-- 合集内容不落盘到配置，因此也不存在“手工添加条目被刷新覆盖”的问题。
+#### videoGroup（多 P 视频组）
+
+```json
+{
+  "id": "alb_grp_xxx",
+  "title": "主标题",
+  "source": {
+    "kind": "videoGroup",
+    "bvid": "BV1xx411c7mD",
+    "title": "主标题",
+    "pages": 45,
+    "updatedAt": "2026-11-13T08:00:00Z"
+  },
+  "items": []
+}
+```
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `kind` | 是 | `videoGroup` |
+| `bvid` | 是 | 视频 bvid |
+| `pages` | 否 | 分 P 总数（用于显示「N 分P」） |
+| `title` | 否 | 主标题快照 |
+| `updatedAt` | 否 | 最近一次刷新时间 |
+
+- `items` 保持为空（内容**不展开进配置**）；打开时按 `source` 从 B 站动态拉取：`collection` 用 `seasons_archives_list`，`videoGroup` 用 `view.pages`。
+- 编辑器「刷新合集 / 刷新视频组」只更新 `source.title/cover/updatedAt/pages` 等元信息，不写回内容。
+- 合集/视频组内容不落盘到配置，因此也不存在“手工添加条目被刷新覆盖”的问题。
 
 ### 4.3 playItem
 
@@ -254,6 +281,17 @@ my-library.bilicfg
 
 播放器取流时：`video` 用 `bvid/aid + cid`，`bangumi` 用 `epId`，`live` 用 `roomId`。
 
+### 多 P 视频的三种表示
+
+| 表示 | 节点 | 字段 | 含义 |
+| --- | --- | --- | --- |
+| 单 P 视频 | playItem | `bvid + cid` | 绑定到具体某一 P，直接播放 |
+| 展开的某个分 P | playItem | `bvid + cid + x-page` | 「添加全部分 P」产生的 N 条之一，`x-page` 为该 P 序号 |
+| 视频组 | album | `source.kind=videoGroup`（`bvid + pages`） | 一条目录代表整个多 P 视频，`pages` 为分 P 数；打开后按 `view.pages` 懒加载展开 |
+
+- `x-page`：playItem 的扩展字段，整数，分 P 序号（>1 时写入）。
+- 视频组是**目录节点**（album），不是条目；见 §4.2 的 `videoGroup`。
+
 `displayName` 用于本地改名：非空时播放器、编辑器树、预览都优先显示它，原始 `title` 保留不丢。
 视频与合集目录的 `title/description/cover` 属于 B 站远程属性，编辑器只读；普通目录仍可编辑。
 
@@ -270,7 +308,7 @@ my-library.bilicfg
 | --- | --- | --- |
 | 最大深度（根 = 1） | 6 | `E_TOO_DEEP` |
 | 节点总数（album + item） | 3000 | `E_TOO_MANY_NODES` |
-| 单专辑子目录 | 100 | Schema |
+| 单专辑子目录 | 500 | Schema |
 | 单专辑条目 | 500 | Schema |
 
 ---

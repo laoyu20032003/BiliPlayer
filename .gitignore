@@ -19,6 +19,10 @@ BiliPlayer/build/
 BiliPlayer/assets/configs/
 # 封面资源（由 build_apks.ps1 从 BiliManager/assets 复制，属个人数据）
 BiliPlayer/assets/cover-*.jpg
+# 单 flavor 打包+安装脚本（个人使用，不提交）
+BiliPlayer/build_apk_story.ps1
+BiliPlayer/build_apk_music.ps1
+BiliPlayer/build_apk_drama.ps1
 BiliPlayer/.flutter-plugins
 BiliPlayer/.flutter-plugins-dependencies
 BiliPlayer/android/.gradle/

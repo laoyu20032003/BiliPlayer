@@ -72,6 +72,7 @@ from ..settings import (
 )
 from ..snapshot import save_snapshot
 from .add_content_dialog import AddContentDialog
+from .user_videos_dialog import UserVideosDialog
 from .drop_urls import extract_drop_url, has_drop_payload
 from .login_dialog import LoginDialog
 from .preview_pane import PreviewPane, format_duration
@@ -150,6 +151,12 @@ class AvailabilityWorker(QThread):
                         if ident in ("", "av"):
                             raise BiliError("缺少 bvid/aid")
                         client.video_info(ident)
+                    elif kind == "videoGroup":
+                        source = payload.get("source") or {}
+                        bvid = str(source.get("bvid") or "")
+                        if not bvid:
+                            raise BiliError("缺少 bvid")
+                        client.video_info(bvid)
                     else:
                         source = payload.get("source") or {}
                         client.collection_info(
@@ -810,8 +817,8 @@ class MainWindow(QMainWindow):
             item = self._make_tree_item(child, "album")
             parent_item.addChild(item)
             self._populate_children(item, child)
-        if (album.get("source") or {}).get("kind") == "collection":
-            # 合集只显示一行，内容在属性栏/预览里看。
+        if (album.get("source") or {}).get("kind") in ("collection", "videoGroup"):
+            # 合集 / 视频组只显示一行，内容在属性栏/预览里看。
             return
         for entry in album.get("items") or []:
             parent_item.addChild(self._make_tree_item(entry, "item"))
@@ -823,10 +830,14 @@ class MainWindow(QMainWindow):
 
     def _apply_tree_item(self, tree_item: QTreeWidgetItem, node: dict[str, Any], kind: str) -> None:
         cover = str(node.get("cover") or "")
-        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
+        source_kind = (node.get("source") or {}).get("kind")
+        is_collection = kind == "album" and source_kind == "collection"
+        is_video_group = kind == "album" and source_kind == "videoGroup"
         if kind == "album":
             if is_collection:
                 icon = self.style().standardIcon(QStyle.StandardPixmap.SP_DirLinkIcon)
+            elif is_video_group:
+                icon = self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogListView)
             else:
                 icon = self._cover_icon(cover) or self.style().standardIcon(
                     QStyle.StandardPixmap.SP_DirIcon
@@ -862,7 +873,7 @@ class MainWindow(QMainWindow):
         tree_item.setData(
             0,
             Qt.ItemDataRole.UserRole + 2,
-            "collection" if is_collection else kind,
+            "collection" if is_collection else ("videoGroup" if is_video_group else kind),
         )
         if kind == "album" and not (node.get("albums") or node.get("items")):
             tree_item.setForeground(0, QBrush(QColor(Qt.GlobalColor.gray)))
@@ -912,10 +923,10 @@ class MainWindow(QMainWindow):
                     self._apply_tree_item(item, child, "album")
                     parent_item.addChild(item)
                     item.setExpanded(expanded.get(node_id, False))
-                    if (child.get("source") or {}).get("kind") == "collection":
+                    if (child.get("source") or {}).get("kind") in ("collection", "videoGroup"):
                         continue
                     attach(child, item)
-                if (album.get("source") or {}).get("kind") == "collection":
+                if (album.get("source") or {}).get("kind") in ("collection", "videoGroup"):
                     return
                 for entry in album.get("items") or []:
                     node_id = str(entry.get("id") or "")
@@ -958,8 +969,9 @@ class MainWindow(QMainWindow):
                 entry.get("message", ""),
                 colors.get(state, "#6A1B9A"),
             )
-        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
-        if kind == "item" or is_collection:
+        source_kind = (node.get("source") or {}).get("kind")
+        is_remote = kind == "item" or source_kind in ("collection", "videoGroup")
+        if is_remote:
             return "未检查", "尚未检查可用性", "#9E9E9E"
         return "—", "", ""
 
@@ -971,6 +983,9 @@ class MainWindow(QMainWindow):
             source = album.get("source") or {}
             if source.get("kind") == "collection":
                 targets.append((str(album.get("id")), "collection", album))
+                continue
+            if source.get("kind") == "videoGroup":
+                targets.append((str(album.get("id")), "videoGroup", album))
                 continue
             for item in album.get("items") or []:
                 if str(item.get("kind") or "video") == "video":
@@ -1096,10 +1111,15 @@ class MainWindow(QMainWindow):
         )
 
     def _count_videos(self, node: dict[str, Any]) -> int:
-        """由下而上累计视频数量：合集取 x-total 缓存，目录取直接视频 + 子目录累计。"""
-        if (node.get("source") or {}).get("kind") == "collection":
+        """由下而上累计视频数量：合集取 x-total，视频组取 source.pages，目录取直接视频 + 子目录累计。"""
+        source = node.get("source") or {}
+        kind = source.get("kind")
+        if kind == "collection":
             total = node.get("x-total")
             return total if isinstance(total, int) else 0
+        if kind == "videoGroup":
+            pages = source.get("pages")
+            return pages if isinstance(pages, int) else 0
         total = len(node.get("items") or [])
         for child in node.get("albums") or []:
             total += self._count_videos(child)
@@ -1107,14 +1127,22 @@ class MainWindow(QMainWindow):
 
     def _node_summary(self, node: dict[str, Any], kind: str) -> str:
         if kind == "album":
-            if (node.get("source") or {}).get("kind") == "collection":
+            source_kind = (node.get("source") or {}).get("kind")
+            if source_kind == "collection":
                 total = node.get("x-total")
                 return f"{total} 个视频" if isinstance(total, int) else "合集"
+            if source_kind == "videoGroup":
+                pages = (node.get("source") or {}).get("pages")
+                return f"{pages} 个分P" if isinstance(pages, int) else "视频组"
             subdirs = 0
             colls = 0
+            groups = 0
             for child in node.get("albums") or []:
-                if (child.get("source") or {}).get("kind") == "collection":
+                ck = (child.get("source") or {}).get("kind")
+                if ck == "collection":
                     colls += 1
+                elif ck == "videoGroup":
+                    groups += 1
                 else:
                     subdirs += 1
             total = self._count_videos(node)
@@ -1123,6 +1151,8 @@ class MainWindow(QMainWindow):
                 parts.append(f"{subdirs} 目录")
             if colls:
                 parts.append(f"{colls} 合集")
+            if groups:
+                parts.append(f"{groups} 视频组")
             if total:
                 parts.append(f"{total} 视频")
             return " · ".join(parts) if parts else ""
@@ -1203,13 +1233,41 @@ class MainWindow(QMainWindow):
         if found is None or found[2] != "album":
             return
         album = found[0]
-        if (album.get("source") or {}).get("kind") != "collection":
+        source_kind = (album.get("source") or {}).get("kind")
+        if source_kind == "videoGroup":
+            self._load_video_group_now(node_id, album)
+            return
+        if source_kind != "collection":
             return
         self._collection_cache.pop(node_id, None)
         self._load_collection_content(album, None)
         self.preview.show_collection(album, None)
         self.statusBar().showMessage("正在加载合集内容…")
         self._fetch_collection_content(node_id, album)
+
+    def _load_video_group_now(self, node_id: str, album: dict[str, Any]) -> None:
+        bvid = (album.get("source") or {}).get("bvid")
+        if not bvid:
+            return
+        self.statusBar().showMessage("正在加载视频组分P…")
+        self._run_task(
+            lambda: self.client.video_info(str(bvid)),
+            lambda info: self._on_video_group_loaded(node_id, album, info),
+            self._on_collection_content_error,
+        )
+
+    def _on_video_group_loaded(
+        self, node_id: str, album: dict[str, Any], info: dict[str, Any]
+    ) -> None:
+        if node_id != self._current_id:
+            return
+        self.statusBar().clearMessage()
+        pages = info.get("pages") or []
+        group_title = str(
+            info.get("baseTitle") or info.get("title") or album.get("title") or "视频组"
+        )
+        parts = [self._page_payload(info, page) for page in pages]
+        self.preview.show_collection_parts(group_title, parts)
 
     def _on_collection_load_clicked(self) -> None:
         if self._current_id:
@@ -1282,16 +1340,20 @@ class MainWindow(QMainWindow):
         labels = [
             "添加目录…",
             "增加单个视频…",
+            "选择用户视频…",
             "增加单个合集…",
             "从合集中添加多个视频…",
         ]
-        if (node.get("source") or {}).get("kind") == "collection":
+        source_kind = (node.get("source") or {}).get("kind")
+        if source_kind == "collection":
             labels.append("刷新合集")
+        elif source_kind == "videoGroup":
+            labels.append("刷新视频组")
         if node.get("id") == "root":
             labels.append("重新统计视频数")
             return labels
         labels.append("排序")
-        if (node.get("source") or {}).get("kind") != "collection":
+        if source_kind not in ("collection", "videoGroup"):
             labels.append("取消圆形封面" if node.get("circularCover") else "设为圆形封面")
         labels.append("删除")
         return labels
@@ -1332,12 +1394,16 @@ class MainWindow(QMainWindow):
             self._add_album_to(node_id)
         elif label == "增加单个视频…":
             self._prompt_add_single_video(node_id)
+        elif label == "选择用户视频…":
+            self._prompt_add_user_videos(node_id)
         elif label == "增加单个合集…":
             self._prompt_add_collection(node_id, live=True)
         elif label == "从合集中添加多个视频…":
             self._prompt_add_collection(node_id, live=False)
         elif label == "刷新合集":
             self._refresh_collection(node_id)
+        elif label == "刷新视频组":
+            self._refresh_video_group(node_id)
         elif label == "排序":
             self._sort_children(node_id)
         elif label in ("设为圆形封面", "取消圆形封面"):
@@ -1358,7 +1424,7 @@ class MainWindow(QMainWindow):
             node = found[0]
             if node.get("id") == "root":
                 continue
-            if (node.get("source") or {}).get("kind") == "collection":
+            if (node.get("source") or {}).get("kind") in ("collection", "videoGroup"):
                 continue
             result.append(node_id)
         return result
@@ -1487,22 +1553,32 @@ class MainWindow(QMainWindow):
 
         is_item = kind == "item"
         is_root = kind == "album" and node.get("id") == "root"
-        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
-        is_remote = is_item or is_collection
+        source_kind = (node.get("source") or {}).get("kind")
+        is_collection = kind == "album" and source_kind == "collection"
+        is_video_group = kind == "album" and source_kind == "videoGroup"
+        is_remote = is_item or is_collection or is_video_group
 
         self.name_edit.setText(str(node.get("displayName") or ""))
         self.name_edit.setEnabled(is_remote)
         self.title_edit.setReadOnly(is_remote)
         self.desc_edit.setReadOnly(is_remote)
         self.cover_edit.setReadOnly(is_remote or is_root)
-        self.cover_browse.setEnabled(kind == "album" and not is_root and not is_collection)
+        self.cover_browse.setEnabled(
+            kind == "album" and not is_root and not is_collection and not is_video_group
+        )
         self.cover_clear.setEnabled(
-            kind == "album" and not is_root and not is_collection and bool(node.get("cover"))
+            kind == "album"
+            and not is_root
+            and not is_collection
+            and not is_video_group
+            and bool(node.get("cover"))
         )
         self.cover_edit.setPlaceholderText(
             "由 B 站自动获取" if is_remote else "https://… 或点“选择…”导入"
         )
-        self.circular_cover.setVisible(kind == "album" and not is_root and not is_collection)
+        self.circular_cover.setVisible(
+            kind == "album" and not is_root and not is_collection and not is_video_group
+        )
         self.circular_cover.setChecked(bool(node.get("circularCover", False)))
         self._current_link = self._node_link(node, kind)
         self.bili_link_row.setVisible(self._current_link is not None)
@@ -1521,9 +1597,8 @@ class MainWindow(QMainWindow):
         self.background_audio.setVisible(is_root)
         self.background_audio.setChecked(bool(playback.get("backgroundAudio", False)))
 
-        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
-        self.collection_box.setVisible(is_collection)
-        if is_collection:
+        self.collection_box.setVisible(is_collection or is_video_group)
+        if is_collection or is_video_group:
             self._show_collection_content(node_id, node)
         if is_item:
             self.kind_combo.setCurrentText(str(node.get("kind", "video")))
@@ -1617,7 +1692,11 @@ class MainWindow(QMainWindow):
                 return f"https://live.bilibili.com/{node['roomId']}"
             return None
         source = node.get("source") or {}
-        if source.get("kind") != "collection":
+        kind = source.get("kind")
+        if kind == "videoGroup":
+            bvid = source.get("bvid")
+            return f"https://www.bilibili.com/video/{bvid}" if bvid else None
+        if kind != "collection":
             return None
         if source.get("url"):
             return str(source["url"])
@@ -1696,7 +1775,7 @@ class MainWindow(QMainWindow):
         if (
             kind != "album"
             or node.get("id") == "root"
-            or (node.get("source") or {}).get("kind") == "collection"
+            or (node.get("source") or {}).get("kind") in ("collection", "videoGroup")
         ):
             return
         filename, _ = QFileDialog.getOpenFileName(
@@ -1730,7 +1809,7 @@ class MainWindow(QMainWindow):
         if (
             kind != "album"
             or node.get("id") == "root"
-            or (node.get("source") or {}).get("kind") == "collection"
+            or (node.get("source") or {}).get("kind") in ("collection", "videoGroup")
         ):
             return
         before = copy.deepcopy(node)
@@ -1776,8 +1855,10 @@ class MainWindow(QMainWindow):
         after = copy.deepcopy(node)
 
         is_item = kind == "item"
-        is_collection = kind == "album" and (node.get("source") or {}).get("kind") == "collection"
-        is_remote = is_item or is_collection
+        source_kind = (node.get("source") or {}).get("kind")
+        is_collection = kind == "album" and source_kind == "collection"
+        is_video_group = kind == "album" and source_kind == "videoGroup"
+        is_remote = is_item or is_collection or is_video_group
 
         if is_remote:
             name = self.name_edit.text().strip()
@@ -2021,6 +2102,40 @@ class MainWindow(QMainWindow):
             self._on_video_error,
         )
 
+    def _all_bvids(self) -> set[str]:
+        result: set[str] = set()
+        if self.doc is None:
+            return result
+
+        def walk(node: dict[str, Any]) -> None:
+            for item in node.get("items") or []:
+                bvid = item.get("bvid")
+                if bvid:
+                    result.add(str(bvid))
+            for child in node.get("albums") or []:
+                walk(child)
+
+        walk(self.doc.root)
+        return result
+
+    def _prompt_add_user_videos(self, parent_id: str) -> None:
+        if self.doc is None:
+            return
+        dialog = UserVideosDialog(self, self.client, self._all_bvids())
+        dialog.itemsToImport.connect(
+            lambda items: self._import_user_videos(parent_id, items)
+        )
+        dialog.exec()
+
+    def _import_user_videos(self, parent_id: str, items: list[dict[str, Any]]) -> None:
+        if self.doc is None or not items:
+            return
+        payloads = [self._item_payload(item) for item in items]
+        self.undo_stack.push(
+            AddItemsCommand(self, parent_id, payloads, f"导入 {len(payloads)} 个用户视频")
+        )
+        self._log(f"已导入 {len(payloads)} 个视频")
+
     def _prompt_add_collection(self, parent_id: str, *, live: bool = True) -> None:
         mode = "collection_live" if live else "collection_flat"
         dialog = AddContentDialog(self, mode=mode)
@@ -2053,10 +2168,83 @@ class MainWindow(QMainWindow):
         else:
             self.statusBar().showMessage("正在下载合集视频列表…")
             self._run_task(
-                lambda: self.client.fetch_collection(target.mid, target.season_id),
-                lambda result: self._on_collection_loaded(result, parent_id),
+                lambda: self.client.fetch_collection_sections(target.mid, target.season_id),
+                lambda result: self._on_collection_sections_loaded(
+                    result, target.mid, target.season_id, parent_id
+                ),
                 self._on_video_error,
             )
+
+    def _on_collection_sections_loaded(
+        self,
+        result: dict[str, Any],
+        mid: int,
+        season_id: int,
+        parent_id: str,
+    ) -> None:
+        self.statusBar().clearMessage()
+        if self.doc is None:
+            return
+        tabs = result.get("sections") or []
+        if len(tabs) <= 1:
+            # 无 tab 或只有一个 tab：回退到平铺导入
+            self.statusBar().showMessage("正在下载合集视频列表…")
+            self._run_task(
+                lambda: self.client.fetch_collection(mid, season_id),
+                lambda flat: self._on_collection_loaded(flat, parent_id),
+                self._on_video_error,
+            )
+            return
+        self._import_collection_with_tabs(result, parent_id)
+
+    def _import_collection_with_tabs(
+        self, result: dict[str, Any], parent_id: str
+    ) -> None:
+        if self.doc is None:
+            return
+        title = str(result.get("title") or "合集")[:40]
+        tabs = result.get("sections") or []
+        total = sum(len(tab.get("episodes") or []) for tab in tabs)
+
+        self.undo_stack.beginMacro(f"从合集按 Tab 添加「{title}」({total} 个视频)")
+        try:
+            collection_cmd = AddAlbumCommand(self, parent_id, title)
+            self.undo_stack.push(collection_cmd)
+            collection_id = str(collection_cmd.album["id"])
+            for tab in tabs:
+                tab_title = str(tab.get("title") or "未分组")[:40]
+                tab_cmd = AddAlbumCommand(self, collection_id, tab_title)
+                self.undo_stack.push(tab_cmd)
+                tab_id = str(tab_cmd.album["id"])
+                episodes = tab.get("episodes") or []
+                single_items: list[dict[str, Any]] = []
+                for ep in episodes:
+                    if isinstance(ep.get("x-pages"), int) and ep["x-pages"] > 1:
+                        group_album = self._episode_video_group_album(ep)
+                        self.undo_stack.push(
+                            AddAlbumWithContentCommand(
+                                self,
+                                tab_id,
+                                group_album,
+                                f"视频组「{group_album.get('title')}」({ep['x-pages']} 个分P)",
+                            )
+                        )
+                    else:
+                        single_items.append(self._item_payload(ep))
+                if single_items:
+                    self.undo_stack.push(
+                        AddItemsCommand(
+                            self,
+                            tab_id,
+                            single_items,
+                            f"「{tab_title}」{len(single_items)} 个视频",
+                        )
+                    )
+        finally:
+            self.undo_stack.endMacro()
+        self._log(
+            f"已从合集按 Tab 导入「{title}」：{len(tabs)} 个分组，共 {total} 个视频"
+        )
 
     def _on_collection_loaded(self, result: dict[str, Any], parent_id: str) -> None:
         self.statusBar().clearMessage()
@@ -2150,11 +2338,11 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "不能移动", "目标不是目录。")
             return
         target = found_target[0]
-        if (target.get("source") or {}).get("kind") == "collection":
+        if (target.get("source") or {}).get("kind") in ("collection", "videoGroup"):
             QMessageBox.warning(
                 self,
                 "不能移动",
-                "合集节点只显示一行；请拖到普通目录，或用「刷新合集」。",
+                "合集/视频组节点只显示一行；请拖到普通目录，或用「刷新」。",
             )
             return
 
@@ -2242,11 +2430,11 @@ class MainWindow(QMainWindow):
         target_album = self.doc.album_of(target_id)
         if target_album is None:
             return
-        if (target_album.get("source") or {}).get("kind") == "collection":
+        if (target_album.get("source") or {}).get("kind") in ("collection", "videoGroup"):
             QMessageBox.information(
                 self,
-                "不能放入合集节点",
-                "合集节点只显示一行；请拖到普通目录，或用「刷新合集」。",
+                "不能放入合集/视频组节点",
+                "合集/视频组节点只显示一行；请拖到普通目录，或用「刷新」。",
             )
             return
         try:
@@ -2294,6 +2482,9 @@ class MainWindow(QMainWindow):
             box.setIcon(QMessageBox.Icon.Question)
             box.setText(f"该视频包含 {len(pages)} 个分P。要添加哪些？")
             all_button = box.addButton("添加全部分P", QMessageBox.ButtonRole.AcceptRole)
+            group_button = box.addButton(
+                "作为视频组添加（1 条）", QMessageBox.ButtonRole.ActionRole
+            )
             current = int(info.get("page") or 1)
             one_button = box.addButton(f"仅添加 P{current}", QMessageBox.ButtonRole.ActionRole)
             box.addButton("取消", QMessageBox.ButtonRole.RejectRole)
@@ -2303,6 +2494,24 @@ class MainWindow(QMainWindow):
                 payloads = [self._page_payload(info, page) for page in pages]
                 title = str(info.get("baseTitle") or info.get("title") or "视频选集")
                 text = f"添加视频选集「{title}」({len(pages)} 个分P)"
+            elif clicked is group_button:
+                # 视频组：作为目录（source.kind=videoGroup）添加，一条记录，双击展开分 P
+                album = self._video_group_album(info)
+                title = str(info.get("baseTitle") or info.get("title") or "视频组")
+                try:
+                    self.undo_stack.push(
+                        AddAlbumWithContentCommand(
+                            self,
+                            parent_id,
+                            album,
+                            f"添加视频组「{title}」({len(pages)} 个分P)",
+                        )
+                    )
+                except DocumentError as exc:
+                    QMessageBox.warning(self, "添加失败", str(exc))
+                    return
+                self._log(f"已添加视频组：{title}（{len(pages)} 个分P）")
+                return
             elif clicked is one_button:
                 payloads = [self._item_payload(info)]
             else:
@@ -2326,6 +2535,41 @@ class MainWindow(QMainWindow):
         clone["durationSeconds"] = page.get("durationSeconds")
         clone["page"] = page.get("page")
         return self._item_payload(clone)
+
+    def _video_group_album(self, info: dict[str, Any]) -> dict[str, Any]:
+        """把多 P 视频作为「视频组」目录：source.kind=videoGroup，分 P 懒加载。"""
+        assert self.doc is not None
+        pages = info.get("pages") or []
+        title = str(info.get("baseTitle") or info.get("title") or "视频组")
+        album = self.doc.make_album(title)
+        if info.get("cover"):
+            album["cover"] = info["cover"]
+        album["source"] = {
+            "kind": "videoGroup",
+            "bvid": str(info.get("bvid") or ""),
+            "title": title[:80],
+            "pages": len(pages),
+            "updatedAt": utc_now(),
+        }
+        album["items"] = []
+        return album
+
+    def _episode_video_group_album(self, ep: dict[str, Any]) -> dict[str, Any]:
+        """合集 tab 里的多 P 分集 → 视频组目录（一条记录）。"""
+        assert self.doc is not None
+        title = str(ep.get("title") or "视频组")
+        album = self.doc.make_album(title)
+        if ep.get("cover"):
+            album["cover"] = ep["cover"]
+        album["source"] = {
+            "kind": "videoGroup",
+            "bvid": str(ep.get("bvid") or ""),
+            "title": title[:80],
+            "pages": int(ep.get("x-pages") or 0),
+            "updatedAt": utc_now(),
+        }
+        album["items"] = []
+        return album
 
     def _on_batch_video_infos(self, result: dict[str, Any], parent_id: str) -> None:
         self.statusBar().clearMessage()
@@ -2486,6 +2730,59 @@ class MainWindow(QMainWindow):
             ),
             self._on_video_error,
         )
+
+    def _refresh_video_group(self, album_id: str) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        album = found[0]
+        source = album.get("source") or {}
+        bvid = str(source.get("bvid") or "")
+        if not bvid:
+            QMessageBox.warning(self, "视频组信息缺失", "该目录没有有效的 bvid。")
+            return
+        self.statusBar().showMessage("正在刷新视频组…")
+        self._run_task(
+            lambda: self.client.video_info(bvid),
+            lambda info: self._apply_video_group_meta(album_id, info),
+            self._on_video_error,
+        )
+
+    def _apply_video_group_meta(self, album_id: str, info: dict[str, Any]) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        album = found[0]
+        before = copy.deepcopy(album)
+        after = copy.deepcopy(album)
+        pages = info.get("pages") or []
+        title = str(info.get("baseTitle") or info.get("title") or album.get("title") or "视频组")
+        source = after.setdefault("source", {})
+        source.update({"kind": "videoGroup", "updatedAt": utc_now()})
+        source["bvid"] = str(info.get("bvid") or source.get("bvid") or "")
+        source["title"] = title[:80]
+        source["pages"] = len(pages)
+        after["title"] = title[:40]
+        if info.get("cover"):
+            after["cover"] = info["cover"]
+        after["items"] = []
+        if after == before:
+            self._log("视频组信息没有变化")
+            return
+        self.undo_stack.push(
+            EditNodeCommand(
+                self,
+                album_id,
+                before,
+                after,
+                f"刷新视频组「{after.get('title', '')}」",
+            )
+        )
+        self._log(f"已刷新视频组信息「{after.get('title', '')}」（{len(pages)} 个分P）")
 
     def _item_payload(self, info: dict[str, Any]) -> dict[str, Any]:
         allowed = {

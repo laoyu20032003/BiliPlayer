@@ -315,6 +315,8 @@ UP 主投稿接口对 `Referer` 与 `buvid3` 敏感，且可能需要 `dm_img_*`
 
 收藏夹权限：私密收藏夹必须登录且为本人；他人私密夹返回 `-403`。管理器在导入收藏夹时需提示"仅本人可见"。
 
+> 合集 tab 分组：`seasons_archives_list` 只返回平铺视频（无 tab 信息）。合集若带 tab，用 `view` 接口的 `data.ugc_season.sections[]` 获取：每个 section 有 `title`（tab 名）与 `episodes[]`（该 tab 下的视频，含 `bvid` / `cid` / `title` / `arc` / `pages[]`）。`pages.length > 1` 表示多 P 视频组。编辑器据此按 tab 建子目录，播放器据此区分单 P / 多 P。
+
 ### 5.6 番剧
 
 | 功能 | 请求 | 签名 | 登录 | 关键参数 |

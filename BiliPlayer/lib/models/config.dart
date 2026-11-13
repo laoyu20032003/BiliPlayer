@@ -258,6 +258,11 @@ class Album {
     return items.length + childTotal;
   }
 
+  /// 本目录（含子目录）所有视频的总时长（秒）；合集取已加载分集的时长之和。
+  int get totalDuration =>
+      items.fold<int>(0, (sum, item) => sum + (item.durationSeconds ?? 0)) +
+      albums.fold<int>(0, (sum, child) => sum + child.totalDuration);
+
   factory Album.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
     _checkKeys(
       json,
@@ -352,23 +357,46 @@ class Album {
 class AlbumSource {
   const AlbumSource({
     required this.kind,
-    required this.mid,
-    required this.seasonId,
+    this.mid,
+    this.seasonId,
+    this.bvid,
+    this.pages,
     this.title,
     this.url,
     this.updatedAt,
   });
 
   final String kind;
-  final int mid;
-  final int seasonId;
+  final int? mid;
+  final int? seasonId;
+  final String? bvid;
+  final int? pages;
   final String? title;
   final String? url;
   final String? updatedAt;
 
   factory AlbumSource.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
-    _checkKeys(json, {'kind', 'mid', 'seasonId', 'title', 'url', 'updatedAt'}, pointer, strict);
+    _checkKeys(
+      json,
+      {'kind', 'mid', 'seasonId', 'bvid', 'pages', 'title', 'url', 'updatedAt'},
+      pointer,
+      strict,
+    );
     final kind = _optionalString(json, 'kind', '$pointer/kind') ?? '';
+    if (kind == 'videoGroup') {
+      final bvid = _optionalString(json, 'bvid', '$pointer/bvid');
+      if (bvid == null) {
+        throw ConfigFormatException('E_SCHEMA', pointer, 'videoGroup source 必须提供 bvid');
+      }
+      return AlbumSource(
+        kind: kind,
+        bvid: bvid,
+        pages: _optionalInt(json, 'pages', '$pointer/pages'),
+        title: _optionalString(json, 'title', '$pointer/title'),
+        url: _optionalString(json, 'url', '$pointer/url'),
+        updatedAt: _optionalString(json, 'updatedAt', '$pointer/updatedAt'),
+      );
+    }
     if (kind != 'collection') {
       throw ConfigFormatException('E_SCHEMA', '$pointer/kind', '未知来源类型：$kind');
     }
@@ -405,6 +433,7 @@ class PlayItem {
     this.upName,
     this.upMid,
     this.publishedAt,
+    this.partCount = 1,
   });
 
   final String id;
@@ -422,6 +451,7 @@ class PlayItem {
   final String? upName;
   final int? upMid;
   final String? publishedAt;
+  final int partCount;
 
   String get displayTitle => (displayName != null && displayName!.isNotEmpty) ? displayName! : title;
 
@@ -444,6 +474,7 @@ class PlayItem {
       if (upName != null) 'upName': upName,
       if (upMid != null) 'upMid': upMid,
       if (publishedAt != null) 'publishedAt': publishedAt,
+      if (partCount > 1) 'x-pages': partCount,
     };
   }
 
@@ -475,6 +506,7 @@ class PlayItem {
         'upMid',
         'publishedAt',
         'addedAt',
+        'partCount',
       },
       pointer,
       strict,
@@ -520,6 +552,9 @@ class PlayItem {
       upName: _optionalString(json, 'upName', '$pointer/upName'),
       upMid: _optionalInt(json, 'upMid', '$pointer/upMid'),
       publishedAt: _optionalString(json, 'publishedAt', '$pointer/publishedAt'),
+      partCount: _optionalInt(json, 'x-pages', '$pointer/x-pages') ??
+          _optionalInt(json, 'partCount', '$pointer/partCount') ??
+          1,
     );
   }
 }

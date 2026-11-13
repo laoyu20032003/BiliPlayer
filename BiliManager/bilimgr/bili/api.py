@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import time
+import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any
@@ -81,6 +83,22 @@ def _iso_from_timestamp(value: Any) -> str | None:
     )
 
 
+def _duration_seconds(value: Any) -> int | None:
+    """把 B 站 space 接口的时长（如 \"05:32\" 或整数秒）转成秒。"""
+    if isinstance(value, (int, float)):
+        return int(value)
+    if isinstance(value, str) and ":" in value:
+        parts = value.split(":")
+        try:
+            if len(parts) == 2:
+                return int(parts[0]) * 60 + int(parts[1])
+            if len(parts) == 3:
+                return int(parts[0]) * 3600 + int(parts[1]) * 60 + int(parts[2])
+        except ValueError:
+            return None
+    return None
+
+
 def normalize_cover_url(value: str | None) -> str | None:
     """view 接口的 pic 常见为 http://，配置协议只允许 https 或 asset://。"""
     text = (value or "").strip()
@@ -112,6 +130,7 @@ class BiliClient:
         client: httpx.Client | None = None,
     ) -> None:
         self.cookies: dict[str, str] = dict(cookies or {})
+        self._finger: dict[str, str] | None = None
         self._client = client or httpx.Client(
             headers=BROWSER_HEADERS,
             timeout=httpx.Timeout(15.0, connect=10.0),
@@ -193,9 +212,10 @@ class BiliClient:
 
     # ------------------------------------------------------------------ 预览播放
     def wbi_keys(self) -> tuple[str, str]:
+        cookies = self._combined_cookies()
         response = self._client.get(
             "https://api.bilibili.com/x/web-interface/nav",
-            headers={"Cookie": cookie_header(self.cookies)} if self.cookies else None,
+            headers={"Cookie": cookie_header(cookies)} if cookies else None,
         )
         try:
             payload = response.json()
@@ -324,6 +344,70 @@ class BiliClient:
             "truncated": len(archives) >= max_items,
         }
 
+    def fetch_collection_sections(self, mid: int, season_id: int) -> dict[str, Any]:
+        """取合集的 tab 分组（sections）：每个 tab 下是一组视频。
+
+        通过 view 接口的 ugc_season.sections 拿完整分组；没有分组时 sections 为空。
+        """
+        data = self._get(
+            "https://api.bilibili.com/x/polymer/web-space/seasons_archives_list",
+            {
+                "mid": mid,
+                "season_id": season_id,
+                "sort_reverse": "false",
+                "page_num": 1,
+                "page_size": 1,
+            },
+        )
+        if not isinstance(data, dict):
+            raise BiliError("合集响应异常")
+        archives = data.get("archives") or []
+        meta = data.get("meta") or {}
+        title = str(meta.get("title") or meta.get("name") or "")
+        total = int(meta.get("total") or 0)
+        if not archives:
+            return {"title": title, "total": total, "sections": []}
+        first_bvid = str(archives[0].get("bvid") or "")
+        if not first_bvid:
+            return {"title": title, "total": total, "sections": []}
+
+        view = self._get(
+            "https://api.bilibili.com/x/web-interface/view", {"bvid": first_bvid}
+        )
+        ugc = (view or {}).get("ugc_season") or {}
+        sections: list[dict[str, Any]] = []
+        for sec in ugc.get("sections") or []:
+            episodes: list[dict[str, Any]] = []
+            for ep in sec.get("episodes") or []:
+                arc = ep.get("arc") or {}
+                page_info = ep.get("page")
+                page: int | None = None
+                if isinstance(page_info, dict):
+                    page = int(page_info.get("page") or 0) or None
+                all_pages = ep.get("pages")
+                pages_count = len(all_pages) if isinstance(all_pages, list) else 0
+                episodes.append(
+                    {
+                        "bvid": str(ep.get("bvid") or ""),
+                        "aid": int(ep.get("aid") or arc.get("aid") or 0) or None,
+                        "cid": int(ep.get("cid") or 0) or None,
+                        "title": str(ep.get("title") or arc.get("title") or ""),
+                        "cover": normalize_cover_url(str(arc.get("pic") or "")),
+                        "durationSeconds": int(arc.get("duration") or 0) or None,
+                        "publishedAt": _iso_from_timestamp(arc.get("pubdate")),
+                        "page": page,
+                        "x-pages": pages_count if pages_count > 1 else None,
+                    }
+                )
+            sections.append(
+                {"title": str(sec.get("title") or ""), "episodes": episodes}
+            )
+        return {
+            "title": str(ugc.get("title") or title),
+            "total": total,
+            "sections": sections,
+        }
+
     def collection_info(self, mid: int, season_id: int) -> dict[str, Any]:
         """只检查合集链接/元数据是否存在，不遍历或校验分集。"""
         data = self._get(
@@ -345,6 +429,95 @@ class BiliClient:
             "title": str(meta.get("title") or meta.get("name") or ""),
             "total": int(meta.get("total") or 0),
             "cover": normalize_cover_url(str(meta.get("cover") or "")),
+        }
+
+    # ------------------------------------------------------------------ 用户视频
+    def _combined_cookies(self) -> dict[str, str]:
+        combined = dict(self._finger_cookies())
+        combined.update(self.cookies)
+        return combined
+
+    def _finger_cookies(self) -> dict[str, str]:
+        """获取 buvid3/b_nut/b_lsid/_uuid 风控 Cookie（缓存一次）。"""
+        if self._finger is not None:
+            return self._finger
+        b3, b4 = "", ""
+        try:
+            response = self._client.get(
+                "https://api.bilibili.com/x/frontend/finger/spi"
+            )
+            data = response.json().get("data") or {}
+            b3 = str(data.get("b_3") or "")
+            b4 = str(data.get("b_4") or "")
+        except Exception:  # noqa: BLE001 - 风控 Cookie 失败不致命
+            pass
+        now = str(int(time.time()))
+        self._finger = {
+            "buvid3": b3,
+            "buvid4": b4,
+            "b_nut": now,
+            "b_lsid": str(uuid.uuid4()).upper() + now,
+            "_uuid": str(uuid.uuid4()).upper(),
+        }
+        return self._finger
+
+    def fetch_user_videos(
+        self,
+        mid: int,
+        page: int = 1,
+        page_size: int = 40,
+    ) -> dict[str, Any]:
+        """取某 UP 主的投稿视频列表（分页）。"""
+        combined = self._combined_cookies()
+        img_key, sub_key = self.wbi_keys()
+        params: dict[str, Any] = {
+            "mid": mid,
+            "ps": page_size,
+            "pn": page,
+            "order": "pubdate",
+        }
+        signed = sign(params, img_key=img_key, sub_key=sub_key)
+        url = f"https://api.bilibili.com/x/space/wbi/arc/search?{signed.full_query}"
+        headers = dict(BROWSER_HEADERS)
+        headers["Referer"] = "https://space.bilibili.com/"
+        if combined:
+            headers["Cookie"] = cookie_header(combined)
+        try:
+            response = self._client.get(url, headers=headers)
+        except httpx.HTTPError as exc:
+            raise BiliError(f"网络错误：{exc}") from exc
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise BiliError(f"响应不是 JSON（HTTP {response.status_code}）") from exc
+        code = payload.get("code", -1)
+        if code != 0:
+            raise BiliError(payload.get("message") or "请求失败", code=code)
+        data = payload.get("data") or {}
+        vlist = (data.get("list") or {}).get("vlist") or []
+        items: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for video in vlist:
+            bvid = str(video.get("bvid") or "")
+            if not bvid or bvid in seen:
+                continue
+            seen.add(bvid)
+            items.append(
+                {
+                    "bvid": bvid,
+                    "aid": int(video.get("aid") or 0) or None,
+                    "title": str(video.get("title") or ""),
+                    "cover": normalize_cover_url(str(video.get("pic") or "")),
+                    "durationSeconds": _duration_seconds(video.get("length")),
+                    "publishedAt": _iso_from_timestamp(video.get("created")),
+                }
+            )
+        total = int((data.get("page") or {}).get("count") or 0)
+        return {
+            "items": items,
+            "total": total,
+            "page": page,
+            "pageSize": page_size,
         }
 
     # ------------------------------------------------------------------ 稿件

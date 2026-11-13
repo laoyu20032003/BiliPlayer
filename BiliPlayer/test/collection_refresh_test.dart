@@ -41,6 +41,23 @@ void main() {
     expect(items[1].id, isNot('vid_old'));
   });
 
+  test('视频组按 bvid:cid 区分分 P，不塌缩为 1 条', () {
+    final album = Album(
+      id: 'alb_grp',
+      title: '视频组',
+      source: const AlbumSource(kind: 'videoGroup', bvid: 'BV1xx411c7mD', pages: 3),
+      items: const [],
+    );
+    final entries = [
+      const CollectionEntry(bvid: 'BV1xx411c7mD', aid: 0, title: 'P1', cid: 111),
+      const CollectionEntry(bvid: 'BV1xx411c7mD', aid: 0, title: 'P2', cid: 222),
+      const CollectionEntry(bvid: 'BV1xx411c7mD', aid: 0, title: 'P3', cid: 333),
+    ];
+    final items = mergeCollectionEntries(album, entries);
+    expect(items, hasLength(3));
+    expect(items.map((i) => i.cid).toList(), [111, 222, 333]);
+  });
+
   testWidgets('合集目录显示刷新按钮', (tester) async {
     final shared = sharedDirectory();
     final config = LibraryConfig.decode(

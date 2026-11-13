@@ -232,6 +232,8 @@ class ContentRow extends StatelessWidget {
     this.badge,
     this.coverIcon = Icons.movie_outlined,
     this.circular = false,
+    this.showChevron = true,
+    this.titleMaxLines = 2,
     this.onTap,
   });
 
@@ -242,6 +244,8 @@ class ContentRow extends StatelessWidget {
   final String? badge;
   final IconData coverIcon;
   final bool circular;
+  final bool showChevron;
+  final int titleMaxLines;
   final VoidCallback? onTap;
 
   @override
@@ -287,7 +291,7 @@ class ContentRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    maxLines: 2,
+                    maxLines: titleMaxLines,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
                   ),
@@ -317,7 +321,8 @@ class ContentRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 4),
-            Icon(Icons.chevron_right, color: scheme.onSurfaceVariant, size: 20),
+            if (showChevron)
+              Icon(Icons.chevron_right, color: scheme.onSurfaceVariant, size: 20),
           ],
         ),
       ),

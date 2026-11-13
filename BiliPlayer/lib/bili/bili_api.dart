@@ -117,21 +117,25 @@ class CollectionEntry {
     required this.bvid,
     required this.aid,
     required this.title,
+    this.cid,
     this.cover,
     this.durationSeconds,
     this.upName,
     this.upMid,
     this.publishedAt,
+    this.partCount = 1,
   });
 
   final String bvid;
   final int aid;
   final String title;
+  final int? cid;
   final String? cover;
   final int? durationSeconds;
   final String? upName;
   final int? upMid;
   final String? publishedAt;
+  final int partCount;
 }
 
 class VideoPart {
@@ -347,7 +351,64 @@ class BiliApi {
       if (archives.length < 100 || (total > 0 && entries.length >= total)) break;
       page += 1;
     }
+
+    // 用 view 接口一次性取分 P 数量，标记多 P（视频组）条目，前端据此显示 ">"。
+    if (entries.isNotEmpty) {
+      final partCounts = await _collectionPartCounts(entries.first.bvid, cookies);
+      if (partCounts.isNotEmpty) {
+        for (var i = 0; i < entries.length; i++) {
+          final count = partCounts[entries[i].bvid];
+          if (count == null || count <= 1) continue;
+          final e = entries[i];
+          entries[i] = CollectionEntry(
+            bvid: e.bvid,
+            aid: e.aid,
+            title: e.title,
+            cover: e.cover,
+            durationSeconds: e.durationSeconds,
+            upName: e.upName,
+            upMid: e.upMid,
+            publishedAt: e.publishedAt,
+            partCount: count,
+          );
+        }
+      }
+    }
     return entries;
+  }
+
+  Future<Map<String, int>> _collectionPartCounts(
+    String bvid,
+    Map<String, String>? cookies,
+  ) async {
+    try {
+      final data = await _get(
+        'https://api.bilibili.com/x/web-interface/view',
+        query: {'bvid': bvid},
+        cookies: cookies,
+      );
+      final map = _asMap(data);
+      final ugc = _asMap(map['ugc_season']);
+      final sections = ugc['sections'];
+      if (sections is! List) return const {};
+      final result = <String, int>{};
+      for (final sec in sections) {
+        if (sec is! Map) continue;
+        final episodes = sec['episodes'];
+        if (episodes is! List) continue;
+        for (final ep in episodes) {
+          if (ep is! Map) continue;
+          final b = ep['bvid']?.toString() ?? '';
+          final pages = ep['pages'];
+          if (b.isNotEmpty && pages is List) {
+            result[b] = pages.length;
+          }
+        }
+      }
+      return result;
+    } catch (_) {
+      return const {};
+    }
   }
 
   /// 取一个视频的全部分 P（含 cid / 标题 / 时长），用于「视频组」展开。
@@ -389,6 +450,24 @@ class BiliApi {
       );
     }
     return result;
+  }
+
+  /// 取一个「视频组」的全部分 P，作为合集条目（同一 bvid、不同 cid）。
+  Future<List<CollectionEntry>> fetchVideoGroupEntries(
+    String bvid, {
+    Map<String, String>? cookies,
+  }) async {
+    final parts = await fetchVideoParts(bvid, cookies: cookies);
+    return [
+      for (final part in parts)
+        CollectionEntry(
+          bvid: bvid,
+          aid: 0,
+          title: part.title,
+          cid: part.cid,
+          durationSeconds: part.durationSeconds,
+        ),
+    ];
   }
 
   Future<dynamic> _get(

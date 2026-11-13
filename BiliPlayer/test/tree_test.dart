@@ -87,4 +87,24 @@ void main() {
     final parsed = LibraryConfig.decode(source);
     expect(parsed.playback.backgroundAudio, isTrue);
   });
+
+  test('多P视频组：x-pages 解析到 partCount，无 cid', () {
+    const source = '''
+{
+  "schemaVersion": "1.0",
+  "meta": {"id": "t", "name": "t", "version": "1.0.0", "updatedAt": "2026-01-01T00:00:00Z"},
+  "library": {"root": {"id": "root", "title": "r", "albums": [], "items": [
+    {"id": "vid_group", "kind": "video", "title": "视频组", "bvid": "BV1xx411c7mD", "x-pages": 45},
+    {"id": "vid_single", "kind": "video", "title": "单P", "bvid": "BV1xx411c7mE", "cid": 123}
+  ]}}
+}
+''';
+    final parsed = LibraryConfig.decode(source);
+    final group = parsed.root.items.firstWhere((i) => i.id == 'vid_group');
+    final single = parsed.root.items.firstWhere((i) => i.id == 'vid_single');
+    expect(group.partCount, 45);
+    expect(group.cid, isNull);
+    expect(single.partCount, 1);
+    expect(single.cid, 123);
+  });
 }

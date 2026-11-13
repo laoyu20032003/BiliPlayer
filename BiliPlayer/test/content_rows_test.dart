@@ -4,6 +4,7 @@ import 'package:biliplayer/models/config.dart';
 import 'package:biliplayer/ui/library_page.dart';
 import 'package:biliplayer/ui/player_page.dart';
 import 'package:biliplayer/ui/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,21 +37,26 @@ void main() {
   });
 
   testWidgets('播放页包含进度条与全屏控制', (tester) async {
-    final shared = sharedDirectory();
-    final source = File('${shared.path}/fixtures/valid/full-tree.json').readAsStringSync();
-    final config = LibraryConfig.decode(source);
-    final items = config.root.albums.firstWhere((a) => a.items.isNotEmpty).items;
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      final shared = sharedDirectory();
+      final source = File('${shared.path}/fixtures/valid/full-tree.json').readAsStringSync();
+      final config = LibraryConfig.decode(source);
+      final items = config.root.albums.firstWhere((a) => a.items.isNotEmpty).items;
 
-    await tester.pumpWidget(
-      ProviderScope(
-        child: MaterialApp(
-          home: PlayerPage(config: config, queue: items, initialIndex: 0),
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: PlayerPage(config: config, queue: items, initialIndex: 0),
+          ),
         ),
-      ),
-    );
+      );
 
-    expect(find.byType(Slider), findsOneWidget);
-    expect(find.byIcon(Icons.fullscreen), findsWidgets);
-    expect(find.byIcon(Icons.play_arrow), findsWidgets);
+      expect(find.byType(Slider), findsOneWidget);
+      expect(find.byIcon(Icons.fullscreen), findsWidgets);
+      expect(find.byIcon(Icons.play_arrow), findsWidgets);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
   });
 }

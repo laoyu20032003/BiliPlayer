@@ -134,7 +134,7 @@
         "source": { "$ref": "#/$defs/albumSource" },
         "albums": {
           "type": "array",
-          "maxItems": 100,
+          "maxItems": 500,
           "items": { "$ref": "#/$defs/album" },
           "description": "子专辑。允许为空，但编辑器会给出 W_EMPTY_ALBUM 警告。"
         },
@@ -148,17 +148,30 @@
 
     "albumSource": {
       "type": "object",
-      "required": ["kind", "mid", "seasonId"],
+      "required": ["kind"],
       "additionalProperties": false,
+      "patternProperties": { "^x-": {} },
       "properties": {
-        "kind": { "const": "collection" },
+        "kind": { "enum": ["collection", "videoGroup"] },
         "mid": { "type": "integer", "minimum": 1 },
         "seasonId": { "type": "integer", "minimum": 1 },
+        "bvid": { "$ref": "#/$defs/bvid" },
+        "pages": { "type": "integer", "minimum": 1 },
         "title": { "type": "string", "maxLength": 80 },
         "url": { "type": "string", "pattern": "^https://" },
         "updatedAt": { "$ref": "#/$defs/dateTime" }
       },
-      "description": "目录的来源。kind=collection 表示这是一个可刷新的频道合集目录。"
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "collection" } }, "required": ["kind"] },
+          "then": { "required": ["mid", "seasonId"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "videoGroup" } }, "required": ["kind"] },
+          "then": { "required": ["bvid"] }
+        }
+      ],
+      "description": "目录的来源。kind=collection 为可刷新的频道合集；kind=videoGroup 为多 P 视频组（懒加载分 P）。"
     },
 
     "playItem": {

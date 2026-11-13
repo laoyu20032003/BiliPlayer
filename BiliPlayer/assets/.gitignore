@@ -1,0 +1,5 @@
+# 本地封面资源：由 tools/fetch_singer_covers.py 生成，可重新拉取，不提交 Git
+*
+
+# 保留忽略规则本身
+!.gitignore

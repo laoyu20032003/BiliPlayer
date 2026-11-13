@@ -24,6 +24,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
         assert window._context_menu_labels("root") == [
             "添加目录…",
             "增加单个视频…",
+            "选择用户视频…",
             "增加单个合集…",
             "从合集中添加多个视频…",
             "重新统计视频数",
@@ -31,6 +32,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
         assert window._context_menu_labels("alb_tech") == [
             "添加目录…",
             "增加单个视频…",
+            "选择用户视频…",
             "增加单个合集…",
             "从合集中添加多个视频…",
             "排序",
@@ -181,6 +183,94 @@ def test_set_circular_cover_flag(app) -> None:
         window._set_circular_cover(False)
         tech = window.doc.find("alb_tech")[0]
         assert "circularCover" not in tech
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_parse_user_mid() -> None:
+    from bilimgr.ui.user_videos_dialog import UserVideosDialog
+
+    assert UserVideosDialog._parse_mid("https://space.bilibili.com/354325143") == 354325143
+    assert (
+        UserVideosDialog._parse_mid("https://space.bilibili.com/354325143/upload/video")
+        == 354325143
+    )
+    assert UserVideosDialog._parse_mid("354325143") == 354325143
+    assert UserVideosDialog._parse_mid("https://www.bilibili.com/video/BV1xx411c7mD") is None
+    assert UserVideosDialog._parse_mid("") is None
+
+
+def test_import_collection_with_tabs(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        result = {
+            "title": "测试合集",
+            "total": 2,
+            "sections": [
+                {
+                    "title": "TabA",
+                    "episodes": [
+                        {"bvid": "BV1xx411c7mD", "title": "视频A", "durationSeconds": 100}
+                    ],
+                },
+                {
+                    "title": "TabB",
+                    "episodes": [
+                        {"bvid": "BV1xx411c7mE", "title": "视频B", "durationSeconds": 200}
+                    ],
+                },
+            ],
+        }
+        window._import_collection_with_tabs(result, "alb_tech")
+
+        tech = window.doc.find("alb_tech")[0]
+        colls = [a for a in tech["albums"] if a["title"] == "测试合集"]
+        assert len(colls) == 1
+        coll = colls[0]
+        assert [a["title"] for a in coll["albums"]] == ["TabA", "TabB"]
+        tab_a = coll["albums"][0]
+        tab_b = coll["albums"][1]
+        assert [i["title"] for i in tab_a["items"]] == ["视频A"]
+        assert [i["title"] for i in tab_b["items"]] == ["视频B"]
+
+        # 撤销整个宏
+        window.undo_stack.undo()
+        tech = window.doc.find("alb_tech")[0]
+        assert not [a for a in tech["albums"] if a["title"] == "测试合集"]
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_video_group_album(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        info = {
+            "bvid": "BV1xx411c7mD",
+            "aid": 123,
+            "baseTitle": "主标题",
+            "title": "主标题 - P2",
+            "cover": "https://i0.hdslb.com/bfs/archive/x.jpg",
+            "durationSeconds": 200,
+            "pages": [
+                {"page": 1, "cid": 111, "durationSeconds": 100},
+                {"page": 2, "cid": 222, "durationSeconds": 200},
+            ],
+            "upName": "UP主",
+        }
+        album = window._video_group_album(info)
+        assert album["source"]["kind"] == "videoGroup"
+        assert album["source"]["bvid"] == "BV1xx411c7mD"
+        assert album["source"]["pages"] == 2
+        assert album["title"] == "主标题"
+        assert album["items"] == []
+
+        ep_album = window._episode_video_group_album(
+            {"bvid": "BV1xx411c7mD", "title": "分集", "x-pages": 3, "cover": None}
+        )
+        assert ep_album["source"]["kind"] == "videoGroup"
+        assert ep_album["source"]["pages"] == 3
     finally:
         window.undo_stack.setClean()
         window.close()

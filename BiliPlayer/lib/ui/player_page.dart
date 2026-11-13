@@ -25,7 +25,8 @@ class PlayerPage extends ConsumerStatefulWidget {
   ConsumerState<PlayerPage> createState() => _PlayerPageState();
 }
 
-class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObserver {
+class _PlayerPageState extends ConsumerState<PlayerPage>
+    with WidgetsBindingObserver {
   late final NativePlayerController _native;
   // 全屏切换时保持同一个 AndroidView，避免销毁/重建 ExoPlayer 表面导致黑屏暂停。
   final GlobalKey _surfaceKey = GlobalKey();
@@ -36,19 +37,27 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
   bool _fullscreen = false;
   String? _error;
 
-  bool get _isAndroid => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  bool get _isAndroid =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
   PlayItem? get _current => widget.queue.isEmpty ? null : widget.queue[_index];
 
   @override
   void initState() {
     super.initState();
-    _index = widget.queue.isEmpty ? 0 : widget.initialIndex.clamp(0, widget.queue.length - 1);
+    _index = widget.queue.isEmpty
+        ? 0
+        : widget.initialIndex.clamp(0, widget.queue.length - 1);
     WidgetsBinding.instance.addObserver(this);
     _native = NativePlayerController();
     if (_isAndroid) {
       _native.init();
       _native.addListener(_onNativeEvent);
+    }
+    if (_isAndroid && widget.config.player.autoplay) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _startPlayback();
+      });
     }
   }
 
@@ -84,7 +93,8 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
       ]);
     } else {
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-      await SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp]);
+      await SystemChrome.setPreferredOrientations(
+          const [DeviceOrientation.portraitUp]);
     }
   }
 
@@ -141,7 +151,8 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
       final cookies = ref.read(authControllerProvider).cookies;
       var cid = item.cid;
       if (cid == null) {
-        final info = await api.fetchVideo(item.bvid ?? 'av${item.aid}', cookies: cookies);
+        final info = await api.fetchVideo(item.bvid ?? 'av${item.aid}',
+            cookies: cookies);
         cid = info.cid;
       }
       if (cid <= 0) {
@@ -213,7 +224,8 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
                           item.displayTitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white),
+                          style: theme.textTheme.bodyMedium
+                              ?.copyWith(color: Colors.white),
                         ),
                       ),
                     ],
@@ -265,26 +277,31 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
           ),
         ],
       ),
-      body: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      body: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: ClipRRect(
+              borderRadius:
+                  BorderRadius.circular(widget.config.branding.cornerRadius),
+              child: _videoSurface(item),
+            ),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               children: [
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(widget.config.branding.cornerRadius),
-                    child: _videoSurface(item),
-                  ),
-                ),
-                const SizedBox(height: 12),
                 Text(
                   item.displayTitle,
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   [
                     if (item.upName != null) item.upName!,
-                    if (item.durationSeconds != null) formatDuration(item.durationSeconds),
+                    if (item.durationSeconds != null)
+                      formatDuration(item.durationSeconds),
                     item.targetLabel,
                   ].join(' · '),
                   style: theme.textTheme.bodySmall?.copyWith(
@@ -295,7 +312,8 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
                   const SizedBox(height: 10),
                   Text(
                     _error!,
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: theme.colorScheme.error),
                   ),
                 ],
                 const SizedBox(height: 10),
@@ -306,12 +324,14 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(widget.config.branding.cornerRadius),
+                      borderRadius: BorderRadius.circular(
+                          widget.config.branding.cornerRadius),
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.info_outline, size: 18, color: theme.colorScheme.primary),
+                        Icon(Icons.info_outline,
+                            size: 18, color: theme.colorScheme.primary),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -327,7 +347,8 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
                 const SizedBox(height: 20),
                 Text(
                   '队列（${widget.config.playback.order == 'breadthFirst' ? '广度优先' : '深度优先'}）',
-                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 4),
                 for (var i = 0; i < widget.queue.length; i++)
@@ -357,6 +378,9 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
                   ),
               ],
             ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -390,15 +414,19 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
           children: [
             Row(
               children: [
-                Text(formatDuration(_native.positionMs ~/ 1000), style: theme.textTheme.labelSmall?.copyWith(color: muted)),
+                Text(formatDuration(_native.positionMs ~/ 1000),
+                    style: theme.textTheme.labelSmall?.copyWith(color: muted)),
                 Expanded(
                   child: Slider(
                     value: position,
                     max: duration > 0 ? duration : 1,
-                    onChanged: duration > 0 ? (value) => _native.seek(value.round()) : null,
+                    onChanged: duration > 0
+                        ? (value) => _native.seek(value.round())
+                        : null,
                   ),
                 ),
-                Text(formatDuration(_native.durationMs ~/ 1000), style: theme.textTheme.labelSmall?.copyWith(color: muted)),
+                Text(formatDuration(_native.durationMs ~/ 1000),
+                    style: theme.textTheme.labelSmall?.copyWith(color: muted)),
               ],
             ),
             Row(
@@ -414,14 +442,19 @@ class _PlayerPageState extends ConsumerState<PlayerPage> with WidgetsBindingObse
                   onPressed: _loading
                       ? null
                       : (_started
-                          ? () => _native.playing ? _native.pause() : _native.play()
+                          ? () =>
+                              _native.playing ? _native.pause() : _native.play()
                           : _startPlayback),
-                  icon: Icon(_started && _native.playing ? Icons.pause : Icons.play_arrow),
+                  icon: Icon(_started && _native.playing
+                      ? Icons.pause
+                      : Icons.play_arrow),
                   tooltip: _started ? (_native.playing ? '暂停' : '继续') : '播放',
                 ),
                 const SizedBox(width: 8),
                 IconButton(
-                  onPressed: _index < widget.queue.length - 1 ? () => _select(_index + 1) : null,
+                  onPressed: _index < widget.queue.length - 1
+                      ? () => _select(_index + 1)
+                      : null,
                   icon: Icon(Icons.skip_next, color: foreground),
                   tooltip: '下一个',
                 ),
@@ -459,7 +492,8 @@ class _PreviewOverlay extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        CoverImage(cover: item.cover, radius: 0, icon: Icons.play_circle_outline),
+        CoverImage(
+            cover: item.cover, radius: 0, icon: Icons.play_circle_outline),
         Container(color: Colors.black38),
         Center(
           child: loading
@@ -474,4 +508,3 @@ class _PreviewOverlay extends StatelessWidget {
     );
   }
 }
-

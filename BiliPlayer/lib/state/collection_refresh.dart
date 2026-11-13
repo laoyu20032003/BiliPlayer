@@ -11,33 +11,40 @@ import '../models/config.dart';
 String collectionKey(Album album) =>
     '${album.id}:${album.source?.seasonId ?? 0}:${album.source?.updatedAt ?? ''}';
 
-/// 把接口返回的分集合并到现有快照：同 bvid 保留原 id / displayName / cid。
+/// 把接口返回的分集合并到现有快照：保留原 id / displayName / cid。
+/// 视频组按 bvid:cid 区分分 P；合集按 bvid 区分（cid 是元数据，不参与身份）。
 List<PlayItem> mergeCollectionEntries(Album album, List<CollectionEntry> entries) {
+  final isVideoGroup = album.source?.kind == 'videoGroup';
+  String keyOf(String bvid, int? cid) =>
+      isVideoGroup ? '$bvid:${cid ?? 0}' : bvid;
+
   final existing = <String, PlayItem>{
     for (final item in album.items)
-      if (item.bvid != null) item.bvid!: item,
+      if (item.bvid != null) keyOf(item.bvid!, item.cid): item,
   };
   final seen = <String>{};
   final result = <PlayItem>[];
   for (final entry in entries) {
-    if (entry.bvid.isEmpty || !seen.add(entry.bvid)) continue;
-    final old = existing[entry.bvid];
+    final key = keyOf(entry.bvid, entry.cid);
+    if (entry.bvid.isEmpty || !seen.add(key)) continue;
+    final old = existing[key];
     final id = old?.id ??
-        'vid_${sha1.convert(utf8.encode(entry.bvid)).toString().substring(0, 8)}';
+        'vid_${sha1.convert(utf8.encode(key)).toString().substring(0, 8)}';
     result.add(
       PlayItem(
         id: id,
         kind: 'video',
         title: entry.title.isNotEmpty ? entry.title : (old?.title ?? entry.bvid),
         displayName: old?.displayName,
-        cover: entry.cover ?? old?.cover,
+        cover: entry.cover ?? old?.cover ?? album.cover,
         durationSeconds: entry.durationSeconds ?? old?.durationSeconds,
         bvid: entry.bvid,
         aid: entry.aid > 0 ? entry.aid : old?.aid,
-        cid: old?.cid,
+        cid: entry.cid ?? old?.cid,
         upName: entry.upName ?? old?.upName,
         upMid: entry.upMid ?? old?.upMid,
         publishedAt: entry.publishedAt ?? old?.publishedAt,
+        partCount: entry.partCount > 1 ? entry.partCount : (old?.partCount ?? 1),
       ),
     );
   }
@@ -49,7 +56,7 @@ class CollectionOverrides extends StateNotifier<Map<String, List<PlayItem>>> {
     _ready = _load();
   }
 
-  static const _fileName = 'collection_overrides.json';
+  static const _fileName = 'collection_overrides_v3.json';
   bool _saving = false;
   late final Future<void> _ready;
 

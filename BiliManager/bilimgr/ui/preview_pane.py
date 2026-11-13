@@ -218,6 +218,10 @@ class PreviewPane(QWidget):
         layout = QVBoxLayout(page)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(6)
+        self.player_back_button = QPushButton("← 返回分P列表", page)
+        self.player_back_button.clicked.connect(self._on_player_back_clicked)
+        self.player_back_button.hide()
+
         self.player_title = QLabel("")
         self.player_title.setStyleSheet("color: #FFFFFF; font-size: 13px; font-weight: 600;")
         self.player_title.setWordWrap(True)
@@ -269,6 +273,7 @@ class PreviewPane(QWidget):
         control_row.addWidget(self.reload_button)
         control_row.addWidget(self.browser_button)
 
+        layout.addWidget(self.player_back_button)
         layout.addWidget(self.player_title)
         layout.addWidget(self.player_meta)
         layout.addWidget(self.player_holder, 1)
@@ -521,6 +526,11 @@ class PreviewPane(QWidget):
     def _on_collection_back_clicked(self, _checked: bool = False) -> None:
         self.collectionBackRequested.emit()
 
+    def _on_player_back_clicked(self, _checked: bool = False) -> None:
+        self._stop_playback()
+        if self._collection_showing_parts:
+            self.stack.setCurrentIndex(1)
+
     # ------------------------------------------------------------------ 播放
     def _browser_url_for(self, item: dict[str, Any]) -> str | None:
         kind = str(item.get("kind") or "video")
@@ -535,6 +545,7 @@ class PreviewPane(QWidget):
     def _play_item(self, item: dict[str, Any]) -> None:
         self._mode = "player"
         self.stack.setCurrentIndex(2)
+        self.player_back_button.setVisible(self._collection_showing_parts)
         self._stop_playback()
         self.title_label.setText(display_title(item))
         self.subtitle_label.setText(
