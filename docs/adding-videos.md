@@ -7,13 +7,13 @@
 ```text
 增加单个视频…
 增加单个合集…
-从合集中添加多个视频…
+从合集中添加多个子项…
 选择用户视频…
 ```
 
 - **增加单个视频…**：视频链接 / BV / av / 分 P；
 - **增加单个合集…**：合集链接，创建可刷新合集节点；
-- **从合集中添加多个视频…**：合集链接，平铺为独立视频条目（有 tab 分组时按 tab 建子目录，见 §1.2）；
+- **从合集中添加多个子项…**：合集链接，把第一层子项平铺为「视频组」（见 §1.2）；
 - **选择用户视频…**：输入 UP 主空间链接，分页勾选视频导入（见 §1.1）。
 
 添加内容一律追加到目标目录末尾，单次操作是一个撤销步骤。
@@ -25,13 +25,13 @@
 - 点「导入选中」追加到目录，窗口不关闭，可继续翻页多次导入；
 - 已存在的视频（按 bvid 去重）灰显 `[已存在]`。
 
-### 1.2 从合集中添加多个视频（tab 分组）
+### 1.2 从合集中添加多个子项（平铺为视频组）
 
-合集可能带多个 tab（`ugc_season.sections`），例如「Kpop Playlist」下有「女团 / 男团 / 专场…」：
+把合集**第一层**的每个子项直接做成一个「视频组」目录（`source.kind=videoGroup` + `bvid`），追加到当前目录：
 
-- 有多个 tab：建「合集名」目录，下面每个 tab 一个子目录，视频放入对应 tab；
-- 无 tab / 只有 1 个 tab：回退为平铺导入；
-- 整次导入是一个撤销步骤（undo 宏）。
+- **不再向下探测**每个子项是单 P 还是多 P（不做 `view` 逐条探测），`pages` 字段省略，播放时再懒加载真实分 P；
+- 子项即视频组：点开按 `view.pages` 展开分 P；
+- 整次导入是**一个撤销步骤**（批量命令，只刷新一次，避免大合集逐个刷新卡顿）。
 
 ## 2. 多 P 视频（没有独立列表链接）
 
@@ -96,7 +96,8 @@ BiliManager/BiliPlayerData/          # 绝对路径：D:\GitHub\BiliPlayer\BiliM
 
 - 链接解析：`BiliManager/bilimgr/bili/urls.py`
 - 稿件与分 P：`BiliManager/bilimgr/bili/api.py` 的 `video_info()`
-- 合集 tab 分组：`BiliManager/bilimgr/bili/api.py` 的 `fetch_collection_sections()`
+- 合集平铺：`BiliManager/bilimgr/bili/api.py` 的 `fetch_collection()`
 - 用户视频选择：`BiliManager/bilimgr/ui/user_videos_dialog.py`
 - 添加弹窗：`BiliManager/bilimgr/ui/main_window.py` 的 `_on_video_info()` / `_video_group_album()` / `_episode_video_group_album()`
+- 批量目录命令：`BiliManager/bilimgr/commands.py` 的 `AddAlbumsCommand`（只刷新一次）
 - 播放器按 `cid` 取流：`BiliPlayer/lib/ui/player_page.dart`

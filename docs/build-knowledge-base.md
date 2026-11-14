@@ -33,7 +33,7 @@
 | 内容 | 模型 | 说明 |
 | --- | --- | --- |
 | 可刷新合集 | `album.source.kind=collection`（`mid`+`seasonId`） | 会持续更新；JSON 只存 source |
-| 扁平合集 / 带 tab | 「从合集中添加多个视频」 | 快照；有 tab 按 tab 建子目录 |
+| 合集子项平铺 | 「从合集中添加多个子项」 | 第一层子项 → 视频组（不探测分P） |
 | 多 P 视频 | `album.source.kind=videoGroup`（`bvid`+`pages`） | 1 条记录，点开懒加载分 P |
 | 单视频 | `playItem`（`bvid`+`cid`） | 兜底 |
 
@@ -97,6 +97,8 @@
 | `crawl_dance_ups.py` | 雪球爬虫（种子+联想+相关推荐+累积） |
 | `fill_from_links.py` | 给链接「上溯」（视频 → UP主 合集） |
 | `fill_dance_singles.py` | 补单视频 / 视频组（填空分类） |
+| `fetch_singer_covers.py` | 给歌手目录批量抓网易云头像（支持多目录 + 名称 OVERRIDES） |
+| `fetch_story_covers.py` | 给评书艺人批量抓百度百科肖像（B 站封面兜底） |
 
 ### 如何适配新主题（改 4 处）
 

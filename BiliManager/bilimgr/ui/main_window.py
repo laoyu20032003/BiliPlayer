@@ -1187,6 +1187,30 @@ class MainWindow(QMainWindow):
             parent.setExpanded(True)
             parent = parent.parent()
 
+    def _find_tree_item(self, node_id: str) -> QTreeWidgetItem | None:
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            tree_item = iterator.value()
+            if tree_item.data(0, Qt.ItemDataRole.UserRole) == node_id:
+                return tree_item
+            iterator += 1
+        return None
+
+    def _set_expanded_recursive(self, item: QTreeWidgetItem, expand: bool) -> None:
+        item.setExpanded(expand)
+        for i in range(item.childCount()):
+            self._set_expanded_recursive(item.child(i), expand)
+
+    def _expand_all(self, node_id: str) -> None:
+        item = self._find_tree_item(node_id)
+        if item is not None:
+            self._set_expanded_recursive(item, True)
+
+    def _collapse_all(self, node_id: str) -> None:
+        item = self._find_tree_item(node_id)
+        if item is not None:
+            self._set_expanded_recursive(item, False)
+
     def _load_collection_content(
         self, album: dict[str, Any], items: list[dict[str, Any]] | None = None
     ) -> None:
@@ -1357,8 +1381,12 @@ class MainWindow(QMainWindow):
             labels.append("刷新视频组")
         if node.get("id") == "root":
             labels.append("重新统计视频数")
+            labels.append("展开所有子目录")
+            labels.append("收起所有子目录")
             return labels
         labels.append("排序")
+        labels.append("展开所有子目录")
+        labels.append("收起所有子目录")
         if source_kind not in ("collection", "videoGroup"):
             labels.append("取消圆形封面" if node.get("circularCover") else "设为圆形封面")
         labels.append("删除")
@@ -1412,6 +1440,10 @@ class MainWindow(QMainWindow):
             self._refresh_video_group(node_id)
         elif label == "排序":
             self._sort_children(node_id)
+        elif label == "展开所有子目录":
+            self._expand_all(node_id)
+        elif label == "收起所有子目录":
+            self._collapse_all(node_id)
         elif label in ("设为圆形封面", "取消圆形封面"):
             self._set_circular_cover(label == "设为圆形封面")
         elif label == "重新统计视频数":
