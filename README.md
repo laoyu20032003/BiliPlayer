@@ -168,20 +168,23 @@ py -3.12 -m pytest -q   # 102 个测试
 
 ## 阅读顺序
 
-1. [`docs/architecture.md`](docs/architecture.md)：目标、选型、两端模块、里程碑。
-2. [`shared/docs/config-protocol.md`](shared/docs/config-protocol.md)：树模型、包格式、字段语义、错误码、版本兼容。
-3. [`shared/docs/bilibili-api.md`](shared/docs/bilibili-api.md)：扫码登录、WBI、取流、弹幕、错误码。
-4. [`docs/adding-videos.md`](docs/adding-videos.md)：增加视频/合集/多P 的操作说明。
-5. [`docs/content-urls.md`](docs/content-urls.md)：支持的链接形式。
-6. [`docs/external-config.md`](docs/external-config.md)：手机外置 JSON、覆盖与重新加载。
-7. [`docs/collection-refresh.md`](docs/collection-refresh.md)：播放器内刷新单个合集。
-8. [`docs/manager-preview.md`](docs/manager-preview.md)：三列布局、预览模式、播放链路与限制。
-9. [`docs/undo-redo.md`](docs/undo-redo.md)：撤销/重做范围与设计。
-10. [`docs/publishing.md`](docs/publishing.md)：正式 JSON、导出与快照。
-11. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
-12. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
-13. [`docs/build-knowledge-base.md`](docs/build-knowledge-base.md)：主题播放库搭建方法（搭架构 + 爬虫滚雪球，通用）。
-14. 动手前先跑 `validate_config.py --cases`。
+**普通用户**：先看 [`docs/editor-guide.md`](docs/editor-guide.md)（编辑器使用说明），其余是给开发者看的。
+
+1. [`docs/editor-guide.md`](docs/editor-guide.md)：编辑器使用说明（面向普通用户）。
+2. [`docs/architecture.md`](docs/architecture.md)：目标、选型、两端模块、里程碑。
+3. [`shared/docs/config-protocol.md`](shared/docs/config-protocol.md)：树模型、包格式、字段语义、错误码、版本兼容。
+4. [`shared/docs/bilibili-api.md`](shared/docs/bilibili-api.md)：扫码登录、WBI、取流、弹幕、错误码。
+5. [`docs/adding-videos.md`](docs/adding-videos.md)：增加视频/合集/多P 的操作说明。
+6. [`docs/content-urls.md`](docs/content-urls.md)：支持的链接形式。
+7. [`docs/external-config.md`](docs/external-config.md)：手机外置 JSON、覆盖与重新加载。
+8. [`docs/collection-refresh.md`](docs/collection-refresh.md)：播放器内刷新单个合集。
+9. [`docs/manager-preview.md`](docs/manager-preview.md)：三列布局、预览模式、播放链路与限制。
+10. [`docs/undo-redo.md`](docs/undo-redo.md)：撤销/重做范围与设计。
+11. [`docs/publishing.md`](docs/publishing.md)：正式 JSON、导出与快照。
+12. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
+13. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
+14. [`docs/build-knowledge-base.md`](docs/build-knowledge-base.md)：主题播放库搭建方法（搭架构 + 爬虫滚雪球，通用）。
+15. 动手前先跑 `validate_config.py --cases`。
 
 ---
 

@@ -1485,7 +1485,8 @@ class MainWindow(QMainWindow):
         self.doc.touch()
         self._after_command(select_id=self._current_id)
 
-    def _collections_needing_scan(self, force: bool) -> list[dict[str, Any]]:
+    def _nodes_needing_scan(self, force: bool) -> list[dict[str, Any]]:
+        """收集需要统计数量的节点：合集（x-total）和视频组（pages）。"""
         result: list[dict[str, Any]] = []
         if self.doc is None:
             return result
@@ -1493,57 +1494,81 @@ class MainWindow(QMainWindow):
         def walk(node: dict[str, Any]) -> None:
             for child in node.get("albums") or []:
                 source = child.get("source") or {}
-                if source.get("kind") == "collection":
+                kind = source.get("kind")
+                if kind == "collection":
                     mid = int(source.get("mid") or 0)
                     season_id = int(source.get("seasonId") or 0)
                     if mid and season_id and (
                         force or not isinstance(child.get("x-total"), int)
                     ):
                         result.append(
-                            {"id": str(child.get("id")), "mid": mid, "season_id": season_id}
+                            {
+                                "id": str(child.get("id")),
+                                "kind": "collection",
+                                "mid": mid,
+                                "season_id": season_id,
+                            }
+                        )
+                elif kind == "videoGroup":
+                    bvid = str(source.get("bvid") or "")
+                    pages = source.get("pages")
+                    if bvid and (force or not (isinstance(pages, int) and pages > 0)):
+                        result.append(
+                            {"id": str(child.get("id")), "kind": "videoGroup", "bvid": bvid}
                         )
                 walk(child)
 
         walk(self.doc.root)
         return result
 
-    def _fetch_collection_totals(self, collections: list[dict[str, Any]]) -> dict[str, int]:
-        totals: dict[str, int] = {}
-        for coll in collections:
+    def _fetch_node_counts(self, nodes: list[dict[str, Any]]) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for node in nodes:
             try:
-                info = self.client.collection_info(coll["mid"], coll["season_id"])
-                total = info.get("total")
-                if isinstance(total, int) and total > 0:
-                    totals[str(coll["id"])] = total
-            except Exception:  # noqa: BLE001 - 单个合集失败不阻塞整体
+                if node["kind"] == "collection":
+                    info = self.client.collection_info(node["mid"], node["season_id"])
+                    total = info.get("total")
+                    if isinstance(total, int) and total > 0:
+                        counts[str(node["id"])] = total
+                else:  # videoGroup
+                    info = self.client.video_info(node["bvid"])
+                    pages = info.get("pages") or []
+                    if isinstance(pages, list) and pages:
+                        counts[str(node["id"])] = len(pages)
+            except Exception:  # noqa: BLE001 - 单个节点失败不阻塞整体
                 continue
-        return totals
+        return counts
 
-    def _on_totals_fetched(self, totals: dict[str, int]) -> None:
-        if not totals:
-            self.statusBar().showMessage("没有需要更新的合集数量", 5000)
+    def _on_counts_fetched(self, counts: dict[str, int]) -> None:
+        if not counts:
+            self.statusBar().showMessage("没有需要更新的数量", 5000)
             return
         if self.doc is None:
             return
-        for node_id, total in totals.items():
+        for node_id, count in counts.items():
             found = self.doc.find(node_id)
-            if found is not None and found[2] == "album":
-                found[0]["x-total"] = total
+            if found is None or found[2] != "album":
+                continue
+            node = found[0]
+            if (node.get("source") or {}).get("kind") == "videoGroup":
+                node.setdefault("source", {})["pages"] = count
+            else:
+                node["x-total"] = count
         self.doc.touch()
         self._after_command(select_id=self._current_id)
-        self._log(f"已重新统计：更新 {len(totals)} 个合集的数量")
+        self._log(f"已重新统计：更新 {len(counts)} 个节点数量")
 
     def _recount_videos(self, force: bool = False) -> None:
         if self.doc is None:
             return
-        collections = self._collections_needing_scan(force)
-        if not collections:
-            self._log("所有合集都已有数量缓存，无需联网")
+        nodes = self._nodes_needing_scan(force)
+        if not nodes:
+            self._log("所有合集/视频组都已有数量缓存，无需联网")
             return
-        self.statusBar().showMessage(f"正在统计 {len(collections)} 个合集的数量…")
+        self.statusBar().showMessage(f"正在统计 {len(nodes)} 个合集/视频组的数量…")
         self._run_task(
-            lambda: self._fetch_collection_totals(collections),
-            self._on_totals_fetched,
+            lambda: self._fetch_node_counts(nodes),
+            self._on_counts_fetched,
             self._on_collection_content_error,
         )
 

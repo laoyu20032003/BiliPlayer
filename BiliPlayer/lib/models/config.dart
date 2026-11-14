@@ -252,8 +252,9 @@ class Album {
   int get totalItems {
     final childTotal = albums.fold<int>(0, (sum, child) => sum + child.totalItems);
     if (source != null && albums.isEmpty) {
-      // 叶子合集：内容运行时动态加载，取缓存的数量（x-total）
-      return cachedTotal ?? items.length;
+      // 叶子合集/视频组：内容运行时动态加载，取缓存的数量
+      // collection 用 x-total（cachedTotal）；videoGroup 用 source.pages
+      return cachedTotal ?? source!.pages ?? items.length;
     }
     return items.length + childTotal;
   }

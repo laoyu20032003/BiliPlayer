@@ -63,6 +63,15 @@ void main() {
     expect(flutter.items.first.title, "Flutter 布局从入门到精通");
   });
 
+  test('视频组 totalItems 取 source.pages（不读 x-total）', () {
+    final album = Album(
+      id: 'alb_vg',
+      title: '视频组',
+      source: const AlbumSource(kind: 'videoGroup', bvid: 'BV1xx411c7mD', pages: 200),
+    );
+    expect(album.totalItems, 200);
+  });
+
   test('路径查找（面包屑）', () {
     final path = config.root.pathTo('alb_flutter').map((album) => album.id).toList();
     expect(path, ['root', 'alb_tech', 'alb_programming', 'alb_flutter']);
