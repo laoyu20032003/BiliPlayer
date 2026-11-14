@@ -133,14 +133,16 @@ def test_refresh_updates_meta_and_is_undoable(app) -> None:
 def test_flat_collection_add_expands_target(app) -> None:
     window = MainWindow(load_sample=True, restore_session=False)
     try:
+        before = len(window.doc.find("alb_programming")[0].get("albums") or [])
         window._on_collection_loaded(_flat_result(count=2), "alb_programming")
-        current = window.tree.currentItem()
-        assert current is not None
-        assert current.data(0, Qt.ItemDataRole.UserRole + 1) == "item"
-        parent = current.parent()
-        assert parent is not None
-        assert parent.isExpanded() is True
-        assert parent.data(0, Qt.ItemDataRole.UserRole) == "alb_programming"
+        node = window.doc.find("alb_programming")[0]
+        new_albums = (node.get("albums") or [])[before:]
+        assert len(new_albums) == 2
+        # 子项都作为视频组（不再向下探测分P），source.kind=videoGroup 且不写 pages
+        for album in new_albums:
+            assert album["source"]["kind"] == "videoGroup"
+            assert "pages" not in album["source"]
+            assert album["items"] == []
     finally:
         window.undo_stack.setClean()
         window.close()

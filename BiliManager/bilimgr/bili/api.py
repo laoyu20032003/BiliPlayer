@@ -521,6 +521,153 @@ class BiliClient:
         }
 
     # ------------------------------------------------------------------ 稿件
+    def search_suggest(self, keyword: str) -> list[str]:
+        """B 站搜索框联想词，用于扩充搜索词。"""
+        try:
+            response = self._client.get(
+                "https://s.search.bilibili.com/main/suggest",
+                params={"term": keyword, "main_ver": "v1"},
+                headers=BROWSER_HEADERS,
+            )
+            payload = response.json()
+        except Exception:  # noqa: BLE001 - 联想词失败不致命
+            return []
+        result = payload.get("result") or {}
+        tags = result.get("tag") or []
+        return [
+            str(tag.get("value") or "")
+            for tag in tags
+            if isinstance(tag, dict) and tag.get("value")
+        ]
+
+    def search_videos(
+        self,
+        keyword: str,
+        page: int = 1,
+        page_size: int = 20,
+        order: str = "totalrank",
+    ) -> dict[str, Any]:
+        """B 站分类搜索（视频），WBI 签名；用于按主题搜 UP 主 / 合集候选。"""
+        combined = self._combined_cookies()
+        img_key, sub_key = self.wbi_keys()
+        params: dict[str, Any] = {
+            "search_type": "video",
+            "keyword": keyword,
+            "page": page,
+            "page_size": page_size,
+            "order": order,
+        }
+        signed = sign(params, img_key=img_key, sub_key=sub_key)
+        url = f"https://api.bilibili.com/x/web-interface/wbi/search/type?{signed.full_query}"
+        headers = dict(BROWSER_HEADERS)
+        headers["Referer"] = "https://www.bilibili.com/"
+        if combined:
+            headers["Cookie"] = cookie_header(combined)
+        try:
+            response = self._client.get(url, headers=headers)
+        except httpx.HTTPError as exc:
+            raise BiliError(f"网络错误：{exc}") from exc
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise BiliError(f"响应不是 JSON（HTTP {response.status_code}）") from exc
+        code = payload.get("code", -1)
+        if code != 0:
+            raise BiliError(payload.get("message") or "请求失败", code=code)
+        data = payload.get("data") or {}
+        result = data.get("result") or []
+        items: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for video in result:
+            bvid = str(video.get("bvid") or "")
+            if not bvid or bvid in seen:
+                continue
+            seen.add(bvid)
+            items.append(
+                {
+                    "bvid": bvid,
+                    "aid": int(video.get("aid") or 0) or None,
+                    "title": re.sub(r"<[^>]+>", "", str(video.get("title") or "")),
+                    "cover": normalize_cover_url(str(video.get("pic") or "")),
+                    "durationSeconds": _duration_seconds(video.get("duration")),
+                    "publishedAt": _iso_from_timestamp(video.get("pubdate")),
+                    "upName": str(video.get("author") or "") or None,
+                    "upMid": int(video.get("mid") or 0) or None,
+                }
+            )
+        total = int((data.get("numResults") or 0) if isinstance(data.get("numResults"), int) else 0) or len(items)
+        return {"items": items, "total": total, "page": page, "pageSize": page_size}
+
+    def fetch_user_collections(self, mid: int) -> dict[str, Any]:
+        """取某 UP 主的合集 / 系列列表（seasons_series_list）。"""
+        combined = self._combined_cookies()
+        headers = dict(BROWSER_HEADERS)
+        headers["Referer"] = "https://space.bilibili.com/"
+        if combined:
+            headers["Cookie"] = cookie_header(combined)
+        try:
+            response = self._client.get(
+                "https://api.bilibili.com/x/polymer/web-space/seasons_series_list",
+                params={"mid": mid, "page_num": 1, "page_size": 20},
+                headers=headers,
+            )
+        except httpx.HTTPError as exc:
+            raise BiliError(f"网络错误：{exc}") from exc
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise BiliError(f"响应不是 JSON（HTTP {response.status_code}）") from exc
+        code = payload.get("code", -1)
+        if code != 0:
+            raise BiliError(payload.get("message") or "请求失败", code=code)
+        data = payload.get("data") or {}
+        items_lists = data.get("items_lists") or {}
+        seasons: list[dict[str, Any]] = []
+        for season in items_lists.get("seasons_list") or []:
+            meta = season.get("meta") or {}
+            seasons.append(
+                {
+                    "seasonId": int(meta.get("season_id") or 0) or None,
+                    "title": str(meta.get("name") or meta.get("title") or ""),
+                    "total": int(meta.get("total") or 0),
+                    "cover": normalize_cover_url(str(meta.get("cover") or "")),
+                }
+            )
+        series: list[dict[str, Any]] = []
+        for s in items_lists.get("series_list") or []:
+            meta = s.get("meta") or {}
+            series.append(
+                {
+                    "seriesId": int(meta.get("series_id") or 0) or None,
+                    "title": str(meta.get("name") or meta.get("title") or ""),
+                    "total": int(meta.get("total") or 0),
+                    "cover": normalize_cover_url(str(meta.get("cover") or "")),
+                }
+            )
+        return {"seasons": seasons, "series": series}
+
+    def fetch_related(self, bvid: str) -> list[dict[str, Any]]:
+        """取一个视频的相关推荐（含 UP 主 mid/name），用于递归发现 UP 主。"""
+        data = self._get(
+            "https://api.bilibili.com/x/web-interface/archive/related",
+            {"bvid": bvid},
+        )
+        if not isinstance(data, list):
+            return []
+        result: list[dict[str, Any]] = []
+        for video in data:
+            owner = video.get("owner") or {}
+            result.append(
+                {
+                    "bvid": str(video.get("bvid") or ""),
+                    "title": str(video.get("title") or ""),
+                    "cover": normalize_cover_url(str(video.get("pic") or "")),
+                    "upMid": int(owner.get("mid") or 0) or None,
+                    "upName": str(owner.get("name") or "") or None,
+                }
+            )
+        return result
+
     def video_info(self, ident: str, page: int | None = None) -> dict[str, Any]:
         params = normalize_video_id(ident)
         data = self._get("https://api.bilibili.com/x/web-interface/view", params)

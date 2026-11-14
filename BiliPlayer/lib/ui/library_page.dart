@@ -5,6 +5,7 @@ import '../models/config.dart';
 import '../state/app_state.dart';
 import '../state/collection_refresh.dart';
 import '../bili/bili_api.dart' show CollectionEntry, VideoPart;
+import 'history_page.dart';
 import 'login_page.dart';
 import 'navigation.dart';
 import 'player_page.dart';
@@ -23,6 +24,16 @@ class LibraryPage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(config.root.displayTitle),
         actions: [
+          if (config.features.history)
+            IconButton(
+              tooltip: '观看历史',
+              icon: const Icon(Icons.history),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => HistoryPage(config: config),
+                ),
+              ),
+            ),
           if (config.features.librarySearch)
             IconButton(
               tooltip: '搜索播放库',

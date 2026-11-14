@@ -101,6 +101,40 @@ class LibraryDocument:
         self.config = config
         self.path = path
         self.dirty = False
+        self.truncated_titles = self._normalize_long_titles()
+
+    def _normalize_long_titles(self) -> int:
+        """截断超长标题（album.title ≤ 40 / source.title ≤ 80 / item.title ≤ 120），返回修改数。"""
+        changed = 0
+
+        def walk(album: dict[str, Any]) -> None:
+            nonlocal changed
+            title = album.get("title")
+            if isinstance(title, str) and len(title) > 40:
+                album["title"] = title[:40]
+                changed += 1
+            source = album.get("source")
+            if isinstance(source, dict):
+                source_title = source.get("title")
+                if isinstance(source_title, str) and len(source_title) > 80:
+                    source["title"] = source_title[:80]
+                    changed += 1
+            for child in album.get("albums") or []:
+                if isinstance(child, dict):
+                    walk(child)
+            for item in album.get("items") or []:
+                if isinstance(item, dict):
+                    item_title = item.get("title")
+                    if isinstance(item_title, str) and len(item_title) > 120:
+                        item["title"] = item_title[:120]
+                        changed += 1
+
+        library = self.config.get("library")
+        if isinstance(library, dict) and isinstance(library.get("root"), dict):
+            walk(library["root"])
+        if changed:
+            self.dirty = True
+        return changed
 
     # ------------------------------------------------------------------ 生命周期
     @classmethod

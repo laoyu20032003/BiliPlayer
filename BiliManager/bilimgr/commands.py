@@ -93,6 +93,47 @@ class AddAlbumWithContentCommand(EditorCommand):
         self.refresh(self.parent_id)
 
 
+class AddAlbumsCommand(EditorCommand):
+    """批量插入多个目录（如合集子项视频组），只刷新一次，避免逐个刷新卡顿。"""
+
+    def __init__(
+        self,
+        window: Any,
+        parent_id: str,
+        albums: list[dict[str, Any]],
+        text: str = "添加目录",
+    ) -> None:
+        super().__init__(window, text)
+        self.parent_id = parent_id
+        self.albums = albums
+        self.index: int | None = None
+
+    def redo(self) -> None:
+        parent = self._parent(self.parent_id)
+        if parent is None:
+            return
+        entries = parent.setdefault("albums", [])
+        if self.index is None or self.index > len(entries):
+            self.index = len(entries)
+            entries.extend(self.albums)
+        else:
+            for offset, album in enumerate(self.albums):
+                entries.insert(self.index + offset, album)
+        self.doc.touch()
+        self.refresh(self.parent_id)
+
+    def undo(self) -> None:
+        parent = self._parent(self.parent_id)
+        if parent is not None:
+            ids = {album["id"] for album in self.albums}
+            parent["albums"] = [
+                child for child in parent.get("albums", [])
+                if child.get("id") not in ids
+            ]
+            self.doc.touch()
+        self.refresh(self.parent_id)
+
+
 class AddItemsCommand(EditorCommand):
     def __init__(
         self,
@@ -303,6 +344,35 @@ class PlaybackSettingsCommand(EditorCommand):
             self.doc.config["playback"] = copy.deepcopy(snapshot)
         else:
             self.doc.config.pop("playback", None)
+        self.doc.touch()
+        self.refresh("root")
+
+    def redo(self) -> None:
+        self._apply(self.after)
+
+    def undo(self) -> None:
+        self._apply(self.before)
+
+
+class FeatureFlagsCommand(EditorCommand):
+    """修改 config.features 顶层开关（不写进 root 节点）。"""
+
+    def __init__(
+        self,
+        window: Any,
+        before: dict[str, Any],
+        after: dict[str, Any],
+        text: str = "修改功能开关",
+    ) -> None:
+        super().__init__(window, text)
+        self.before = copy.deepcopy(before)
+        self.after = copy.deepcopy(after)
+
+    def _apply(self, snapshot: dict[str, Any]) -> None:
+        if snapshot:
+            self.doc.config["features"] = copy.deepcopy(snapshot)
+        else:
+            self.doc.config.pop("features", None)
         self.doc.touch()
         self.refresh("root")
 

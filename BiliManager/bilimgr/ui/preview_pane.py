@@ -1,4 +1,4 @@
-"""手机竖屏预览：目录单列行 / 合集分集 / 视频播放与控制。"""
+"""多设备预览：手机竖屏 / 平板 / 电视；目录单列行 / 合集分集 / 视频播放与控制。"""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from PyQt6.QtCore import QSize, Qt, QTimer, QUrl, pyqtSignal
 from PyQt6.QtGui import QDesktopServices, QPixmap
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest
 from PyQt6.QtWidgets import (
+    QComboBox,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -113,6 +114,60 @@ class PreviewRow(QWidget):
         self.badge.raise_()
 
 
+class PreviewCard(QWidget):
+    """横向卡：左封面 + 右文字（标题/元信息）。手机/平板/电视统一用横向卡。"""
+
+    def __init__(self, *, title: str, meta: str = "", badge: str = "") -> None:
+        super().__init__()
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(4, 4, 4, 4)
+        layout.setSpacing(8)
+
+        self.cover = QLabel(self)
+        self.cover.setFixedSize(72, 50)
+        self.cover.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.cover.setStyleSheet("background: #242424; border-radius: 6px; color: #666;")
+        self.cover.setText("封面")
+        self.cover.setScaledContents(True)
+        self.badge = QLabel(badge, self.cover)
+        self.badge.setStyleSheet(
+            "background: rgba(0,0,0,0.65); color: white; font-size: 9px;"
+            "border-radius: 4px; padding: 1px 4px;"
+        )
+        self.badge.setVisible(bool(badge))
+
+        text_box = QVBoxLayout()
+        text_box.setSpacing(2)
+        self.title_label = QLabel(title, self)
+        self.title_label.setStyleSheet("color: #F2F2F2; font-size: 11px; font-weight: 600;")
+        self.title_label.setWordWrap(True)
+        self.title_label.setMaximumHeight(30)
+        self.meta_label = QLabel(meta, self)
+        self.meta_label.setStyleSheet("color: #7E7E7E; font-size: 9px;")
+        self.meta_label.setVisible(bool(meta))
+        text_box.addWidget(self.title_label)
+        text_box.addWidget(self.meta_label)
+        text_box.addStretch(1)
+
+        layout.addWidget(self.cover)
+        layout.addLayout(text_box, 1)
+
+    def set_cover(self, pixmap: QPixmap) -> None:
+        self.cover.setText("")
+        self.cover.setPixmap(pixmap)
+        self.badge.raise_()
+
+
+# 设备模式：width（固定宽）、height（None=自适应竖屏，否则固定高）、全屏横屏尺寸、网格列数。
+# 平板 2200:1440 = 55:36；电视 16:9。按比例缩小到可放下的预览尺寸（当前约 1.5x）。
+DEVICE_CONFIG: dict[str, dict[str, Any]] = {
+    "phone": {"width": 380, "height": None, "name": "手机竖屏", "full": (520, 340), "columns": 1},
+    "pad": {"width": 825, "height": 540, "name": "平板横屏 2200:1440", "full": None, "columns": 3},
+    "tv": {"width": 832, "height": 468, "name": "电视横屏 16:9", "full": None, "columns": 3},
+}
+
+
 class PreviewPane(QWidget):
     albumActivated = pyqtSignal(str)
     itemActivated = pyqtSignal(str)
@@ -135,19 +190,31 @@ class PreviewPane(QWidget):
         self._current_url: str | None = None
         self._browser_url: str | None = None
         self._mode = "empty"
+        self._device = "phone"
         self._collection_showing_parts = False
         self._fullscreen = False
+        self._album_snapshot: tuple[dict[str, Any], list[dict[str, Any]] | None] | None = None
+        self._collection_snapshot: tuple[dict[str, Any], list[dict[str, Any]] | None] | None = None
+        self._parts_snapshot: tuple[str, list[dict[str, Any]]] | None = None
+        self._grid_cell: tuple[int, int] | None = None
         self._asset_root: Path | None = None
         self._nam: QNetworkAccessManager | None = None
         self._cover_cache: dict[str, QPixmap] = {}
-        self._cover_pending: dict[str, list[PreviewRow]] = {}
+        self._cover_pending: dict[str, list[Any]] = {}
 
         outer = QVBoxLayout(self)
         outer.setContentsMargins(8, 8, 8, 8)
         outer.setSpacing(6)
+        header = QHBoxLayout()
         self.caption = QLabel("预览（手机竖屏）")
         self.caption.setStyleSheet("color: #8A8A8A; font-size: 12px;")
-        outer.addWidget(self.caption)
+        self.device_combo = QComboBox()
+        self.device_combo.addItems(["手机", "平板", "电视"])
+        self.device_combo.setFixedWidth(84)
+        header.addWidget(self.caption)
+        header.addStretch(1)
+        header.addWidget(self.device_combo)
+        outer.addLayout(header)
 
         row = QHBoxLayout()
         self.phone = QFrame()
@@ -186,6 +253,9 @@ class PreviewPane(QWidget):
         row.addWidget(self.phone)
         row.addStretch(1)
         outer.addLayout(row, 1)
+
+        # 设备选择：在页面构建完成后再连接，避免 addItems 触发时控件尚未创建
+        self.device_combo.currentIndexChanged.connect(self._on_device_changed)
 
     # ------------------------------------------------------------------ 构建
     def _build_directory_page(self) -> QWidget:
@@ -302,6 +372,7 @@ class PreviewPane(QWidget):
 
     def show_album(self, album: dict[str, Any], ancestors: list[dict[str, Any]] | None = None) -> None:
         self._stop_playback()
+        self._album_snapshot = (album, ancestors)
         self._mode = "directory"
         self.title_label.setText(display_title(album))
         if ancestors:
@@ -345,6 +416,7 @@ class PreviewPane(QWidget):
 
     def show_collection(self, album: dict[str, Any], items: list[dict[str, Any]] | None = None) -> None:
         self._stop_playback()
+        self._collection_snapshot = (album, items)
         self._mode = "collection"
         self._collection_showing_parts = False
         self.collection_back_button.setVisible(False)
@@ -371,6 +443,7 @@ class PreviewPane(QWidget):
         self.stack.setCurrentIndex(1)
 
     def show_collection_parts(self, group_title: str, parts: list[dict[str, Any]]) -> None:
+        self._parts_snapshot = (group_title, parts)
         self._mode = "collection"
         self._collection_showing_parts = True
         self.collection_back_button.setVisible(True)
@@ -415,14 +488,22 @@ class PreviewPane(QWidget):
     ) -> None:
         entry = QListWidgetItem()
         entry.setData(Qt.ItemDataRole.UserRole, payload)
-        entry.setSizeHint(QSize(0, 76))
-        widget.addItem(entry)
-        row = PreviewRow(title=title, description=description, meta=meta, badge=badge)
-        widget.setItemWidget(entry, row)
-        self._load_cover(cover, row)
+        if self._grid_cell is not None:
+            card_w, card_h = self._grid_cell
+            entry.setSizeHint(QSize(card_w, card_h))
+            widget.addItem(entry)
+            card = PreviewCard(title=title, meta=(meta or description), badge=badge)
+            widget.setItemWidget(entry, card)
+            self._load_cover(cover, card)
+        else:
+            entry.setSizeHint(QSize(0, 76))
+            widget.addItem(entry)
+            row = PreviewRow(title=title, description=description, meta=meta, badge=badge)
+            widget.setItemWidget(entry, row)
+            self._load_cover(cover, row)
 
     # ------------------------------------------------------------------ 封面
-    def _load_cover(self, ref: str, row: PreviewRow) -> None:
+    def _load_cover(self, ref: str, row: Any) -> None:
         if not ref:
             return
         if ref.startswith("asset://"):
@@ -654,11 +735,83 @@ class PreviewPane(QWidget):
         else:
             self._player.play()
 
+    def _apply_frame(self) -> None:
+        """设置预览框尺寸/标题/全屏按钮（不重新填充列表）。"""
+        self._fullscreen = False
+        self.fullscreen_button.setText("全屏")
+        self.title_label.show()
+        self.subtitle_label.show()
+        self.player_title.show()
+        self.player_meta.show()
+        config = DEVICE_CONFIG[self._device]
+        self.phone.setFixedWidth(config["width"])
+        if config["height"] is not None:
+            self.phone.setFixedHeight(config["height"])
+        else:
+            self.phone.setMinimumHeight(0)
+            self.phone.setMaximumHeight(16777215)
+        self.caption.setText(f"预览（{config['name']}）")
+        self.fullscreen_button.setVisible(config["full"] is not None)
+
+    def _apply_grid_mode(self) -> None:
+        """横屏（平板/电视）用多列横向卡片，竖屏（手机）用单列行。"""
+        config = DEVICE_CONFIG[self._device]
+        columns = int(config.get("columns", 1))
+        if columns > 1:
+            frame_w = config["width"]
+            card_w = (frame_w - 28 - 8 * (columns - 1)) // columns
+            card_h = 60  # 横向卡：封面 50 + 上下边距
+            self._grid_cell = (card_w, card_h)
+            for lst in (self.directory_list, self.collection_list):
+                lst.setViewMode(QListWidget.ViewMode.IconMode)
+                lst.setFlow(QListWidget.Flow.LeftToRight)
+                lst.setWrapping(True)
+                lst.setResizeMode(QListWidget.ResizeMode.Fixed)
+                lst.setGridSize(QSize(card_w, card_h))
+                lst.setSpacing(8)
+                lst.setUniformItemSizes(True)
+        else:
+            self._grid_cell = None
+            for lst in (self.directory_list, self.collection_list):
+                lst.setViewMode(QListWidget.ViewMode.ListMode)
+                lst.setFlow(QListWidget.Flow.TopToBottom)
+                lst.setWrapping(False)
+                lst.setResizeMode(QListWidget.ResizeMode.Fixed)
+                lst.setGridSize(QSize())
+                lst.setSpacing(0)
+                lst.setUniformItemSizes(False)
+
+    def _refresh_current_view(self) -> None:
+        """设备切换后按当前模式重新填充列表（行/卡片布局重排）。"""
+        if self._mode == "directory" and self._album_snapshot is not None:
+            album, ancestors = self._album_snapshot
+            self.show_album(album, ancestors)
+        elif self._mode == "collection":
+            if self._collection_showing_parts and self._parts_snapshot is not None:
+                group_title, parts = self._parts_snapshot
+                self.show_collection_parts(group_title, parts)
+            elif self._collection_snapshot is not None:
+                album, items = self._collection_snapshot
+                self.show_collection(album, items)
+
+    def _apply_device(self) -> None:
+        """按当前设备模式设置预览框尺寸、网格布局并重新填充。"""
+        self._apply_frame()
+        self._apply_grid_mode()
+        self._refresh_current_view()
+
+    def _on_device_changed(self, index: int) -> None:
+        self._device = ("phone", "pad", "tv")[index]
+        self._apply_device()
+
     def _toggle_fullscreen(self) -> None:
+        full = DEVICE_CONFIG[self._device]["full"]
+        if full is None:
+            return
         self._fullscreen = not self._fullscreen
         if self._fullscreen:
-            self.phone.setFixedWidth(520)
-            self.phone.setFixedHeight(340)
+            self.phone.setFixedWidth(full[0])
+            self.phone.setFixedHeight(full[1])
             self.player_holder.setMinimumHeight(200)
             self.title_label.hide()
             self.subtitle_label.hide()
@@ -667,15 +820,7 @@ class PreviewPane(QWidget):
             self.caption.setText("预览（横屏全屏模拟）")
             self.fullscreen_button.setText("退出全屏")
         else:
-            self.phone.setFixedWidth(380)
-            self.phone.setMinimumHeight(0)
-            self.phone.setMaximumHeight(16777215)
-            self.player_holder.setMinimumHeight(200)
-            self.title_label.show()
-            self.subtitle_label.show()
-            self.player_title.show()
-            self.player_meta.show()
-            self.caption.setText("预览（手机竖屏）")
+            self._apply_frame()
             self.fullscreen_button.setText("全屏")
 
     def _stop_playback(self) -> None:

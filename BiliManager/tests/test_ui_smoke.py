@@ -6,7 +6,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import pytest  # noqa: E402
 from PyQt6.QtCore import Qt  # noqa: E402
-from PyQt6.QtWidgets import QApplication, QMessageBox, QSplitter, QToolBar, QTreeWidgetItemIterator  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QListWidget, QMessageBox, QSplitter, QToolBar, QTreeWidgetItemIterator  # noqa: E402
 
 from bilimgr.bili.api import BiliError  # noqa: E402
 
@@ -302,6 +302,36 @@ def test_preview_single_column_rows_and_player_controls(app) -> None:
         window.preview._toggle_fullscreen()
         assert window.preview.phone.width() == 380
         assert window.preview.fullscreen_button.text() == "全屏"
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_preview_device_modes(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        preview = window.preview
+        assert preview.device_combo.count() == 3
+        assert preview.phone.width() == 380  # 默认手机
+
+        # 平板（2200:1440 = 55:36，横屏，固定高）
+        preview.device_combo.setCurrentIndex(1)
+        assert preview._device == "pad"
+        assert preview.phone.width() == 825
+        assert preview.phone.maximumHeight() == 540
+        assert preview.directory_list.viewMode() == QListWidget.ViewMode.IconMode
+
+        # 电视（16:9 横屏，固定高）
+        preview.device_combo.setCurrentIndex(2)
+        assert preview._device == "tv"
+        assert preview.phone.width() == 832
+        assert preview.phone.maximumHeight() == 468
+        assert preview.fullscreen_button.isHidden()
+
+        # 切回手机，恢复全屏按钮
+        preview.device_combo.setCurrentIndex(0)
+        assert preview.phone.width() == 380
+        assert not preview.fullscreen_button.isHidden()
     finally:
         window.undo_stack.setClean()
         window.close()

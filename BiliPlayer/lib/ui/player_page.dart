@@ -7,6 +7,7 @@ import '../models/config.dart';
 import '../play/native_player.dart';
 import '../play/player_surface.dart';
 import '../state/app_state.dart';
+import '../state/watch_history.dart';
 import 'widgets.dart';
 
 class PlayerPage extends ConsumerStatefulWidget {
@@ -15,11 +16,15 @@ class PlayerPage extends ConsumerStatefulWidget {
     required this.config,
     required this.queue,
     required this.initialIndex,
+    this.historyAlbum,
+    this.initialPositionMs = 0,
   });
 
   final LibraryConfig config;
   final List<PlayItem> queue;
   final int initialIndex;
+  final Album? historyAlbum;
+  final int initialPositionMs;
 
   @override
   ConsumerState<PlayerPage> createState() => _PlayerPageState();
@@ -36,6 +41,7 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
   bool _handlingEnd = false;
   bool _fullscreen = false;
   String? _error;
+  DateTime _lastHistorySave = DateTime.fromMillisecondsSinceEpoch(0);
 
   bool get _isAndroid =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -63,6 +69,7 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
 
   @override
   void dispose() {
+    _recordHistory();
     WidgetsBinding.instance.removeObserver(this);
     _native.removeListener(_onNativeEvent);
     _native.dispose();
@@ -104,6 +111,13 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
     setState(() {
       if (error != null) _error = error;
     });
+    if (_started && _native.playing) {
+      final now = DateTime.now();
+      if (now.difference(_lastHistorySave).inSeconds >= 5) {
+        _lastHistorySave = now;
+        _recordHistory();
+      }
+    }
     if (_native.state == 'ended' && !_handlingEnd) {
       _handlingEnd = true;
       _autoNext().whenComplete(() => _handlingEnd = false);
@@ -124,11 +138,37 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
   void _select(int index) {
     if (index == _index || index < 0 || index >= widget.queue.length) return;
     _native.pause();
+    _recordHistory();
     setState(() {
       _index = index;
       _started = false;
       _error = null;
     });
+  }
+
+  bool get _historyEnabled =>
+      widget.config.features.history &&
+      widget.historyAlbum != null &&
+      widget.historyAlbum!.source != null;
+
+  void _recordHistory({int? positionMs}) {
+    if (!_historyEnabled) return;
+    final album = widget.historyAlbum!;
+    final item = _current;
+    if (item == null || item.bvid == null) return;
+    final position = positionMs ?? _native.positionMs;
+    ref.read(watchHistoryProvider.notifier).upsert(
+          WatchHistoryEntry(
+            albumId: album.id,
+            title: album.displayTitle,
+            cover: album.cover,
+            currentBvid: item.bvid!,
+            currentCid: item.cid,
+            episodeIndex: _index + 1,
+            positionMs: position < 0 ? 0 : position,
+            updatedAt: DateTime.now().toUtc().toIso8601String(),
+          ),
+        );
   }
 
   Future<void> _startPlayback() async {
@@ -176,6 +216,10 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
         audioUrl: source.audioUrl,
         keepScreenOn: !widget.config.playback.backgroundAudio,
       );
+      if (widget.initialPositionMs > 0) {
+        await _native.seek(widget.initialPositionMs);
+      }
+      _recordHistory(positionMs: widget.initialPositionMs);
     } catch (e) {
       if (mounted) setState(() => _error = e.toString());
     } finally {

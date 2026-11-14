@@ -180,7 +180,8 @@ py -3.12 -m pytest -q   # 102 个测试
 10. [`docs/publishing.md`](docs/publishing.md)：正式 JSON、导出与快照。
 11. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
 12. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
-13. 动手前先跑 `validate_config.py --cases`。
+13. [`docs/build-knowledge-base.md`](docs/build-knowledge-base.md)：主题播放库搭建方法（搭架构 + 爬虫滚雪球，通用）。
+14. 动手前先跑 `validate_config.py --cases`。
 
 ---
 

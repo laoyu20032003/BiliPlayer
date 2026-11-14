@@ -1,4 +1,4 @@
-"""增加内容对话框：单个视频 / 单个合集 / 从合集平铺多个视频。"""
+"""增加内容对话框：单个视频 / 单个合集 / 从合集平铺多个子项。"""
 
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ _MODE_TEXT = {
         "placeholder": "https://space.bilibili.com/…/channel/collectiondetail?sid=…",
     },
     "collection_flat": {
-        "title": "从合集中添加多个视频",
-        "hint": "必须是合集链接；把合集里的视频平铺追加到当前目录。\n"
-        "这是快照：合集以后新增的视频不会自动出现。",
+        "title": "从合集中添加多个子项",
+        "hint": "必须是合集链接；把合集里的子项（视频 / 分P视频组）平铺追加到当前目录。\n"
+        "这是快照：合集以后新增的内容不会自动出现。",
         "placeholder": "https://space.bilibili.com/…/channel/collectiondetail?sid=…",
     },
 }
@@ -101,7 +101,7 @@ class AddContentDialog(QDialog):
             if target.kind != "video":
                 ok_button.setEnabled(False)
                 self.type_label.setText(
-                    "这是合集链接；请用「增加单个合集」或「从合集中添加多个视频」"
+                    "这是合集链接；请用「增加单个合集」或「从合集中添加多个子项」"
                 )
                 self.type_label.setStyleSheet("color: #C04040;")
                 return
@@ -119,7 +119,7 @@ class AddContentDialog(QDialog):
         suffix = (
             "将创建可刷新节点"
             if self.mode == "collection_live"
-            else "将平铺为视频条目"
+            else "将平铺为子项（视频 / 视频组）"
         )
         self.type_label.setText(f"识别为：合集（{suffix}）")
         self.type_label.setStyleSheet("color: #2E7D32;")

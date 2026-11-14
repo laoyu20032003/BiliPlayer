@@ -14,7 +14,8 @@ $configsDir = "$PSScriptRoot\assets\configs"
 $variants = @(
     @{ Flavor = "story"; Json = "$repoRoot\BiliManager\BiliPlayerData\StoryLibrary.json" },
     @{ Flavor = "music"; Json = "$repoRoot\BiliManager\BiliPlayerData\MusicLibrary.json" },
-    @{ Flavor = "drama"; Json = "$repoRoot\BiliManager\BiliPlayerData\DramaLibrary.json" }
+    @{ Flavor = "drama"; Json = "$repoRoot\BiliManager\BiliPlayerData\DramaLibrary.json" },
+    @{ Flavor = "dance"; Json = "$repoRoot\BiliManager\BiliPlayerData\DanceLibrary.json" }
 )
 
 New-Item -ItemType Directory -Force $configsDir | Out-Null

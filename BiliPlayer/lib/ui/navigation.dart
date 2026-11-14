@@ -18,7 +18,12 @@ void openPlayer(
   }
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => PlayerPage(config: config, queue: queue, initialIndex: index),
+      builder: (_) => PlayerPage(
+        config: config,
+        queue: queue,
+        initialIndex: index,
+        historyAlbum: scope,
+      ),
     ),
   );
 }

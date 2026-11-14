@@ -23,6 +23,7 @@ BiliPlayer/assets/cover-*.jpg
 BiliPlayer/build_apk_story.ps1
 BiliPlayer/build_apk_music.ps1
 BiliPlayer/build_apk_drama.ps1
+BiliPlayer/build_apk_dance.ps1
 BiliPlayer/.flutter-plugins
 BiliPlayer/.flutter-plugins-dependencies
 BiliPlayer/android/.gradle/

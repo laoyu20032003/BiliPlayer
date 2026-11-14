@@ -44,6 +44,10 @@ android {
             dimension "app"
             applicationIdSuffix ".drama"
         }
+        dance {
+            dimension "app"
+            applicationIdSuffix ".dance"
+        }
     }
 
     buildTypes {

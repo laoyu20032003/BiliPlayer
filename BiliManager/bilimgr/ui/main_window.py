@@ -52,10 +52,12 @@ from ..bili.session import SessionStore
 from ..bundle import BundleError, export_bundle
 from ..commands import (
     AddAlbumCommand,
+    AddAlbumsCommand,
     AddAlbumWithContentCommand,
     AddItemsCommand,
     DeleteNodesCommand,
     EditNodeCommand,
+    FeatureFlagsCommand,
     PlaybackSettingsCommand,
     MoveNodeCommand,
     MoveNodesCommand,
@@ -388,6 +390,8 @@ class MainWindow(QMainWindow):
             self._log(f"上次文件无法打开，已回退示例：{path}（{exc}）")
             return False
         self._set_document(doc)
+        if doc.truncated_titles:
+            self._log(f"已自动截断 {doc.truncated_titles} 个超长标题")
         self._log(f"已恢复上次文件：{path}")
         return True
 
@@ -430,8 +434,8 @@ class MainWindow(QMainWindow):
         self.act_add_single_collection.setToolTip("只创建一个合集节点，可右键刷新跟随更新")
         self.act_add_single_collection.triggered.connect(self._add_single_collection)
 
-        self.act_add_collection_items = QAction("从合集中添加多个视频…", self)
-        self.act_add_collection_items.setToolTip("把合集里的视频平铺追加到当前目录（快照）")
+        self.act_add_collection_items = QAction("从合集中添加多个子项…", self)
+        self.act_add_collection_items.setToolTip("把合集里的子项（视频 / 分P视频组）平铺追加到当前目录（快照）")
         self.act_add_collection_items.triggered.connect(self._add_collection_items)
 
         self.act_add_videos_batch = QAction("批量添加视频…", self)
@@ -624,6 +628,8 @@ class MainWindow(QMainWindow):
         form.addRow("简介", self.desc_edit)
         self.background_audio = QCheckBox("允许熄屏/后台播放音频")
         form.addRow("后台音频", self.background_audio)
+        self.history_check = QCheckBox("支持播放历史（记录看/听到第几集）")
+        form.addRow("播放历史", self.history_check)
         form.addRow("封面", cover_row)
         self.circular_cover = QCheckBox("封面显示为圆形（歌手头像等）")
         form.addRow("圆形封面", self.circular_cover)
@@ -1342,7 +1348,7 @@ class MainWindow(QMainWindow):
             "增加单个视频…",
             "选择用户视频…",
             "增加单个合集…",
-            "从合集中添加多个视频…",
+            "从合集中添加多个子项…",
         ]
         source_kind = (node.get("source") or {}).get("kind")
         if source_kind == "collection":
@@ -1398,7 +1404,7 @@ class MainWindow(QMainWindow):
             self._prompt_add_user_videos(node_id)
         elif label == "增加单个合集…":
             self._prompt_add_collection(node_id, live=True)
-        elif label == "从合集中添加多个视频…":
+        elif label == "从合集中添加多个子项…":
             self._prompt_add_collection(node_id, live=False)
         elif label == "刷新合集":
             self._refresh_collection(node_id)
@@ -1596,6 +1602,9 @@ class MainWindow(QMainWindow):
         playback = (self.doc.config.get("playback") or {}) if self.doc is not None else {}
         self.background_audio.setVisible(is_root)
         self.background_audio.setChecked(bool(playback.get("backgroundAudio", False)))
+        features = (self.doc.config.get("features") or {}) if self.doc is not None else {}
+        self.history_check.setVisible(is_root)
+        self.history_check.setChecked(bool(features.get("history", True)))
 
         self.collection_box.setVisible(is_collection or is_video_group)
         if is_collection or is_video_group:
@@ -1759,6 +1768,7 @@ class MainWindow(QMainWindow):
         self.item_box.setVisible(False)
         self.collection_box.setVisible(False)
         self.background_audio.setVisible(False)
+        self.history_check.setVisible(False)
         self.collection_list.clear()
         self._current_link = None
         self.bili_link_row.setVisible(False)
@@ -1895,19 +1905,32 @@ class MainWindow(QMainWindow):
             else:
                 after_playback.pop("backgroundAudio", None)
 
+        before_features = copy.deepcopy(self.doc.config.get("features") or {})
+        after_features = copy.deepcopy(before_features)
+        if is_root:
+            after_features["history"] = self.history_check.isChecked()
+
         node_changed = after != before
         playback_changed = after_playback != before_playback
-        if not node_changed and not playback_changed:
+        features_changed = after_features != before_features
+        if not (node_changed or playback_changed or features_changed):
             self._log("属性没有变化")
             return
-        if node_changed and playback_changed:
+        change_count = sum([node_changed, playback_changed, features_changed])
+        if change_count > 1:
             self.undo_stack.beginMacro("修改属性")
-            self.undo_stack.push(
-                EditNodeCommand(self, self._current_id, before, after, "修改属性")
-            )
-            self.undo_stack.push(
-                PlaybackSettingsCommand(self, before_playback, after_playback)
-            )
+            if node_changed:
+                self.undo_stack.push(
+                    EditNodeCommand(self, self._current_id, before, after, "修改属性")
+                )
+            if playback_changed:
+                self.undo_stack.push(
+                    PlaybackSettingsCommand(self, before_playback, after_playback)
+                )
+            if features_changed:
+                self.undo_stack.push(
+                    FeatureFlagsCommand(self, before_features, after_features)
+                )
             self.undo_stack.endMacro()
         elif node_changed:
             self.undo_stack.push(
@@ -1919,9 +1942,13 @@ class MainWindow(QMainWindow):
                     "修改名称" if is_remote else "修改属性",
                 )
             )
-        else:
+        elif playback_changed:
             self.undo_stack.push(
                 PlaybackSettingsCommand(self, before_playback, after_playback)
+            )
+        else:
+            self.undo_stack.push(
+                FeatureFlagsCommand(self, before_features, after_features)
             )
 
     # ------------------------------------------------------------------ 文件操作
@@ -1974,6 +2001,8 @@ class MainWindow(QMainWindow):
         self._set_document(doc)
         remember_recent_file(path)
         self._refresh_recent_menu()
+        if doc.truncated_titles:
+            self._log(f"已自动截断 {doc.truncated_titles} 个超长标题")
         self._log(f"已打开：{path}")
         return True
 
@@ -2092,7 +2121,7 @@ class MainWindow(QMainWindow):
         if target.kind != "video":
             QMessageBox.warning(
                 self, "需要单个视频",
-                "这里只接受单个视频；合集请用「增加单个合集」或「从合集中添加多个视频」。",
+                "这里只接受单个视频；合集请用「增加单个合集」或「从合集中添加多个子项」。",
             )
             return
         self.statusBar().showMessage("正在获取视频信息…")
@@ -2168,10 +2197,8 @@ class MainWindow(QMainWindow):
         else:
             self.statusBar().showMessage("正在下载合集视频列表…")
             self._run_task(
-                lambda: self.client.fetch_collection_sections(target.mid, target.season_id),
-                lambda result: self._on_collection_sections_loaded(
-                    result, target.mid, target.season_id, parent_id
-                ),
+                lambda: self.client.fetch_collection(target.mid, target.season_id),
+                lambda result: self._on_collection_loaded(result, parent_id),
                 self._on_video_error,
             )
 
@@ -2187,15 +2214,49 @@ class MainWindow(QMainWindow):
             return
         tabs = result.get("sections") or []
         if len(tabs) <= 1:
-            # 无 tab 或只有一个 tab：回退到平铺导入
-            self.statusBar().showMessage("正在下载合集视频列表…")
-            self._run_task(
-                lambda: self.client.fetch_collection(mid, season_id),
-                lambda flat: self._on_collection_loaded(flat, parent_id),
-                self._on_video_error,
-            )
+            # 无 tab 或只有一个 tab：直接平铺第一层（多P→视频组，单P→单视频）
+            self._import_collection_flat(result, parent_id)
             return
         self._import_collection_with_tabs(result, parent_id)
+
+    def _import_collection_flat(
+        self, result: dict[str, Any], parent_id: str
+    ) -> None:
+        if self.doc is None:
+            return
+        title = str(result.get("title") or "合集")[:40]
+        episodes: list[dict[str, Any]] = []
+        for tab in result.get("sections") or []:
+            episodes.extend(tab.get("episodes") or [])
+        if not episodes:
+            QMessageBox.information(self, "合集为空", "没有获取到合集内的视频。")
+            return
+        self.undo_stack.beginMacro(f"从合集平铺子项「{title}」({len(episodes)} 个子项)")
+        try:
+            for ep in episodes:
+                if isinstance(ep.get("x-pages"), int) and ep["x-pages"] > 1:
+                    group_album = self._episode_video_group_album(ep)
+                    self.undo_stack.push(
+                        AddAlbumWithContentCommand(
+                            self,
+                            parent_id,
+                            group_album,
+                            f"视频组「{group_album.get('title')}」({ep['x-pages']} 个分P)",
+                        )
+                    )
+                else:
+                    payload = self._item_payload(ep)
+                    self.undo_stack.push(
+                        AddItemsCommand(
+                            self,
+                            parent_id,
+                            [payload],
+                            f"「{payload.get('title')}」",
+                        )
+                    )
+        finally:
+            self.undo_stack.endMacro()
+        self._log(f"已从合集平铺子项「{title}」：{len(episodes)} 个子项")
 
     def _import_collection_with_tabs(
         self, result: dict[str, Any], parent_id: str
@@ -2255,21 +2316,21 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "合集为空", "没有获取到合集内的视频。")
             return
         title = str(result.get("title") or "合集")
-        payloads = [self._item_payload(info) for info in items]
+        group_albums = [self._episode_video_group_album(info) for info in items]
         self.undo_stack.push(
-            AddItemsCommand(
+            AddAlbumsCommand(
                 self,
                 parent_id,
-                payloads,
-                f"从合集添加多个视频「{title}」({len(payloads)} 个视频)",
+                group_albums,
+                f"从合集添加多个子项「{title}」({len(group_albums)} 个视频组)",
             )
         )
-        self._log(f"已从合集平铺视频「{title}」：{len(payloads)} 个视频")
+        self._log(f"已从合集添加子项「{title}」：{len(group_albums)} 个视频组")
         if result.get("truncated"):
             QMessageBox.warning(
                 self,
                 "合集较大",
-                f"仅添加了前 {len(payloads)} 个视频（当前上限 500）。",
+                f"仅添加了前 {len(items)} 个视频（当前上限 500）。",
             )
 
     def _add_single_collection(self) -> None:
@@ -2540,14 +2601,14 @@ class MainWindow(QMainWindow):
         """把多 P 视频作为「视频组」目录：source.kind=videoGroup，分 P 懒加载。"""
         assert self.doc is not None
         pages = info.get("pages") or []
-        title = str(info.get("baseTitle") or info.get("title") or "视频组")
-        album = self.doc.make_album(title)
+        full_title = str(info.get("baseTitle") or info.get("title") or "视频组")
+        album = self.doc.make_album(full_title[:40])  # album.title ≤ 40
         if info.get("cover"):
             album["cover"] = info["cover"]
         album["source"] = {
             "kind": "videoGroup",
             "bvid": str(info.get("bvid") or ""),
-            "title": title[:80],
+            "title": full_title[:80],
             "pages": len(pages),
             "updatedAt": utc_now(),
         }
@@ -2555,19 +2616,22 @@ class MainWindow(QMainWindow):
         return album
 
     def _episode_video_group_album(self, ep: dict[str, Any]) -> dict[str, Any]:
-        """合集 tab 里的多 P 分集 → 视频组目录（一条记录）。"""
+        """合集里的分集 → 视频组目录（一条记录，不再向下探测分 P）。"""
         assert self.doc is not None
-        title = str(ep.get("title") or "视频组")
-        album = self.doc.make_album(title)
+        full_title = str(ep.get("title") or "视频组")
+        album = self.doc.make_album(full_title[:40])  # album.title ≤ 40
         if ep.get("cover"):
             album["cover"] = ep["cover"]
-        album["source"] = {
+        source: dict[str, Any] = {
             "kind": "videoGroup",
             "bvid": str(ep.get("bvid") or ""),
-            "title": title[:80],
-            "pages": int(ep.get("x-pages") or 0),
+            "title": full_title[:80],
             "updatedAt": utc_now(),
         }
+        pages = int(ep.get("x-pages") or 0)
+        if pages > 0:
+            source["pages"] = pages
+        album["source"] = source
         album["items"] = []
         return album
 

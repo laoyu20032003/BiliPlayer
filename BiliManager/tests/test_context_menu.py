@@ -26,7 +26,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
             "增加单个视频…",
             "选择用户视频…",
             "增加单个合集…",
-            "从合集中添加多个视频…",
+            "从合集中添加多个子项…",
             "重新统计视频数",
         ]
         assert window._context_menu_labels("alb_tech") == [
@@ -34,7 +34,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
             "增加单个视频…",
             "选择用户视频…",
             "增加单个合集…",
-            "从合集中添加多个视频…",
+            "从合集中添加多个子项…",
             "排序",
             "设为圆形封面",
             "删除",
