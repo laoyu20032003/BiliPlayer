@@ -32,7 +32,7 @@ from PIL import Image
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_JSON = PROJECT_ROOT / "BiliPlayerData" / "MusicLibrary.json"
-DEFAULT_SINGER_DIRS = ["内地歌手", "港台歌手", "古风歌手", "华裔歌手", "欧美歌手", "日韩歌手"]
+DEFAULT_SINGER_DIRS = ["传奇歌手", "内地歌手", "港台歌手", "古风歌手", "华裔歌手", "欧美歌手", "日韩歌手"]
 
 sys.path.insert(0, str(PROJECT_ROOT))
 

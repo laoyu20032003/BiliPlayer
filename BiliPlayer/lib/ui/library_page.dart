@@ -413,12 +413,13 @@ class AlbumContentView extends StatelessWidget {
         for (final child in album.albums)
           ContentRow(
             cover: child.cover,
-            coverIcon: Icons.folder_outlined,
+            coverIcon: child.link != null ? Icons.link : Icons.folder_outlined,
             circular: child.circularCover,
             title: child.displayTitle,
-            description: child.description,
+            description: child.link != null ? '连接 → ${_linkTargetTitle(child)}' : child.description,
             meta: '${child.totalItems} 个视频',
-            onTap: () => onOpenAlbum(child),
+            showChevron: child.link != null ? _linkTargetHasChildren(child) : true,
+            onTap: () => _openChild(context, child),
           ),
         const SizedBox(height: 8),
       ],
@@ -443,6 +444,29 @@ class AlbumContentView extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
       children: children,
     );
+  }
+
+  Album? _linkTarget(Album child) => config.root.findAlbum(child.link!.target);
+
+  String _linkTargetTitle(Album child) =>
+      _linkTarget(child)?.displayTitle ?? child.link!.target;
+
+  bool _linkTargetHasChildren(Album child) =>
+      (_linkTarget(child)?.albums ?? const <Album>[]).isNotEmpty;
+
+  void _openChild(BuildContext context, Album child) {
+    if (child.link == null) {
+      onOpenAlbum(child);
+      return;
+    }
+    final target = _linkTarget(child);
+    if (target == null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('连接目标不存在')));
+      return;
+    }
+    // 单层跳转：只跳到 target，不继续跟随 target 自身的 link
+    onOpenAlbum(target);
   }
 }
 

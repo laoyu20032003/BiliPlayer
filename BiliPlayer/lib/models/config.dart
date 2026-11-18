@@ -196,6 +196,17 @@ class Branding {
   }
 }
 
+class AlbumLink {
+  const AlbumLink({required this.target});
+
+  final String target;
+
+  factory AlbumLink.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
+    _checkKeys(json, {'target'}, pointer, strict);
+    return AlbumLink(target: _string(json, 'target', '$pointer/target'));
+  }
+}
+
 class Album {
   Album({
     required this.id,
@@ -206,6 +217,7 @@ class Album {
     this.circularCover = false,
     this.cachedTotal,
     this.source,
+    this.link,
     List<Album>? albums,
     List<PlayItem>? items,
   })  : albums = albums ?? const [],
@@ -219,6 +231,7 @@ class Album {
   final bool circularCover;
   final int? cachedTotal;
   final AlbumSource? source;
+  final AlbumLink? link;
   final List<Album> albums;
   final List<PlayItem> items;
 
@@ -242,6 +255,7 @@ class Album {
       circularCover: circularCover ?? this.circularCover,
       cachedTotal: cachedTotal ?? this.cachedTotal,
       source: source,
+      link: link,
       albums: albums,
       items: items ?? this.items,
     );
@@ -267,7 +281,7 @@ class Album {
   factory Album.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
     _checkKeys(
       json,
-      {'id', 'title', 'displayName', 'description', 'cover', 'circularCover', 'source', 'albums', 'items'},
+      {'id', 'title', 'displayName', 'description', 'cover', 'circularCover', 'source', 'link', 'albums', 'items'},
       pointer,
       strict,
     );
@@ -309,6 +323,9 @@ class Album {
       cachedTotal: _optionalInt(json, 'x-total', '$pointer/x-total'),
       source: json.containsKey('source')
           ? AlbumSource.fromJson(_map(json, 'source', '$pointer/source'), '$pointer/source', strict: strict)
+          : null,
+      link: json.containsKey('link')
+          ? AlbumLink.fromJson(_map(json, 'link', '$pointer/link'), '$pointer/link', strict: strict)
           : null,
       albums: albums,
       items: items,

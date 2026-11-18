@@ -181,10 +181,17 @@ my-library.bilicfg
 | `description` | 否 | ≤ 300 字 |
 | `cover` | 否 | 资源引用；建议 16:9。目录封面由编辑器设置，root 不使用 |
 | `source` | 否 | 合集来源；`kind=collection` 时可刷新，见 §4.2 |
+| `link` | 否 | 连接（快捷方式）：`{"target": "<节点 id>"}`；带 link 的目录点击后跳转到目标节点（单层，不递归），不再展示自身内容 |
 | `albums` | 否 | 子专辑，≤ 500 个 |
 | `items` | 否 | 视频条目，≤ 500 个 |
 
 `albums` 与 `items` 可以同时存在、也可以为空。空目录合法，编辑器以 `W_EMPTY_ALBUM` 提醒。
+
+连接（`link`）语义：
+
+- `link.target` 指向任意目录节点（普通目录 / 合集 / 视频组）的 `id`；
+- 连接目录自身 `albums`/`items` 为空（它就是纯跳转）；
+- 客户端**只跳一层**：若 target 也是连接，不再继续跳；target 不存在时提示「目标不存在」（校验报 `E_BAD_LINK`）。
 
 ### 4.2 来源（source）
 

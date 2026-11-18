@@ -11,8 +11,8 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
-from PyQt6.QtCore import QMimeData, QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, QUrl, pyqtSignal
-from PyQt6.QtGui import QAction, QBrush, QColor, QDesktopServices, QDrag, QIcon, QKeySequence, QPixmap, QUndoStack
+from PyQt6.QtCore import QItemSelectionModel, QMimeData, QObject, QRunnable, QSize, QThread, QThreadPool, Qt, QTimer, QUrl, pyqtSignal
+from PyQt6.QtGui import QAction, QBrush, QColor, QCursor, QDesktopServices, QDrag, QIcon, QKeySequence, QPixmap, QUndoStack
 from PyQt6.QtWidgets import (
     QAbstractItemView,
     QCheckBox,
@@ -75,7 +75,7 @@ from ..settings import (
 from ..snapshot import save_snapshot
 from .add_content_dialog import AddContentDialog
 from .user_videos_dialog import UserVideosDialog
-from .drop_urls import extract_drop_url, has_drop_payload
+from .drop_urls import debug_drop_mime, extract_drop_url, has_drop_payload
 from .login_dialog import LoginDialog
 from .preview_pane import PreviewPane, format_duration
 
@@ -310,6 +310,7 @@ class LibraryTree(QTreeWidget):
         else:
             formats = ", ".join(event.mimeData().formats())
             self.dropRejected.emit(formats)
+            self.dropDebug.emit("drop 内容:\n" + debug_drop_mime(event.mimeData()))
             event.ignore()
 
 
@@ -568,6 +569,11 @@ class MainWindow(QMainWindow):
         self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.tree.customContextMenuRequested.connect(self._show_tree_context_menu)
         left_layout.addWidget(caption)
+        self.search_edit = QLineEdit()
+        self.search_edit.setPlaceholderText("搜索标题 / 名称…")
+        self.search_edit.setClearButtonEnabled(True)
+        self.search_edit.textChanged.connect(self._on_search_text_changed)
+        left_layout.addWidget(self.search_edit)
         left_layout.addWidget(self.tree, 1)
 
         self.preview = PreviewPane()
@@ -839,8 +845,14 @@ class MainWindow(QMainWindow):
         source_kind = (node.get("source") or {}).get("kind")
         is_collection = kind == "album" and source_kind == "collection"
         is_video_group = kind == "album" and source_kind == "videoGroup"
+        link = node.get("link")
+        is_link = kind == "album" and isinstance(link, dict) and bool(link.get("target"))
         if kind == "album":
-            if is_collection:
+            if is_link:
+                icon = self._cover_icon(cover) or self.style().standardIcon(
+                    QStyle.StandardPixmap.SP_DirLinkIcon
+                )
+            elif is_collection:
                 icon = self.style().standardIcon(QStyle.StandardPixmap.SP_DirLinkIcon)
             elif is_video_group:
                 icon = self.style().standardIcon(QStyle.StandardPixmap.SP_FileDialogListView)
@@ -860,7 +872,7 @@ class MainWindow(QMainWindow):
         title = str(node.get("displayName") or raw_title)
         avail, avail_tip, avail_color = self._availability_view(str(node.get("id") or ""), kind, node)
         tree_item.setText(0, title)
-        tree_item.setText(1, self._node_summary(node, kind))
+        tree_item.setText(1, self._link_summary(node) if is_link else self._node_summary(node, kind))
         tree_item.setText(2, status)
         tree_item.setText(3, avail)
         tree_item.setToolTip(0, raw_title if title != raw_title else "")
@@ -881,10 +893,35 @@ class MainWindow(QMainWindow):
             Qt.ItemDataRole.UserRole + 2,
             "collection" if is_collection else ("videoGroup" if is_video_group else kind),
         )
-        if kind == "album" and not (node.get("albums") or node.get("items")):
+        if is_link:
+            tree_item.setForeground(0, QBrush(QColor("#2E7D32")))  # 连接：绿色
+        elif kind == "album" and not (node.get("albums") or node.get("items")):
             tree_item.setForeground(0, QBrush(QColor(Qt.GlobalColor.gray)))
         else:
             tree_item.setForeground(0, QBrush())
+
+    def _link_target(self, node: dict[str, Any]) -> dict[str, Any] | None:
+        link = node.get("link")
+        if not isinstance(link, dict) or self.doc is None:
+            return None
+        target_id = link.get("target")
+        if not target_id:
+            return None
+        found = self.doc.find(str(target_id))
+        if found is None or found[2] != "album":
+            return None
+        return found[0]
+
+    def _link_summary(self, node: dict[str, Any]) -> str:
+        link = node.get("link") or {}
+        target = self._link_target(node)
+        target_title = (
+            str(target.get("displayName") or target.get("title") or "")
+            if target
+            else str(link.get("target") or "")
+        )
+        has_children = bool(target and (target.get("albums") or target.get("items")))
+        return f"→ {target_title}" + (" ▸" if has_children else "")
 
     def _sync_tree(self, select_id: str | None = None) -> None:
         """按 id 复用树节点，只更新内容；保留展开状态和滚动位置。"""
@@ -1211,6 +1248,90 @@ class MainWindow(QMainWindow):
         if item is not None:
             self._set_expanded_recursive(item, False)
 
+    def _expand_path(self, item: QTreeWidgetItem) -> None:
+        """展开 item 到根的整条路径（含 item 自身，若有子节点）。"""
+        current: QTreeWidgetItem | None = item
+        while current is not None:
+            if current.childCount() > 0:
+                current.setExpanded(True)
+            current = current.parent()
+
+    def _on_search_text_changed(self, text: str) -> None:
+        """按标题/名称搜索：选中匹配项、收起无关分支、展开匹配路径。"""
+        query = text.strip().lower()
+        if not query:
+            self.tree.clearSelection()
+            self._restore_expanded_state()
+            return
+        matches: list[QTreeWidgetItem] = []
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value() is not None:
+            item = iterator.value()
+            if query in (item.text(0) or "").lower():
+                matches.append(item)
+            iterator += 1
+        # 先收起所有，再展开匹配项的路径
+        root_item = self.tree.topLevelItem(0)
+        if root_item is not None:
+            self._set_expanded_recursive(root_item, False)
+        for item in matches:
+            self._expand_path(item)
+        self.tree.clearSelection()
+        for item in matches:
+            item.setSelected(True)
+        if matches:
+            self.tree.setCurrentItem(
+                matches[0], 0, QItemSelectionModel.SelectionFlag.NoUpdate
+            )
+            self.tree.scrollToItem(matches[0])
+
+    def _prompt_set_link(self, node_id: str) -> None:
+        """设为连接：弹窗选择目标目录，写入 link.target。"""
+        if self.doc is None:
+            return
+        found = self.doc.find(node_id)
+        if found is None or found[2] != "album":
+            return
+        node = found[0]
+        choices: list[tuple[str, str]] = []
+
+        def walk(album: dict[str, Any], path: str = "") -> None:
+            for child in album.get("albums") or []:
+                title = str(child.get("displayName") or child.get("title") or "未命名")
+                p = f"{path}/{title}" if path else title
+                if child.get("id") == node_id:
+                    continue  # 跳过自己（含子孙）
+                link = child.get("link")
+                if not (isinstance(link, dict) and (link or {}).get("target")):
+                    choices.append((p, str(child.get("id"))))
+                walk(child, p)
+
+        walk(self.doc.root)
+        if not choices:
+            QMessageBox.information(self, "无法设置连接", "没有可选的目标目录。")
+            return
+        labels = [c[0] for c in choices]
+        selected, ok = QInputDialog.getItem(self, "设为连接", "选择目标目录：", labels, 0, False)
+        if not ok or not selected:
+            return
+        target_id = choices[labels.index(selected)][1]
+        node["link"] = {"target": target_id}
+        node["albums"] = []
+        node["items"] = []
+        self.doc.touch()
+        self._after_command(select_id=node_id)
+
+    def _clear_link(self, node_id: str) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(node_id)
+        if found is None:
+            return
+        node = found[0]
+        node.pop("link", None)
+        self.doc.touch()
+        self._after_command(select_id=node_id)
+
     def _load_collection_content(
         self, album: dict[str, Any], items: list[dict[str, Any]] | None = None
     ) -> None:
@@ -1387,6 +1508,11 @@ class MainWindow(QMainWindow):
         labels.append("排序")
         labels.append("展开所有子目录")
         labels.append("收起所有子目录")
+        is_link = isinstance(node.get("link"), dict) and bool((node.get("link") or {}).get("target"))
+        if is_link:
+            labels.append("删除连接")
+        elif source_kind not in ("collection", "videoGroup"):
+            labels.append("设为连接…")
         if source_kind not in ("collection", "videoGroup"):
             labels.append("取消圆形封面" if node.get("circularCover") else "设为圆形封面")
         labels.append("删除")
@@ -1444,6 +1570,10 @@ class MainWindow(QMainWindow):
             self._expand_all(node_id)
         elif label == "收起所有子目录":
             self._collapse_all(node_id)
+        elif label == "设为连接…":
+            self._prompt_set_link(node_id)
+        elif label == "删除连接":
+            self._clear_link(node_id)
         elif label in ("设为圆形封面", "取消圆形封面"):
             self._set_circular_cover(label == "设为圆形封面")
         elif label == "重新统计视频数":
@@ -2587,6 +2717,15 @@ class MainWindow(QMainWindow):
             self._on_video_error,
         )
 
+    def _exec_near_cursor(self, box: QMessageBox) -> int:
+        """把对话框移动到鼠标附近再 exec（拖放等鼠标操作时更顺手）。"""
+        box.adjustSize()
+        pos = QCursor.pos()
+        x = max(0, pos.x() - box.width() // 2)
+        y = max(0, pos.y() + 24)
+        box.move(x, y)
+        return box.exec()
+
     def _on_video_info(self, info: dict[str, Any], parent_id: str) -> None:
         self.statusBar().clearMessage()
         if self.doc is None:
@@ -2606,7 +2745,7 @@ class MainWindow(QMainWindow):
             current = int(info.get("page") or 1)
             one_button = box.addButton(f"仅添加 P{current}", QMessageBox.ButtonRole.ActionRole)
             box.addButton("取消", QMessageBox.ButtonRole.RejectRole)
-            box.exec()
+            self._exec_near_cursor(box)
             clicked = box.clickedButton()
             if clicked is all_button:
                 payloads = [self._page_payload(info, page) for page in pages]

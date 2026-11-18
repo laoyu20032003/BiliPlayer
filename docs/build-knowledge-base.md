@@ -99,6 +99,7 @@
 | `fill_dance_singles.py` | 补单视频 / 视频组（填空分类） |
 | `fetch_singer_covers.py` | 给歌手目录批量抓网易云头像（支持多目录 + 名称 OVERRIDES） |
 | `fetch_story_covers.py` | 给评书艺人批量抓百度百科肖像（B 站封面兜底） |
+| `match_covers.py` | 把本地图片按「目录标题」匹配设为封面（支持 `--manifest` 批量清单） |
 
 ### 如何适配新主题（改 4 处）
 

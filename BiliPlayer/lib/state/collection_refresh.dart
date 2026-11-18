@@ -56,7 +56,7 @@ class CollectionOverrides extends StateNotifier<Map<String, List<PlayItem>>> {
     _ready = _load();
   }
 
-  static const _fileName = 'collection_overrides_v3.json';
+  static const _fileName = 'collection_overrides_v4.json';
   bool _saving = false;
   late final Future<void> _ready;
 

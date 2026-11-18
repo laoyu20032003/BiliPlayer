@@ -116,7 +116,7 @@ GET https://api.bilibili.com/x/frontend/finger/spi
 
 | 步骤 | 方法与路径 | 关键参数 |
 | --- | --- | --- |
-| 申请二维码 | `GET https://passport.bilibili.com/x/passport-login/web/qrcode/generate` | `source=main-fe` |
+| 申请二维码 | `GET https://passport.bilibili.com/x/passport-login/web/qrcode/generate` | `source=main-fe`，需带风控 Cookie `buvid3/buvid4/b_nut/b_lsid/_uuid`（先调 `x/frontend/finger/spi` 取 buvid） |
 | 轮询状态 | `GET https://passport.bilibili.com/x/passport-login/web/qrcode/poll` | `qrcode_key`、`source=main-fe` |
 
 `generate` 返回：

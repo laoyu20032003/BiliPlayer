@@ -337,6 +337,46 @@ def test_preview_device_modes(app) -> None:
         window.close()
 
 
+def test_tree_search_selects_matches(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        window._on_search_text_changed('Flutter')
+        selected = window.tree.selectedItems()
+        assert len(selected) == 1
+        assert 'Flutter' in selected[0].text(0)
+        # 清空后无选中
+        window._on_search_text_changed('')
+        assert window.tree.selectedItems() == []
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
+def test_tree_link_node_renders_green_and_clears(app) -> None:
+    window = MainWindow(load_sample=True, restore_session=False)
+    try:
+        root = window.doc.root
+        children = root.get("albums") or []
+        assert len(children) >= 2
+        src, tgt = children[0], children[1]
+        src_id = src["id"]
+        src["link"] = {"target": tgt["id"]}
+        src["albums"] = []
+        src["items"] = []
+        window._after_command(select_id=src_id)
+        item = window._find_tree_item(src_id)
+        assert item is not None
+        assert item.text(1).startswith("→ ")
+        assert item.foreground(0).color().name() == "#2e7d32"
+        assert window.doc.validate() == []
+        # 清除连接
+        window._clear_link(src_id)
+        assert window.doc.find(src_id)[0].get("link") is None
+    finally:
+        window.undo_stack.setClean()
+        window.close()
+
+
 def test_preview_rows_do_not_flash_top_level_windows(app) -> None:
     from bilimgr.ui.preview_pane import PreviewRow
 

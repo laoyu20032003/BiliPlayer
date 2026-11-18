@@ -76,3 +76,30 @@ def extract_drop_url(mime: QMimeData) -> str | None:
             continue
         return candidate
     return None
+
+
+def debug_drop_mime(mime: QMimeData) -> str:
+    """诊断拖放数据：只列出文本格式的解码内容与候选解析结果（单行，避免日志截断）。"""
+    text_formats = (
+        "text/plain",
+        "text/uri-list",
+        "text/html",
+        "text/x-moz-url",
+        _WINDOWS_URL_FORMAT,
+    )
+    parts: list[str] = []
+    for fmt in mime.formats():
+        if fmt not in text_formats:
+            continue  # 跳过 DragContext / DragImageBits / FileContents 等二进制格式
+        text = _decode(mime, fmt)
+        clean = "".join(ch for ch in text if ch.isprintable() or ch in "\t")
+        preview = clean[:160].replace("\n", "\\n").replace("\t", "\\t") if clean else "(空)"
+        parts.append(f"[{fmt.split(';')[0] if ';' in fmt else fmt}] {preview}")
+    for raw in list(_candidates(mime))[:8]:
+        cand = raw.strip().rstrip(").,;]")
+        try:
+            parse_bilibili_url(cand)
+            parts.append(f"可解析:{cand}")
+        except BiliUrlError as exc:
+            parts.append(f"被拒:{cand}|{exc}")
+    return " | ".join(parts) if parts else "(无文本格式)"

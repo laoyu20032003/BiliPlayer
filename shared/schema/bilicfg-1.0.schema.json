@@ -132,6 +132,15 @@
           "description": "封面以圆形显示（歌手头像等），默认 false 为方形。"
         },
         "source": { "$ref": "#/$defs/albumSource" },
+        "link": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target"],
+          "properties": {
+            "target": { "type": "string", "minLength": 1, "maxLength": 64 }
+          },
+          "description": "连接（快捷方式）：点击跳转到 target 指向的节点。目录带 link 时不再展示自身内容。"
+        },
         "albums": {
           "type": "array",
           "maxItems": 500,

@@ -160,10 +160,25 @@ class BiliClient:
 
     # ------------------------------------------------------------------ 登录
     def request_qr(self) -> dict[str, str]:
-        data = self._get(
-            "https://passport.bilibili.com/x/passport-login/web/qrcode/generate",
-            {"source": "main-fe"},
-        )
+        """申请登录二维码。只带风控 Cookie（buvid3 等），不带登录 Cookie，避免被风控拒绝。"""
+        cookies = self._finger_cookies()
+        headers = {"Cookie": cookie_header(cookies)} if cookies else None
+        try:
+            response = self._client.get(
+                "https://passport.bilibili.com/x/passport-login/web/qrcode/generate",
+                params={"source": "main-fe"},
+                headers=headers,
+            )
+        except httpx.HTTPError as exc:
+            raise BiliError(f"网络错误：{exc}") from exc
+        try:
+            payload = response.json()
+        except ValueError as exc:
+            raise BiliError(f"响应不是 JSON（HTTP {response.status_code}）") from exc
+        code = payload.get("code", -1)
+        if code != 0:
+            raise BiliError(payload.get("message") or "请求失败", code=code)
+        data = payload.get("data")
         if not isinstance(data, dict) or not data.get("url") or not data.get("qrcode_key"):
             raise BiliError("二维码申请失败：响应缺少 url/qrcode_key")
         return {"url": str(data["url"]), "qrcode_key": str(data["qrcode_key"])}

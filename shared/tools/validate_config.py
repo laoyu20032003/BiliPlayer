@@ -48,6 +48,7 @@ E_DUP_NODE_ID = "E_DUP_NODE_ID"
 E_TOO_DEEP = "E_TOO_DEEP"
 E_TOO_MANY_NODES = "E_TOO_MANY_NODES"
 E_MISSING_ASSET = "E_MISSING_ASSET"
+E_BAD_LINK = "E_BAD_LINK"
 
 MAX_DEPTH = 6
 MAX_NODES = 3000
@@ -115,6 +116,7 @@ def semantic_issues(config: Any, bundle_root: Path | None = None) -> list[Issue]
     node_count = 0
     node_overflow_reported = False
     depth_overflow_reported = False
+    links: list[tuple[str, str, str]] = []  # (pointer, node_id, target_id)
 
     def check_id(node: dict, pointer: str) -> None:
         node_id = node.get("id")
@@ -153,6 +155,11 @@ def semantic_issues(config: Any, bundle_root: Path | None = None) -> list[Issue]
                     f"目录层级超过上限 {MAX_DEPTH}（当前 {depth}）",
                 )
             )
+        link = album.get("link")
+        if isinstance(link, dict) and link.get("target"):
+            links.append(
+                (f"{pointer}/link/target", str(album.get("id") or ""), str(link["target"]))
+            )
         for index, child in enumerate(album.get("albums") or []):
             if isinstance(child, dict):
                 walk_album(child, depth + 1, f"{pointer}/albums/{index}")
@@ -162,6 +169,12 @@ def semantic_issues(config: Any, bundle_root: Path | None = None) -> list[Issue]
                 check_id(item, f"{pointer}/items/{index}")
 
     walk_album(root, 1, "/library/root")
+
+    for pointer, node_id, target_id in links:
+        if target_id == node_id:
+            issues.append(Issue(E_BAD_LINK, pointer, "连接不能指向自身"))
+        elif target_id not in seen_ids:
+            issues.append(Issue(E_BAD_LINK, pointer, f"连接目标不存在：{target_id}"))
 
     if bundle_root is not None:
         issues.extend(_asset_issues(config, bundle_root))

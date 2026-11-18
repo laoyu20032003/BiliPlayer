@@ -40,6 +40,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
             "排序",
             "展开所有子目录",
             "收起所有子目录",
+            "设为连接…",
             "设为圆形封面",
             "删除",
         ]

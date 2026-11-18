@@ -5,6 +5,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -162,9 +163,11 @@ class BiliApi {
 
   /// 申请登录二维码。
   Future<QrSession> requestQr() async {
+    final fingerprint = await _fingerprintCookies();
     final data = await _get(
       'https://passport.bilibili.com/x/passport-login/web/qrcode/generate',
       query: {'source': 'main-fe'},
+      cookies: fingerprint,
     );
     final map = _asMap(data);
     final url = map['url']?.toString() ?? '';
@@ -173,6 +176,36 @@ class BiliApi {
       throw BiliException('二维码申请失败：响应缺少 url/qrcode_key');
     }
     return QrSession(url: url, key: key);
+  }
+
+  /// 获取 buvid3/buvid4 风控 Cookie，避免二维码申请被风控拒绝。
+  Future<Map<String, String>> _fingerprintCookies() async {
+    try {
+      final response = await _dio.get<dynamic>(
+        'https://api.bilibili.com/x/frontend/finger/spi',
+      );
+      final body = response.data;
+      final data = (body is Map) ? Map<String, dynamic>.from(body) : <String, dynamic>{};
+      final inner = (data['data'] is Map)
+          ? Map<String, dynamic>.from(data['data'] as Map)
+          : <String, dynamic>{};
+      final now = (DateTime.now().millisecondsSinceEpoch ~/ 1000).toString();
+      return {
+        'buvid3': inner['b_3']?.toString() ?? '',
+        'buvid4': inner['b_4']?.toString() ?? '',
+        'b_nut': now,
+        'b_lsid': '${_randomHex(32).toUpperCase()}$now',
+        '_uuid': _randomHex(16).toUpperCase(),
+      };
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  String _randomHex(int length) {
+    const chars = '0123456789abcdef';
+    final rand = Random();
+    return List.generate(length, (_) => chars[rand.nextInt(chars.length)]).join();
   }
 
   /// 轮询扫码状态；成功时返回从回调 URL 解析出的 Cookie。
@@ -428,7 +461,6 @@ class BiliApi {
       cookies: cookies,
     );
     final map = _asMap(data);
-    final baseTitle = map['title']?.toString() ?? '';
     final pages = map['pages'];
     if (pages is! List) return const [];
     final result = <VideoPart>[];
@@ -438,9 +470,7 @@ class BiliApi {
       final part = page['part']?.toString() ?? '';
       final cid = _asInt(page['cid']) ?? 0;
       if (cid <= 0) continue;
-      final title = part.isNotEmpty
-          ? (baseTitle.isNotEmpty ? '$baseTitle - $part' : part)
-          : '$baseTitle P${i + 1}';
+      final title = part.isNotEmpty ? part : 'P${i + 1}';
       result.add(
         VideoPart(
           cid: cid,

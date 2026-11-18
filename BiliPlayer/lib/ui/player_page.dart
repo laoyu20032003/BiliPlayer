@@ -340,18 +340,15 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  [
-                    if (item.upName != null) item.upName!,
-                    if (item.durationSeconds != null)
-                      formatDuration(item.durationSeconds),
-                    item.targetLabel,
-                  ].join(' · '),
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                if (item.upName != null) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    item.upName!,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
+                ],
                 if (_error != null) ...[
                   const SizedBox(height: 10),
                   Text(
@@ -410,11 +407,6 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
                     ),
                     title: Text(
                       widget.queue[i].displayTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    subtitle: Text(
-                      widget.queue[i].targetLabel,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
