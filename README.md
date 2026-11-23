@@ -191,7 +191,8 @@ py -3.12 -m pytest -q   # 102 个测试
 12. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
 13. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
 14. [`docs/build-knowledge-base.md`](docs/build-knowledge-base.md)：主题播放库搭建方法（搭架构 + 爬虫滚雪球，通用）。
-15. 动手前先跑 `validate_config.py --cases`。
+15. [`docs/tools.md`](docs/tools.md)：工具脚本用法（封面抓取/匹配/打包/舞蹈库爬取）。
+16. 动手前先跑 `validate_config.py --cases`。
 
 ---
 

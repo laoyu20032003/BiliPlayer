@@ -96,6 +96,7 @@
 | 脚本 | 用途 |
 | --- | --- |
 | `fetch_covers.py` | 统一封面抓取：按 flavor 自动选来源（music→网易云，story/其它→百度百科+B站兜底） |
+| `fetch_cover.py` | 抓取**单个**歌手封面（`--name`），只导入不设目录，并追加「歌手名→封面文件」映射到 cover-map.md |
 | `match_covers.py` | 把本地图片按「目录标题」匹配设为封面（支持 `--manifest` 批量清单） |
 | `copy_covers.py` | 只复制 JSON 引用的封面到打包目录（避免每个 APK 带全部封面） |
 | `gen_dir_covers.py` | 生成统一风格的目录封面 |

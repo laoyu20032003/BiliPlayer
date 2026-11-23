@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-11-23T09:18:10Z",
+    "updatedAt": "2026-11-23T10:46:31Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -43295,916 +43295,1233 @@
         },
         {
           "id": "alb_a63ea4c2",
-          "title": "欧美歌手",
+          "title": "外国歌手",
           "albums": [
             {
-              "id": "alb_f177619e",
-              "title": "Adele  阿黛尔",
+              "id": "alb_0f116370",
+              "title": "欧美歌手",
               "albums": [
                 {
-                  "id": "alb_9ed6f8d9",
-                  "title": "Adele  阿黛尔【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/4154d189d87958b45aaa001d2b9b3a7eaae4a412.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV12p93ByEQ3",
-                    "title": "Adele  阿黛尔【无损母带】精选合集",
-                    "pages": 8,
-                    "updatedAt": "2026-11-14T05:35:46Z"
-                  }
+                  "id": "alb_f177619e",
+                  "title": "Adele  阿黛尔",
+                  "albums": [
+                    {
+                      "id": "alb_9ed6f8d9",
+                      "title": "Adele  阿黛尔【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/4154d189d87958b45aaa001d2b9b3a7eaae4a412.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV12p93ByEQ3",
+                        "title": "Adele  阿黛尔【无损母带】精选合集",
+                        "pages": 8,
+                        "updatedAt": "2026-11-14T05:35:46Z"
+                      }
+                    },
+                    {
+                      "id": "alb_653bfdac",
+                      "title": "【灵魂歌手 Adele阿黛尔】精选歌单 无损音质 分集播放",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/2aa64488296fa069e25feaceb8c4f101e11ee2ec.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV19LxqemEGH",
+                        "title": "【灵魂歌手 Adele阿黛尔】精选歌单 无损音质 分集播放",
+                        "pages": 58,
+                        "updatedAt": "2026-11-14T13:59:10Z"
+                      }
+                    },
+                    {
+                      "id": "alb_85b24525",
+                      "title": "阿黛尔专辑",
+                      "albums": [],
+                      "items": [
+                        {
+                          "bvid": "BV1UkR9YLESc",
+                          "aid": 114284617009918,
+                          "cid": 29247474443,
+                          "title": "Hi-Res 96kHz_24bit 阿黛尔 Adele-《21》 [FLAC/分轨]",
+                          "cover": "https://i1.hdslb.com/bfs/archive/826c19073df92308a81c5381fcb7ecc397c91d5e.jpg",
+                          "durationSeconds": 2879,
+                          "upName": "来自南通州春雨",
+                          "upMid": 385339128,
+                          "publishedAt": "2025-04-05T09:33:13Z",
+                          "kind": "video",
+                          "id": "vid_ade6bfc2"
+                        },
+                        {
+                          "bvid": "BV1DzR9Y7EHj",
+                          "aid": 114284583455653,
+                          "cid": 29247212602,
+                          "title": "Hi-Res 96kHz_24bit 阿黛尔 Adele-《19》 [FLAC/分轨]",
+                          "cover": "https://i1.hdslb.com/bfs/archive/cd3867cde0cace801e869f7a410d6689af4a14a6.jpg",
+                          "durationSeconds": 2610,
+                          "upName": "来自南通州春雨",
+                          "upMid": 385339128,
+                          "publishedAt": "2025-04-05T09:23:05Z",
+                          "kind": "video",
+                          "id": "vid_158cf496"
+                        },
+                        {
+                          "bvid": "BV1T5XVYxEU4",
+                          "aid": 114182577981887,
+                          "cid": 28929951775,
+                          "title": "Hi-Res 96kHz_24bit阿黛尔Adele《 Skyfall Single》2012[DSD-DFF/分轨]",
+                          "cover": "https://i2.hdslb.com/bfs/archive/20c4e7ecaaa74e6a659e37cefafa309d21550dd6.jpg",
+                          "durationSeconds": 2897,
+                          "upName": "来自南通州春雨",
+                          "upMid": 385339128,
+                          "publishedAt": "2025-03-18T09:02:55Z",
+                          "kind": "video",
+                          "id": "vid_20bf68c0"
+                        }
+                      ]
+                    }
+                  ],
+                  "items": [
+                    {
+                      "bvid": "BV1sZ4y1479U",
+                      "aid": 384574108,
+                      "cid": 735136536,
+                      "title": "1080p 60FPS 打动心灵的好歌 循环单放！高品质《Rolling in the Deep》坠入深渊  阿黛尔·阿德金斯演唱",
+                      "cover": "https://i1.hdslb.com/bfs/archive/37f11cd2b65c205ab44ec86d634ed9c2a92b5a4b.jpg",
+                      "durationSeconds": 235,
+                      "upName": "来自南通州春雨",
+                      "upMid": 385339128,
+                      "publishedAt": "2022-06-01T01:29:33Z",
+                      "kind": "video",
+                      "id": "vid_4c719969"
+                    }
+                  ],
+                  "cover": "asset://assets/music/cover-7aa7a53c.jpg",
+                  "circularCover": true
                 },
                 {
-                  "id": "alb_653bfdac",
-                  "title": "【灵魂歌手 Adele阿黛尔】精选歌单 无损音质 分集播放",
-                  "albums": [],
+                  "id": "alb_73440be6",
+                  "title": "Alicia Keys 艾丽西亚·凯斯",
+                  "albums": [
+                    {
+                      "id": "alb_08251f24",
+                      "title": "Alicia Keys艾丽西亚·凯斯 【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/17364b7928b848cd510f4cc5e38a8601639f2d57.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1TX9jB8E2G",
+                        "title": "Alicia Keys艾丽西亚·凯斯 【无损母带】精选合集",
+                        "pages": 7,
+                        "updatedAt": "2026-11-14T05:39:32Z"
+                      }
+                    }
+                  ],
                   "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/2aa64488296fa069e25feaceb8c4f101e11ee2ec.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV19LxqemEGH",
-                    "title": "【灵魂歌手 Adele阿黛尔】精选歌单 无损音质 分集播放",
-                    "pages": 58,
-                    "updatedAt": "2026-11-14T13:59:10Z"
-                  }
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-f67a88bc.jpg"
                 },
                 {
-                  "id": "alb_85b24525",
-                  "title": "阿黛尔专辑",
+                  "id": "alb_dda62ddf",
+                  "title": "Billie Eilish 比莉·艾利什",
+                  "albums": [
+                    {
+                      "id": "alb_22b61246",
+                      "title": "Billie Eilish 比莉·艾利什【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/9453f37ef90bb906277c346ec459ca187eb1be0d.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1c9eq6hETm",
+                        "title": "Billie Eilish 比莉·艾利什【无损母带】精选合集",
+                        "pages": 12,
+                        "updatedAt": "2026-11-14T05:38:42Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-e5581d4e.jpg"
+                },
+                {
+                  "id": "alb_47e44151",
+                  "title": "Céline Dion 席琳·迪翁",
+                  "albums": [
+                    {
+                      "id": "alb_82284866",
+                      "title": "席琳·迪翁（Céline Dion）歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 8723013,
+                        "title": "席琳·迪翁（Céline Dion）歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8723013&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:15:17Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/355ef5b6f723bb3c049312e665edb2af2ab071aa.jpg",
+                      "x-total": 13
+                    }
+                  ],
+                  "items": [],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-b9c38eca.jpg"
+                },
+                {
+                  "id": "alb_f66a5215",
+                  "title": "Enya 恩雅·帕特里夏·布伦南",
+                  "albums": [
+                    {
+                      "id": "alb_e2b308a2",
+                      "title": "Enya 恩雅·帕特里夏·布伦南（音乐精选）【无损母带】",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/3af1efe6bf7cb900797577df12c4cd793277a92a.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1KBx76hEhv",
+                        "title": "Enya 恩雅·帕特里夏·布伦南（音乐精选）【无损母带】",
+                        "pages": 23,
+                        "updatedAt": "2026-11-14T05:37:37Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-8c778189.jpg"
+                },
+                {
+                  "id": "alb_8dbbc985",
+                  "title": "Imagine Dragons 梦龙乐队",
+                  "albums": [
+                    {
+                      "id": "alb_53585f95",
+                      "title": "Imagine Dragons 梦龙乐队（音乐精选）【无损母带】",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/a51d676d3be10906a3c5657b1303fb9d5ebd818a.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1hLxF6pEoa",
+                        "title": "Imagine Dragons 梦龙乐队（音乐精选）【无损母带】",
+                        "pages": 17,
+                        "updatedAt": "2026-11-14T05:37:12Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-36b72853.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_4b96b784",
+                  "title": "Lana Del Rey 拉娜·德雷",
+                  "albums": [
+                    {
+                      "id": "alb_f863b97b",
+                      "title": "Lana Del Rey 拉娜·德雷【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/e654e16fb5dce54ec969ec7cb52ee5018235d034.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1grX6BwEeh",
+                        "title": "Lana Del Rey 拉娜·德雷【无损母带】精选合集",
+                        "pages": 19,
+                        "updatedAt": "2026-11-14T05:39:06Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-eb0a1522.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_15e5301f",
+                  "title": "Mariah Carey 玛丽亚·凯莉",
+                  "albums": [
+                    {
+                      "id": "alb_152da8dc",
+                      "title": "Mariah Carey玛丽亚·凯莉【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/695aefeaeb6b8a2958ee164fa6c14236b0b86d0c.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1Yahr6nEPL",
+                        "title": "Mariah Carey玛丽亚·凯莉【无损母带】精选合集",
+                        "pages": 20,
+                        "updatedAt": "2026-11-14T05:38:07Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-3f9e92c9.jpg"
+                },
+                {
+                  "id": "alb_a796de5d",
+                  "title": "Michael Jackson 迈克尔·杰克逊",
+                  "albums": [
+                    {
+                      "id": "alb_4bd3bea0",
+                      "title": "天王巨星 迈克尔·杰克逊 Michael Jackson",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 1634873,
+                        "title": "天王巨星 迈克尔·杰克逊 Michael Jackson",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1634873&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T07:58:42Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/4b496726c2eca53b3ce99dbe5e52fb395719a78f.jpg",
+                      "x-total": 16
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-112e67a5.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_d8164133",
+                  "title": "Nightwish 夜愿",
+                  "albums": [
+                    {
+                      "id": "alb_fc2a8c4e",
+                      "title": "Nightwish 夜愿 【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/5b9dc3bff22c1eabecc1891f3c82622704dbfc22.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1CbeB6iEU7",
+                        "title": "Nightwish 夜愿 【无损母带】精选合集",
+                        "pages": 16,
+                        "updatedAt": "2026-11-14T05:38:26Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-e675626f.jpg"
+                },
+                {
+                  "id": "alb_7cb4550b",
+                  "title": "Sarah Brightman 萨拉布莱曼",
+                  "albums": [
+                    {
+                      "id": "alb_52323690",
+                      "title": "Sarah Brightman歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 8575041,
+                        "title": "Sarah Brightman歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8575041&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-23T08:30:57Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/2d3703b5ad538890ea439622dab61bb5cca488a6.jpg",
+                      "x-total": 18
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-10405485.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_fbf6706c",
+                  "title": "Taylor Swift 泰勒·斯威夫特",
+                  "albums": [
+                    {
+                      "id": "alb_dac08dd2",
+                      "title": "Taylor Swift 泰勒·斯威夫特歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 1332286,
+                        "title": "Taylor Swift 泰勒·斯威夫特歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1332286&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:06:04Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/615e33e17e81a04aae7e2a781b3eeeaee46b957f.jpg",
+                      "x-total": 30
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-97db3937.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_76a0fa99",
+                  "title": "Whitney Houston 惠特尼·休斯顿",
+                  "albums": [
+                    {
+                      "id": "alb_d566a802",
+                      "title": "惠特尼·休斯顿 Whitney Houston歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 1948145,
+                        "title": "惠特尼·休斯顿 Whitney Houston歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1948145&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:07:30Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/a0f2facd2d79f3ddaf394edb91e342b6ded4686e.jpg",
+                      "x-total": 18
+                    },
+                    {
+                      "id": "alb_f92d8836",
+                      "title": "MV-Whitney Houston-惠特妮休斯顿-MV系列",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/4d46d1ab98117fd0badac9daecf6dc9987ad5b77.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1FL411P7Dn",
+                        "title": "MV-Whitney Houston-惠特妮休斯顿-MV系列",
+                        "pages": 11,
+                        "updatedAt": "2026-11-15T04:57:09Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-3254ce0d.jpg",
+                  "circularCover": true
+                }
+              ],
+              "items": [],
+              "cover": "asset://assets/music/cover-445b523d.jpg"
+            },
+            {
+              "id": "alb_5851b322",
+              "title": "日本歌手",
+              "albums": [
+                {
+                  "id": "alb_788effea",
+                  "title": "滨崎步浜崎あゆみ",
+                  "albums": [
+                    {
+                      "id": "alb_1a790df6",
+                      "title": "滨崎步- 经典音乐合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/465e8e7e166ac520ee367a02505219301c9698a4.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1JcX8BUEBK",
+                        "title": "滨崎步- 经典音乐合集",
+                        "pages": 23,
+                        "updatedAt": "2026-11-14T05:43:41Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-4b9bee8a.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_b6452990",
+                  "title": "倉木麻衣",
+                  "albums": [
+                    {
+                      "id": "alb_c2e482bf",
+                      "title": "倉木麻衣 【无损母带】精选合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/01120dcb7360a1aaeeb651fe92ed0737b0337898.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1t3XgBgE7Y",
+                        "title": "倉木麻衣 【无损母带】精选合集",
+                        "pages": 10,
+                        "updatedAt": "2026-11-14T05:43:11Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-b395b8b8.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_60d72006",
+                  "title": "島谷ひとみ",
+                  "albums": [
+                    {
+                      "id": "alb_916e299c",
+                      "title": "島谷ひとみ（音乐精选）【无损母带】",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/779f330bd0fca6c4ebf8b0c7d83b441f8ab37353.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1uinR6fEfJ",
+                        "title": "島谷ひとみ（音乐精选）【无损母带】",
+                        "pages": 10,
+                        "updatedAt": "2026-11-14T05:43:56Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-061274c8.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_16840336",
+                  "title": "谷村新司",
+                  "albums": [
+                    {
+                      "id": "alb_bad68ef7",
+                      "title": "谷村新司（音乐精选）【无损母带】",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/f953dbfc53fe86014454c06703397e3cac9a935b.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1x4nd6REuA",
+                        "title": "谷村新司（音乐精选）【无损母带】",
+                        "pages": 20,
+                        "updatedAt": "2026-11-14T05:42:57Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-a0dadc2d.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_cbf805b9",
+                  "title": "美依礼芽 MARiA",
+                  "albums": [
+                    {
+                      "id": "alb_7e52436f",
+                      "title": "美依礼芽- 经典音乐合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/e172e3968bee96800a06e5315af1ad1dbd6a3d8e.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV19eXbBTEHM",
+                        "title": "美依礼芽- 经典音乐合集",
+                        "pages": 17,
+                        "updatedAt": "2026-11-14T05:43:26Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-50bbff00.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_34f21737",
+                  "title": "山口百恵",
+                  "albums": [
+                    {
+                      "id": "alb_b3b7dbdb",
+                      "title": "山口百惠歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 1241081,
+                        "title": "山口百惠歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1241081&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:59:36Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/de6d7060b9ae0fa19fc25efea0ea6b1a264fafee.jpg",
+                      "x-total": 32
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-64aeb1f4.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_f0384db1",
+                  "title": "宇多田ヒカル",
+                  "albums": [
+                    {
+                      "id": "alb_e3c645ae",
+                      "title": "宇多田光歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 1550659,
+                        "title": "宇多田光歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1550659&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:05:04Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/bc932d578c92aeee7efe36831edb8b3ba9d3dc71.jpg",
+                      "x-total": 72
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-6e51e41d.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_6d4733d7",
+                  "title": "玉置浩二",
+                  "albums": [
+                    {
+                      "id": "alb_3ee7cebb",
+                      "title": "玉置浩二（音乐精选）【无损母带】",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/f4039e0409b8ced5d3510df9a22428db2a5bb6db.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1sAnX6CEtE",
+                        "title": "玉置浩二（音乐精选）【无损母带】",
+                        "pages": 33,
+                        "updatedAt": "2026-11-14T05:42:42Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-ca78523f.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_62db4aa7",
+                  "title": "中島みゆき",
+                  "albums": [
+                    {
+                      "id": "alb_5c683d09",
+                      "title": "中岛美雪4K修复合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 3546377378334805,
+                        "seasonId": 7334770,
+                        "title": "中岛美雪4K修复合集",
+                        "url": "https://space.bilibili.com/3546377378334805/channel/collectiondetail?sid=7334770&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T12:49:52Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/7691cd2caba0280b9f399e94fcf3a1f3412a0985.jpg",
+                      "x-total": 6
+                    },
+                    {
+                      "id": "alb_73eb0e93",
+                      "title": "中岛美雪 50首音乐合集【Hi-Res】",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/ec4ae6454ad26a4d69c64e16566ee2636d3fd67c.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1TbX8B8ENj",
+                        "title": "中岛美雪 50首音乐合集【Hi-Res】",
+                        "pages": 50,
+                        "updatedAt": "2026-11-14T05:42:09Z"
+                      }
+                    },
+                    {
+                      "id": "alb_7dbe150e",
+                      "title": "中岛美雪歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 1411706,
+                        "title": "中岛美雪歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1411706&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:56:17Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/9e46169d80b0bd7b1869d39b1cf7fa77bda3de60.jpg",
+                      "x-total": 63
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-0aba2311.jpg",
+                  "circularCover": true
+                },
+                {
+                  "id": "alb_2683dbfa",
+                  "title": "中森明菜",
+                  "albums": [
+                    {
+                      "id": "alb_7505049d",
+                      "title": "中森明菜歌曲合集",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 385339128,
+                        "seasonId": 8192991,
+                        "title": "中森明菜歌曲合集",
+                        "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8192991&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-12T08:24:51Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/84562dcfb88b2359b06ee6684c502efb7725dff8.jpg",
+                      "x-total": 11
+                    }
+                  ],
+                  "items": [],
+                  "cover": "asset://assets/music/cover-d4b3d357.jpg",
+                  "circularCover": true
+                }
+              ],
+              "items": [],
+              "cover": "asset://assets/music/cover-d2292448.jpg"
+            },
+            {
+              "id": "alb_8faa7d69",
+              "title": "韩国歌手",
+              "albums": [
+                {
+                  "id": "alb_3ce589b5",
+                  "title": "PSY 朴载相（鸟叔）",
+                  "albums": [
+                    {
+                      "id": "alb_8728ece6",
+                      "title": "MV-Psy-江南Style",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/dfe46e5d49cc01e315dd8423fdcdd2040bbc57a3.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1TJ411h755",
+                        "title": "MV-Psy-江南Style",
+                        "pages": 3,
+                        "updatedAt": "2026-11-15T06:23:19Z"
+                      }
+                    },
+                    {
+                      "id": "alb_fb7ae2fa",
+                      "title": "【PSY鸟叔/朴载相】MV最全合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/f57aa0984d504d79537a2e0aff221ea51ca72bb3.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1rq4y1c7Ra",
+                        "title": "【PSY鸟叔/朴载相】MV最全合集",
+                        "pages": 34,
+                        "updatedAt": "2026-11-15T06:29:35Z"
+                      }
+                    },
+                    {
+                      "id": "alb_d4b0f4e0",
+                      "title": "【PSY】鸟叔MV合集（更新至 Celeb（feat.裴秀智）20190715）",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/859be79061ef50690a82ddd43223c5c221796007.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1CJ411Y7Lb",
+                        "title": "【PSY】鸟叔MV合集（更新至 Celeb（feat.裴秀智）20190715）",
+                        "pages": 9,
+                        "updatedAt": "2026-11-15T06:32:20Z"
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "bvid": "BV17sCPYxEgZ",
+                      "aid": 113712866460819,
+                      "cid": 27525186474,
+                      "title": "PSY鸟叔、泫雅 - 《江南style》全明星现场！",
+                      "cover": "https://i2.hdslb.com/bfs/archive/4ab1d3058468c84549a4d33ddf92966bb75658e8.jpg",
+                      "durationSeconds": 293,
+                      "upName": "牛虻仰望星空",
+                      "upMid": 388188942,
+                      "publishedAt": "2024-12-25T12:00:00Z",
+                      "kind": "video",
+                      "id": "vid_7fb7034d"
+                    },
+                    {
+                      "bvid": "BV1VU4y1Q7dU",
+                      "aid": 685338756,
+                      "cid": 755444708,
+                      "title": "【PSY】【歌单】【收藏】Best songs playist 2022 音源（自用）",
+                      "cover": "https://i1.hdslb.com/bfs/archive/92ede4c86ca526960e032182f7cccb0b8866b702.jpg",
+                      "durationSeconds": 6631,
+                      "upName": "Rosapark_04",
+                      "upMid": 158734500,
+                      "publishedAt": "2022-06-25T07:34:36Z",
+                      "kind": "video",
+                      "id": "vid_58b00ee3"
+                    },
+                    {
+                      "bvid": "BV1P64y1e7LG",
+                      "aid": 762379041,
+                      "cid": 392124196,
+                      "title": "鸟叔万人演唱会 1080P（建议收藏）持续更新",
+                      "cover": "https://i2.hdslb.com/bfs/archive/97f553e308d62715a24f6a39cfcef943e67f3983.jpg",
+                      "durationSeconds": 4538,
+                      "upName": "哩啦啦哩音乐",
+                      "upMid": 553821843,
+                      "publishedAt": "2021-08-19T01:04:12Z",
+                      "kind": "video",
+                      "id": "vid_7fa18ee8"
+                    },
+                    {
+                      "bvid": "BV19T4y1z7eT",
+                      "aid": 938753866,
+                      "cid": 711612216,
+                      "title": "鸟叔第9张专辑 PSY 9th 全曲",
+                      "cover": "https://i1.hdslb.com/bfs/archive/3791b15551a9d1fe1e4e1733d40e8b3c2e59b5f5.jpg",
+                      "durationSeconds": 2465,
+                      "upName": "Cdeet",
+                      "upMid": 23453483,
+                      "publishedAt": "2022-05-04T04:40:20Z",
+                      "kind": "video",
+                      "id": "vid_97473615"
+                    },
+                    {
+                      "bvid": "BV1XR4y1f7A2",
+                      "aid": 347358532,
+                      "cid": 881312720,
+                      "title": "【8K无损】PSY  -  Gentle Man 宇宙国的绅士怎么看都像疯子",
+                      "cover": "https://i0.hdslb.com/bfs/archive/68291fec71c4c1ca98b5a1e5442e4ecc8aa6f6f1.jpg",
+                      "durationSeconds": 234,
+                      "upName": "百年孤独Li",
+                      "upMid": 90986670,
+                      "publishedAt": "2022-11-04T23:55:00Z",
+                      "kind": "video",
+                      "id": "vid_c81460bc"
+                    },
+                    {
+                      "bvid": "BV1nx4y1M7SP",
+                      "aid": 990765119,
+                      "cid": 979683747,
+                      "title": "【4K现场】鸟叔《DADDY》最棒的现场 快进来听歌",
+                      "cover": "https://i0.hdslb.com/bfs/archive/de4c45e63eefc86fd5d297874cc4a4dbab943e37.jpg",
+                      "durationSeconds": 228,
+                      "upName": "夏灬灬日",
+                      "upMid": 50662073,
+                      "publishedAt": "2023-01-25T13:57:35Z",
+                      "kind": "video",
+                      "id": "vid_410e00e8"
+                    },
+                    {
+                      "bvid": "BV1WV411c7xk",
+                      "aid": 406347228,
+                      "cid": 1276040551,
+                      "title": "【鸟叔PSY三部曲】《Champion》+《江南Style》+《Gentleman》火遍全球的三大歌曲 第一首直接梦回劲舞团",
+                      "cover": "https://i1.hdslb.com/bfs/archive/8a620ba14c10eff945600eb580d10b7b9a0026db.jpg",
+                      "durationSeconds": 666,
+                      "upName": "24音乐吧",
+                      "upMid": 441243764,
+                      "publishedAt": "2023-09-22T15:55:52Z",
+                      "kind": "video",
+                      "id": "vid_94fb45df"
+                    },
+                    {
+                      "bvid": "BV1YAEZ6wENT",
+                      "aid": 116726775747826,
+                      "cid": 39019547121,
+                      "title": "PYS 鸟叔《Gentleman》中韩字幕",
+                      "cover": "https://i1.hdslb.com/bfs/archive/fb3eaae3a120362b8409cec9a0fdca95176eb248.jpg",
+                      "durationSeconds": 234,
+                      "upName": "冰城帅哥音乐分享频道",
+                      "upMid": 3546932045678969,
+                      "publishedAt": "2026-06-10T16:39:43Z",
+                      "kind": "video",
+                      "id": "vid_f9690adb"
+                    }
+                  ],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-d6b99518.jpg"
+                },
+                {
+                  "id": "alb_f907ef46",
+                  "title": "Wonder Girls",
+                  "albums": [
+                    {
+                      "id": "alb_5e377866",
+                      "title": "Wonder Girls MV合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/4aa86b54654a37789db82c13b9ec2d2bf7828478.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1ot411Z7c3",
+                        "title": "Wonder Girls MV合集",
+                        "pages": 11,
+                        "updatedAt": "2026-11-23T10:39:23Z"
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "bvid": "BV19Z4y127Ec",
+                      "aid": 383134614,
+                      "cid": 574748956,
+                      "title": "【4K珍藏】Wonder Girls《 Nobody》，经典永流传！",
+                      "cover": "https://i1.hdslb.com/bfs/archive/88e45f79ada1dfe6f73c43d9c5e06f85013e3f23.jpg",
+                      "durationSeconds": 335,
+                      "upName": "4K音乐馆",
+                      "upMid": 2043250564,
+                      "publishedAt": "2022-04-14T11:00:00Z",
+                      "kind": "video",
+                      "id": "vid_db6f49e7"
+                    },
+                    {
+                      "bvid": "BV1Y84y1L7U4",
+                      "aid": 608540947,
+                      "cid": 986916313,
+                      "title": "【𝐏𝐋𝐀𝐘𝐋𝐈𝐒𝐓#7】Wonder Girl歌单｜二代女团07三大｜爷青回｜一起来循环吧！",
+                      "cover": "https://i0.hdslb.com/bfs/archive/e36a85974a2384f6d9b6550ed26c83d98dfd5317.jpg",
+                      "durationSeconds": 1865,
+                      "upName": "跑跑无处不在",
+                      "upMid": 12073616,
+                      "publishedAt": "2023-01-31T09:21:18Z",
+                      "kind": "video",
+                      "id": "vid_13b21ef4"
+                    },
+                    {
+                      "bvid": "BV1Wd4y1Q782",
+                      "aid": 386021712,
+                      "cid": 776010015,
+                      "title": "韩国曾经火红的女团Wonder Girls，全部精选歌曲集锦",
+                      "cover": "https://i2.hdslb.com/bfs/archive/2011e6f553b421c30f0efe24f46d5599f3b5cbc9.jpg",
+                      "durationSeconds": 6399,
+                      "upName": "Kpop韩流先锋",
+                      "upMid": 457393175,
+                      "publishedAt": "2022-07-17T11:35:58Z",
+                      "kind": "video",
+                      "id": "vid_460c07fa"
+                    }
+                  ],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-8b1b6247.jpg"
+                },
+                {
+                  "id": "alb_9b63c2c1",
+                  "title": "金泫雅",
+                  "albums": [
+                    {
+                      "id": "alb_414439c5",
+                      "title": "MV-金泫雅&张贤胜-Trouble Maker live-不想听的话(22个版",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/f50a08ad3c99df78aaf16379910aa2e9fd541632.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1MQ4y1d7te",
+                        "title": "MV-金泫雅&张贤胜-Trouble Maker live-不想听的话(22个版本)",
+                        "pages": 22,
+                        "updatedAt": "2026-11-15T06:19:21Z"
+                      }
+                    },
+                    {
+                      "id": "alb_abbdb230",
+                      "title": "MV-金泫雅MV系列",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/cb4ed26405fd6133deede28ec9550582b9787d6c.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1FJ411H7GL",
+                        "title": "MV-金泫雅MV系列",
+                        "pages": 3,
+                        "updatedAt": "2026-11-15T06:22:19Z"
+                      }
+                    }
+                  ],
+                  "items": [],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-a37568d0.jpg"
+                },
+                {
+                  "id": "alb_931b8b54",
+                  "title": "李孝利",
                   "albums": [],
                   "items": [
                     {
-                      "bvid": "BV1UkR9YLESc",
-                      "aid": 114284617009918,
-                      "cid": 29247474443,
-                      "title": "Hi-Res 96kHz_24bit 阿黛尔 Adele-《21》 [FLAC/分轨]",
-                      "cover": "https://i1.hdslb.com/bfs/archive/826c19073df92308a81c5381fcb7ecc397c91d5e.jpg",
-                      "durationSeconds": 2879,
-                      "upName": "来自南通州春雨",
-                      "upMid": 385339128,
-                      "publishedAt": "2025-04-05T09:33:13Z",
+                      "bvid": "BV1DN41167nt",
+                      "aid": 487412276,
+                      "cid": 1169051480,
+                      "title": "【4K MV】李孝利 - 10 Minutes",
+                      "cover": "https://i2.hdslb.com/bfs/archive/04383e593aeb4698f5760bbca8f7fa70d7eab160.jpg",
+                      "durationSeconds": 265,
+                      "upName": "leehoori_",
+                      "upMid": 203269057,
+                      "publishedAt": "2023-06-21T12:00:00Z",
                       "kind": "video",
-                      "id": "vid_ade6bfc2"
+                      "id": "vid_0acc01aa"
                     },
                     {
-                      "bvid": "BV1DzR9Y7EHj",
-                      "aid": 114284583455653,
-                      "cid": 29247212602,
-                      "title": "Hi-Res 96kHz_24bit 阿黛尔 Adele-《19》 [FLAC/分轨]",
-                      "cover": "https://i1.hdslb.com/bfs/archive/cd3867cde0cace801e869f7a410d6689af4a14a6.jpg",
-                      "durationSeconds": 2610,
-                      "upName": "来自南通州春雨",
-                      "upMid": 385339128,
-                      "publishedAt": "2025-04-05T09:23:05Z",
+                      "bvid": "BV1wtinBHECg",
+                      "aid": 115837616785237,
+                      "cid": 35191000791,
+                      "title": "李孝利《Lee Hyo Ri经典回溯》专辑 无损纯享版",
+                      "cover": "https://i2.hdslb.com/bfs/archive/dbd7c2d755427047dea34e2b5e2dbbd70827fccb.jpg",
+                      "durationSeconds": 2181,
+                      "upName": "无损来啦",
+                      "upMid": 5095336,
+                      "publishedAt": "2026-01-04T15:53:23Z",
                       "kind": "video",
-                      "id": "vid_158cf496"
-                    },
-                    {
-                      "bvid": "BV1T5XVYxEU4",
-                      "aid": 114182577981887,
-                      "cid": 28929951775,
-                      "title": "Hi-Res 96kHz_24bit阿黛尔Adele《 Skyfall Single》2012[DSD-DFF/分轨]",
-                      "cover": "https://i2.hdslb.com/bfs/archive/20c4e7ecaaa74e6a659e37cefafa309d21550dd6.jpg",
-                      "durationSeconds": 2897,
-                      "upName": "来自南通州春雨",
-                      "upMid": 385339128,
-                      "publishedAt": "2025-03-18T09:02:55Z",
-                      "kind": "video",
-                      "id": "vid_20bf68c0"
+                      "id": "vid_a007981e"
                     }
-                  ]
-                }
-              ],
-              "items": [
-                {
-                  "bvid": "BV1sZ4y1479U",
-                  "aid": 384574108,
-                  "cid": 735136536,
-                  "title": "1080p 60FPS 打动心灵的好歌 循环单放！高品质《Rolling in the Deep》坠入深渊  阿黛尔·阿德金斯演唱",
-                  "cover": "https://i1.hdslb.com/bfs/archive/37f11cd2b65c205ab44ec86d634ed9c2a92b5a4b.jpg",
-                  "durationSeconds": 235,
-                  "upName": "来自南通州春雨",
-                  "upMid": 385339128,
-                  "publishedAt": "2022-06-01T01:29:33Z",
-                  "kind": "video",
-                  "id": "vid_4c719969"
-                }
-              ],
-              "cover": "asset://assets/music/cover-7aa7a53c.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_73440be6",
-              "title": "Alicia Keys 艾丽西亚·凯斯",
-              "albums": [
-                {
-                  "id": "alb_08251f24",
-                  "title": "Alicia Keys艾丽西亚·凯斯 【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/17364b7928b848cd510f4cc5e38a8601639f2d57.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1TX9jB8E2G",
-                    "title": "Alicia Keys艾丽西亚·凯斯 【无损母带】精选合集",
-                    "pages": 7,
-                    "updatedAt": "2026-11-14T05:39:32Z"
-                  }
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-f67a88bc.jpg"
-            },
-            {
-              "id": "alb_dda62ddf",
-              "title": "Billie Eilish 比莉·艾利什",
-              "albums": [
-                {
-                  "id": "alb_22b61246",
-                  "title": "Billie Eilish 比莉·艾利什【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/9453f37ef90bb906277c346ec459ca187eb1be0d.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1c9eq6hETm",
-                    "title": "Billie Eilish 比莉·艾利什【无损母带】精选合集",
-                    "pages": 12,
-                    "updatedAt": "2026-11-14T05:38:42Z"
-                  }
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-e5581d4e.jpg"
-            },
-            {
-              "id": "alb_47e44151",
-              "title": "Céline Dion 席琳·迪翁",
-              "albums": [
-                {
-                  "id": "alb_82284866",
-                  "title": "席琳·迪翁（Céline Dion）歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 8723013,
-                    "title": "席琳·迪翁（Céline Dion）歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8723013&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:15:17Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/355ef5b6f723bb3c049312e665edb2af2ab071aa.jpg",
-                  "x-total": 13
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-b9c38eca.jpg"
-            },
-            {
-              "id": "alb_f66a5215",
-              "title": "Enya 恩雅·帕特里夏·布伦南",
-              "albums": [
-                {
-                  "id": "alb_e2b308a2",
-                  "title": "Enya 恩雅·帕特里夏·布伦南（音乐精选）【无损母带】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/3af1efe6bf7cb900797577df12c4cd793277a92a.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1KBx76hEhv",
-                    "title": "Enya 恩雅·帕特里夏·布伦南（音乐精选）【无损母带】",
-                    "pages": 23,
-                    "updatedAt": "2026-11-14T05:37:37Z"
-                  }
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-8c778189.jpg"
-            },
-            {
-              "id": "alb_8dbbc985",
-              "title": "Imagine Dragons 梦龙乐队",
-              "albums": [
-                {
-                  "id": "alb_53585f95",
-                  "title": "Imagine Dragons 梦龙乐队（音乐精选）【无损母带】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/a51d676d3be10906a3c5657b1303fb9d5ebd818a.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1hLxF6pEoa",
-                    "title": "Imagine Dragons 梦龙乐队（音乐精选）【无损母带】",
-                    "pages": 17,
-                    "updatedAt": "2026-11-14T05:37:12Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-36b72853.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_4b96b784",
-              "title": "Lana Del Rey 拉娜·德雷",
-              "albums": [
-                {
-                  "id": "alb_f863b97b",
-                  "title": "Lana Del Rey 拉娜·德雷【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/e654e16fb5dce54ec969ec7cb52ee5018235d034.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1grX6BwEeh",
-                    "title": "Lana Del Rey 拉娜·德雷【无损母带】精选合集",
-                    "pages": 19,
-                    "updatedAt": "2026-11-14T05:39:06Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-eb0a1522.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_15e5301f",
-              "title": "Mariah Carey 玛丽亚·凯莉",
-              "albums": [
-                {
-                  "id": "alb_152da8dc",
-                  "title": "Mariah Carey玛丽亚·凯莉【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/695aefeaeb6b8a2958ee164fa6c14236b0b86d0c.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1Yahr6nEPL",
-                    "title": "Mariah Carey玛丽亚·凯莉【无损母带】精选合集",
-                    "pages": 20,
-                    "updatedAt": "2026-11-14T05:38:07Z"
-                  }
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-3f9e92c9.jpg"
-            },
-            {
-              "id": "alb_a796de5d",
-              "title": "Michael Jackson 迈克尔·杰克逊",
-              "albums": [
-                {
-                  "id": "alb_4bd3bea0",
-                  "title": "天王巨星 迈克尔·杰克逊 Michael Jackson",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1634873,
-                    "title": "天王巨星 迈克尔·杰克逊 Michael Jackson",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1634873&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T07:58:42Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/4b496726c2eca53b3ce99dbe5e52fb395719a78f.jpg",
-                  "x-total": 16
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-112e67a5.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_d8164133",
-              "title": "Nightwish 夜愿",
-              "albums": [
-                {
-                  "id": "alb_fc2a8c4e",
-                  "title": "Nightwish 夜愿 【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/5b9dc3bff22c1eabecc1891f3c82622704dbfc22.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1CbeB6iEU7",
-                    "title": "Nightwish 夜愿 【无损母带】精选合集",
-                    "pages": 16,
-                    "updatedAt": "2026-11-14T05:38:26Z"
-                  }
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-e675626f.jpg"
-            },
-            {
-              "id": "alb_7cb4550b",
-              "title": "Sarah Brightman 萨拉布莱曼",
-              "albums": [
-                {
-                  "id": "alb_52323690",
-                  "title": "Sarah Brightman歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 8575041,
-                    "title": "Sarah Brightman歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8575041&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-23T08:30:57Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/2d3703b5ad538890ea439622dab61bb5cca488a6.jpg",
-                  "x-total": 18
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-10405485.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_fbf6706c",
-              "title": "Taylor Swift 泰勒·斯威夫特",
-              "albums": [
-                {
-                  "id": "alb_dac08dd2",
-                  "title": "Taylor Swift 泰勒·斯威夫特歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1332286,
-                    "title": "Taylor Swift 泰勒·斯威夫特歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1332286&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:06:04Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/615e33e17e81a04aae7e2a781b3eeeaee46b957f.jpg",
-                  "x-total": 30
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-97db3937.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_76a0fa99",
-              "title": "Whitney Houston 惠特尼·休斯顿",
-              "albums": [
-                {
-                  "id": "alb_d566a802",
-                  "title": "惠特尼·休斯顿 Whitney Houston歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1948145,
-                    "title": "惠特尼·休斯顿 Whitney Houston歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1948145&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:07:30Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/a0f2facd2d79f3ddaf394edb91e342b6ded4686e.jpg",
-                  "x-total": 18
+                  ],
+                  "circularCover": true,
+                  "cover": "asset://assets/music/cover-07f90049.jpg"
                 },
                 {
-                  "id": "alb_f92d8836",
-                  "title": "MV-Whitney Houston-惠特妮休斯顿-MV系列",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/4d46d1ab98117fd0badac9daecf6dc9987ad5b77.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1FL411P7Dn",
-                    "title": "MV-Whitney Houston-惠特妮休斯顿-MV系列",
-                    "pages": 11,
-                    "updatedAt": "2026-11-15T04:57:09Z"
-                  }
+                  "id": "alb_4f6d2401",
+                  "title": "李艺真 Ailee",
+                  "albums": [
+                    {
+                      "id": "alb_bcf56b1d",
+                      "title": "Ailee Ailee合集 Ailee歌曲合集 Ailee_Heaven...",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/04f154bd0410e27b94f775aae5eeb82f913074bb.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1NQ4y1E7xJ",
+                        "title": "Ailee Ailee合集 Ailee歌曲合集 Ailee_Heaven...",
+                        "pages": 51,
+                        "updatedAt": "2026-11-23T10:28:32Z"
+                      }
+                    },
+                    {
+                      "id": "alb_6cf36840",
+                      "title": "【李艺真】Ailee 专辑歌曲+打歌现场合集(2012-2023)",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/fd14307f399febc4c2360fec18ea0becbdf72dfe.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1nr4y147GH",
+                        "title": "【李艺真】Ailee 专辑歌曲+打歌现场合集(2012-2023)",
+                        "pages": 158,
+                        "updatedAt": "2026-11-23T10:29:08Z"
+                      }
+                    },
+                    {
+                      "id": "alb_e7229d76",
+                      "title": "【李艺真】音源歌词合集",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/4033ef770938f50f397828b25a5c8983aa33c150.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1hdpUeuExv",
+                        "title": "【李艺真】音源歌词合集",
+                        "pages": 131,
+                        "updatedAt": "2026-11-23T10:29:56Z"
+                      }
+                    },
+                    {
+                      "id": "alb_c49a8d0a",
+                      "title": "Ailee李艺真 《I Will Show You》给你看 ，热力现场",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/c087ff5e6f562c9241663b90d910ee45f5fad3e8.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1Ph41147x3",
+                        "title": "Ailee李艺真 《I Will Show You》给你看 ，热力现场",
+                        "pages": 2,
+                        "updatedAt": "2026-11-23T10:31:45Z"
+                      }
+                    }
+                  ],
+                  "items": [
+                    {
+                      "bvid": "BV1j7FVzEEvX",
+                      "aid": 116003979658748,
+                      "cid": 35783181306,
+                      "title": "李艺真《Ailee经典回溯》专辑 【Hi-Res无损音质】纯享版",
+                      "cover": "https://i1.hdslb.com/bfs/archive/b769bdc9c9291b0dd8e32aa99472bd88b5348645.jpg",
+                      "durationSeconds": 2148,
+                      "upName": "无损来啦",
+                      "upMid": 5095336,
+                      "publishedAt": "2026-02-03T01:04:21Z",
+                      "kind": "video",
+                      "id": "vid_a55973d0"
+                    },
+                    {
+                      "bvid": "BV1wm41167Vn",
+                      "aid": 1902782365,
+                      "cid": 1496845794,
+                      "title": "这才是【教科书】！Ailee《给你看》封神现场！",
+                      "cover": "https://i0.hdslb.com/bfs/archive/dcb779b1d35c9643a76e4e2c2ec786dec0c03e1e.jpg",
+                      "durationSeconds": 215,
+                      "upName": "4K音乐馆",
+                      "upMid": 2043250564,
+                      "publishedAt": "2024-04-07T09:30:00Z",
+                      "kind": "video",
+                      "id": "vid_d760df9a"
+                    },
+                    {
+                      "bvid": "BV1xb4y127S7",
+                      "aid": 632967494,
+                      "cid": 406308550,
+                      "title": "【Ailee】歌曲合集 Best Songs 2021",
+                      "cover": "https://i0.hdslb.com/bfs/archive/285e190af436c2c5587506cbb24d6b5872be6d52.jpg",
+                      "durationSeconds": 4462,
+                      "upName": "shiya_luv",
+                      "upMid": 479343873,
+                      "publishedAt": "2021-09-11T04:11:22Z",
+                      "kind": "video",
+                      "id": "vid_570d520b"
+                    },
+                    {
+                      "bvid": "BV1JR4y1e7tY",
+                      "aid": 350403097,
+                      "cid": 969136531,
+                      "title": "Ailee！超经典的5首歌舞台，这个Live太顶了！ [Ailee Best 5]",
+                      "cover": "https://i2.hdslb.com/bfs/archive/89b2e9004f43fc63611b4c58af68ec7df99353c9.jpg",
+                      "durationSeconds": 1198,
+                      "upName": "supergubc",
+                      "upMid": 7446769,
+                      "publishedAt": "2023-01-16T17:46:14Z",
+                      "kind": "video",
+                      "id": "vid_61be3188"
+                    },
+                    {
+                      "bvid": "BV13h411275e",
+                      "aid": 203530522,
+                      "cid": 281156424,
+                      "title": "Ailee李艺真 - 像初雪一样靠近你 210102",
+                      "cover": "https://i1.hdslb.com/bfs/archive/8e8b50c0bd0a0fcc6961626923b712bbe97a2aa2.png",
+                      "durationSeconds": 255,
+                      "upName": "莫言醉1683",
+                      "upMid": 154169084,
+                      "publishedAt": "2021-01-11T15:35:57Z",
+                      "kind": "video",
+                      "id": "vid_ea685e98"
+                    }
+                  ],
+                  "cover": "asset://assets/music/cover-52929573.jpg",
+                  "circularCover": true
                 }
               ],
               "items": [],
-              "cover": "asset://assets/music/cover-3254ce0d.jpg",
-              "circularCover": true
+              "cover": "asset://assets/music/cover-0083d8dc.jpg"
+            },
+            {
+              "id": "alb_e25a937e",
+              "title": "印尼歌手",
+              "albums": [
+                {
+                  "id": "alb_a55274ae",
+                  "title": "Vanny Vabiola 万尼·瓦比奥拉",
+                  "albums": [
+                    {
+                      "id": "alb_8f34be8b",
+                      "title": "印尼国宝女歌手 Vanny Vabiola （范尼 瓦比奥拉）",
+                      "albums": [],
+                      "items": [],
+                      "source": {
+                        "kind": "collection",
+                        "mid": 582100177,
+                        "seasonId": 1401098,
+                        "title": "印尼国宝女歌手 Vanny Vabiola （范尼 瓦比奥拉）",
+                        "url": "https://space.bilibili.com/582100177/channel/collectiondetail?sid=1401098&spm_id_from=333.788.0.0",
+                        "updatedAt": "2026-11-22T17:49:09Z"
+                      },
+                      "cover": "https://archive.biliimg.com/bfs/archive/4b9be001b82a53d258f62baebd18c30d70ab4d93.jpg",
+                      "x-total": 24
+                    }
+                  ],
+                  "items": [
+                    {
+                      "bvid": "BV1em6sBZErx",
+                      "aid": 115993678451062,
+                      "cid": 35746021574,
+                      "title": "印尼国宝级歌手范尼·瓦比奥拉歌曲选集",
+                      "cover": "https://i2.hdslb.com/bfs/archive/344dcb39efb07f9ccb95d04e3fc2294fe903ebce.jpg",
+                      "durationSeconds": 1989,
+                      "upName": "LJM-Tortosnitche",
+                      "upMid": 3493269973502497,
+                      "publishedAt": "2026-02-01T05:21:34Z",
+                      "kind": "video",
+                      "id": "vid_15864e9a"
+                    },
+                    {
+                      "bvid": "BV1ko4y1M75M",
+                      "aid": 401821139,
+                      "cid": 1150910341,
+                      "title": "能把席琳迪翁的《I Love You》唱到这般天籁也只有：范尼瓦比奥拉",
+                      "cover": "https://i2.hdslb.com/bfs/archive/1fce5314d6db30a97cadd4e52b8b9d16fcdaa84b.jpg",
+                      "durationSeconds": 315,
+                      "upName": "龙龙MUSIC全球影音",
+                      "upMid": 472179156,
+                      "publishedAt": "2023-06-03T00:00:00Z",
+                      "kind": "video",
+                      "id": "vid_693f5fb7"
+                    },
+                    {
+                      "bvid": "BV1vw411p7GK",
+                      "aid": 323745997,
+                      "cid": 1339195467,
+                      "title": "印尼天籁女音万尼·瓦比奥拉《你鼓舞了我》中文歌词",
+                      "cover": "https://i1.hdslb.com/bfs/archive/370bb265d6eb114b595e7c0a64b740d004f8f805.jpg",
+                      "durationSeconds": 232,
+                      "upName": "拉比文创",
+                      "upMid": 402591412,
+                      "publishedAt": "2023-11-21T03:39:58Z",
+                      "kind": "video",
+                      "id": "vid_70ee1efb"
+                    },
+                    {
+                      "bvid": "BV1vgkMY4ETw",
+                      "aid": 113677801887371,
+                      "cid": 27416330476,
+                      "title": "万尼·瓦比奥拉-永不后悔(官方音乐视频)",
+                      "cover": "https://i0.hdslb.com/bfs/archive/b81d0ca0ea9d14a6c97e19a4bda044deb97948c0.jpg",
+                      "durationSeconds": 229,
+                      "upName": "过后冷雨",
+                      "upMid": 96392719,
+                      "publishedAt": "2024-12-19T05:26:07Z",
+                      "kind": "video",
+                      "id": "vid_2780d28a"
+                    },
+                    {
+                      "bvid": "BV1sa4y1U71k",
+                      "aid": 663635954,
+                      "cid": 1340236505,
+                      "title": "由万尼•瓦比奥拉最佳翻唱席琳迪翁的《I surrender》，高音处震撼人心！",
+                      "cover": "https://i2.hdslb.com/bfs/archive/00cc76aa5d2f78d8525306d66bbc9172fbda3a16.jpg",
+                      "durationSeconds": 316,
+                      "upName": "neikokooo",
+                      "upMid": 1204181318,
+                      "publishedAt": "2023-11-22T02:55:21Z",
+                      "kind": "video",
+                      "id": "vid_17760f6d"
+                    },
+                    {
+                      "bvid": "BV1PE42137J5",
+                      "aid": 1652768447,
+                      "cid": 1501470422,
+                      "title": "永恒经典，英文金曲《此情可待》来听听印尼：芳妮.瓦比奥拉演唱",
+                      "cover": "https://i0.hdslb.com/bfs/archive/3610638a66579ace727ed6d82689ff5eb4780926.jpg",
+                      "durationSeconds": 256,
+                      "upName": "龙龙MUSIC全球影音",
+                      "upMid": 472179156,
+                      "publishedAt": "2024-04-11T23:30:00Z",
+                      "kind": "video",
+                      "id": "vid_cc5e3cd2"
+                    }
+                  ],
+                  "cover": "asset://assets/music/cover-a57fdf02.jpg"
+                }
+              ],
+              "items": [],
+              "cover": "asset://assets/music/cover-c9a34b01.jpg"
             }
           ],
           "items": [],
-          "cover": "asset://assets/music/cover-e84c3bf2.jpg"
-        },
-        {
-          "id": "alb_19216d52",
-          "title": "日韩歌手",
-          "albums": [
-            {
-              "id": "alb_788effea",
-              "title": "滨崎步浜崎あゆみ",
-              "albums": [
-                {
-                  "id": "alb_1a790df6",
-                  "title": "滨崎步- 经典音乐合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/465e8e7e166ac520ee367a02505219301c9698a4.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1JcX8BUEBK",
-                    "title": "滨崎步- 经典音乐合集",
-                    "pages": 23,
-                    "updatedAt": "2026-11-14T05:43:41Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-4b9bee8a.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_b6452990",
-              "title": "倉木麻衣",
-              "albums": [
-                {
-                  "id": "alb_c2e482bf",
-                  "title": "倉木麻衣 【无损母带】精选合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/01120dcb7360a1aaeeb651fe92ed0737b0337898.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1t3XgBgE7Y",
-                    "title": "倉木麻衣 【无损母带】精选合集",
-                    "pages": 10,
-                    "updatedAt": "2026-11-14T05:43:11Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-b395b8b8.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_60d72006",
-              "title": "島谷ひとみ",
-              "albums": [
-                {
-                  "id": "alb_916e299c",
-                  "title": "島谷ひとみ（音乐精选）【无损母带】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/779f330bd0fca6c4ebf8b0c7d83b441f8ab37353.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1uinR6fEfJ",
-                    "title": "島谷ひとみ（音乐精选）【无损母带】",
-                    "pages": 10,
-                    "updatedAt": "2026-11-14T05:43:56Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-061274c8.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_16840336",
-              "title": "谷村新司",
-              "albums": [
-                {
-                  "id": "alb_bad68ef7",
-                  "title": "谷村新司（音乐精选）【无损母带】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/f953dbfc53fe86014454c06703397e3cac9a935b.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1x4nd6REuA",
-                    "title": "谷村新司（音乐精选）【无损母带】",
-                    "pages": 20,
-                    "updatedAt": "2026-11-14T05:42:57Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-a0dadc2d.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_cbf805b9",
-              "title": "美依礼芽 MARiA",
-              "albums": [
-                {
-                  "id": "alb_7e52436f",
-                  "title": "美依礼芽- 经典音乐合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/e172e3968bee96800a06e5315af1ad1dbd6a3d8e.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV19eXbBTEHM",
-                    "title": "美依礼芽- 经典音乐合集",
-                    "pages": 17,
-                    "updatedAt": "2026-11-14T05:43:26Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-50bbff00.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_34f21737",
-              "title": "山口百恵",
-              "albums": [
-                {
-                  "id": "alb_b3b7dbdb",
-                  "title": "山口百惠歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1241081,
-                    "title": "山口百惠歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1241081&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:59:36Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/de6d7060b9ae0fa19fc25efea0ea6b1a264fafee.jpg",
-                  "x-total": 32
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-64aeb1f4.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_f0384db1",
-              "title": "宇多田ヒカル",
-              "albums": [
-                {
-                  "id": "alb_e3c645ae",
-                  "title": "宇多田光歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1550659,
-                    "title": "宇多田光歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1550659&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:05:04Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/bc932d578c92aeee7efe36831edb8b3ba9d3dc71.jpg",
-                  "x-total": 72
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-6e51e41d.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_6d4733d7",
-              "title": "玉置浩二",
-              "albums": [
-                {
-                  "id": "alb_3ee7cebb",
-                  "title": "玉置浩二（音乐精选）【无损母带】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/f4039e0409b8ced5d3510df9a22428db2a5bb6db.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1sAnX6CEtE",
-                    "title": "玉置浩二（音乐精选）【无损母带】",
-                    "pages": 33,
-                    "updatedAt": "2026-11-14T05:42:42Z"
-                  }
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-ca78523f.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_62db4aa7",
-              "title": "中島みゆき",
-              "albums": [
-                {
-                  "id": "alb_5c683d09",
-                  "title": "中岛美雪4K修复合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 3546377378334805,
-                    "seasonId": 7334770,
-                    "title": "中岛美雪4K修复合集",
-                    "url": "https://space.bilibili.com/3546377378334805/channel/collectiondetail?sid=7334770&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T12:49:52Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/7691cd2caba0280b9f399e94fcf3a1f3412a0985.jpg",
-                  "x-total": 6
-                },
-                {
-                  "id": "alb_73eb0e93",
-                  "title": "中岛美雪 50首音乐合集【Hi-Res】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/ec4ae6454ad26a4d69c64e16566ee2636d3fd67c.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1TbX8B8ENj",
-                    "title": "中岛美雪 50首音乐合集【Hi-Res】",
-                    "pages": 50,
-                    "updatedAt": "2026-11-14T05:42:09Z"
-                  }
-                },
-                {
-                  "id": "alb_7dbe150e",
-                  "title": "中岛美雪歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1411706,
-                    "title": "中岛美雪歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1411706&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:56:17Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/9e46169d80b0bd7b1869d39b1cf7fa77bda3de60.jpg",
-                  "x-total": 63
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-0aba2311.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_2683dbfa",
-              "title": "中森明菜",
-              "albums": [
-                {
-                  "id": "alb_7505049d",
-                  "title": "中森明菜歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 8192991,
-                    "title": "中森明菜歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8192991&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:24:51Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/84562dcfb88b2359b06ee6684c502efb7725dff8.jpg",
-                  "x-total": 11
-                }
-              ],
-              "items": [],
-              "cover": "asset://assets/music/cover-d4b3d357.jpg",
-              "circularCover": true
-            },
-            {
-              "id": "alb_3ce589b5",
-              "title": "PSY 朴载相（鸟叔）",
-              "albums": [
-                {
-                  "id": "alb_8728ece6",
-                  "title": "MV-Psy-江南Style",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/dfe46e5d49cc01e315dd8423fdcdd2040bbc57a3.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1TJ411h755",
-                    "title": "MV-Psy-江南Style",
-                    "pages": 3,
-                    "updatedAt": "2026-11-15T06:23:19Z"
-                  }
-                },
-                {
-                  "id": "alb_fb7ae2fa",
-                  "title": "【PSY鸟叔/朴载相】MV最全合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/f57aa0984d504d79537a2e0aff221ea51ca72bb3.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1rq4y1c7Ra",
-                    "title": "【PSY鸟叔/朴载相】MV最全合集",
-                    "pages": 34,
-                    "updatedAt": "2026-11-15T06:29:35Z"
-                  }
-                },
-                {
-                  "id": "alb_d4b0f4e0",
-                  "title": "【PSY】鸟叔MV合集（更新至 Celeb（feat.裴秀智）20190715）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/859be79061ef50690a82ddd43223c5c221796007.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1CJ411Y7Lb",
-                    "title": "【PSY】鸟叔MV合集（更新至 Celeb（feat.裴秀智）20190715）",
-                    "pages": 9,
-                    "updatedAt": "2026-11-15T06:32:20Z"
-                  }
-                }
-              ],
-              "items": [
-                {
-                  "bvid": "BV17sCPYxEgZ",
-                  "aid": 113712866460819,
-                  "cid": 27525186474,
-                  "title": "PSY鸟叔、泫雅 - 《江南style》全明星现场！",
-                  "cover": "https://i2.hdslb.com/bfs/archive/4ab1d3058468c84549a4d33ddf92966bb75658e8.jpg",
-                  "durationSeconds": 293,
-                  "upName": "牛虻仰望星空",
-                  "upMid": 388188942,
-                  "publishedAt": "2024-12-25T12:00:00Z",
-                  "kind": "video",
-                  "id": "vid_7fb7034d"
-                },
-                {
-                  "bvid": "BV1VU4y1Q7dU",
-                  "aid": 685338756,
-                  "cid": 755444708,
-                  "title": "【PSY】【歌单】【收藏】Best songs playist 2022 音源（自用）",
-                  "cover": "https://i1.hdslb.com/bfs/archive/92ede4c86ca526960e032182f7cccb0b8866b702.jpg",
-                  "durationSeconds": 6631,
-                  "upName": "Rosapark_04",
-                  "upMid": 158734500,
-                  "publishedAt": "2022-06-25T07:34:36Z",
-                  "kind": "video",
-                  "id": "vid_58b00ee3"
-                },
-                {
-                  "bvid": "BV1P64y1e7LG",
-                  "aid": 762379041,
-                  "cid": 392124196,
-                  "title": "鸟叔万人演唱会 1080P（建议收藏）持续更新",
-                  "cover": "https://i2.hdslb.com/bfs/archive/97f553e308d62715a24f6a39cfcef943e67f3983.jpg",
-                  "durationSeconds": 4538,
-                  "upName": "哩啦啦哩音乐",
-                  "upMid": 553821843,
-                  "publishedAt": "2021-08-19T01:04:12Z",
-                  "kind": "video",
-                  "id": "vid_7fa18ee8"
-                },
-                {
-                  "bvid": "BV19T4y1z7eT",
-                  "aid": 938753866,
-                  "cid": 711612216,
-                  "title": "鸟叔第9张专辑 PSY 9th 全曲",
-                  "cover": "https://i1.hdslb.com/bfs/archive/3791b15551a9d1fe1e4e1733d40e8b3c2e59b5f5.jpg",
-                  "durationSeconds": 2465,
-                  "upName": "Cdeet",
-                  "upMid": 23453483,
-                  "publishedAt": "2022-05-04T04:40:20Z",
-                  "kind": "video",
-                  "id": "vid_97473615"
-                },
-                {
-                  "bvid": "BV1XR4y1f7A2",
-                  "aid": 347358532,
-                  "cid": 881312720,
-                  "title": "【8K无损】PSY  -  Gentle Man 宇宙国的绅士怎么看都像疯子",
-                  "cover": "https://i0.hdslb.com/bfs/archive/68291fec71c4c1ca98b5a1e5442e4ecc8aa6f6f1.jpg",
-                  "durationSeconds": 234,
-                  "upName": "百年孤独Li",
-                  "upMid": 90986670,
-                  "publishedAt": "2022-11-04T23:55:00Z",
-                  "kind": "video",
-                  "id": "vid_c81460bc"
-                },
-                {
-                  "bvid": "BV1nx4y1M7SP",
-                  "aid": 990765119,
-                  "cid": 979683747,
-                  "title": "【4K现场】鸟叔《DADDY》最棒的现场 快进来听歌",
-                  "cover": "https://i0.hdslb.com/bfs/archive/de4c45e63eefc86fd5d297874cc4a4dbab943e37.jpg",
-                  "durationSeconds": 228,
-                  "upName": "夏灬灬日",
-                  "upMid": 50662073,
-                  "publishedAt": "2023-01-25T13:57:35Z",
-                  "kind": "video",
-                  "id": "vid_410e00e8"
-                },
-                {
-                  "bvid": "BV1WV411c7xk",
-                  "aid": 406347228,
-                  "cid": 1276040551,
-                  "title": "【鸟叔PSY三部曲】《Champion》+《江南Style》+《Gentleman》火遍全球的三大歌曲 第一首直接梦回劲舞团",
-                  "cover": "https://i1.hdslb.com/bfs/archive/8a620ba14c10eff945600eb580d10b7b9a0026db.jpg",
-                  "durationSeconds": 666,
-                  "upName": "24音乐吧",
-                  "upMid": 441243764,
-                  "publishedAt": "2023-09-22T15:55:52Z",
-                  "kind": "video",
-                  "id": "vid_94fb45df"
-                },
-                {
-                  "bvid": "BV1YAEZ6wENT",
-                  "aid": 116726775747826,
-                  "cid": 39019547121,
-                  "title": "PYS 鸟叔《Gentleman》中韩字幕",
-                  "cover": "https://i1.hdslb.com/bfs/archive/fb3eaae3a120362b8409cec9a0fdca95176eb248.jpg",
-                  "durationSeconds": 234,
-                  "upName": "冰城帅哥音乐分享频道",
-                  "upMid": 3546932045678969,
-                  "publishedAt": "2026-06-10T16:39:43Z",
-                  "kind": "video",
-                  "id": "vid_f9690adb"
-                }
-              ],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-d6b99518.jpg"
-            },
-            {
-              "id": "alb_9b63c2c1",
-              "title": "金泫雅",
-              "albums": [
-                {
-                  "id": "alb_414439c5",
-                  "title": "MV-金泫雅&张贤胜-Trouble Maker live-不想听的话(22个版",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/f50a08ad3c99df78aaf16379910aa2e9fd541632.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1MQ4y1d7te",
-                    "title": "MV-金泫雅&张贤胜-Trouble Maker live-不想听的话(22个版本)",
-                    "pages": 22,
-                    "updatedAt": "2026-11-15T06:19:21Z"
-                  }
-                },
-                {
-                  "id": "alb_abbdb230",
-                  "title": "MV-金泫雅MV系列",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/cb4ed26405fd6133deede28ec9550582b9787d6c.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1FJ411H7GL",
-                    "title": "MV-金泫雅MV系列",
-                    "pages": 3,
-                    "updatedAt": "2026-11-15T06:22:19Z"
-                  }
-                }
-              ],
-              "items": [],
-              "circularCover": true,
-              "cover": "asset://assets/music/cover-a37568d0.jpg"
-            },
-            {
-              "id": "alb_4f6d2401",
-              "title": "李艺真 Ailee",
-              "albums": [],
-              "items": [],
-              "cover": "asset://assets/music/cover-52929573.jpg"
-            },
-            {
-              "id": "alb_693e8d33",
-              "title": "日韩破亿神曲！持续更新！",
-              "albums": [],
-              "items": [],
-              "source": {
-                "kind": "collection",
-                "mid": 2043250564,
-                "seasonId": 3456912,
-                "title": "日韩破亿神曲！持续更新！",
-                "url": "https://space.bilibili.com/2043250564/channel/collectiondetail?sid=3456912&spm_id_from=333.788.0.0",
-                "updatedAt": "2026-11-22T18:06:22Z"
-              },
-              "cover": "https://archive.biliimg.com/bfs/archive/5932ceeecc95df6f663463e1602865963192c1e6.jpg",
-              "x-total": 170
-            },
-            {
-              "id": "alb_69616c0e",
-              "title": "韩国",
-              "albums": [],
-              "items": [],
-              "source": {
-                "kind": "collection",
-                "mid": 5095336,
-                "seasonId": 8009798,
-                "title": "韩国",
-                "url": "https://space.bilibili.com/5095336/channel/collectiondetail?sid=8009798&spm_id_from=333.788.0.0",
-                "updatedAt": "2026-11-23T08:41:29Z"
-              },
-              "cover": "https://archive.biliimg.com/bfs/archive/9c58c5c7d8281bf3f06d0639840dc5aeeff40a90.jpg",
-              "x-total": 21
-            }
-          ],
-          "items": [],
-          "cover": "asset://assets/music/cover-54d1f741.jpg"
+          "cover": "asset://assets/music/cover-bde4d6a1.jpg"
         },
         {
           "id": "alb_f88640ac",
@@ -48320,6 +48637,22 @@
                     "pages": 30,
                     "updatedAt": "2026-11-22T17:56:00Z"
                   }
+                },
+                {
+                  "id": "alb_69616c0e",
+                  "title": "韩国",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 5095336,
+                    "seasonId": 8009798,
+                    "title": "韩国",
+                    "url": "https://space.bilibili.com/5095336/channel/collectiondetail?sid=8009798&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-23T08:41:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/9c58c5c7d8281bf3f06d0639840dc5aeeff40a90.jpg",
+                  "x-total": 21
                 }
               ],
               "items": [
@@ -48472,110 +48805,7 @@
             {
               "id": "alb_12c86bb4",
               "title": "印尼歌曲",
-              "albums": [
-                {
-                  "id": "alb_a55274ae",
-                  "title": "Vanny Vabiola 万尼·瓦比奥拉",
-                  "albums": [
-                    {
-                      "id": "alb_8f34be8b",
-                      "title": "印尼国宝女歌手 Vanny Vabiola （范尼 瓦比奥拉）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 582100177,
-                        "seasonId": 1401098,
-                        "title": "印尼国宝女歌手 Vanny Vabiola （范尼 瓦比奥拉）",
-                        "url": "https://space.bilibili.com/582100177/channel/collectiondetail?sid=1401098&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-11-22T17:49:09Z"
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/4b9be001b82a53d258f62baebd18c30d70ab4d93.jpg",
-                      "x-total": 24
-                    }
-                  ],
-                  "items": [
-                    {
-                      "bvid": "BV1em6sBZErx",
-                      "aid": 115993678451062,
-                      "cid": 35746021574,
-                      "title": "印尼国宝级歌手范尼·瓦比奥拉歌曲选集",
-                      "cover": "https://i2.hdslb.com/bfs/archive/344dcb39efb07f9ccb95d04e3fc2294fe903ebce.jpg",
-                      "durationSeconds": 1989,
-                      "upName": "LJM-Tortosnitche",
-                      "upMid": 3493269973502497,
-                      "publishedAt": "2026-02-01T05:21:34Z",
-                      "kind": "video",
-                      "id": "vid_15864e9a"
-                    },
-                    {
-                      "bvid": "BV1ko4y1M75M",
-                      "aid": 401821139,
-                      "cid": 1150910341,
-                      "title": "能把席琳迪翁的《I Love You》唱到这般天籁也只有：范尼瓦比奥拉",
-                      "cover": "https://i2.hdslb.com/bfs/archive/1fce5314d6db30a97cadd4e52b8b9d16fcdaa84b.jpg",
-                      "durationSeconds": 315,
-                      "upName": "龙龙MUSIC全球影音",
-                      "upMid": 472179156,
-                      "publishedAt": "2023-06-03T00:00:00Z",
-                      "kind": "video",
-                      "id": "vid_693f5fb7"
-                    },
-                    {
-                      "bvid": "BV1vw411p7GK",
-                      "aid": 323745997,
-                      "cid": 1339195467,
-                      "title": "印尼天籁女音万尼·瓦比奥拉《你鼓舞了我》中文歌词",
-                      "cover": "https://i1.hdslb.com/bfs/archive/370bb265d6eb114b595e7c0a64b740d004f8f805.jpg",
-                      "durationSeconds": 232,
-                      "upName": "拉比文创",
-                      "upMid": 402591412,
-                      "publishedAt": "2023-11-21T03:39:58Z",
-                      "kind": "video",
-                      "id": "vid_70ee1efb"
-                    },
-                    {
-                      "bvid": "BV1vgkMY4ETw",
-                      "aid": 113677801887371,
-                      "cid": 27416330476,
-                      "title": "万尼·瓦比奥拉-永不后悔(官方音乐视频)",
-                      "cover": "https://i0.hdslb.com/bfs/archive/b81d0ca0ea9d14a6c97e19a4bda044deb97948c0.jpg",
-                      "durationSeconds": 229,
-                      "upName": "过后冷雨",
-                      "upMid": 96392719,
-                      "publishedAt": "2024-12-19T05:26:07Z",
-                      "kind": "video",
-                      "id": "vid_2780d28a"
-                    },
-                    {
-                      "bvid": "BV1sa4y1U71k",
-                      "aid": 663635954,
-                      "cid": 1340236505,
-                      "title": "由万尼•瓦比奥拉最佳翻唱席琳迪翁的《I surrender》，高音处震撼人心！",
-                      "cover": "https://i2.hdslb.com/bfs/archive/00cc76aa5d2f78d8525306d66bbc9172fbda3a16.jpg",
-                      "durationSeconds": 316,
-                      "upName": "neikokooo",
-                      "upMid": 1204181318,
-                      "publishedAt": "2023-11-22T02:55:21Z",
-                      "kind": "video",
-                      "id": "vid_17760f6d"
-                    },
-                    {
-                      "bvid": "BV1PE42137J5",
-                      "aid": 1652768447,
-                      "cid": 1501470422,
-                      "title": "永恒经典，英文金曲《此情可待》来听听印尼：芳妮.瓦比奥拉演唱",
-                      "cover": "https://i0.hdslb.com/bfs/archive/3610638a66579ace727ed6d82689ff5eb4780926.jpg",
-                      "durationSeconds": 256,
-                      "upName": "龙龙MUSIC全球影音",
-                      "upMid": 472179156,
-                      "publishedAt": "2024-04-11T23:30:00Z",
-                      "kind": "video",
-                      "id": "vid_cc5e3cd2"
-                    }
-                  ]
-                }
-              ],
+              "albums": [],
               "items": [
                 {
                   "bvid": "BV1Z67H6KEMV",
@@ -48639,6 +48869,22 @@
               },
               "cover": "https://archive.biliimg.com/bfs/archive/1f1f0cdb6421cbb8fe18c5acfabe842dff160bf8.jpg",
               "x-total": 45
+            },
+            {
+              "id": "alb_693e8d33",
+              "title": "日韩破亿神曲！持续更新！",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 2043250564,
+                "seasonId": 3456912,
+                "title": "日韩破亿神曲！持续更新！",
+                "url": "https://space.bilibili.com/2043250564/channel/collectiondetail?sid=3456912&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-11-22T18:06:22Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5932ceeecc95df6f663463e1602865963192c1e6.jpg",
+              "x-total": 170
             }
           ],
           "items": [],
