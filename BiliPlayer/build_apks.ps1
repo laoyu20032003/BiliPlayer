@@ -12,10 +12,10 @@ $configsDir = "$PSScriptRoot\assets\configs"
 
 # flavor -> 配置文件（绝对路径）
 $variants = @(
-    @{ Flavor = "story"; Json = "$repoRoot\BiliManager\BiliPlayerData\StoryLibrary.json" },
-    @{ Flavor = "music"; Json = "$repoRoot\BiliManager\BiliPlayerData\MusicLibrary.json" },
-    @{ Flavor = "drama"; Json = "$repoRoot\BiliManager\BiliPlayerData\DramaLibrary.json" },
-    @{ Flavor = "dance"; Json = "$repoRoot\BiliManager\BiliPlayerData\DanceLibrary.json" }
+    @{ Flavor = "story"; Json = "$repoRoot\libraries\story\config.json" },
+    @{ Flavor = "music"; Json = "$repoRoot\libraries\music\config.json" },
+    @{ Flavor = "drama"; Json = "$repoRoot\libraries\drama\config.json" },
+    @{ Flavor = "dance"; Json = "$repoRoot\libraries\dance\config.json" }
 )
 
 New-Item -ItemType Directory -Force $configsDir | Out-Null
@@ -39,8 +39,8 @@ foreach ($v in $variants) {
         exit 1
     }
     Copy-Item $json $dest -Force
-    # 只复制该 flavor 引用的封面（asset://assets/...）
-    py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --json $json --dest "$PSScriptRoot\assets"
+    # 只复制该 flavor 引用的封面
+    py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --config $json --dest "$PSScriptRoot\assets"
     if ($LASTEXITCODE -ne 0) { Write-Error "封面复制失败：$flavor"; exit 1 }
     flutter build apk --release --flavor $flavor --dart-define="CONFIG_ASSET=assets/configs/$flavor.json"
     if ($LASTEXITCODE -ne 0) {

@@ -15,15 +15,11 @@ __pycache__/
 # Flutter / Dart
 BiliPlayer/.dart_tool/
 BiliPlayer/build/
-# 各 flavor 的内置配置（由 build_apks.ps1 从 BiliManager/BiliPlayerData 复制，属个人数据）
+# 各 flavor 的内置配置（由 build_apks.ps1 从 libraries/ 复制，属生成物）
 BiliPlayer/assets/configs/
-# 封面资源（由 build_apks.ps1 从 BiliManager/assets 复制，属个人数据）
+# 封面资源（由 build_apks.ps1 从 libraries/ 复制，属生成物）
 BiliPlayer/assets/cover-*.jpg
-# 单 flavor 打包+安装脚本（个人使用，不提交）
-BiliPlayer/build_apk_story.ps1
-BiliPlayer/build_apk_music.ps1
-BiliPlayer/build_apk_drama.ps1
-BiliPlayer/build_apk_dance.ps1
+BiliPlayer/assets/*/
 BiliPlayer/.flutter-plugins
 BiliPlayer/.flutter-plugins-dependencies
 BiliPlayer/android/.gradle/
@@ -39,3 +35,6 @@ dist/
 BiliManager/cache/
 # 个人播放库配置（不提交）
 BiliManager/published/MusicLibrary.json
+# 旧版个人数据目录（已迁移到 libraries/，不提交）
+BiliManager/BiliPlayerData/
+BiliManager/assets/

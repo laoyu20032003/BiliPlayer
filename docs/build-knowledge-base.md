@@ -97,8 +97,7 @@
 | `crawl_dance_ups.py` | 雪球爬虫（种子+联想+相关推荐+累积） |
 | `fill_from_links.py` | 给链接「上溯」（视频 → UP主 合集） |
 | `fill_dance_singles.py` | 补单视频 / 视频组（填空分类） |
-| `fetch_singer_covers.py` | 给歌手目录批量抓网易云头像（支持多目录 + 名称 OVERRIDES） |
-| `fetch_story_covers.py` | 给评书艺人批量抓百度百科肖像（B 站封面兜底） |
+| `fetch_covers.py` | 统一封面抓取：按 flavor 自动选来源（music→网易云，story/其它→百度百科+B站兜底） |
 | `match_covers.py` | 把本地图片按「目录标题」匹配设为封面（支持 `--manifest` 批量清单） |
 | `copy_covers.py` | 只复制 JSON 引用的封面到打包目录（避免每个 APK 带全部封面） |
 
@@ -129,6 +128,6 @@
 
 ## 九、已落地实例（舞蹈库）
 
-- 配置文件：`BiliManager/BiliPlayerData/DanceLibrary.json`
+- 配置文件：`libraries/dance/config.json`（封面在 `libraries/dance/covers/`）
 - 当前规模：合集 150+，单视频/视频组 20+，待查 UP主 队列 2000+。
 - 分类：双人舞（国标拉丁/国标标准/交谊舞）、民族舞（藏族/蒙古/新疆/西藏）、街舞、K-pop、古典舞、爵士、芭蕾、现代舞、鬼步舞、网红舞蹈。

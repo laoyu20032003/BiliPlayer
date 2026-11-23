@@ -7,6 +7,7 @@ import copy
 import json
 import locale
 import re
+import shutil
 
 from pathlib import Path
 from typing import Any, Callable
@@ -63,7 +64,7 @@ from ..commands import (
     MoveNodesCommand,
     SortChildrenCommand,
 )
-from ..document import DocumentError, LibraryDocument, utc_now
+from ..document import DocumentError, LibraryDocument, new_config, utc_now
 from ..settings import (
     forget_recent_file,
     most_recent_file,
@@ -72,7 +73,7 @@ from ..settings import (
     save_tree_expanded,
     tree_expanded,
 )
-from ..snapshot import save_snapshot
+from ..snapshot import cache_root, save_snapshot
 from .add_content_dialog import AddContentDialog
 from .user_videos_dialog import UserVideosDialog
 from .drop_urls import debug_drop_mime, extract_drop_url, has_drop_payload
@@ -107,6 +108,68 @@ def _node_sort_name(node: dict[str, Any]) -> str:
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PUBLISHED_DIR = PROJECT_ROOT / "published"
+REPO_ROOT = PROJECT_ROOT.parent  # 仓库根（libraries/ 所在）
+LIBRARIES_DIR = REPO_ROOT / "libraries"
+
+# 新建 flavor 时写入的通用打包脚本（flavor 由目录名自动推断；纯 ASCII 避免 PowerShell GBK 乱码）。
+_BUILD_PS1 = r"""# Build and install the current flavor's APK (build + install).
+# The flavor is inferred from this script's directory name (libraries/<flavor>/build.ps1).
+# Usage: run from the flavor directory:  .\build.ps1
+# Output: BiliPlayer/build/app/outputs/flutter-apk/app-<flavor>-release.apk
+
+$ErrorActionPreference = "Stop"
+
+$flavorDir = $PSScriptRoot
+$flavor = Split-Path $flavorDir -Leaf
+$repoRoot = (Resolve-Path "$flavorDir\..\..").Path
+$flutterDir = "$repoRoot\BiliPlayer"
+$configsDir = "$flutterDir\assets\configs"
+$json = "$flavorDir\config.json"
+$dest = "$configsDir\$flavor.json"
+$apk = "$flutterDir\build\app\outputs\flutter-apk\app-$flavor-release.apk"
+
+Write-Host "==> build flavor [$flavor] <- $json"
+
+# 1. Copy config
+if (-not (Test-Path $json)) { Write-Error "config not found: $json"; exit 1 }
+New-Item -ItemType Directory -Force $configsDir | Out-Null
+Copy-Item $json $dest -Force
+Write-Host "==> copied config: $json -> $dest"
+
+# 2. Copy only the covers referenced by this flavor's JSON
+py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --config $json --dest "$flutterDir\assets"
+if ($LASTEXITCODE -ne 0) { Write-Error "cover copy failed: $flavor"; exit 1 }
+
+# 3. Build (run from the Flutter project directory)
+Write-Host "==> flutter build apk --release --flavor $flavor"
+Push-Location $flutterDir
+try {
+    flutter build apk --release --flavor $flavor --dart-define="CONFIG_ASSET=assets/configs/$flavor.json"
+    if ($LASTEXITCODE -ne 0) { Write-Error "build failed: $flavor"; exit 1 }
+} finally {
+    Pop-Location
+}
+
+# 4. Install (skip with a warning if adb is not found)
+$adb = $null
+$cmd = Get-Command adb -ErrorAction SilentlyContinue
+if ($cmd) { $adb = $cmd.Source }
+else {
+    $candidates = @(
+        "$env:LOCALAPPDATA\Android\my-android-sdk\platform-tools\adb.exe",
+        "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+    )
+    $adb = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+}
+if (-not $adb) {
+    Write-Warning "adb not found, skip install. APK: $apk"
+    exit 0
+}
+Write-Host "==> install: $adb install -r $apk"
+& $adb install -r $apk
+
+Write-Host "==> done. APK: $apk"
+"""
 
 
 class _TaskSignals(QObject):
@@ -403,9 +466,21 @@ class MainWindow(QMainWindow):
         self.act_new.setShortcut(QKeySequence.StandardKey.New)
         self.act_new.triggered.connect(self._new_document)
 
-        self.act_open = QAction(style.standardIcon(QStyle.StandardPixmap.SP_DialogOpenButton), "打开…", self)
+        self.act_new_flavor = QAction(style.standardIcon(QStyle.StandardPixmap.SP_FileDialogNewFolder), "新建 flavor…", self)
+        self.act_new_flavor.triggered.connect(self._create_flavor)
+
+        self.act_open = QAction(style.standardIcon(QStyle.StandardPixmap.SP_DialogOpenButton), "打开 JSON…", self)
         self.act_open.setShortcut(QKeySequence.StandardKey.Open)
         self.act_open.triggered.connect(self._open_document)
+
+        self.act_open_flavor = QAction(style.standardIcon(QStyle.StandardPixmap.SP_DirOpenIcon), "打开 flavor…", self)
+        self.act_open_flavor.triggered.connect(self._open_flavor)
+
+        self.act_delete_flavor = QAction(style.standardIcon(QStyle.StandardPixmap.SP_TrashIcon), "删除 flavor…", self)
+        self.act_delete_flavor.triggered.connect(self._delete_flavor)
+
+        self.act_rename_flavor = QAction(style.standardIcon(QStyle.StandardPixmap.SP_FileDialogDetailedView), "重命名 flavor…", self)
+        self.act_rename_flavor.triggered.connect(self._rename_flavor)
 
         self.act_save = QAction(style.standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton), "保存", self)
         self.act_save.setShortcut(QKeySequence.StandardKey.Save)
@@ -484,9 +559,12 @@ class MainWindow(QMainWindow):
 
     def _build_menus(self) -> None:
         file_menu = self.menuBar().addMenu("文件(&F)")
-        file_menu.addAction(self.act_new)
-        file_menu.addAction(self.act_open)
+        file_menu.addAction(self.act_new_flavor)
+        file_menu.addAction(self.act_open_flavor)
+        file_menu.addAction(self.act_rename_flavor)
+        file_menu.addAction(self.act_delete_flavor)
         file_menu.addSeparator()
+        file_menu.addAction(self.act_open)
         self.recent_menu = file_menu.addMenu("最近打开")
         self._refresh_recent_menu()
         file_menu.addSeparator()
@@ -738,17 +816,19 @@ class MainWindow(QMainWindow):
             self._log("配置校验通过")
         self._update_actions()
 
-    def _sync_preview_asset_root(self) -> None:
+    def _current_flavor(self) -> str | None:
+        """当前配置所属的 flavor（libraries/<flavor>/config.json -> flavor）。"""
         if self.doc is None or self.doc.path is None:
-            self.preview.set_asset_root(None)
-            return
-        candidate = Path(self.doc.path).parent
-        if (candidate / "assets").is_dir():
-            self.preview.set_asset_root(candidate)
-        elif (candidate.parent / "assets").is_dir():
-            self.preview.set_asset_root(candidate.parent)
-        else:
-            self.preview.set_asset_root(None)
+            return None
+        parent = Path(self.doc.path).parent
+        if parent.parent is not None and parent.parent.name == "libraries":
+            return parent.name
+        return None
+
+    def _sync_preview_asset_root(self) -> None:
+        # asset_path 现在按 `asset://assets/<flavor>/...` 全局解析到
+        # libraries/<flavor>/covers/，预览不再需要单独的资产根目录。
+        self.preview.set_asset_root(REPO_ROOT if self.doc is not None else None)
 
     def _on_clean_changed(self, clean: bool) -> None:
         self._refresh_title()
@@ -1984,7 +2064,7 @@ class MainWindow(QMainWindow):
         if not filename:
             return
         try:
-            ref, _path = import_image(filename)
+            ref, _path = import_image(filename, flavor=self._current_flavor() or "misc")
         except AssetError as exc:
             QMessageBox.warning(self, "封面导入失败", str(exc))
             return
@@ -2020,9 +2100,9 @@ class MainWindow(QMainWindow):
     def _clean_assets(self) -> None:
         if self.doc is None:
             return
-        unused = unused_assets(self.doc.config)
+        unused = unused_assets(self.doc.config, flavor=self._current_flavor() or "misc")
         if not unused:
-            QMessageBox.information(self, "没有冗余封面", "assets/ 下没有被配置引用的封面文件。")
+            QMessageBox.information(self, "没有冗余封面", "covers/ 下没有被配置引用的封面文件。")
             return
         names = "\n".join(path.name for path in unused[:20])
         answer = QMessageBox.question(
@@ -2159,6 +2239,241 @@ class MainWindow(QMainWindow):
             return
         self._set_document(LibraryDocument.new())
 
+    def _create_flavor(self) -> None:
+        """输入 flavor 名，创建 libraries/<flavor>/（config.json + covers/ + build.ps1）并打开。"""
+        if not self._maybe_save():
+            return
+        name, ok = QInputDialog.getText(
+            self, "新建 flavor", "flavor 名称（小写字母/数字/短横线，如 lizi）："
+        )
+        if not ok:
+            return
+        name = (name or "").strip().lower()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name):
+            QMessageBox.warning(
+                self, "名称无效", "flavor 名称只能由小写字母、数字、短横线组成，且不能以短横线开头。"
+            )
+            return
+        flavor_dir = LIBRARIES_DIR / name
+        if flavor_dir.exists():
+            QMessageBox.warning(self, "已存在", f"flavor「{name}」已存在：\n{flavor_dir}")
+            return
+        try:
+            flavor_dir.mkdir(parents=True)
+            (flavor_dir / "covers").mkdir()
+            config = new_config(name)
+            config["meta"]["id"] = name
+            config["branding"]["appName"] = name
+            (flavor_dir / "config.json").write_text(
+                json.dumps(config, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            (flavor_dir / "build.ps1").write_text(_BUILD_PS1, encoding="utf-8")
+        except OSError as exc:
+            QMessageBox.critical(self, "创建失败", str(exc))
+            return
+        try:
+            self._register_flutter_flavor(name)
+        except OSError as exc:
+            QMessageBox.warning(
+                self,
+                "Flutter 注册失败",
+                f"播放库已创建，但注册 Flutter flavor 失败：\n{exc}\n\n"
+                f"可手动在 android/app/build.gradle 的 productFlavors 里加：\n"
+                f'    {name} {{\n        dimension "app"\n        applicationIdSuffix ".{name}"\n    }}',
+            )
+        self._open_path(flavor_dir / "config.json")
+        self._log(f"已创建新 flavor：{flavor_dir}")
+
+    def _register_flutter_flavor(self, name: str) -> None:
+        """在 Flutter android/app/build.gradle 的 productFlavors + pubspec assets 里注册新 flavor。"""
+        self._set_flutter_asset(name, True)
+        gradle = REPO_ROOT / "BiliPlayer" / "android" / "app" / "build.gradle"
+        text = gradle.read_text(encoding="utf-8")
+        lines = text.splitlines()
+
+        start_idx = None
+        indent = ""
+        for i, line in enumerate(lines):
+            if line.strip() == "productFlavors {":
+                start_idx = i
+                indent = line[: len(line) - len(line.lstrip())]
+                break
+        if start_idx is None:
+            raise OSError("找不到 productFlavors 块")
+        if f"{indent}    {name} {{" in text:
+            return  # 已注册
+
+        end_idx = None
+        for i in range(start_idx + 1, len(lines)):
+            if lines[i] == f"{indent}}}":
+                end_idx = i
+                break
+        if end_idx is None:
+            raise OSError("找不到 productFlavors 的结束括号")
+
+        block = [
+            f"{indent}    {name} {{",
+            f'{indent}        dimension "app"',
+            f'{indent}        applicationIdSuffix ".{name}"',
+            f"{indent}    }}",
+        ]
+        gradle.write_text(
+            "\n".join(lines[:end_idx] + block + lines[end_idx:]) + "\n",
+            encoding="utf-8",
+        )
+
+    def _unregister_flutter_flavor(self, name: str) -> None:
+        """从 Flutter productFlavors 里移除一个 flavor（若存在）。"""
+        gradle = REPO_ROOT / "BiliPlayer" / "android" / "app" / "build.gradle"
+        text = gradle.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        out: list[str] = []
+        skip = 0
+        for line in lines:
+            if line.strip() == f"{name} {{":
+                skip = 3  # 跳过 name { + dimension + applicationIdSuffix + }
+                continue
+            if skip:
+                skip -= 1
+                continue
+            out.append(line)
+        gradle.write_text("\n".join(out) + "\n", encoding="utf-8")
+        self._set_flutter_asset(name, False)
+
+    def _set_flutter_asset(self, name: str, add: bool) -> None:
+        """在 pubspec.yaml 的 assets 里添加/移除 `assets/<name>/`（幂等）。"""
+        pubspec = REPO_ROOT / "BiliPlayer" / "pubspec.yaml"
+        text = pubspec.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        entry = f"    - assets/{name}/"
+        if add:
+            if entry in lines:
+                return
+            idx = None
+            for i, line in enumerate(lines):
+                if line.startswith("    - assets/"):
+                    idx = i
+            if idx is None:
+                raise OSError("pubspec.yaml 找不到 assets 条目")
+            lines.insert(idx + 1, entry)
+        else:
+            lines = [line for line in lines if line != entry]
+        pubspec.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def _scan_flavors(self) -> list[str]:
+        """扫描 libraries/ 下的 flavor（含 config.json 的目录名）。"""
+        if not LIBRARIES_DIR.is_dir():
+            return []
+        return sorted(
+            p.name
+            for p in LIBRARIES_DIR.iterdir()
+            if p.is_dir() and (p / "config.json").is_file()
+        )
+
+    def _open_flavor(self) -> None:
+        if not self._maybe_save():
+            return
+        flavors = self._scan_flavors()
+        if not flavors:
+            QMessageBox.information(
+                self, "没有 flavor", "libraries/ 下还没有 flavor。请先用「新建 flavor…」创建一个。"
+            )
+            return
+        current = self._current_flavor()
+        current_idx = flavors.index(current) if current in flavors else 0
+        name, ok = QInputDialog.getItem(self, "打开 flavor", "选择 flavor：", flavors, current_idx, False)
+        if not ok or not name:
+            return
+        self._open_path(LIBRARIES_DIR / name / "config.json")
+
+    def _delete_flavor(self) -> None:
+        flavors = self._scan_flavors()
+        if not flavors:
+            QMessageBox.information(self, "没有 flavor", "libraries/ 下没有 flavor 可删除。")
+            return
+        name, ok = QInputDialog.getItem(self, "删除 flavor", "选择要删除的 flavor：", flavors, 0, False)
+        if not ok or not name:
+            return
+        flavor_dir = LIBRARIES_DIR / name
+        answer = QMessageBox.question(
+            self,
+            "确认删除",
+            f"删除 flavor「{name}」？\n\n将删除整个目录：\n{flavor_dir}\n\n（同时从 Flutter productFlavors 里移除）",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        is_current = self._current_flavor() == name
+        if is_current and not self._maybe_save():
+            return
+        try:
+            shutil.rmtree(flavor_dir)
+            self._unregister_flutter_flavor(name)
+        except OSError as exc:
+            QMessageBox.critical(self, "删除失败", str(exc))
+            return
+        forget_recent_file(flavor_dir / "config.json")
+        self._refresh_recent_menu()
+        if is_current:
+            self._set_document(LibraryDocument.new())
+        self._log(f"已删除 flavor：{flavor_dir}")
+
+    def _rename_flavor(self) -> None:
+        flavors = self._scan_flavors()
+        if not flavors:
+            QMessageBox.information(self, "没有 flavor", "libraries/ 下没有 flavor 可重命名。")
+            return
+        old, ok = QInputDialog.getItem(self, "重命名 flavor", "选择要重命名的 flavor：", flavors, 0, False)
+        if not ok or not old:
+            return
+        new, ok = QInputDialog.getText(
+            self, "重命名 flavor", f"把「{old}」改成（小写字母/数字/短横线）："
+        )
+        if not ok:
+            return
+        new = (new or "").strip().lower()
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", new):
+            QMessageBox.warning(
+                self, "名称无效", "flavor 名称只能由小写字母、数字、短横线组成，且不能以短横线开头。"
+            )
+            return
+        if new == old:
+            return
+        if (LIBRARIES_DIR / new).exists():
+            QMessageBox.warning(self, "已存在", f"flavor「{new}」已存在。")
+            return
+
+        old_dir = LIBRARIES_DIR / old
+        new_dir = LIBRARIES_DIR / new
+        is_current = self._current_flavor() == old
+        if is_current and not self._maybe_save():
+            return
+        try:
+            old_dir.rename(new_dir)
+            # 更新 config.json 的 meta.id
+            config_path = new_dir / "config.json"
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            config.setdefault("meta", {})["id"] = new
+            config_path.write_text(
+                json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            self._unregister_flutter_flavor(old)
+            self._register_flutter_flavor(new)
+        except OSError as exc:
+            QMessageBox.critical(self, "重命名失败", str(exc))
+            return
+
+        forget_recent_file(old_dir / "config.json")
+        remember_recent_file(new_dir / "config.json")
+        self._refresh_recent_menu()
+        if is_current:
+            self.doc.config.setdefault("meta", {})["id"] = new
+            self.doc.path = new_dir / "config.json"
+            self.path_label.setText(str(self.doc.path))
+            self._refresh_title()
+        self._log(f"已重命名 flavor：{old} -> {new}")
+
     def _refresh_recent_menu(self) -> None:
         self.recent_menu.clear()
         files = recent_files()
@@ -2196,7 +2511,7 @@ class MainWindow(QMainWindow):
     def _open_document(self) -> None:
         if not self._maybe_save():
             return
-        start_dir = PUBLISHED_DIR if PUBLISHED_DIR.is_dir() else PROJECT_ROOT
+        start_dir = LIBRARIES_DIR if LIBRARIES_DIR.is_dir() else PROJECT_ROOT
         filename, _ = QFileDialog.getOpenFileName(
             self, "打开播放库配置", str(start_dir), "播放库配置 (*.json);;所有文件 (*)"
         )
@@ -2226,8 +2541,11 @@ class MainWindow(QMainWindow):
     def _save_snapshot(self) -> None:
         if self.doc is None:
             return
+        flavor = self._current_flavor()
+        base = cache_root()
+        cache = base / flavor if flavor else base
         try:
-            path = save_snapshot(self.doc.config, self.doc.path)
+            path = save_snapshot(self.doc.config, self.doc.path, cache=cache)
         except OSError as exc:
             QMessageBox.critical(self, "快照失败", str(exc))
             return
@@ -3145,11 +3463,11 @@ class MainWindow(QMainWindow):
         )
         if not filename:
             return
-        unused = unused_assets(self.doc.config)
+        unused = unused_assets(self.doc.config, flavor=self._current_flavor() or "misc")
         if unused:
             self._log(f"有 {len(unused)} 个未使用的封面文件，不会打包：{', '.join(p.name for p in unused[:5])}")
         try:
-            result = export_bundle(self.doc.config, filename, assets_dir=PROJECT_ROOT)
+            result = export_bundle(self.doc.config, filename, root=REPO_ROOT)
         except BundleError as exc:
             QMessageBox.critical(self, "导出失败", str(exc))
             return

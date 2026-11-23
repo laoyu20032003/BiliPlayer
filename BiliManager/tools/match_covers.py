@@ -10,7 +10,7 @@ import_image 导入并设置 cover。
   # 批量（manifest 文件，每行「标题=图片路径」，# 开头为注释）
   py -3.12 tools/match_covers.py --manifest covers.txt
   # 指定库
-  py -3.12 tools/match_covers.py --json BiliPlayerData/StoryLibrary.json --manifest covers.txt
+  py -3.12 tools/match_covers.py --json libraries/story/config.json --manifest covers.txt
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_JSON = PROJECT_ROOT / "BiliPlayerData" / "MusicLibrary.json"
+DEFAULT_JSON = PROJECT_ROOT.parent / "libraries" / "music" / "config.json"
 
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -71,6 +71,7 @@ def main() -> int:
     if not json_path.is_file():
         print(f"找不到配置文件：{json_path}")
         return 1
+    flavor = json_path.parent.name
     data = json.loads(json_path.read_text(encoding="utf-8"))
     root = data["library"]["root"]
 
@@ -83,7 +84,7 @@ def main() -> int:
             print(f"[跳过] {title}: 目录不存在")
             continue
         try:
-            ref, _path = import_image(image)
+            ref, _path = import_image(image, flavor=flavor)
         except AssetError as exc:
             skipped.append((title, f"导入失败：{exc}"))
             print(f"[导入失败] {title}: {exc}")

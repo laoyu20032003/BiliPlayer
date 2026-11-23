@@ -507,7 +507,7 @@ class PreviewPane(QWidget):
         if not ref:
             return
         if ref.startswith("asset://"):
-            path = asset_path(ref, root=self._asset_root)
+            path = asset_path(ref)
             if path is not None and path.exists():
                 row.set_cover(QPixmap(str(path)))
             return

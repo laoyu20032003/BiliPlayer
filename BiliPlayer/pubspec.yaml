@@ -27,4 +27,8 @@ flutter:
   assets:
     - assets/
     - assets/configs/
+    - assets/story/
+    - assets/music/
+    - assets/drama/
+    - assets/dance/
 

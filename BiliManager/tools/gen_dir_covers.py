@@ -3,7 +3,7 @@
 
 用法（在 BiliManager 目录下执行）：
   py -3.12 tools/gen_dir_covers.py
-  py -3.12 tools/gen_dir_covers.py --json BiliPlayerData/StoryLibrary.json
+  py -3.12 tools/gen_dir_covers.py --json libraries/story/config.json
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_JSON = PROJECT_ROOT / "BiliPlayerData" / "MusicLibrary.json"
+DEFAULT_JSON = PROJECT_ROOT.parent / "libraries" / "music" / "config.json"
 
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -57,6 +57,7 @@ def main() -> int:
     if not json_path.is_file():
         print(f"找不到配置文件：{json_path}")
         return 1
+    flavor = json_path.parent.name
     data = json.loads(json_path.read_text(encoding="utf-8"))
     root = data["library"]["root"]
     dirs = root.get("albums") or []
@@ -74,7 +75,7 @@ def main() -> int:
             image.save(tmp.name, "JPEG", quality=90)
             tmp_path = Path(tmp.name)
         try:
-            ref, _path = import_image(tmp_path)
+            ref, _path = import_image(tmp_path, flavor=flavor)
         finally:
             tmp_path.unlink(missing_ok=True)
         album["cover"] = ref

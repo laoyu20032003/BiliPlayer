@@ -13,17 +13,17 @@ from bilimgr.document import LibraryDocument
 
 def _doc_with_asset(tmp_path: Path) -> LibraryDocument:
     doc = LibraryDocument.new()
-    cover = tmp_path / "assets" / "cover.png"
-    cover.parent.mkdir(parents=True)
-    cover.write_bytes(b"fake-png-bytes")
-    (tmp_path / "assets" / "unused.jpg").write_bytes(b"unused-bytes")
+    cover_dir = tmp_path / "libraries" / "test" / "covers"
+    cover_dir.mkdir(parents=True)
+    (cover_dir / "cover.png").write_bytes(b"fake-png-bytes")
+    (cover_dir / "unused.jpg").write_bytes(b"unused-bytes")
     doc.add_album("root", "目录")
     doc.add_item(
         "root",
         {
             "title": "带封面视频",
             "bvid": "BV1xx411c7mD",
-            "cover": "asset://assets/cover.png",
+            "cover": "asset://assets/test/cover.png",
         },
     )
     return doc
@@ -32,14 +32,14 @@ def _doc_with_asset(tmp_path: Path) -> LibraryDocument:
 def test_export_manifest_and_checksums(tmp_path: Path) -> None:
     doc = _doc_with_asset(tmp_path)
     out = tmp_path / "library.bilicfg"
-    result = export_bundle(doc.config, out, assets_dir=tmp_path)
+    result = export_bundle(doc.config, out, root=tmp_path)
 
     assert result.path == out
     assert out.is_file()
     with zipfile.ZipFile(out) as archive:
         names = set(archive.namelist())
-        assert names == {"manifest.json", "config.json", "assets/cover.png"}
-        assert "assets/unused.jpg" not in names
+        assert names == {"manifest.json", "config.json", "assets/test/cover.png"}
+        assert "assets/test/unused.jpg" not in names
         manifest = json.loads(archive.read("manifest.json"))
         assert manifest["format"] == "bilicfg"
         assert manifest["formatVersion"] == 1
@@ -58,8 +58,8 @@ def test_missing_asset_blocks_export(tmp_path: Path) -> None:
         {
             "title": "缺图视频",
             "bvid": "BV1xx411c7mD",
-            "cover": "asset://assets/missing.png",
+            "cover": "asset://assets/test/missing.png",
         },
     )
     with pytest.raises(BundleError):
-        export_bundle(doc.config, tmp_path / "bad.bilicfg", assets_dir=tmp_path)
+        export_bundle(doc.config, tmp_path / "bad.bilicfg", root=tmp_path)

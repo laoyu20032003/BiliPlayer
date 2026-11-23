@@ -74,6 +74,11 @@ BiliPlayer/
 │  ├─ docs/config-protocol.md
 │  ├─ docs/bilibili-api.md
 │  └─ tools/validate_config.py
+├─ libraries/                         # ★ 各 flavor 播放库（配置 + 封面 + 打包脚本，自包含）
+│  ├─ story/config.json + covers/ + build.ps1
+│  ├─ music/config.json + covers/ + build.ps1
+│  ├─ drama/config.json + covers/ + build.ps1
+│  └─ dance/config.json + covers/ + build.ps1
 ├─ BiliPlayer/                        # Flutter 工程
 │  ├─ lib/models/config.dart          # 树模型 + 严格解析 + 语义校验
 │  ├─ lib/bili/                       # 登录、WBI、内容接口
@@ -86,7 +91,7 @@ BiliPlayer/
    ├─ StartBiliManager.bat
    ├─ bilimgr/document.py             # 树文档、原子保存、校验
    ├─ bilimgr/commands.py             # 撤销命令
-   ├─ bilimgr/assets.py               # 封面导入/去重/清理
+   ├─ bilimgr/assets.py               # 封面导入/去重/清理（按 flavor 写入 libraries/<flavor>/covers/）
    ├─ bilimgr/bundle.py               # .bilicfg 导出
    ├─ bilimgr/bili/                   # 登录、WBI、URL 解析、取数
    ├─ bilimgr/playback/proxy.py       # 本地流代理
@@ -94,7 +99,7 @@ BiliPlayer/
    ├─ bilimgr/settings.py             # 上次文件等持久状态
    ├─ bilimgr/snapshot.py             # 配置快照
    ├─ bilimgr/ui/                     # 主窗口、预览、对话框
-   ├─ published/                      # 正式配置（library.json）
+   ├─ published/                      # .bilicfg 导出输出
    ├─ cache/                          # 快照（本地，不提交）
    ├─ samples/demo.json
    └─ tests/                          # 102 个测试

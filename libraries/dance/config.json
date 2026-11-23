@@ -1,0 +1,3364 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "local-library",
+    "name": "舞蹈",
+    "version": "0.1.0",
+    "createdAt": "2026-11-13T08:49:08Z",
+    "updatedAt": "2026-11-15T03:32:10Z",
+    "locale": "zh-CN"
+  },
+  "branding": {
+    "appName": "小破站书架",
+    "accentColor": "#FB7299",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "舞蹈",
+      "albums": [
+        {
+          "id": "alb_6129416f",
+          "title": "双人舞",
+          "albums": [
+            {
+              "id": "alb_77d74d8a",
+              "title": "国标·拉丁",
+              "albums": [
+                {
+                  "id": "alb_93ea0665",
+                  "title": "合集·负基础学拉丁",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 2098781026,
+                    "seasonId": 6468788,
+                    "title": "合集·负基础学拉丁",
+                    "updatedAt": "2026-11-13T08:49:09Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/edd9dda0f3fbb1fc973e59855c7808466d82ae22.jpg",
+                  "x-total": 7
+                },
+                {
+                  "id": "alb_9ccffdc9",
+                  "title": "合集·教咱爸妈跳拉丁-伦巴",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 2098781026,
+                    "seasonId": 3731538,
+                    "title": "合集·教咱爸妈跳拉丁-伦巴",
+                    "updatedAt": "2026-11-13T08:49:09Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6209224964545b92cdd2f061649fa11ca15eeeff.jpg",
+                  "x-total": 5
+                },
+                {
+                  "id": "alb_fb12e002",
+                  "title": "合集·恰恰合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 9466307,
+                    "title": "合集·恰恰合集",
+                    "updatedAt": "2026-11-13T09:30:26Z"
+                  },
+                  "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 3
+                },
+                {
+                  "id": "alb_3762d589",
+                  "title": "合集·伦巴合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 8687781,
+                    "title": "合集·伦巴合集",
+                    "updatedAt": "2026-11-13T09:30:26Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/c10e1f999dfbb61beddeaf5ca9d912196169f3bd.jpg",
+                  "x-total": 6
+                },
+                {
+                  "id": "alb_9e20886b",
+                  "title": "合集·桑巴集合",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 9028675,
+                    "title": "合集·桑巴集合",
+                    "updatedAt": "2026-11-13T09:30:26Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6677f06fabcadba1cf4045e40dccc840e9af8ca9.jpg",
+                  "x-total": 1
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_f636a5f2",
+              "title": "国标·标准",
+              "albums": [
+                {
+                  "id": "alb_84b8680e",
+                  "title": "合集·摩登舞-快步动作大全",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 51559454,
+                    "seasonId": 6371379,
+                    "title": "合集·摩登舞-快步动作大全",
+                    "updatedAt": "2026-11-13T08:49:09Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/40f2ead391bd1c2935f07646f195bbc2272d0fa9.jpg",
+                  "x-total": 1
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_d9e5e761",
+              "title": "交谊舞·社交舞",
+              "albums": [
+                {
+                  "id": "alb_0db8469a",
+                  "title": "合集·慢四cut",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 352763195,
+                    "seasonId": 9319450,
+                    "title": "合集·慢四cut",
+                    "updatedAt": "2026-11-13T08:49:10Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/8db8b76c5f5cdc53611e4f18f28b4cc94ed35341.jpg",
+                  "x-total": 70
+                },
+                {
+                  "id": "alb_3ea7d8b7",
+                  "title": "合集·平四/吉特巴cut",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 352763195,
+                    "seasonId": 9319494,
+                    "title": "合集·平四/吉特巴cut",
+                    "updatedAt": "2026-11-13T08:49:10Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/66465fcf7b3a7c32aa9d4eca339947902b32b4e9.jpg",
+                  "x-total": 16
+                },
+                {
+                  "id": "alb_9868362e",
+                  "title": "合集·慢四合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 7942327,
+                    "title": "合集·慢四合集",
+                    "updatedAt": "2026-11-13T08:49:10Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/093371e6fe41187182f241c8d66ace037a5ec504.jpg",
+                  "x-total": 10
+                },
+                {
+                  "id": "alb_d2a1a075",
+                  "title": "合集·慢三合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 7942295,
+                    "title": "合集·慢三合集",
+                    "updatedAt": "2026-11-13T08:49:10Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/093371e6fe41187182f241c8d66ace037a5ec504.jpg",
+                  "x-total": 21
+                },
+                {
+                  "id": "alb_303009b2",
+                  "title": "合集·吉特巴合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 9027204,
+                    "title": "合集·吉特巴合集",
+                    "updatedAt": "2026-11-13T09:30:26Z"
+                  },
+                  "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 4
+                },
+                {
+                  "id": "alb_4bf4c63e",
+                  "title": "合集·三步踩",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546837665450704,
+                    "seasonId": 9028658,
+                    "title": "合集·三步踩",
+                    "updatedAt": "2026-11-13T09:30:26Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/b36bda1d5682119103e4388c567d533abfe88caa.jpg",
+                  "x-total": 1
+                }
+              ],
+              "items": []
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_ac91caac",
+          "title": "民族舞",
+          "albums": [
+            {
+              "id": "alb_fbff72ff",
+              "title": "藏族",
+              "albums": [
+                {
+                  "id": "alb_61202bb1",
+                  "title": "合集·零基础，1-3天，学会非洲手鼓简单伴奏锅庄舞曲！",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 1455239,
+                    "title": "合集·零基础，1-3天，学会非洲手鼓简单伴奏锅庄舞曲！",
+                    "updatedAt": "2026-11-13T08:49:11Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/d926b759e1c4fe417a94f8c8faa5e7eed5bdc6aa.jpg",
+                  "x-total": 26
+                },
+                {
+                  "id": "alb_f08da32e",
+                  "title": "民族舞基本功",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 434283879,
+                    "seasonId": 8977779,
+                    "title": "民族舞基本功",
+                    "updatedAt": "2026-11-13T09:15:20Z"
+                  },
+                  "x-total": 19
+                },
+                {
+                  "id": "alb_00466aa6",
+                  "title": "合集·藏族拉姆老师零舞蹈基础锅庄舞入门教学",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 571313,
+                    "title": "合集·藏族拉姆老师零舞蹈基础锅庄舞入门教学",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/f384fe9c7662246fa5d87f6189f21e2541dec1e5.jpg",
+                  "x-total": 6
+                },
+                {
+                  "id": "alb_5d35920b",
+                  "title": "合集·西藏锅庄舞动作分解教学",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 573634,
+                    "title": "合集·西藏锅庄舞动作分解教学",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/3c5fcec758731f3d0f4ca2ad51de392573266e83.jpg",
+                  "x-total": 10
+                },
+                {
+                  "id": "alb_685f6174",
+                  "title": "合集·汉歌锅庄舞",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 575232,
+                    "title": "合集·汉歌锅庄舞",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/b9cb260b68200b5fb6dced3edeb5d937eca00f29.jpg",
+                  "x-total": 10
+                },
+                {
+                  "id": "alb_e5667a2b",
+                  "title": "合集·八一建军节锅庄舞、军歌锅庄舞、人民警察锅庄舞等",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 580085,
+                    "title": "合集·八一建军节锅庄舞、军歌锅庄舞、人民警察锅庄舞等",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/b9cb260b68200b5fb6dced3edeb5d937eca00f29.jpg",
+                  "x-total": 9
+                },
+                {
+                  "id": "alb_a30f824f",
+                  "title": "合集·六一儿童节、教师节、校园等锅庄舞",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 580053,
+                    "title": "合集·六一儿童节、教师节、校园等锅庄舞",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/e27e6bacd5c3c1b895eb641c90b7aaad32d7beb0.jpg",
+                  "x-total": 2
+                },
+                {
+                  "id": "alb_f88d4662",
+                  "title": "合集·藏族组合",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 11102651,
+                    "seasonId": 3241381,
+                    "title": "合集·藏族组合",
+                    "updatedAt": "2026-11-13T10:04:33Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/473eadbc24924c6b279706d28d8af2e9859a250c.jpg",
+                  "x-total": 10
+                },
+                {
+                  "id": "alb_d1bb11c7",
+                  "title": "北舞附中藏族舞基训教材",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1wa556UEoC",
+                    "title": "北舞附中藏族舞基训教材",
+                    "pages": 23,
+                    "updatedAt": "2026-11-13T10:09:03Z"
+                  },
+                  "cover": "https://i1.hdslb.com/bfs/archive/186b0ae6173f6c58ebc63e6c96026814b5f2b19f.jpg"
+                },
+                {
+                  "id": "alb_da367005",
+                  "title": "海莉《藏族舞经典组合步伐》",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1SS7Q6rEfq",
+                    "title": "海莉《藏族舞经典组合步伐》",
+                    "pages": 3,
+                    "updatedAt": "2026-11-13T10:09:05Z"
+                  },
+                  "cover": "https://i1.hdslb.com/bfs/archive/e87ea8c9ad52235a6b81748e5b32bffb47ac0f64.jpg"
+                }
+              ],
+              "items": [
+                {
+                  "id": "vid_94096f61",
+                  "kind": "video",
+                  "title": "藏族舞《洗衣歌》N次重复跟跳 自用",
+                  "bvid": "BV1ku4y1n7sB",
+                  "cover": "https://i1.hdslb.com/bfs/archive/50a32e8d7fd449c1344593d77f2e120c0747672c.jpg",
+                  "durationSeconds": 925,
+                  "cid": 1308554354
+                },
+                {
+                  "id": "vid_ca406c4c",
+                  "kind": "video",
+                  "title": "锅庄舞基本步 慢动作分解",
+                  "bvid": "BV1w7421N73j",
+                  "cover": "https://i0.hdslb.com/bfs/archive/86d8489fc5d3fc5f527cabd710d6683a03bcb25c.jpg",
+                  "durationSeconds": 141,
+                  "cid": 1423571405
+                },
+                {
+                  "id": "vid_561d7ff8",
+                  "kind": "video",
+                  "title": "藏族舞的九个基础步伐和手位",
+                  "bvid": "BV1LfmmYREDt",
+                  "cover": "https://i2.hdslb.com/bfs/archive/b9b8af38286bdaf47e217aeee97d09dcbe9f66d6.jpg",
+                  "durationSeconds": 96,
+                  "cid": 26714639518
+                },
+                {
+                  "id": "vid_f443f08e",
+                  "kind": "video",
+                  "title": "藏族舞最常用的八种舞姿",
+                  "bvid": "BV1FzDzY7Ed8",
+                  "cover": "https://i0.hdslb.com/bfs/archive/92a8d06e3dfd6c6d51e92becdf72645238d41f71.jpg",
+                  "durationSeconds": 114,
+                  "cid": 26682593175
+                },
+                {
+                  "id": "vid_40d16f56",
+                  "kind": "video",
+                  "title": "藏族舞这些动作你都做对了吗？",
+                  "bvid": "BV1gMDYY5Ewj",
+                  "cover": "https://i2.hdslb.com/bfs/archive/fb062f1922511d84f1f59d056ffba449eae77151.jpg",
+                  "durationSeconds": 108,
+                  "cid": 26673545295
+                },
+                {
+                  "id": "vid_7c252e57",
+                  "kind": "video",
+                  "title": "藏族舞《山火谣》镜面分解教学来啦！快一起学起来吧！",
+                  "bvid": "BV1euWJ63ECj",
+                  "cover": "https://i0.hdslb.com/bfs/archive/458829d32632a6e6129aad73559cffae7630d63f.jpg",
+                  "durationSeconds": 39,
+                  "cid": 43437655073
+                },
+                {
+                  "id": "vid_8db9ed24",
+                  "kind": "video",
+                  "title": "藏族舞《山火谣》你看着我，别走开",
+                  "bvid": "BV1JrWJ6JEFg",
+                  "cover": "https://i2.hdslb.com/bfs/archive/35cca1f0bb43c3b9df34bb7fe81c261e27442e10.jpg",
+                  "durationSeconds": 39,
+                  "cid": 43437590734
+                }
+              ]
+            },
+            {
+              "id": "alb_e2d88174",
+              "title": "蒙古族",
+              "albums": [
+                {
+                  "id": "alb_f26375b2",
+                  "title": "你们要的教学版视频来喽！一起帅起来吧！",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1tv411675J",
+                    "title": "你们要的教学版视频来喽！一起帅起来吧！",
+                    "pages": 7,
+                    "updatedAt": "2026-11-13T09:14:38Z"
+                  },
+                  "cover": "https://i2.hdslb.com/bfs/archive/7b2e9c20ed1f00299f55fe4869eab86a89345097.png"
+                },
+                {
+                  "id": "alb_8faa96c4",
+                  "title": "【自用】40分钟0基础藏族风格健身操燃脂舞合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV17F411X7dY",
+                    "title": "【自用】40分钟0基础藏族风格健身操燃脂舞合集",
+                    "pages": 2,
+                    "updatedAt": "2026-11-13T09:14:39Z"
+                  },
+                  "cover": "https://i2.hdslb.com/bfs/archive/339b0f79a38b873bfc047d1c4e7d24dfebc210f4.png"
+                },
+                {
+                  "id": "alb_6e6903c2",
+                  "title": "合集·蒙族训练组合",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 11102651,
+                    "seasonId": 3241197,
+                    "title": "合集·蒙族训练组合",
+                    "updatedAt": "2026-11-13T10:04:33Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/58d2e779761244699749fdc3e4642bd6fa20dd2b.jpg",
+                  "x-total": 11
+                }
+              ],
+              "items": [
+                {
+                  "id": "vid_9c364032",
+                  "kind": "video",
+                  "title": "【自用】蒙古舞基础动作合集 肩 胸 步 腕 手臂+鸿雁",
+                  "bvid": "BV18x4y197U3",
+                  "cover": "https://i2.hdslb.com/bfs/archive/833ed72c2f06d2cae791fda072364278551c9c57.jpg",
+                  "durationSeconds": 1654,
+                  "cid": 1207459641
+                }
+              ]
+            },
+            {
+              "id": "alb_10c1610d",
+              "title": "新疆舞",
+              "albums": [
+                {
+                  "id": "alb_fc6f6d37",
+                  "title": "合集·这里有超级好看的新疆舞蹈表演",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3496576,
+                    "seasonId": 1361643,
+                    "title": "合集·这里有超级好看的新疆舞蹈表演",
+                    "updatedAt": "2026-11-13T08:49:10Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/2c495d0886bf7eb437c61a790d5e2b0488d66186.jpg",
+                  "x-total": 11
+                },
+                {
+                  "id": "alb_9f6fe263",
+                  "title": "合集·大家学跳新疆舞",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3496576,
+                    "seasonId": 485921,
+                    "title": "合集·大家学跳新疆舞",
+                    "updatedAt": "2026-11-13T08:49:10Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/5f96480b59a5ad678f765a3249476f506ca832b1.jpg",
+                  "x-total": 13
+                },
+                {
+                  "id": "alb_a2e73f20",
+                  "title": "合集·纳格拉鼓（新疆铁鼓、维吾尔铁鼓）入门系统教学学习（初稿）-",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 2923163,
+                    "title": "合集·纳格拉鼓（新疆铁鼓、维吾尔铁鼓）入门系统教学学习（初稿）-",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/e801a1c9277aeab62f66a8ff52ab457d1e569aa3.jpg",
+                  "x-total": 14
+                },
+                {
+                  "id": "alb_b8ce3848",
+                  "title": "合集·非洲手鼓新疆民族舞曲节奏类型-kk 2023-06-10-",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 1438133,
+                    "title": "合集·非洲手鼓新疆民族舞曲节奏类型-kk 2023-06-10-",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/d926b759e1c4fe417a94f8c8faa5e7eed5bdc6aa.jpg",
+                  "x-total": 7
+                },
+                {
+                  "id": "alb_dc4deccd",
+                  "title": "合集·怎样看新疆手鼓鼓谱",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 1410017,
+                    "title": "合集·怎样看新疆手鼓鼓谱",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/e2ea972fa2375b1c8ebbcdde092e0f4ed8a627e8.jpg",
+                  "x-total": 33
+                },
+                {
+                  "id": "alb_2cc737a6",
+                  "title": "合集·裘老师打击乐课堂新疆手鼓教学",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 1404846,
+                    "title": "合集·裘老师打击乐课堂新疆手鼓教学",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/5ca54f8be47e571cc30b1013b8ef640d5b2a86c6.jpg",
+                  "x-total": 21
+                },
+                {
+                  "id": "alb_25adb163",
+                  "title": "合集·新疆手鼓（维吾尔手鼓）教学-第一课-介绍和学鼓准备-",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1178303585,
+                    "seasonId": 1403501,
+                    "title": "合集·新疆手鼓（维吾尔手鼓）教学-第一课-介绍和学鼓准备-",
+                    "updatedAt": "2026-11-13T09:30:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/3cc1f445c6959fa07e91e7fb62c6f64479d9e309.jpg",
+                  "x-total": 13
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_db58d86a",
+              "title": "西藏舞",
+              "albums": [],
+              "items": []
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_97091a8f",
+          "title": "街舞",
+          "albums": [
+            {
+              "id": "alb_038cf357",
+              "title": "合集·从0开始学Hiphop",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546968974428815,
+                "seasonId": 6811824,
+                "title": "合集·从0开始学Hiphop",
+                "updatedAt": "2026-11-13T08:49:12Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/b288c8c3ce02ae16c26aca8b3c9c42ea99d8c7d6.jpg",
+              "x-total": 12
+            },
+            {
+              "id": "alb_2f86d6e3",
+              "title": "合集·HIPHOP质感提高计划",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546968974428815,
+                "seasonId": 8752139,
+                "title": "合集·HIPHOP质感提高计划",
+                "updatedAt": "2026-11-13T08:49:12Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/1fb376fe3c92303685dbba26925f26ab2ac8fd3e.jpg",
+              "x-total": 3
+            },
+            {
+              "id": "alb_fcd30e94",
+              "title": "合集·Hiphop暴汗跟练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546968974428815,
+                "seasonId": 6811811,
+                "title": "合集·Hiphop暴汗跟练",
+                "updatedAt": "2026-11-13T08:49:12Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/cfe51112f89826ab353352efe5bf54190657bdcc.jpg",
+              "x-total": 23
+            },
+            {
+              "id": "alb_724ea156",
+              "title": "合集·从Kpop中学Hiphop",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546968974428815,
+                "seasonId": 6811819,
+                "title": "合集·从Kpop中学Hiphop",
+                "updatedAt": "2026-11-13T08:49:12Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/a3d8b4accb7b9cad9efbcfd1646133d8dddab5e7.jpg",
+              "x-total": 5
+            },
+            {
+              "id": "alb_28c7e118",
+              "title": "合集·Popping作品合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 371534723,
+                "seasonId": 4377922,
+                "title": "合集·Popping作品合集",
+                "updatedAt": "2026-11-13T08:49:13Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fe4380f3f3b390e3bbf029ef50646615794d5033.jpg",
+              "x-total": 28
+            },
+            {
+              "id": "alb_5d3d5920",
+              "title": "合集·popping成人课程",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 371534723,
+                "seasonId": 9295441,
+                "title": "合集·popping成人课程",
+                "updatedAt": "2026-11-13T08:49:13Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/80037faf6acb77d1772378a4a105cd271dabdf18.jpg",
+              "x-total": 3
+            },
+            {
+              "id": "alb_263fb1ed",
+              "title": "合集·popping教学合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 371534723,
+                "seasonId": 4377895,
+                "title": "合集·popping教学合集",
+                "updatedAt": "2026-11-13T08:49:13Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/f9343d7902ef98729c0bb2edbece0a44aad97d6c.jpg",
+              "x-total": 55
+            },
+            {
+              "id": "alb_7a598c1e",
+              "title": "合集·中老年街舞教学系列-老年街舞自学教材",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1178303585,
+                "seasonId": 2379947,
+                "title": "合集·中老年街舞教学系列-老年街舞自学教材",
+                "updatedAt": "2026-11-13T09:30:29Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/e2eb690eeb42fa767eadb8932418ddb89d588845.jpg",
+              "x-total": 39
+            },
+            {
+              "id": "alb_213b9033",
+              "title": "合集·从0开始学HIPHOP",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 399344612,
+                "seasonId": 8421280,
+                "title": "合集·从0开始学HIPHOP",
+                "updatedAt": "2026-11-13T09:30:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/46b9061a7d120bb39fc8eaa316f85c2dfaac6656.jpg",
+              "x-total": 12
+            },
+            {
+              "id": "alb_7e9254bf",
+              "title": "合集·Hiphop跟练课2",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 320712669,
+                "seasonId": 995178,
+                "title": "合集·Hiphop跟练课2",
+                "updatedAt": "2026-11-13T09:30:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/7cfb5d5c08c1baa03ab29895f244c624ddb286aa.jpg",
+              "x-total": 7
+            },
+            {
+              "id": "alb_5c5caaa7",
+              "title": "合集·Hiphop教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1077798136,
+                "seasonId": 809626,
+                "title": "合集·Hiphop教学",
+                "updatedAt": "2026-11-13T09:31:34Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5b7cd6f28d85ba80b3adab308f840be7a56d8cbc.jpg",
+              "x-total": 1
+            },
+            {
+              "id": "alb_3bc20166",
+              "title": "合集·街舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 479506876,
+                "seasonId": 1851166,
+                "title": "合集·街舞",
+                "updatedAt": "2026-11-13T09:31:35Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/2ea9a7f23dba41ae8a7a9948fc35db1b563b399b.jpg",
+              "x-total": 50
+            },
+            {
+              "id": "alb_f7955b1d",
+              "title": "合集·中国霹雳舞国家队+bboy电视新闻",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 703897,
+                "title": "合集·中国霹雳舞国家队+bboy电视新闻",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/8a03ab7850770175b62df65cf5b779aa8eee7adb.jpg",
+              "x-total": 56
+            },
+            {
+              "id": "alb_d915415a",
+              "title": "合集·code哥 breaking 帅气toprock齐舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 1182733,
+                "title": "合集·code哥 breaking 帅气toprock齐舞",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/c61123851847ac4b51c31b98b2ed418471f6cc15.jpg",
+              "x-total": 39
+            },
+            {
+              "id": "alb_004cb5a9",
+              "title": "合集·breaking街舞历史+采访+记录片",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 744427,
+                "title": "合集·breaking街舞历史+采访+记录片",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fa3fc9d8135fb6798786eae71ae525721db6bd97.jpg",
+              "x-total": 43
+            },
+            {
+              "id": "alb_a59a66bb",
+              "title": "合集·Breaking街舞Toprock教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 791407,
+                "title": "合集·Breaking街舞Toprock教学",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/29105a14c1a24a0d245a7e44c5d2e0ec185848c3.jpg",
+              "x-total": 28
+            },
+            {
+              "id": "alb_2b21d7af",
+              "title": "合集·breaking中文教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 1168770,
+                "title": "合集·breaking中文教学",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bbcca7d500192c5cdbf1e58e9a0427f936eab554.jpg",
+              "x-total": 8
+            },
+            {
+              "id": "alb_a75a5b01",
+              "title": "合集·breaking街舞大招airflare大回环教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 705527,
+                "title": "合集·breaking街舞大招airflare大回环教学",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/c30453bf8b3c5235ef967b895c494538c32b7529.jpg",
+              "x-total": 14
+            },
+            {
+              "id": "alb_7cd6fe2f",
+              "title": "合集·红牛街舞大赛多个完整版",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 761549,
+                "title": "合集·红牛街舞大赛多个完整版",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/3d2e019de64d4d27a340d3a3af291ab7f7ba8bad.jpg",
+              "x-total": 22
+            },
+            {
+              "id": "alb_d6f75ccc",
+              "title": "合集·breaking套路教学系列",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 703912,
+                "title": "合集·breaking套路教学系列",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d0415f252c031b05160a4266b1d2b1bfaf02550d.jpg",
+              "x-total": 110
+            },
+            {
+              "id": "alb_b2c183ce",
+              "title": "合集·breaking街舞人物介绍合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1101153406,
+                "seasonId": 147964,
+                "title": "合集·breaking街舞人物介绍合集",
+                "updatedAt": "2026-11-13T09:31:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/2e9448148fc66ebab7b069a8ab58fc402a3e86b2.jpg",
+              "x-total": 4
+            },
+            {
+              "id": "alb_790d00e8",
+              "title": "合集·街舞舞蹈影像",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 155848191,
+                "seasonId": 5471943,
+                "title": "合集·街舞舞蹈影像",
+                "updatedAt": "2026-11-13T09:31:42Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ba59e788c94c8dddbe6a6644a5cdcf40711efd04.jpg",
+              "x-total": 9
+            },
+            {
+              "id": "alb_b8afa9e9",
+              "title": "合集·杰仔老师（hiphop/爵士/编舞）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3494374543460854,
+                "seasonId": 5563721,
+                "title": "合集·杰仔老师（hiphop/爵士/编舞）",
+                "updatedAt": "2026-11-13T09:32:34Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fa9e2cc2bc2021824ebb106660b0d0a28abd9b07.jpg",
+              "x-total": 17
+            },
+            {
+              "id": "alb_1e4ef92e",
+              "title": "合集·hiphop元素合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546651302037929,
+                "seasonId": 3148416,
+                "title": "合集·hiphop元素合集",
+                "updatedAt": "2026-11-13T09:32:54Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/e75539d21185e47b2aba9da889bf334f47262a9b.jpg",
+              "x-total": 15
+            },
+            {
+              "id": "alb_1c0dd89b",
+              "title": "合集·hiphop脚步",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 288603728,
+                "seasonId": 8414092,
+                "title": "合集·hiphop脚步",
+                "updatedAt": "2026-11-13T09:32:55Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/35ba8f86f6b605bf0a0963bfcb0b43d2af230a92.jpg",
+              "x-total": 2
+            },
+            {
+              "id": "alb_35f61b9d",
+              "title": "合集·hiphop基本功跟练系列/艾黎",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 288603728,
+                "seasonId": 521041,
+                "title": "合集·hiphop基本功跟练系列/艾黎",
+                "updatedAt": "2026-11-13T09:32:55Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/781e0e0bf32bbd23c892d19925a6c325b0ac75b0.jpg",
+              "x-total": 48
+            },
+            {
+              "id": "alb_ee06831b",
+              "title": "合集·2026中国街舞联赛南京站暨亚运会选拔赛",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 314600958,
+                "seasonId": 8274976,
+                "title": "合集·2026中国街舞联赛南京站暨亚运会选拔赛",
+                "updatedAt": "2026-11-13T09:33:00Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/a03504aeef1d48d263035fff30fcf906cc7f8b75.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_d564a262",
+              "title": "合集·2026中国街舞联赛邢台站暨亚运会选拔赛",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 314600958,
+                "seasonId": 8275014,
+                "title": "合集·2026中国街舞联赛邢台站暨亚运会选拔赛",
+                "updatedAt": "2026-11-13T09:33:00Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d8559fc7db9184e4f67be1f037037a564e270cb5.jpg",
+              "x-total": 5
+            },
+            {
+              "id": "alb_64d698b2",
+              "title": "合集·聊点街舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 51795639,
+                "seasonId": 6143605,
+                "title": "合集·聊点街舞",
+                "updatedAt": "2026-11-13T09:33:09Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/32a3809872f45a423587823202fe999ff8fd92b6.jpg",
+              "x-total": 56
+            },
+            {
+              "id": "alb_cc11e556",
+              "title": "合集·红牛街舞大赛",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 51795639,
+                "seasonId": 3509141,
+                "title": "合集·红牛街舞大赛",
+                "updatedAt": "2026-11-13T09:33:09Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/b260d781ff749aac515e3892e9a06ed9f16ad056.jpg",
+              "x-total": 13
+            },
+            {
+              "id": "alb_b959cb2e",
+              "title": "合集·Breaking",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 51795639,
+                "seasonId": 3040724,
+                "title": "合集·Breaking",
+                "updatedAt": "2026-11-13T09:33:09Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5e9fecd0dd8c2b15e5b154f1573b04b51dd1b103.jpg",
+              "x-total": 5
+            },
+            {
+              "id": "alb_19159994",
+              "title": "合集·巴黎奥运会霹雳舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 51795639,
+                "seasonId": 3300670,
+                "title": "合集·巴黎奥运会霹雳舞",
+                "updatedAt": "2026-11-13T09:33:09Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/f3c4885c6e2937733fe38f7da6f852ac77b10453.jpg",
+              "x-total": 32
+            },
+            {
+              "id": "alb_feedc7a6",
+              "title": "合集·紅牛街舞大賽",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 23099696,
+                "seasonId": 5423135,
+                "title": "合集·紅牛街舞大賽",
+                "updatedAt": "2026-11-13T09:49:01Z"
+              },
+              "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 160
+            },
+            {
+              "id": "alb_747689ac",
+              "title": "合集·TCDL * FISE街舞争霸赛",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1832973026,
+                "seasonId": 9389167,
+                "title": "合集·TCDL * FISE街舞争霸赛",
+                "updatedAt": "2026-11-13T09:49:27Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/2936889fd916cee7ce857d70d672258506463193.jpg",
+              "x-total": 10
+            },
+            {
+              "id": "alb_cac53ab7",
+              "title": "合集·Breaking修炼史",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 695395384,
+                "seasonId": 9484505,
+                "title": "合集·Breaking修炼史",
+                "updatedAt": "2026-11-13T09:49:30Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bfebfc745540c00487883819207e5015987b00f6.jpg",
+              "x-total": 1
+            },
+            {
+              "id": "alb_c09b4069",
+              "title": "合集·零基础breaking入门",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 695395384,
+                "seasonId": 8900748,
+                "title": "合集·零基础breaking入门",
+                "updatedAt": "2026-11-13T09:49:30Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/29118227dbddfb1c6710a5f3b4f936ed83026966.jpg",
+              "x-total": 3
+            },
+            {
+              "id": "alb_af51f264",
+              "title": "合集·locking日记",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 328546041,
+                "seasonId": 807887,
+                "title": "合集·locking日记",
+                "updatedAt": "2026-11-13T09:49:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5fc8eea0b989a79589af86251d98599afd579a7d.jpg",
+              "x-total": 1
+            },
+            {
+              "id": "alb_3128e41b",
+              "title": "合集·locking基本功保姆级教程",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 328546041,
+                "seasonId": 807876,
+                "title": "合集·locking基本功保姆级教程",
+                "updatedAt": "2026-11-13T09:49:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/0c768c372cf87f1b1ffd8b6e5ede778a9d3fc771.jpg",
+              "x-total": 7
+            },
+            {
+              "id": "alb_d38fce52",
+              "title": "合集·hiphop每日一练专区",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1339228624,
+                "seasonId": 8702425,
+                "title": "合集·hiphop每日一练专区",
+                "updatedAt": "2026-11-13T09:49:49Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/7c8be2c2cc4ad31f20aecb26c42a8ecc3f17ac45.jpg",
+              "x-total": 2
+            },
+            {
+              "id": "alb_dc51529b",
+              "title": "合集·街舞精彩瞬间",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 404620188,
+                "seasonId": 7919902,
+                "title": "合集·街舞精彩瞬间",
+                "updatedAt": "2026-11-13T09:50:02Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/611937be6bd6dcd8ed4d92fd4264fd2a95bf9665.jpg",
+              "x-total": 22
+            },
+            {
+              "id": "alb_d94c8c8f",
+              "title": "合集·街舞之路人视角",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1544122257,
+                "seasonId": 5859084,
+                "title": "合集·街舞之路人视角",
+                "updatedAt": "2026-11-13T09:50:08Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fd952fe26df2efd9bef7255a435924f74730ef7d.jpg",
+              "x-total": 60
+            },
+            {
+              "id": "alb_4ba708ba",
+              "title": "合集·日月Ming｜Hiphop超长带练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 259828332,
+                "seasonId": 5985874,
+                "title": "合集·日月Ming｜Hiphop超长带练",
+                "updatedAt": "2026-11-13T09:50:16Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d2d7dc088b844a4bb7749ff69a3eb496c019caf7.jpg",
+              "x-total": 16
+            },
+            {
+              "id": "alb_6fb63340",
+              "title": "合集·Hiphop舞蹈",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 358578162,
+                "seasonId": 4571569,
+                "title": "合集·Hiphop舞蹈",
+                "updatedAt": "2026-11-13T09:50:42Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/9f56efcd433cc5c12b8ab5c3adf03032a0b83b66.jpg",
+              "x-total": 30
+            },
+            {
+              "id": "alb_1dde0031",
+              "title": "合集·30秒学街舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3707061795818358,
+                "seasonId": 8978131,
+                "title": "合集·30秒学街舞",
+                "updatedAt": "2026-11-13T09:51:07Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 17
+            },
+            {
+              "id": "alb_d1507883",
+              "title": "合集·帅哥街舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 344407140,
+                "seasonId": 5188759,
+                "title": "合集·帅哥街舞",
+                "updatedAt": "2026-11-13T09:51:36Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fb247c5f08e910293eb447996181dc23194ddb82.jpg",
+              "x-total": 26
+            },
+            {
+              "id": "alb_4f8b0923",
+              "title": "合集·hiphop元素",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 330726312,
+                "seasonId": 197525,
+                "title": "合集·hiphop元素",
+                "updatedAt": "2026-11-13T09:52:45Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/05d802ec30d7ff7b0a48b3319302200ec6ef4706.jpg",
+              "x-total": 45
+            },
+            {
+              "id": "alb_18738519",
+              "title": "合集·“舞动青春”街舞专场",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 387389170,
+                "seasonId": 5614004,
+                "title": "合集·“舞动青春”街舞专场",
+                "updatedAt": "2026-11-13T09:53:07Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/1c1affe9ba3043a7ae942415f7857e70a619df04.jpg",
+              "x-total": 19
+            },
+            {
+              "id": "alb_0602bfd9",
+              "title": "合集·hiphop基本功必练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 305912995,
+                "seasonId": 1677527,
+                "title": "合集·hiphop基本功必练",
+                "updatedAt": "2026-11-13T09:53:31Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5432ea98d3650af209160dad29394fe32b4aacaf.jpg",
+              "x-total": 311
+            },
+            {
+              "id": "alb_cab7c91b",
+              "title": "合集·大框架hiphop routine",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 305912995,
+                "seasonId": 4360921,
+                "title": "合集·大框架hiphop routine",
+                "updatedAt": "2026-11-13T09:53:31Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fc2e1181b1d9624cb7a94a9e250b519c94be1452.jpg",
+              "x-total": 122
+            },
+            {
+              "id": "alb_d08e7aa4",
+              "title": "合集·原创编舞HiphopRoutine",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 37021099,
+                "seasonId": 2783558,
+                "title": "合集·原创编舞HiphopRoutine",
+                "updatedAt": "2026-11-13T09:53:32Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 21
+            },
+            {
+              "id": "alb_5d1b2e1f",
+              "title": "合集·Hiphop 零基础网课 【跟练版】",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 37021099,
+                "seasonId": 6534442,
+                "title": "合集·Hiphop 零基础网课 【跟练版】",
+                "updatedAt": "2026-11-13T09:53:32Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/1978764696afd7ec37ea4374809aa055a5e70eff.jpg",
+              "x-total": 30
+            },
+            {
+              "id": "alb_a1da2f9a",
+              "title": "合集·Hiphop 基础干货",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 37021099,
+                "seasonId": 4361501,
+                "title": "合集·Hiphop 基础干货",
+                "updatedAt": "2026-11-13T09:53:32Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/22ba93334fe6ca5a46b34e3eab4ea74c4feadf3a.jpg",
+              "x-total": 74
+            },
+            {
+              "id": "alb_bffa1b3e",
+              "title": "合集·街舞跟我学丨HIPHOP基础元素大合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 95391532,
+                "seasonId": 13952,
+                "title": "合集·街舞跟我学丨HIPHOP基础元素大合集",
+                "updatedAt": "2026-11-13T09:53:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/98fe1f7893b898c7cba2d5706c4617574d87954d.jpg",
+              "x-total": 100
+            },
+            {
+              "id": "alb_a996f85a",
+              "title": "合集·街舞教学视频",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 165767576,
+                "seasonId": 8226479,
+                "title": "合集·街舞教学视频",
+                "updatedAt": "2026-11-13T09:53:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d5a8dd83fb0d1c61b75b67194694f66e81e910a5.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_4665ab26",
+              "title": "合集·Hiphop元素变化",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 688371138,
+                "seasonId": 9138856,
+                "title": "合集·Hiphop元素变化",
+                "updatedAt": "2026-11-13T09:53:43Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/17c7df00cb07d199e70e9218dbbcfd441deca1d0.jpg",
+              "x-total": 11
+            },
+            {
+              "id": "alb_358699c1",
+              "title": "合集·Hiphop练习分享",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 688371138,
+                "seasonId": 7873212,
+                "title": "合集·Hiphop练习分享",
+                "updatedAt": "2026-11-13T09:53:43Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/2171dcaf3ab686b7b34d6f35a7a66896ac706f16.jpg",
+              "x-total": 15
+            },
+            {
+              "id": "alb_d33b5142",
+              "title": "合集·Hiphop基础元素新手入门篇",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 688371138,
+                "seasonId": 6048783,
+                "title": "合集·Hiphop基础元素新手入门篇",
+                "updatedAt": "2026-11-13T09:53:43Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 68
+            },
+            {
+              "id": "alb_71a7bea9",
+              "title": "合集·Hiphop 基础 Isolation",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 688371138,
+                "seasonId": 6473836,
+                "title": "合集·Hiphop 基础 Isolation",
+                "updatedAt": "2026-11-13T09:53:43Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/121fd20b494e400d657667ddd3a832802ed7c194.jpg",
+              "x-total": 11
+            },
+            {
+              "id": "alb_44ad3e17",
+              "title": "合集·Hiphop元素及变化",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 505254640,
+                "seasonId": 4877499,
+                "title": "合集·Hiphop元素及变化",
+                "updatedAt": "2026-11-13T09:53:44Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/e3aae6738c0d21a5e2bfabf45888ddae01689585.jpg",
+              "x-total": 19
+            },
+            {
+              "id": "alb_ec5b6b76",
+              "title": "合集·Hiphop脚步跟练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 505254640,
+                "seasonId": 1910935,
+                "title": "合集·Hiphop脚步跟练",
+                "updatedAt": "2026-11-13T09:53:44Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/873e6c7a0e1e8af65a629486039de039327d4022.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_a6468428",
+              "title": "合集·hiphop元素",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 392186306,
+                "seasonId": 4464789,
+                "title": "合集·hiphop元素",
+                "updatedAt": "2026-11-13T09:53:45Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/aaa1930266f7192fb98ac66c3d4a5fd57937f197.jpg",
+              "x-total": 72
+            },
+            {
+              "id": "alb_43bd6256",
+              "title": "合集·Hiphop律动一首歌跟练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 392186306,
+                "seasonId": 1314070,
+                "title": "合集·Hiphop律动一首歌跟练",
+                "updatedAt": "2026-11-13T09:53:45Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/9015cbb030d4baf4ff6efbd8bc30c1bc64e159b4.jpg",
+              "x-total": 29
+            },
+            {
+              "id": "alb_164f33a8",
+              "title": "合集·Jim-Hiphop小班课",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 491020398,
+                "seasonId": 7539044,
+                "title": "合集·Jim-Hiphop小班课",
+                "updatedAt": "2026-11-13T09:53:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fff672b86708226b8fcf3010f6c8e5b99574b6b0.jpg",
+              "x-total": 26
+            },
+            {
+              "id": "alb_e96dee4e",
+              "title": "合集·Hiphop基础教学&跟练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 491020398,
+                "seasonId": 7539107,
+                "title": "合集·Hiphop基础教学&跟练",
+                "updatedAt": "2026-11-13T09:53:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/092856cdcc08f4166e28ddadec191cb614009543.jpg",
+              "x-total": 12
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_a4285418",
+          "title": "K-pop·韩舞",
+          "albums": [
+            {
+              "id": "alb_82cc637e",
+              "title": "合集·【苏司喵】韩舞教学合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 211381797,
+                "seasonId": 4839925,
+                "title": "合集·【苏司喵】韩舞教学合集",
+                "updatedAt": "2026-11-13T08:49:13Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/825b173e7ceaaadb237cb008c7531fffbf702823.jpg",
+              "x-total": 143
+            },
+            {
+              "id": "alb_304e33c2",
+              "title": "合集·他是真的想教会你KPOP系列",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 399344612,
+                "seasonId": 8741188,
+                "title": "合集·他是真的想教会你KPOP系列",
+                "updatedAt": "2026-11-13T08:49:13Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/11ba7844f5387c7b0a2a9f7a5b26a9e894beecc5.jpg",
+              "x-total": 7
+            },
+            {
+              "id": "alb_8292e0c0",
+              "title": "合集·和大白鲸鲸一起快乐燃脂（零基础入门）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 39630382,
+                "seasonId": 1585512,
+                "title": "合集·和大白鲸鲸一起快乐燃脂（零基础入门）",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/63954c2cba4d0cebe408f300d8f9d8ac73ebb6ee.jpg",
+              "x-total": 10
+            },
+            {
+              "id": "alb_f113bc57",
+              "title": "合集·和大白鲸鲸一起快乐燃脂（女团舞）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 39630382,
+                "seasonId": 1585761,
+                "title": "合集·和大白鲸鲸一起快乐燃脂（女团舞）",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/410c850ff6681a208e848c36b6de1194f3bb5113.jpg",
+              "x-total": 48
+            },
+            {
+              "id": "alb_4a21c591",
+              "title": "合集·和大白鲸鲸一起快乐燃脂（尊巴舞）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 39630382,
+                "seasonId": 1585831,
+                "title": "合集·和大白鲸鲸一起快乐燃脂（尊巴舞）",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bf16bf63fa0e03cf8d57c54b6295fb97e3cf1a76.jpg",
+              "x-total": 7
+            },
+            {
+              "id": "alb_e6f0aef6",
+              "title": "合集·快乐燃脂舞打卡挑战",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 39630382,
+                "seasonId": 499541,
+                "title": "合集·快乐燃脂舞打卡挑战",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/99f0963a920e7a7beb5f6d6fdbf41745f9fb1f85.jpg",
+              "x-total": 11
+            },
+            {
+              "id": "alb_184be469",
+              "title": "合集·K-pop舞蹈教程",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 361075874,
+                "seasonId": 7350494,
+                "title": "合集·K-pop舞蹈教程",
+                "updatedAt": "2026-11-13T09:30:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ad7894cf8b1dca594ada952cd530b4e432e3af74.jpg",
+              "x-total": 71
+            },
+            {
+              "id": "alb_2b0ba89c",
+              "title": "合集·Kpop人狂喜～",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 344407140,
+                "seasonId": 3117496,
+                "title": "合集·Kpop人狂喜～",
+                "updatedAt": "2026-11-13T09:51:36Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 49
+            },
+            {
+              "id": "alb_e0d1d4fc",
+              "title": "合集·韩舞合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3494358099692362,
+                "seasonId": 5155487,
+                "title": "合集·韩舞合集",
+                "updatedAt": "2026-11-13T09:52:51Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 17
+            },
+            {
+              "id": "alb_48f42afe",
+              "title": "合集·K-POP舞蹈教学合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 95391532,
+                "seasonId": 207300,
+                "title": "合集·K-POP舞蹈教学合集",
+                "updatedAt": "2026-11-13T09:53:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/e7932d360c403e2635bf04df448f052b577b9d44.jpg",
+              "x-total": 45
+            },
+            {
+              "id": "alb_aaba0ec3",
+              "title": "ILLIT舞蹈合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 4140817,
+                "title": "ILLIT舞蹈合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 8
+            },
+            {
+              "id": "alb_5a78e83a",
+              "title": "EXID教学指路",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 782939,
+                "title": "EXID教学指路",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 13
+            },
+            {
+              "id": "alb_4ac89b73",
+              "title": "热门片段合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 2080793,
+                "title": "热门片段合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 31
+            },
+            {
+              "id": "alb_93bc0f64",
+              "title": "AOA舞蹈合辑",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 3544500,
+                "title": "AOA舞蹈合辑",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 15
+            },
+            {
+              "id": "alb_c85ae298",
+              "title": "翻跳合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 1555090,
+                "title": "翻跳合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 37
+            },
+            {
+              "id": "alb_08083735",
+              "title": "NCT127合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 1106905,
+                "title": "NCT127合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 20
+            },
+            {
+              "id": "alb_5d97f830",
+              "title": "hearts2hearts舞蹈合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 6574503,
+                "title": "hearts2hearts舞蹈合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 7
+            },
+            {
+              "id": "alb_5c74f5a6",
+              "title": "ENHYPEN教学合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 206057,
+                "title": "ENHYPEN教学合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 17
+            },
+            {
+              "id": "alb_4134a606",
+              "title": "EXO舞蹈合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 1113524,
+                "title": "EXO舞蹈合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 41
+            },
+            {
+              "id": "alb_6032f00b",
+              "title": "BLACKPINK舞蹈教学合辑",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 715776,
+                "title": "BLACKPINK舞蹈教学合辑",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 23
+            },
+            {
+              "id": "alb_556c62af",
+              "title": "TWS舞蹈合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 2196733,
+                "title": "TWS舞蹈合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 9
+            },
+            {
+              "id": "alb_6b1dc3ee",
+              "title": "ATEEZ舞蹈教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 8789692,
+                "title": "ATEEZ舞蹈教学",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 3
+            },
+            {
+              "id": "alb_0c9b5a7b",
+              "title": "(G)I-DLE教学合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 276715,
+                "title": "(G)I-DLE教学合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 17
+            },
+            {
+              "id": "alb_515a8282",
+              "title": "babymonster舞蹈合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 2828237,
+                "title": "babymonster舞蹈合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 9
+            },
+            {
+              "id": "alb_338f9907",
+              "title": "aespa舞蹈教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 107641,
+                "title": "aespa舞蹈教学",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 13
+            },
+            {
+              "id": "alb_f7e2bc36",
+              "title": "LE SSERAFIM教学合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 902974,
+                "title": "LE SSERAFIM教学合集",
+                "updatedAt": "2026-11-13T09:54:34Z"
+              },
+              "x-total": 8
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_024e48a3",
+          "title": "中国舞·古典舞",
+          "albums": [
+            {
+              "id": "alb_7b44d0cc",
+              "title": "合集·零基础学中国古典舞，居家形体舞身韵教材完全教程",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546601645672882,
+                "seasonId": 2231951,
+                "title": "合集·零基础学中国古典舞，居家形体舞身韵教材完全教程",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/101d17a1a9d9465a67c2db42a5cc836b4437b29f.jpg",
+              "x-total": 161
+            },
+            {
+              "id": "alb_dcc5628a",
+              "title": "合集·中国古典舞合集-介绍汉唐舞古典舞现代舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546601645672882,
+                "seasonId": 2310819,
+                "title": "合集·中国古典舞合集-介绍汉唐舞古典舞现代舞",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d56937eea413aa900b37cc57318c42590fd81478.jpg",
+              "x-total": 95
+            },
+            {
+              "id": "alb_b4cca843",
+              "title": "合集·竖屏丨燃脂古典舞跟练",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 413982987,
+                "seasonId": 6829467,
+                "title": "合集·竖屏丨燃脂古典舞跟练",
+                "updatedAt": "2026-11-13T08:49:14Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/530bda3085bb8a7951817ebf0986cd5d3f3968eb.jpg",
+              "x-total": 10
+            },
+            {
+              "id": "alb_5cf86df7",
+              "title": "合集·第十四届“桃李杯”",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1374694835,
+                "seasonId": 8979855,
+                "title": "合集·第十四届“桃李杯”",
+                "updatedAt": "2026-11-13T08:49:15Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/a4623722d47257e7093ae849d55ed880396ba390.jpg",
+              "x-total": 25
+            },
+            {
+              "id": "alb_41a11e73",
+              "title": "合集·北舞中国民族民间舞系第八届技术技巧大赛",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1374694835,
+                "seasonId": 3229823,
+                "title": "合集·北舞中国民族民间舞系第八届技术技巧大赛",
+                "updatedAt": "2026-11-13T08:49:15Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ac65faa9e628a0e7d6a597157270819800b54c8a.jpg",
+              "x-total": 17
+            },
+            {
+              "id": "alb_01e02819",
+              "title": "合集·第13届“桃李杯”合集在这里",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1374694835,
+                "seasonId": 1618160,
+                "title": "合集·第13届“桃李杯”合集在这里",
+                "updatedAt": "2026-11-13T08:49:15Z"
+              },
+              "cover": "https://i0.hdslb.com/bfs/archive/9742f6202acfda4412445d025fbafcc44e1bb6ea.jpg",
+              "x-total": 51
+            },
+            {
+              "id": "alb_9d963651",
+              "title": "合集·第十四届桃李杯",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1278587935,
+                "seasonId": 8841731,
+                "title": "合集·第十四届桃李杯",
+                "updatedAt": "2026-11-13T08:49:15Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/b7b7c31976ae5248716de4c1a44ece1af4788403.jpg",
+              "x-total": 110
+            },
+            {
+              "id": "alb_cf9aa742",
+              "title": "合集·《唐印》古典舞群舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3493287371475362,
+                "seasonId": 4683044,
+                "title": "合集·《唐印》古典舞群舞",
+                "updatedAt": "2026-11-13T09:32:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/f4a88b95c8af4e69fc8f453b4ff1c6ed6f3d8368.jpg",
+              "x-total": 2
+            },
+            {
+              "id": "alb_f9bbeb87",
+              "title": "合集·古典舞技术技巧组合",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3493287371475362,
+                "seasonId": 3885456,
+                "title": "合集·古典舞技术技巧组合",
+                "updatedAt": "2026-11-13T09:32:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/6c9c9502530d8895c0f2412c954789cd41fa21cb.jpg",
+              "x-total": 10
+            },
+            {
+              "id": "alb_33fafae5",
+              "title": "合集·古典舞独舞剧目",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3493287371475362,
+                "seasonId": 3885569,
+                "title": "合集·古典舞独舞剧目",
+                "updatedAt": "2026-11-13T09:32:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/e9ceeffcb1b9933b4d74ffcc1fc879b9e90f18eb.jpg",
+              "x-total": 34
+            },
+            {
+              "id": "alb_8d9caa88",
+              "title": "合集·第十四届中国舞蹈荷花奖巡演长沙站",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 571183961,
+                "seasonId": 4368230,
+                "title": "合集·第十四届中国舞蹈荷花奖巡演长沙站",
+                "updatedAt": "2026-11-13T09:32:44Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ca92c55254d75bc4af1340f48ba4aadd82506e7e.jpg",
+              "x-total": 13
+            },
+            {
+              "id": "alb_b63facec",
+              "title": "合集·身韵巡礼基础教材（全套28个组合）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1770364357,
+                "seasonId": 6143803,
+                "title": "合集·身韵巡礼基础教材（全套28个组合）",
+                "updatedAt": "2026-11-13T10:03:55Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ba95c32809b5886975597fc5b023c4566ecb3e94.jpg",
+              "x-total": 11
+            },
+            {
+              "id": "alb_c11b7c2b",
+              "title": "合集·旗袍中国舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 390618471,
+                "seasonId": 1431781,
+                "title": "合集·旗袍中国舞",
+                "updatedAt": "2026-11-13T10:04:22Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/4684c5bb1a1c862c9cc8358742dcdcc7e6e51a16.jpg",
+              "x-total": 4
+            },
+            {
+              "id": "alb_1ec77ceb",
+              "title": "合集·系统学习古典舞找我❤️",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 2036646763,
+                "seasonId": 6219358,
+                "title": "合集·系统学习古典舞找我❤️",
+                "updatedAt": "2026-11-13T10:04:26Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/dc7259c83755f9409e6d1d15cefdf4bc7e3d223b.jpg",
+              "x-total": 229
+            },
+            {
+              "id": "alb_8dcd35c4",
+              "title": "合集·古典舞身韵组合",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 11102651,
+                "seasonId": 3340430,
+                "title": "合集·古典舞身韵组合",
+                "updatedAt": "2026-11-13T10:04:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/488ecee3b2080bb64015decf1ca4dd70f144125b.jpg",
+              "x-total": 27
+            },
+            {
+              "id": "alb_448d0ddd",
+              "title": "合集·古典舞基本功训练组合",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 11102651,
+                "seasonId": 2835648,
+                "title": "合集·古典舞基本功训练组合",
+                "updatedAt": "2026-11-13T10:04:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/e0bddb13ce62d686f763d595182892e839ec0dae.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_252e1bc8",
+              "title": "合集·中国古典舞《角色塑造》",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 11102651,
+                "seasonId": 3237249,
+                "title": "合集·中国古典舞《角色塑造》",
+                "updatedAt": "2026-11-13T10:04:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/921bbf3ec141b397993f9217f1dcb890d7474484.jpg",
+              "x-total": 40
+            },
+            {
+              "id": "alb_c6c9af7b",
+              "title": "合集·第十四届“桃李杯”",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1554785304,
+                "seasonId": 9043297,
+                "title": "合集·第十四届“桃李杯”",
+                "updatedAt": "2026-11-13T10:04:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/417d5e7798e9de564bab550e8634b57bed8b5717.jpg",
+              "x-total": 9
+            },
+            {
+              "id": "alb_2b177bc9",
+              "title": "合集·古典舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 186589561,
+                "seasonId": 7526560,
+                "title": "合集·古典舞",
+                "updatedAt": "2026-11-13T10:04:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/65ea6d5bc33d2ff5674959aeae62fe481a7bbc51.jpg",
+              "x-total": 22
+            },
+            {
+              "id": "alb_eae86d49",
+              "title": "合集·民族民间舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 186589561,
+                "seasonId": 7654265,
+                "title": "合集·民族民间舞",
+                "updatedAt": "2026-11-13T10:04:41Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/0453665bc87a2d4088c2caf803ddccc4380e4132.jpg",
+              "x-total": 15
+            },
+            {
+              "id": "alb_c6f6102f",
+              "title": "合集·北京舞蹈学院2022级民族民间舞系毕业晚会《此刻》",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546816855410690,
+                "seasonId": 7648195,
+                "title": "合集·北京舞蹈学院2022级民族民间舞系毕业晚会《此刻》",
+                "updatedAt": "2026-11-13T10:04:45Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ab197ccdc62dc0ece0202f71d538394c94784dc0.jpg",
+              "x-total": 8
+            },
+            {
+              "id": "alb_ddf688b5",
+              "title": "合集·云总原创中国舞系列",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 484124308,
+                "seasonId": 7692910,
+                "title": "合集·云总原创中国舞系列",
+                "updatedAt": "2026-11-13T10:11:08Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/61011782d9f0aa65e1c5363a23b2f102792c027d.jpg",
+              "x-total": 38
+            },
+            {
+              "id": "alb_2444b692",
+              "title": "合集·《和•韵》肆｜北舞古典舞系20级毕业晚会",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546632029210866,
+                "seasonId": 2671875,
+                "title": "合集·《和•韵》肆｜北舞古典舞系20级毕业晚会",
+                "updatedAt": "2026-11-13T10:11:22Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/c4748910f0a42c2d67cc2ff525a20f78922246fa.jpg",
+              "x-total": 13
+            },
+            {
+              "id": "alb_aaf756e6",
+              "title": "合集·孙颖汉唐舞作品考古（持续更新）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546645356612508,
+                "seasonId": 8188942,
+                "title": "合集·孙颖汉唐舞作品考古（持续更新）",
+                "updatedAt": "2026-11-13T10:11:31Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ddfa9daa51d45f8ac9ac2988567a23f163c4afe5.jpg",
+              "x-total": 33
+            },
+            {
+              "id": "alb_42085275",
+              "title": "合集·张杏汉唐古典舞高清作品",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546645356612508,
+                "seasonId": 7888563,
+                "title": "合集·张杏汉唐古典舞高清作品",
+                "updatedAt": "2026-11-13T10:11:31Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/c0a854351725aa4ebb580c114abd2672def1de67.jpg",
+              "x-total": 4
+            },
+            {
+              "id": "alb_9d721ba7",
+              "title": "合集·北京舞蹈学院中国民族民间舞系2021级毕业晚会【穗】选集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 144716,
+                "seasonId": 4542270,
+                "title": "合集·北京舞蹈学院中国民族民间舞系2021级毕业晚会【穗】选集",
+                "updatedAt": "2026-11-13T10:11:34Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/29112312dbdf5341b4877f78d879e75d83d5f2b3.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_1c333e16",
+              "title": "合集·北京舞蹈学院中国古典舞系2021级毕业晚会【和•韵 伍】选集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 144716,
+                "seasonId": 4535795,
+                "title": "合集·北京舞蹈学院中国古典舞系2021级毕业晚会【和•韵 伍】选集",
+                "updatedAt": "2026-11-13T10:11:34Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/df6e44542d3adc09d28b02e538e71751b7dadb78.jpg",
+              "x-total": 8
+            },
+            {
+              "id": "alb_dcc98af4",
+              "title": "合集·第十四届荷花奖古典舞展演",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 144716,
+                "seasonId": 4305963,
+                "title": "合集·第十四届荷花奖古典舞展演",
+                "updatedAt": "2026-11-13T10:11:34Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/1cd92d97bd4e45b4b2903fbd1ea0e8a6782c6696.jpg",
+              "x-total": 2
+            },
+            {
+              "id": "alb_64bf4732",
+              "title": "合集·《柘枝舞芳华》古典女子独舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 413693068,
+                "seasonId": 4351774,
+                "title": "合集·《柘枝舞芳华》古典女子独舞",
+                "updatedAt": "2026-11-13T10:11:42Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bb2654b174bde9f0246387b45741e0fb2dd76750.jpg",
+              "x-total": 3
+            },
+            {
+              "id": "alb_01ca3a4d",
+              "title": "合集·第十三届全国艺术院校“桃李杯”舞蹈比赛（古典舞少年组）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 517313869,
+                "seasonId": 9562866,
+                "title": "合集·第十三届全国艺术院校“桃李杯”舞蹈比赛（古典舞少年组）",
+                "updatedAt": "2026-11-13T10:11:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/79fa1a8a48819755f9bb612c4f87a8babaad2c9d.jpg",
+              "x-total": 16
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_98b67b2e",
+          "title": "爵士舞",
+          "albums": [
+            {
+              "id": "alb_6a3a0100",
+              "title": "合集·Jazz Funk",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 361075874,
+                "seasonId": 7146874,
+                "title": "合集·Jazz Funk",
+                "updatedAt": "2026-11-13T08:49:16Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bb485f8b1d2e158bcc6e33208d64ec7e192246b3.jpg",
+              "x-total": 16
+            },
+            {
+              "id": "alb_3e7cea0d",
+              "title": "零基础爵士舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 434283879,
+                "seasonId": 6516314,
+                "title": "零基础爵士舞",
+                "updatedAt": "2026-11-13T09:17:59Z"
+              },
+              "x-total": 44
+            },
+            {
+              "id": "alb_39324c0f",
+              "title": "合集·美美爵士",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 344407140,
+                "seasonId": 5188763,
+                "title": "合集·美美爵士",
+                "updatedAt": "2026-11-13T09:51:36Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/3b527602b44243825916617657407525d0061039.jpg",
+              "x-total": 111
+            },
+            {
+              "id": "alb_d9028635",
+              "title": "合集·国风爵士",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 344407140,
+                "seasonId": 3117468,
+                "title": "合集·国风爵士",
+                "updatedAt": "2026-11-13T09:51:36Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 77
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_33eb69a1",
+          "title": "芭蕾",
+          "albums": [
+            {
+              "id": "alb_62ea5c7e",
+              "title": "成人芭蕾基本功",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 434283879,
+                "seasonId": 4736035,
+                "title": "成人芭蕾基本功",
+                "updatedAt": "2026-11-13T09:17:59Z"
+              },
+              "x-total": 127
+            },
+            {
+              "id": "alb_81d50c10",
+              "title": "合集·零基础学芭蕾完整教学视频合集-改善肩颈背的不适/修炼芭蕾修长身型",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546601645672882,
+                "seasonId": 2205575,
+                "title": "合集·零基础学芭蕾完整教学视频合集-改善肩颈背的不适/修炼芭蕾修长身型",
+                "updatedAt": "2026-11-13T09:30:35Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fec839c44be36920d3ae4faeb6416879688b17a9.jpg",
+              "x-total": 37
+            },
+            {
+              "id": "alb_2fa9aa07",
+              "title": "合集·城市舞集形体芭蕾",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 149123533,
+                "seasonId": 3712244,
+                "title": "合集·城市舞集形体芭蕾",
+                "updatedAt": "2026-11-13T10:04:24Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/4549f5ed13c2444fe226b45b71918836a90ce73b.jpg",
+              "x-total": 4
+            },
+            {
+              "id": "alb_c35779a5",
+              "title": "合集·基训组合",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 11102651,
+                "seasonId": 3241164,
+                "title": "合集·基训组合",
+                "updatedAt": "2026-11-13T10:04:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/c8992017141710a1276e29b811e06845b0114e94.jpg",
+              "x-total": 79
+            },
+            {
+              "id": "alb_a31df92d",
+              "title": "合集·上戏男女班基训组合",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 11102651,
+                "seasonId": 5313911,
+                "title": "合集·上戏男女班基训组合",
+                "updatedAt": "2026-11-13T10:04:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/fd31a4933cf9a57e732f833049608bd3da0f3b42.jpg",
+              "x-total": 11
+            },
+            {
+              "id": "alb_9d9ab38d",
+              "title": "合集·中芭进行时《走进芭蕾》（第七场）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 517313869,
+                "seasonId": 7929356,
+                "title": "合集·中芭进行时《走进芭蕾》（第七场）",
+                "updatedAt": "2026-11-13T10:11:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/67d0edba33cc4c2b1f0575b031fccd39a353a749.jpg",
+              "x-total": 25
+            },
+            {
+              "id": "alb_fb0a8e56",
+              "title": "合集·刘幸芭蕾舞课堂",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 517313869,
+                "seasonId": 4192601,
+                "title": "合集·刘幸芭蕾舞课堂",
+                "updatedAt": "2026-11-13T10:11:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/f39330ca1223286fc6f8e4f596481d2b42cf5352.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_d2c95021",
+              "title": "合集·上海芭蕾舞团原创芭蕾舞剧赏析",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 517313869,
+                "seasonId": 3960172,
+                "title": "合集·上海芭蕾舞团原创芭蕾舞剧赏析",
+                "updatedAt": "2026-11-13T10:11:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/27648442a24d381f5d6cc2d36dd743c7d93c962d.jpg",
+              "x-total": 8
+            },
+            {
+              "id": "alb_8df84ab7",
+              "title": "合集·“走进芭蕾”艺术分享会（三亚站）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 517313869,
+                "seasonId": 9481593,
+                "title": "合集·“走进芭蕾”艺术分享会（三亚站）",
+                "updatedAt": "2026-11-13T10:11:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/b75c1efc1a51e55e72a158a8163c917cdc7ed7bc.jpg",
+              "x-total": 11
+            }
+          ],
+          "items": [
+            {
+              "id": "vid_7cabc819",
+              "kind": "video",
+              "title": "【芭蕾】和火烈娃ClaudiaDean一起练习",
+              "bvid": "BV1Fb4y1d7Ne",
+              "cover": "https://i0.hdslb.com/bfs/archive/1df16ca3cdb4f5ec05ad832dc44601ea5b901a8c.png",
+              "durationSeconds": 2261,
+              "cid": 306420962
+            },
+            {
+              "id": "vid_3f861b23",
+              "kind": "video",
+              "title": "【芭蕾】专业舞者的极限训练法则",
+              "bvid": "BV1xV411v73W",
+              "cover": "https://i2.hdslb.com/bfs/archive/36f672e0ba0028e9ead540c7ac075a585b435f5a.png",
+              "durationSeconds": 320,
+              "cid": 305692899
+            },
+            {
+              "id": "vid_3dd8d031",
+              "kind": "video",
+              "title": "【芭蕾/纪录片】她永远绽放Ulyana Lopatkina【舞之魂】",
+              "bvid": "BV1b54y1e7rn",
+              "cover": "https://i0.hdslb.com/bfs/archive/f146eedcf74da67f61ac206c45b99b9318b71631.png",
+              "durationSeconds": 3831,
+              "cid": 227699267
+            },
+            {
+              "id": "vid_74f3f365",
+              "kind": "video",
+              "title": "风华绝代【芭蕾】卡门【Lopa】阿拉贡舞曲",
+              "bvid": "BV1aC4y1t7vy",
+              "cover": "https://i1.hdslb.com/bfs/archive/6985c778d73a12978587dbc2fec650947a8c012a.png",
+              "durationSeconds": 460,
+              "cid": 225857493
+            },
+            {
+              "id": "vid_3fc15d5d",
+              "kind": "video",
+              "title": "【现代芭蕾】你看生命如此盛放【ABT】City of Woman",
+              "bvid": "BV1PT4y177Hj",
+              "cover": "https://i0.hdslb.com/bfs/archive/7666e07a66fd53f1a1857aa926c2a16af93fecf0.jpg",
+              "durationSeconds": 564,
+              "cid": 223324289
+            },
+            {
+              "id": "vid_0086ca4e",
+              "kind": "video",
+              "title": "【芭蕾】荷兰国家芭蕾舞团Ted Brandsen编舞Bach Slot",
+              "bvid": "BV1G34y1b7fr",
+              "cover": "https://i2.hdslb.com/bfs/archive/8acff6c3c496025dc89a1652bd0848ef1b6f3691.jpg",
+              "durationSeconds": 279,
+              "cid": 555963327
+            },
+            {
+              "id": "vid_c38bb1f4",
+              "kind": "video",
+              "title": "【芭蕾】Elisabeth Platel的芭蕾中间练习基训课",
+              "bvid": "BV1PU4y1K7aR",
+              "cover": "https://i2.hdslb.com/bfs/archive/2300c0387b8f84ffe3eabec4f4e8d93127dfd835.jpg",
+              "durationSeconds": 1768,
+              "cid": 455718477
+            }
+          ]
+        },
+        {
+          "id": "alb_6beae562",
+          "title": "现代舞·当代舞",
+          "albums": [
+            {
+              "id": "alb_85892c0b",
+              "title": "湖南师范大学 现代舞基训",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1xYWZzJE3r",
+                "title": "湖南师范大学 现代舞基训",
+                "pages": 20,
+                "updatedAt": "2026-11-13T08:50:42Z"
+              },
+              "cover": "https://i2.hdslb.com/bfs/archive/396b135d09f367dc58bec544dd015887488e393e.jpg"
+            },
+            {
+              "id": "alb_de7dd489",
+              "title": "合集·走心治愈现代舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 149123533,
+                "seasonId": 2672521,
+                "title": "合集·走心治愈现代舞",
+                "updatedAt": "2026-11-13T10:04:24Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/09467e1b0a64ca0e535f095bad988d5886291c34.png",
+              "x-total": 4
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_d5da6eec",
+          "title": "网红舞蹈",
+          "albums": [
+            {
+              "id": "alb_1d78ce92",
+              "title": "合集·艾黎纯享舞蹈系列（自编舞/翻跳都有）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 288603728,
+                "seasonId": 562651,
+                "title": "合集·艾黎纯享舞蹈系列（自编舞/翻跳都有）",
+                "updatedAt": "2026-11-13T09:32:55Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/905bb5dc7bdbd2a2e1598ec162c09549963f9b0f.jpg",
+              "x-total": 6
+            },
+            {
+              "id": "alb_5f03d939",
+              "title": "合集·日本韩国新生代优秀编舞师JUNNA YAGI&KENKEN等编舞合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 23099696,
+                "seasonId": 1278630,
+                "title": "合集·日本韩国新生代优秀编舞师JUNNA YAGI&KENKEN等编舞合集",
+                "updatedAt": "2026-11-13T09:49:01Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/19abbd19067994f747433186076f937201a6378f.jpg",
+              "x-total": 933
+            },
+            {
+              "id": "alb_d2bfd9eb",
+              "title": "合集·韩国1M舞室 LIAKIM等编舞师作品",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 23099696,
+                "seasonId": 3569596,
+                "title": "合集·韩国1M舞室 LIAKIM等编舞师作品",
+                "updatedAt": "2026-11-13T09:49:01Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/b0039e82333597f0b955a4c95e9893d2d8a60f55.jpg",
+              "x-total": 353
+            },
+            {
+              "id": "alb_bf0bec79",
+              "title": "合集·韩国顶级编舞师BADA LEE八达岭编舞 课堂 演出合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 23099696,
+                "seasonId": 1278620,
+                "title": "合集·韩国顶级编舞师BADA LEE八达岭编舞 课堂 演出合集",
+                "updatedAt": "2026-11-13T09:49:01Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/0bce7de2288a04d4576cdc7d2781f401345a9add.jpg",
+              "x-total": 474
+            },
+            {
+              "id": "alb_81f3253a",
+              "title": "合集·Nick bass编舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 259179378,
+                "seasonId": 7122881,
+                "title": "合集·Nick bass编舞",
+                "updatedAt": "2026-11-13T09:49:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/3de3d949108fdf4610d2da1255e7b8e7f663e8d8.jpg",
+              "x-total": 3
+            },
+            {
+              "id": "alb_2b069b0d",
+              "title": "合集·韩国编舞师Isaac",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 259179378,
+                "seasonId": 6820837,
+                "title": "合集·韩国编舞师Isaac",
+                "updatedAt": "2026-11-13T09:49:46Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5abf6e2580b505231d268ba5f272c402a3e05ac3.jpg",
+              "x-total": 4
+            },
+            {
+              "id": "alb_4c3aba0b",
+              "title": "合集·那些像疯了一样好的编舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 355293455,
+                "seasonId": 4786477,
+                "title": "合集·那些像疯了一样好的编舞",
+                "updatedAt": "2026-11-13T09:49:48Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/4ca7532223c7caaddab63a78c77a56621eb78087.jpg",
+              "x-total": 36
+            },
+            {
+              "id": "alb_bdeb39fd",
+              "title": "合集·编舞专区",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1339228624,
+                "seasonId": 8702432,
+                "title": "合集·编舞专区",
+                "updatedAt": "2026-11-13T09:49:49Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ff619422455a373bdc0d2874ece95120bb8cc267.jpg",
+              "x-total": 26
+            },
+            {
+              "id": "alb_01e73b8c",
+              "title": "合集·琪琪原创编舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 9893385,
+                "seasonId": 7560211,
+                "title": "合集·琪琪原创编舞",
+                "updatedAt": "2026-11-13T09:50:29Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d3947dfd6613d095a7d8392822a3d74223896c14.jpg",
+              "x-total": 9
+            },
+            {
+              "id": "alb_26fe4d1f",
+              "title": "合集·编舞展示收藏系列",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1810779476,
+                "seasonId": 10942,
+                "title": "合集·编舞展示收藏系列",
+                "updatedAt": "2026-11-13T09:50:33Z"
+              },
+              "cover": "https://i0.hdslb.com/bfs/archive/08f58f81dde52677834850145342cbf117ad7adb.jpg",
+              "x-total": 8
+            },
+            {
+              "id": "alb_486d0d7b",
+              "title": "合集·Change编舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 358578162,
+                "seasonId": 5177266,
+                "title": "合集·Change编舞",
+                "updatedAt": "2026-11-13T09:50:42Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/8cd16c76c5e61dc5b5ad9f844e85b546daf7fe65.jpg",
+              "x-total": 1
+            },
+            {
+              "id": "alb_0f10ec00",
+              "title": "合集·音音编舞【原创】",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 136064827,
+                "seasonId": 182201,
+                "title": "合集·音音编舞【原创】",
+                "updatedAt": "2026-11-13T09:50:49Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/7c6c55d0929dad437f830bebe2041866cee98469.jpg",
+              "x-total": 53
+            },
+            {
+              "id": "alb_1340887c",
+              "title": "合集·颜值网红舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 490502056,
+                "seasonId": 9068997,
+                "title": "合集·颜值网红舞",
+                "updatedAt": "2026-11-13T09:51:18Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/7805a631ea5267d7a3b7253fb9c1c1e8a582e966.jpg",
+              "x-total": 128
+            },
+            {
+              "id": "alb_3a68f9fa",
+              "title": "合集·热门手势舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 490502056,
+                "seasonId": 9069071,
+                "title": "合集·热门手势舞",
+                "updatedAt": "2026-11-13T09:51:18Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/c07ea06f71802492af8cc9fbfe143a391aa84bee.jpg",
+              "x-total": 62
+            },
+            {
+              "id": "alb_0a80d18a",
+              "title": "合集·丝丝编舞（原创）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 344407140,
+                "seasonId": 3248462,
+                "title": "合集·丝丝编舞（原创）",
+                "updatedAt": "2026-11-13T09:51:36Z"
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 24
+            },
+            {
+              "id": "alb_6b59580a",
+              "title": "合集·热门片段合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 111398038,
+                "seasonId": 2080793,
+                "title": "合集·热门片段合集",
+                "updatedAt": "2026-11-13T09:51:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/56fb4bbe579f64f52899fca9223158dc49dc62f2.jpg",
+              "x-total": 31
+            },
+            {
+              "id": "alb_52f007d6",
+              "title": "合集·网络热门歌曲盘点",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 11173348,
+                "seasonId": 73645,
+                "title": "合集·网络热门歌曲盘点",
+                "updatedAt": "2026-11-13T09:53:00Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/b1218baceebee7e8c0c65a05fd7957acfed8f144.jpg",
+              "x-total": 29
+            },
+            {
+              "id": "alb_ca7cdf85",
+              "title": "合集·网红能火全靠作！",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 342943435,
+                "seasonId": 62393,
+                "title": "合集·网红能火全靠作！",
+                "updatedAt": "2026-11-13T09:53:06Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/5c73be86e8a041c5aa11100b7e62e364e1f6cb1d.jpg",
+              "x-total": 9
+            },
+            {
+              "id": "alb_987f2867",
+              "title": "合集·原创编舞合集",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 95391532,
+                "seasonId": 871261,
+                "title": "合集·原创编舞合集",
+                "updatedAt": "2026-11-13T09:53:39Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/d05c674841705eaf2185d29f5e6213e4d8226b2f.jpg",
+              "x-total": 4
+            },
+            {
+              "id": "alb_da5f0e86",
+              "title": "合集·编舞思路",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 505254640,
+                "seasonId": 3159011,
+                "title": "合集·编舞思路",
+                "updatedAt": "2026-11-13T09:53:44Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/55bf24bd761eeb20455491d2af97bc27512bb4b2.jpg",
+              "x-total": 9
+            },
+            {
+              "id": "alb_a66dda6c",
+              "title": "合集·野生编舞实录",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1770364357,
+                "seasonId": 9454273,
+                "title": "合集·野生编舞实录",
+                "updatedAt": "2026-11-13T10:03:55Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/a1c07185d781ae16b632d7d75303c5c0dd366560.jpg",
+              "x-total": 18
+            }
+          ],
+          "items": [
+            {
+              "id": "vid_647061a8",
+              "kind": "video",
+              "title": "零基础包教会《Love Me More》教学",
+              "bvid": "BV1eGW96TEpg",
+              "cover": "https://i2.hdslb.com/bfs/archive/f85f7cca1337a6db264c8a634bf1dfa87f645531.jpg",
+              "durationSeconds": 674,
+              "cid": 43535895838
+            },
+            {
+              "id": "vid_11fc425d",
+              "kind": "video",
+              "title": "爱别人，不如好好爱自己《Love Me More》教学",
+              "bvid": "BV1vgW96BEg8",
+              "cover": "https://i0.hdslb.com/bfs/archive/8ccaadda59a2d852126144f5d7ca3ffc6c1d2fae.jpg",
+              "durationSeconds": 44,
+              "cid": 43535961313
+            },
+            {
+              "id": "vid_509532ed",
+              "kind": "video",
+              "title": "零基础包教会《All Night》教学",
+              "bvid": "BV1FGWt6GEiH",
+              "cover": "https://i0.hdslb.com/bfs/archive/5d5f9848dd3c2ad7848bcdf5f627c1e998b7235a.jpg",
+              "durationSeconds": 573,
+              "cid": 43462689338
+            },
+            {
+              "id": "vid_a28445b1",
+              "kind": "video",
+              "title": "想瘦手臂吗？来跳吧《All night》教学",
+              "bvid": "BV1NHW46jEPf",
+              "cover": "https://i1.hdslb.com/bfs/archive/8d6a6359ee7e42149a8dcc3e75915120c75c3b74.jpg",
+              "durationSeconds": 22,
+              "cid": 43436737859
+            },
+            {
+              "id": "vid_100b8a8e",
+              "kind": "video",
+              "title": "小朋友跳幼稚，大朋友跳刚好《这么可爱真是抱歉》教学",
+              "bvid": "BV1xP4q6JEt1",
+              "cover": "https://i0.hdslb.com/bfs/archive/6d4da5d85202b67ab595cf6f329686bf9015fc17.jpg",
+              "durationSeconds": 45,
+              "cid": 43381689321
+            },
+            {
+              "id": "vid_4823fdb2",
+              "kind": "video",
+              "title": "零基础包教会《这么可爱真是抱歉》教学",
+              "bvid": "BV16d4q6CEeM",
+              "cover": "https://i2.hdslb.com/bfs/archive/4ae604d10db3e03583695e53f963b8cbd7913baf.jpg",
+              "durationSeconds": 589,
+              "cid": 43377035945
+            },
+            {
+              "id": "vid_81e8ae9e",
+              "kind": "video",
+              "title": "零基础包教会《要抱抱》教学",
+              "bvid": "BV1474w6XEjx",
+              "cover": "https://i1.hdslb.com/bfs/archive/53c73e8a1b00943ec1b4f1fb76f7097e9a653691.jpg",
+              "durationSeconds": 579,
+              "cid": 43264641724
+            },
+            {
+              "id": "vid_c1900931",
+              "kind": "video",
+              "title": "Hello baby摇起来！《要抱抱》教学",
+              "bvid": "BV1Sbx46tEdF",
+              "cover": "https://i0.hdslb.com/bfs/archive/151a0309b1fa5a63c18a3289190b67751167801b.jpg",
+              "durationSeconds": 30,
+              "cid": 43237574278
+            },
+            {
+              "id": "vid_60ff54d4",
+              "kind": "video",
+              "title": "零基础包教会《百合摇》教学",
+              "bvid": "BV1mUxv62Er3",
+              "cover": "https://i2.hdslb.com/bfs/archive/e0c299b8d90812291a786d44b7ccf1ea37a26691.jpg",
+              "durationSeconds": 620,
+              "cid": 43173415786
+            },
+            {
+              "id": "vid_f5f21d0b",
+              "kind": "video",
+              "title": "kpop圈拼好舞《百合摇》教学",
+              "bvid": "BV1WGxY6eEAj",
+              "cover": "https://i0.hdslb.com/bfs/archive/04792a03b55f5f88112b090e61ee78f5e1524271.jpg",
+              "durationSeconds": 31,
+              "cid": 43173151689
+            },
+            {
+              "id": "vid_61d462a7",
+              "kind": "video",
+              "title": "零基础包教会《不怕不怕》教学",
+              "bvid": "BV1q4no6CEuo",
+              "cover": "https://i2.hdslb.com/bfs/archive/3ba9e92c67988a43835f027537ae661dacb60e6a.jpg",
+              "durationSeconds": 548,
+              "cid": 43079372626
+            },
+            {
+              "id": "vid_a98e3a1a",
+              "kind": "video",
+              "title": "看见蟑螂，我……《不怕不怕》教学",
+              "bvid": "BV1eYno6zELE",
+              "cover": "https://i2.hdslb.com/bfs/archive/69519aeb2d2bf1cf10b01446200d0baf1a9a8edb.jpg",
+              "durationSeconds": 35,
+              "cid": 43079108166
+            },
+            {
+              "id": "vid_fc2e94b9",
+              "kind": "video",
+              "title": "零基础包教会《天气预报》教学",
+              "bvid": "BV1VyHA6xEoK",
+              "cover": "https://i1.hdslb.com/bfs/archive/500725a545966890f3fb4fbb146cceb47b5759bc.jpg",
+              "durationSeconds": 646,
+              "cid": 43012067118
+            },
+            {
+              "id": "vid_ed6d2233",
+              "kind": "video",
+              "title": "好俏皮～氛围感超甜《天气预报》教学",
+              "bvid": "BV1aKnb6WEgt",
+              "cover": "https://i2.hdslb.com/bfs/archive/e1a4168b234983095272f029354debb46aa1fb39.jpg",
+              "durationSeconds": 33,
+              "cid": 42982769719
+            }
+          ]
+        },
+        {
+          "id": "alb_5a34e437",
+          "title": "鬼步舞·曳步舞",
+          "albums": [
+            {
+              "id": "alb_601fbf63",
+              "title": "合集·鬼步舞教学【简易版】",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 99615666,
+                "seasonId": 2501650,
+                "title": "合集·鬼步舞教学【简易版】",
+                "updatedAt": "2026-11-13T09:03:55Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/108e9abf3ebb96053e8d2bd099a8b16c4886262c.jpg",
+              "x-total": 61
+            },
+            {
+              "id": "alb_15ffe65e",
+              "title": "合集·外国曳步舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 479506876,
+                "seasonId": 1994070,
+                "title": "合集·外国曳步舞",
+                "updatedAt": "2026-11-13T09:03:56Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/6688b04bb048e650726c677282a49a498154c218.jpg",
+              "x-total": 110
+            },
+            {
+              "id": "alb_c0d1dc66",
+              "title": "合集·国内曳步舞",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 479506876,
+                "seasonId": 1866348,
+                "title": "合集·国内曳步舞",
+                "updatedAt": "2026-11-13T09:03:56Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bba9e2a4e8a45036bf574363d9bb461ddc50a744.jpg",
+              "x-total": 35
+            },
+            {
+              "id": "alb_d411e7b1",
+              "title": "合集·法国面具男",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 479506876,
+                "seasonId": 1815591,
+                "title": "合集·法国面具男",
+                "updatedAt": "2026-11-13T09:03:56Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/a3f3abdd639670963134ba139bbf62477ef53767.jpg",
+              "x-total": 13
+            },
+            {
+              "id": "alb_b80745b8",
+              "title": "合集·曳步舞教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 479506876,
+                "seasonId": 2090166,
+                "title": "合集·曳步舞教学",
+                "updatedAt": "2026-11-13T09:03:56Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/4faf6af5566c6abd607b7ec3c5f705229d0837e0.png",
+              "x-total": 4
+            },
+            {
+              "id": "alb_562b3948",
+              "title": "合集·shuffle自由风",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 2042191777,
+                "seasonId": 4905067,
+                "title": "合集·shuffle自由风",
+                "updatedAt": "2026-11-13T09:52:10Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/3268311e8a84ca640d8ed6444c192f7a7fa73ae8.jpg",
+              "x-total": 16
+            },
+            {
+              "id": "alb_c0559cf0",
+              "title": "合集·shuffle",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 15450886,
+                "seasonId": 1717398,
+                "title": "合集·shuffle",
+                "updatedAt": "2026-11-13T09:52:19Z"
+              },
+              "cover": "https://i0.hdslb.com/bfs/archive/9762763e620ba8b17a8364c4f10caf5b415157d1.jpg",
+              "x-total": 5
+            },
+            {
+              "id": "alb_7d55db24",
+              "title": "合集·jumpstyle/shuffle",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1089297004,
+                "seasonId": 8688102,
+                "title": "合集·jumpstyle/shuffle",
+                "updatedAt": "2026-11-13T09:52:49Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/627e4ffa7f8e8865e285db6c3b510460833f02fc.jpg",
+              "x-total": 3
+            }
+          ],
+          "items": []
+        }
+      ],
+      "items": []
+    }
+  },
+  "playback": {
+    "order": "depthFirst",
+    "repeat": "off",
+    "shuffle": false,
+    "autoPlayNext": true,
+    "resume": true,
+    "backgroundAudio": true
+  },
+  "player": {
+    "qualityPreference": "highest",
+    "defaultQuality": 80,
+    "autoplay": true,
+    "seekStepSeconds": 10,
+    "longPressSpeed": 2.0,
+    "screenOrientation": "auto",
+    "danmaku": {
+      "enabled": true,
+      "opacity": 0.85,
+      "fontScale": 1.0,
+      "speed": 1.0,
+      "displayArea": 0.5,
+      "types": [
+        "scroll",
+        "top",
+        "bottom"
+      ],
+      "blockKeywords": []
+    }
+  },
+  "features": {
+    "librarySearch": true,
+    "history": false,
+    "breadcrumb": true,
+    "showUpName": true,
+    "showDuration": true
+  }
+}
