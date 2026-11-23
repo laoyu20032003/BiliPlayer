@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-11-23T05:55:47Z",
+    "updatedAt": "2026-11-23T07:03:22Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -21428,17 +21428,17 @@
                   }
                 },
                 {
-                  "id": "alb_f86c92f9",
-                  "title": "MV-蔡秋凤-经典MV-(2/2)",
+                  "id": "alb_2b9481b2",
+                  "title": "MV-蔡琴-经典MV-(1/2)",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/d7ffa7e46fde83e70561f76dd081d48d16c0939d.png",
+                  "cover": "https://i0.hdslb.com/bfs/archive/15502b1738eb99139d39e300d0170f2ad5a800bb.png",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV11o4y1y73o",
-                    "title": "MV-蔡秋凤-经典MV-(2/2)",
-                    "pages": 55,
-                    "updatedAt": "2026-11-15T06:15:33Z"
+                    "bvid": "BV1PK4y1X74z",
+                    "title": "MV-蔡琴-经典MV-(1/2)",
+                    "pages": 88,
+                    "updatedAt": "2026-11-23T07:02:58Z"
                   }
                 },
                 {
