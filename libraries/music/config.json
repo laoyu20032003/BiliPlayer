@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-11-23T08:47:56Z",
+    "updatedAt": "2026-11-23T09:18:10Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -1464,6 +1464,17 @@
               "circularCover": true
             },
             {
+              "id": "alb_a379ac6c",
+              "title": "李宗盛",
+              "albums": [],
+              "items": [],
+              "circularCover": true,
+              "link": {
+                "target": "alb_b617408a"
+              },
+              "cover": "asset://assets/music/cover-cc933623.jpg"
+            },
+            {
               "id": "alb_d4ba5cef",
               "title": "廖昌永",
               "albums": [
@@ -1813,6 +1824,17 @@
                 }
               ],
               "cover": "asset://assets/music/cover-0de3595a.jpg",
+              "circularCover": true
+            },
+            {
+              "id": "alb_a50846b7",
+              "title": "刘欢",
+              "albums": [],
+              "items": [],
+              "link": {
+                "target": "alb_12694930"
+              },
+              "cover": "asset://assets/music/cover-fd1f1411.jpg",
               "circularCover": true
             },
             {
@@ -11620,7 +11642,138 @@
                   "x-total": 5
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1QqNq6gEJr",
+                  "aid": 116922968443477,
+                  "cid": 39970735419,
+                  "title": "Hi-Res 24bit 192khz  李宇春 - 《1987我不知会遇见你》2014 [FLAC/分轨]",
+                  "cover": "https://i2.hdslb.com/bfs/archive/69616ff1d1c2dbccc72639331b1a63860b34ce1c.jpg",
+                  "durationSeconds": 2444,
+                  "upName": "来自南通州春雨",
+                  "upMid": 385339128,
+                  "publishedAt": "2026-07-15T08:10:25Z",
+                  "kind": "video",
+                  "id": "vid_83fbfcbe"
+                },
+                {
+                  "bvid": "BV1PZ4y1h7Fn",
+                  "aid": 384239855,
+                  "cid": 724915194,
+                  "title": "辨识度高 个性强 有自己的音乐风格 高品质 无损音质 李宇春经典歌曲34首",
+                  "cover": "https://i1.hdslb.com/bfs/archive/dbd9724a429678933eedcca43cbaf361e86d3569.jpg",
+                  "durationSeconds": 8327,
+                  "upName": "来自南通州春雨",
+                  "upMid": 385339128,
+                  "publishedAt": "2022-05-20T08:25:02Z",
+                  "kind": "video",
+                  "id": "vid_3a4af50a"
+                },
+                {
+                  "bvid": "BV1ZP4y1J7DU",
+                  "aid": 892755738,
+                  "cid": 474133137,
+                  "title": "北京卫视跨年冰雪盛典 李宇春《下个路口见》",
+                  "cover": "https://i2.hdslb.com/bfs/archive/724d1e5f672fe98cd16055116a80854f4292d2d5.jpg",
+                  "durationSeconds": 204,
+                  "upName": "北京卫视",
+                  "upMid": 504587381,
+                  "publishedAt": "2021-12-31T13:28:08Z",
+                  "kind": "video",
+                  "id": "vid_05f94202"
+                },
+                {
+                  "bvid": "BV1w2xS6LEVr",
+                  "aid": 117555989580689,
+                  "cid": 43311236748,
+                  "title": "李宇春十首好听的歌曲《下个路口见》《和你一样》《春风十里》",
+                  "cover": "https://i0.hdslb.com/bfs/archive/149a294473678aa0e9fcf75a84d9c218fd7c8bf8.jpg",
+                  "durationSeconds": 2356,
+                  "upName": "音乐随心所欲の听",
+                  "upMid": 3546723945286213,
+                  "publishedAt": "2026-11-14T11:55:00Z",
+                  "kind": "video",
+                  "id": "vid_f9fab366"
+                },
+                {
+                  "bvid": "BV1NUJrz8Er8",
+                  "aid": 115251940953282,
+                  "cid": 32571197080,
+                  "title": "【李宇春】最好听的13首歌、无损音质，同步歌词（提醒评论区点击时间快速切歌）",
+                  "cover": "https://i1.hdslb.com/bfs/archive/020f5acead5514699b55b19a0442f9176aa25a9b.jpg",
+                  "durationSeconds": 3185,
+                  "upName": "畅听音乐",
+                  "upMid": 3546622612999035,
+                  "publishedAt": "2025-09-23T10:30:00Z",
+                  "kind": "video",
+                  "id": "vid_97a53a49"
+                },
+                {
+                  "bvid": "BV1Wz421Y7cA",
+                  "aid": 1354776226,
+                  "cid": 1552207506,
+                  "title": "【个人向】2005超级女声舞台TOP10（无修音）",
+                  "cover": "https://i2.hdslb.com/bfs/archive/2c6e1a3099c57b5b39ea013ba7d0de90ffab8388.jpg",
+                  "durationSeconds": 1642,
+                  "upName": "BoBo郑",
+                  "upMid": 8736495,
+                  "publishedAt": "2024-05-20T07:50:33Z",
+                  "kind": "video",
+                  "id": "vid_762a8d0a"
+                },
+                {
+                  "bvid": "BV1bd4y1R7qY",
+                  "aid": 387705755,
+                  "cid": 821661256,
+                  "title": "【李宇春】精选李宇春30首热门好听的歌曲，有歌词！",
+                  "cover": "https://i2.hdslb.com/bfs/archive/24e8acde3fde567f1141a37854b2d6266d0ea8c3.jpg",
+                  "durationSeconds": 7383,
+                  "upName": "music跨世代",
+                  "upMid": 1752712678,
+                  "publishedAt": "2022-09-02T04:30:22Z",
+                  "kind": "video",
+                  "id": "vid_ff4e910a"
+                },
+                {
+                  "bvid": "BV1J4uR61EG6",
+                  "aid": 117069148323888,
+                  "cid": 40768309188,
+                  "title": "在百万豪装录音棚听超女【李宇春】封神现场合集，建议佩戴耳机！这才是华语Live天花板",
+                  "cover": "https://i0.hdslb.com/bfs/archive/0b5aa75f4491eae833b40654aa4dc01089b2f5c7.jpg",
+                  "durationSeconds": 7841,
+                  "upName": "乐听乐说",
+                  "upMid": 1908706330,
+                  "publishedAt": "2026-08-13T09:47:00Z",
+                  "kind": "video",
+                  "id": "vid_c886de09"
+                },
+                {
+                  "bvid": "BV1FXJGzNEL5",
+                  "aid": 114529061115767,
+                  "cid": 30027088781,
+                  "title": "CCTV-央视五一《和你一样》李宇春-青年劳动者",
+                  "cover": "https://i1.hdslb.com/bfs/archive/6f686926cc1e5b98d6666b752c55256785923fcb.jpg",
+                  "durationSeconds": 229,
+                  "upName": "中视文投",
+                  "upMid": 1255085894,
+                  "publishedAt": "2025-05-18T14:02:38Z",
+                  "kind": "video",
+                  "id": "vid_7e9e7ad9"
+                },
+                {
+                  "bvid": "BV1A44y1t7xt",
+                  "aid": 975850162,
+                  "cid": 417782510,
+                  "title": "【中国梦·祖国颂】李宇春带你跨越《时空》",
+                  "cover": "https://i0.hdslb.com/bfs/archive/de6a067498eeca49001d4a54f6dd20e320c7abb8.jpg",
+                  "durationSeconds": 203,
+                  "upName": "CMG观察",
+                  "upMid": 1402209327,
+                  "publishedAt": "2021-10-01T14:37:54Z",
+                  "kind": "video",
+                  "id": "vid_bbc38251"
+                }
+              ],
               "cover": "asset://assets/music/cover-b7bf48f8.jpg",
               "circularCover": true
             },
@@ -11673,9 +11826,160 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/79e89e5a9fcab724c5fa3504b4261294db15b6a8.jpg",
                   "x-total": 14
+                },
+                {
+                  "id": "alb_2228ec7f",
+                  "title": "【无损音质】盘点刘欢86首经典歌曲，中国流行乐坛的\"大哥大\"，唱尽改革四十载风浪",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/687623f71e821590a2544501818e7e762a609e54.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1SHhd6WE9R",
+                    "title": "【无损音质】盘点刘欢86首经典歌曲，中国流行乐坛的\"大哥大\"，唱尽改革四十载风浪，人间再无这样的时代歌者了！",
+                    "pages": 85,
+                    "updatedAt": "2026-11-23T09:00:53Z"
+                  }
+                },
+                {
+                  "id": "alb_d89973e7",
+                  "title": "刘欢老师",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 265675463,
+                    "seasonId": 9177575,
+                    "title": "刘欢老师",
+                    "url": "https://space.bilibili.com/265675463/channel/collectiondetail?sid=9177575&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-23T09:02:49Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/3159a576d465724ccb023d9ed6ffc3386a4c85c4.jpg",
+                  "x-total": 15
+                },
+                {
+                  "id": "alb_7481572b",
+                  "title": "刘欢DVD MTV合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 300435373,
+                    "seasonId": 5459697,
+                    "title": "刘欢DVD MTV合集",
+                    "url": "https://space.bilibili.com/300435373/channel/collectiondetail?sid=5459697&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-23T09:05:55Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/2c77fccdaa4a8c10acb1d23569e5d86d1ebb4f2a.jpg",
+                  "x-total": 28
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1G4hD61Edp",
+                  "aid": 117335134309369,
+                  "cid": 42224584437,
+                  "title": "缅怀刘欢老师｜26 首经典歌曲合集，一代人难忘的歌声永恒！| 好汉歌、从头再来全都有！",
+                  "cover": "https://i1.hdslb.com/bfs/archive/40a0c49ad1e1636b8ec1c0cb38d2c131a5a50d5b.jpg",
+                  "durationSeconds": 6041,
+                  "upName": "笛克音画",
+                  "upMid": 3546828630919419,
+                  "publishedAt": "2026-09-26T03:12:20Z",
+                  "kind": "video",
+                  "id": "vid_b5b515a8"
+                },
+                {
+                  "bvid": "BV19eab6sEke",
+                  "aid": 117341107130000,
+                  "cid": 42239069240,
+                  "title": "【刘欢】最好听的17首歌、无损音质、带歌词",
+                  "cover": "https://i0.hdslb.com/bfs/archive/4ec3d262bfe0554da91347d68cc8bf15abc85bd6.jpg",
+                  "durationSeconds": 3798,
+                  "upName": "畅听音乐",
+                  "upMid": 3546622612999035,
+                  "publishedAt": "2026-09-27T04:33:59Z",
+                  "kind": "video",
+                  "id": "vid_089d5a37"
+                },
+                {
+                  "bvid": "BV1K94y1w747",
+                  "aid": 367599462,
+                  "cid": 1374479281,
+                  "title": "国家队实力歌手刘欢《经典20年》珍藏精选集【Hi-Res无损音质】",
+                  "cover": "https://i2.hdslb.com/bfs/archive/491ca9026f541d4d33ee70933387f6f8aebf20d3.jpg",
+                  "durationSeconds": 4239,
+                  "upName": "音乐分享官流浪羽",
+                  "upMid": 646472496,
+                  "publishedAt": "2023-12-20T12:01:41Z",
+                  "kind": "video",
+                  "id": "vid_12d4b0ba"
+                },
+                {
+                  "bvid": "BV1RUHj6FEb1",
+                  "aid": 117381623972211,
+                  "cid": 42452454242,
+                  "title": "刘欢.1997-《20世纪中华歌坛名人百集珍藏版》中唱版[WAV分轨]",
+                  "cover": "https://i1.hdslb.com/bfs/archive/d7395c3d5cccdb9e63c1e4aed0d29b6d1eb18897.jpg",
+                  "durationSeconds": 3323,
+                  "upName": "来自南通州春雨",
+                  "upMid": 385339128,
+                  "publishedAt": "2026-10-04T08:14:43Z",
+                  "kind": "video",
+                  "id": "vid_ed8dfb8c"
+                },
+                {
+                  "bvid": "BV1N6ec6YEcT",
+                  "aid": 117280407363358,
+                  "cid": 41946120309,
+                  "title": "【中秋特辑】刘欢《弯弯的月亮》",
+                  "cover": "https://i2.hdslb.com/bfs/archive/98a2f9bd1bce3230cb876261eb2c4b597412c726.jpg",
+                  "durationSeconds": 299,
+                  "upName": "草莓派报告",
+                  "upMid": 3546917151705387,
+                  "publishedAt": "2026-09-24T00:00:00Z",
+                  "kind": "video",
+                  "id": "vid_e8c2c0a0"
+                },
+                {
+                  "bvid": "BV1Q5h96nEJp",
+                  "aid": 117335721512503,
+                  "cid": 42212786598,
+                  "title": "【画质修复】刘欢｜好汉歌｜1998年春晚",
+                  "cover": "https://i1.hdslb.com/bfs/archive/fe7b5d241f9f223ac8b4544e2131b06e0c15e768.jpg",
+                  "durationSeconds": 410,
+                  "upName": "哈利98",
+                  "upMid": 300326721,
+                  "publishedAt": "2026-09-26T05:38:52Z",
+                  "kind": "video",
+                  "id": "vid_d4d17f0a"
+                },
+                {
+                  "bvid": "BV1oP411g7KX",
+                  "aid": 305277888,
+                  "cid": 898027177,
+                  "title": "《从头再来》刘欢完整版",
+                  "cover": "https://i2.hdslb.com/bfs/archive/767f2556f46c71fe9773aa1ed57da1a23a0ca550.jpg",
+                  "durationSeconds": 213,
+                  "upName": "五月风设计家",
+                  "upMid": 120861812,
+                  "publishedAt": "2022-11-21T01:29:52Z",
+                  "kind": "video",
+                  "id": "vid_46b25e5e"
+                },
+                {
+                  "bvid": "BV1aX4y157t2",
+                  "aid": 714204604,
+                  "cid": 299386453,
+                  "title": "【1080P修复】《少年壮志不言愁》-刘欢-偶尔换换口味，你们不会给我取关吧！！！",
+                  "cover": "https://i2.hdslb.com/bfs/archive/3f998dadba7231425087dd9e56e7667cfce133e1.jpg",
+                  "durationSeconds": 334,
+                  "upName": "时光集市",
+                  "upMid": 524270715,
+                  "publishedAt": "2021-02-21T10:30:02Z",
+                  "kind": "video",
+                  "id": "vid_c2f19bab"
+                }
+              ],
               "cover": "asset://assets/music/cover-fd1f1411.jpg",
               "circularCover": true
             },
