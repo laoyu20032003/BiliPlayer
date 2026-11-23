@@ -149,7 +149,7 @@ BiliManager 是一个在 **Windows 电脑上**整理 B 站视频的工具。你�
 已经优化成批量处理了。如果还慢，可能是合集特别大，稍等一下即可。
 
 **Q：想看歌手头像 / 艺人肖像？**
-有专门的批量脚本（`fetch_singer_covers.py` 抓歌手头像、`fetch_story_covers.py` 抓评书艺人肖像），不是编辑器菜单里的功能，需要单独运行脚本。
+有专门的批量脚本 `fetch_covers.py`（按 flavor 自动选来源：music→网易云、story/其它→百度百科+B站兜底），不是编辑器菜单里的功能，需要单独运行脚本。
 
 ---
 
@@ -159,3 +159,4 @@ BiliManager 是一个在 **Windows 电脑上**整理 B 站视频的工具。你�
 
 - **评书**（story）、**音乐**（music）、**戏曲**（drama）、**舞蹈**（dance）四个版本，applicationId 不同，可同时装在一台设备上。
 - 打包脚本会自动把封面和播放库一起打进去。
+- 各 flavor 目录里都有 `build.ps1`：`cd libraries\<flavor>` 后执行 `.\build.ps1` 即可打包 + 安装；`BiliPlayer/build_apks.ps1` 一次打全部四个。

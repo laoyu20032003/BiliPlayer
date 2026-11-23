@@ -208,7 +208,7 @@ Platform      Android Keystore, ExoPlayer
 | 浏览 | 根目录/子目录页；单列行；合集页打开时动态拉取（本地缓存） |
 | 队列 | 「播放全部」按 `playback.order` 展开，播放页显示队列与上一个/下一个 |
 | 登录 | 二维码申请 + 2s 轮询 + 单手机「在 B 站中确认」+ ticket 换 Cookie + `nav` 校验 + 安全存储 |
-| 配置包 | 外置 `Android/data/…/files/MusicLibrary.json` 优先；否则 `assets/default.bilicfg`（manifest/sha256）；再回退 JSON |
+| 配置包 | 外置 `Android/data/…/files/config.json` 优先；否则 `assets/default.bilicfg`（manifest/sha256）；再回退 JSON |
 | 播放 | media3 ExoPlayer + DASH 双轨合并；进度条/拖动、播放/暂停、上一个/下一个、全屏横竖屏切换、自动连播 |
 | WBI | 与 Python 共用测试向量，4 组全部通过 |
 
@@ -268,7 +268,7 @@ Cookie 存 Android Keystore（`flutter_secure_storage`），键 `biliplayer.cook
 
 ### 7.6 配置包
 
-- 已实现：启动优先读取 `Android/data/<包名>/files/MusicLibrary.json`（外置 JSON）；缺失/无效时读内置 `assets/default.bilicfg`，失败再回退 `assets/config.json`。
+- 已实现：启动优先读取 `Android/data/<包名>/files/config.json`（外置 JSON）；缺失/无效时读内置 `assets/default.bilicfg`，失败再回退 `assets/config.json`。
 - 合集页动态加载：打开合集时按 `source.mid/seasonId` 拉取，结果缓存到 App 私有 `collection_overrides.json`；「刷新」按钮强制重拉。
 - 首页 `⋮` 可查看配置来源/路径并「重新加载配置」，覆盖外置 JSON 后无需重装 APK。
 - 已实现：编辑器导出同名包，手机实测可正确显示包内标题、封面、时长。

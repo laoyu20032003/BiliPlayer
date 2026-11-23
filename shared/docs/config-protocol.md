@@ -86,17 +86,17 @@ my-library.bilicfg
 
 约束：文件数 ≤ 500；解压后 ≤ 50 MB；单资源 ≤ 8 MB；路径禁止 `..`、绝对路径、反斜杠；不允许可执行文件。播放器必须逐文件校验 `sha256` 与 `bytes`。
 
-编辑器只打包被配置引用的 `asset://` 文件；`assets/` 下的冗余图片不会进入配置包，可在编辑器里用「清理未使用封面」删除。
+编辑器只打包被配置引用的 `asset://` 文件；`libraries/<flavor>/covers/` 下的冗余图片不会进入配置包，可在编辑器里用「清理未使用封面」删除。
 
 ### 2.2 资源引用
 
 ```json
-{ "cover": "asset://assets/cover-0a1b2c3d.jpg" }
+{ "cover": "asset://assets/music/cover-0a1b2c3d.jpg" }
 ```
 
-- 仅允许 `https://` 或 `asset://assets/…`；禁止 `http://`、`file://`、`data:`。
-- `asset://` 路径必须以 `assets/` 开头、不含 `..`、且文件真实存在于包内。
-- 编辑器导入图片时按内容寻址命名 `assets/<kind>-<sha1[0:8]>.<ext>`，同哈希去重，长边压到 ≤ 2560px。
+- 仅允许 `https://` 或 `asset://assets/<flavor>/…`；禁止 `http://`、`file://`、`data:`。
+- `asset://` 路径形如 `asset://assets/<flavor>/<kind>-<hash>.<ext>`：`<flavor>` 是 flavor 名（源码对应 `libraries/<flavor>/covers/`），不含 `..`，且文件真实存在于包内。
+- 编辑器导入图片时按内容寻址命名 `<kind>-<sha1[0:8]>.<ext>`，同哈希去重，长边压到 ≤ 2560px。
 
 ---
 
@@ -167,7 +167,7 @@ my-library.bilicfg
   "title": "科技",
   "displayName": "我的科技目录",
   "description": "编程、硬件与数码",
-  "cover": "asset://assets/cover-0a1b2c3d.jpg",
+  "cover": "asset://assets/music/cover-0a1b2c3d.jpg",
   "albums": [],
   "items": []
 }

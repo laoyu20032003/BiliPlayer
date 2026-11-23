@@ -5,17 +5,17 @@
 ## 路径与文件名
 
 ```text
-/storage/emulated/0/Android/data/com.biliplayer.biliplayer/files/MusicLibrary.json
+/storage/emulated/0/Android/data/com.biliplayer.biliplayer/files/config.json
 ```
 
 - 目录由 App 首次启动时创建（`path_provider` 的 app-specific external files）。
-- 文件名固定：`MusicLibrary.json`。
+- 文件名固定：`config.json`。
 - 覆盖文件后，在首页右上角 `⋮` →「重新加载配置」即可，无需重装 APK。
 
 ## 更新命令
 
 ```powershell
-adb push MusicLibrary.json /sdcard/Android/data/com.biliplayer.biliplayer/files/MusicLibrary.json
+adb push config.json /sdcard/Android/data/com.biliplayer.biliplayer/files/config.json
 adb shell am force-stop com.biliplayer.biliplayer
 adb shell am start -n com.biliplayer.biliplayer/.MainActivity
 ```
@@ -24,7 +24,7 @@ adb shell am start -n com.biliplayer.biliplayer/.MainActivity
 
 ## 加载优先级
 
-1. 外置 `MusicLibrary.json`（存在且 schema/语义校验通过）；
+1. 外置 `config.json`（存在且 schema/语义校验通过）；
 2. APK 内置 `assets/default.bilicfg`；
 3. `assets/config.json`（最后回退）。
 
@@ -36,7 +36,7 @@ adb shell am start -n com.biliplayer.biliplayer/.MainActivity
 
 ```text
 来源：外置配置
-当前文件：/storage/emulated/0/Android/data/.../files/MusicLibrary.json
+当前文件：/storage/emulated/0/Android/data/.../files/config.json
 外置文件：同上
 ```
 

@@ -19,7 +19,7 @@
 
 ## 打开时做什么
 
-1. 先读本地缓存 `collection_overrides_v3.json`，命中则直接显示（离线/秒开）；
+1. 先读本地缓存 `collection_overrides_v4.json`，命中则直接显示（离线/秒开）；
 2. 缓存缺失时按类型请求：
 
 ```text
@@ -38,16 +38,16 @@ GET /x/web-interface/view?bvid=…
 4. 结果写入 App 私有目录：
 
 ```text
-<app support>/collection_overrides_v3.json
+<app support>/collection_overrides_v4.json
 ```
 
 5. 加载失败时显示错误与「重试」，不阻塞其它页面。
 
 ## 与配置的关系
 
-- 只更新播放器本地缓存，不改 `MusicLibrary.json`，也不改内置包；
+- 只更新播放器本地缓存，不改 `config.json`，也不改内置包；
 - 下次启动仍会使用缓存；点「刷新」重新拉取；
-- 想强制清空缓存，清除 App 数据或删除 `collection_overrides_v3.json`。
+- 想强制清空缓存，清除 App 数据或删除 `collection_overrides_v4.json`。
 
 ## 限制
 

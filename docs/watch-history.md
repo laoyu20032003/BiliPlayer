@@ -41,7 +41,7 @@
 
 - **适用**：评书、戏曲等长系列；音乐 / 舞蹈默认关。
 - **开关**：`features.history`（config 级，已在 schema 与两端模型里，默认 `true`；编辑器在**根目录**属性面板可切换「支持播放历史」）。
-- **落盘**：App 私有目录 `watch_history.json`（与 `collection_overrides_v3.json` 同风格）。
+- **落盘**：App 私有目录 `watch_history.json`（与 `collection_overrides_v4.json` 同风格）。
 - **写盘**：位置更新只改内存，每 ~5 秒落盘；暂停 / 切集 / 退出 / 进后台立即落盘。
 - **容量**：500 部（一部一条，很省）。
 - **隔离**：各 flavor 的 applicationId 不同 → 各自私有目录。

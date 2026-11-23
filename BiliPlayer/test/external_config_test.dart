@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'test_utils.dart';
 
 void main() {
-  test('外置 MusicLibrary.json 优先于内置配置', () async {
+  test('外置 config.json 优先于内置配置', () async {
     final shared = sharedDirectory();
     final temp = await Directory.systemTemp.createTemp('biliplayer-config');
-    final target = File('${temp.path}${Platform.pathSeparator}MusicLibrary.json');
+    final target = File('${temp.path}${Platform.pathSeparator}${ConfigRepository.externalFileName}');
     await target.writeAsString(
       File('${shared.path}/fixtures/valid/minimal.json').readAsStringSync(),
     );

@@ -32,7 +32,7 @@ class ConfigRepository {
 
   static const String bundleAsset = 'assets/default.bilicfg';
   static const String jsonAsset = 'assets/config.json';
-  static const String externalFileName = 'MusicLibrary.json';
+  static const String externalFileName = 'config.json';
   /// 构建期通过 `--dart-define=CONFIG_ASSET=assets/configs/story.json` 指定内置配置。
   static const String configAssetOverride = String.fromEnvironment('CONFIG_ASSET');
 

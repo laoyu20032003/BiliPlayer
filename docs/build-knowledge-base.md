@@ -89,7 +89,18 @@
 | `fetch_user_videos(mid)` | 拉某 UP主 的投稿（分页） |
 | `video_info(bvid)` | 稿件信息（分 P / owner / cover） |
 
-### 脚本（`BiliManager/tools/`）
+### 脚本
+
+通用脚本（`BiliManager/tools/`）：
+
+| 脚本 | 用途 |
+| --- | --- |
+| `fetch_covers.py` | 统一封面抓取：按 flavor 自动选来源（music→网易云，story/其它→百度百科+B站兜底） |
+| `match_covers.py` | 把本地图片按「目录标题」匹配设为封面（支持 `--manifest` 批量清单） |
+| `copy_covers.py` | 只复制 JSON 引用的封面到打包目录（避免每个 APK 带全部封面） |
+| `gen_dir_covers.py` | 生成统一风格的目录封面 |
+
+舞蹈库专属脚本（`libraries/dance/tools/`）：
 
 | 脚本 | 用途 |
 | --- | --- |
@@ -97,13 +108,10 @@
 | `crawl_dance_ups.py` | 雪球爬虫（种子+联想+相关推荐+累积） |
 | `fill_from_links.py` | 给链接「上溯」（视频 → UP主 合集） |
 | `fill_dance_singles.py` | 补单视频 / 视频组（填空分类） |
-| `fetch_covers.py` | 统一封面抓取：按 flavor 自动选来源（music→网易云，story/其它→百度百科+B站兜底） |
-| `match_covers.py` | 把本地图片按「目录标题」匹配设为封面（支持 `--manifest` 批量清单） |
-| `copy_covers.py` | 只复制 JSON 引用的封面到打包目录（避免每个 APK 带全部封面） |
 
 ### 如何适配新主题（改 4 处）
 
-把 `crawl_dance_ups.py` 复制一份，只改这几个常量：
+把 `libraries/dance/tools/crawl_dance_ups.py` 复制一份，只改这几个常量：
 
 1. `LEAF_DIRS` —— 分类树（叶子路径，`/` 表示嵌套）；
 2. `SEED_KEYWORDS` —— 每类的种子搜索词；
@@ -122,7 +130,7 @@
 4. 跑 `crawl_*.py` 若干轮累积；
 5. 人工筛选去噪、移动归类；
 6. 用 `fill_from_links.py` / `fill_*_singles.py` 补薄弱分类；
-7. 编辑器打开 `Library.json` 微调 → 导出/打包。
+7. 编辑器打开 `config.json` 微调 → 导出/打包。
 
 ---
 

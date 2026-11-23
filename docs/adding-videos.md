@@ -89,7 +89,7 @@ libraries/                            # 绝对路径：D:\GitHub\BiliPlayer\libr
 └─ dance/config.json
 ```
 
-管理器打开 `libraries/<flavor>/config.json` 即可；个人库内容可按需提交（`.gitignore` 已排除旧目录 `BiliManager/BiliPlayerData/` 与 `BiliManager/assets/`）。
+管理器打开 `libraries/<flavor>/config.json` 即可；个人库内容可按需提交（旧目录 `BiliManager/BiliPlayerData/` 与 `BiliManager/assets/` 已删除，封面统一放 `libraries/<flavor>/covers/`）。
 
 ## 5. 相关代码
 
