@@ -66,6 +66,7 @@ from ..commands import (
 )
 from ..document import DocumentError, LibraryDocument, new_config, utc_now
 from ..settings import (
+    app_settings,
     forget_recent_file,
     most_recent_file,
     recent_files,
@@ -79,6 +80,7 @@ from .user_videos_dialog import UserVideosDialog
 from .drop_urls import debug_drop_mime, extract_drop_url, has_drop_payload
 from .login_dialog import LoginDialog
 from .preview_pane import PreviewPane, format_duration
+from .settings_dialog import SettingsDialog
 
 # 中文名称按拼音排序（与 Windows 资源管理器一致）
 try:
@@ -196,10 +198,11 @@ class AvailabilityWorker(QThread):
     progress = pyqtSignal(str, str, str)
     finished_all = pyqtSignal(int, int, int)
 
-    def __init__(self, targets: list[tuple[str, str, dict[str, Any]]], cookies: dict[str, str]) -> None:
+    def __init__(self, targets: list[tuple[str, str, dict[str, Any]]], cookies: dict[str, str], delay: float = 0.3) -> None:
         super().__init__()
         self.targets = targets
         self.cookies = cookies
+        self.delay = delay
 
     def run(self) -> None:  # noqa: D401
         import time
@@ -234,7 +237,8 @@ class AvailabilityWorker(QThread):
                     code = getattr(exc, "code", None)
                     if code in (-404, 62002, 62004, 62012):
                         state = "bad"
-                    elif code in (-403, -101, 87007, 87008):
+                    elif code in (-403, -101, 87007, 87008, -352, -412):
+                        # -352 风控 / -412 请求被拦截：限流导致，属「受限」而非内容失效
                         state = "restricted"
                     else:
                         state = "error"
@@ -246,7 +250,7 @@ class AvailabilityWorker(QThread):
                 except Exception as exc:  # noqa: BLE001
                     self.progress.emit(node_id, "error", str(exc))
                     error += 1
-                time.sleep(0.08)
+                time.sleep(self.delay)  # 间隔可在「设置」里调，避免触发 B 站风控（-352/-412）
         finally:
             client.close()
             self.finished_all.emit(ok, bad, error)
@@ -548,6 +552,9 @@ class MainWindow(QMainWindow):
         self.act_clear_availability = QAction("清除可用性结果", self)
         self.act_clear_availability.triggered.connect(self._clear_availability)
 
+        self.act_settings = QAction("设置…", self)
+        self.act_settings.triggered.connect(self._open_settings)
+
         self.act_export = QAction("导出配置包…", self)
         self.act_export.triggered.connect(self._export_bundle)
 
@@ -592,6 +599,8 @@ class MainWindow(QMainWindow):
         tool_menu = self.menuBar().addMenu("工具(&T)")
         tool_menu.addAction(self.act_check_availability)
         tool_menu.addAction(self.act_clear_availability)
+        tool_menu.addSeparator()
+        tool_menu.addAction(self.act_settings)
 
         bili_menu = self.menuBar().addMenu("哔哩哔哩(&B)")
         bili_menu.addAction(self.act_login)
@@ -1098,32 +1107,42 @@ class MainWindow(QMainWindow):
             return "未检查", "尚未检查可用性", "#9E9E9E"
         return "—", "", ""
 
-    def _availability_targets(self) -> list[tuple[str, str, dict[str, Any]]]:
+    def _availability_targets(self, node_id: str | None = None) -> list[tuple[str, str, dict[str, Any]]]:
         if self.doc is None:
             return []
         targets: list[tuple[str, str, dict[str, Any]]] = []
-        for album, _parent in self.doc.iter_albums():
+
+        def collect(album: dict[str, Any]) -> None:
             source = album.get("source") or {}
             if source.get("kind") == "collection":
                 targets.append((str(album.get("id")), "collection", album))
-                continue
+                return
             if source.get("kind") == "videoGroup":
                 targets.append((str(album.get("id")), "videoGroup", album))
-                continue
+                return
             for item in album.get("items") or []:
                 if str(item.get("kind") or "video") == "video":
                     targets.append((str(item.get("id")), "video", item))
+            for child in album.get("albums") or []:
+                collect(child)
+
+        if node_id is None or node_id == "root":
+            collect(self.doc.root)
+        else:
+            found = self.doc.find(node_id)
+            if found is not None and found[2] == "album":
+                collect(found[0])
         return targets
 
-    def _check_availability(self) -> None:
+    def _check_availability(self, node_id: str | None = None) -> None:
         if self.doc is None:
             return
         worker = self._availability_worker
         if worker is not None and worker.isRunning():
             return
-        targets = self._availability_targets()
+        targets = self._availability_targets(node_id)
         if not targets:
-            QMessageBox.information(self, "没有可检查项", "配置里没有视频或合集。")
+            QMessageBox.information(self, "没有可检查项", "这个范围内没有视频或合集。")
             return
         self._availability = {
             node_id: {"state": "checking", "message": ""}
@@ -1133,9 +1152,10 @@ class MainWindow(QMainWindow):
         self._availability_done = 0
         self._sync_tree(select_id=self._current_id or "root")
         self.statusBar().showMessage(f"正在检查可用性 0/{self._availability_total}…")
-        self._log(f"开始检查可用性：{self._availability_total} 项（目录忽略）")
+        self._log(f"开始检查可用性：{self._availability_total} 项")
 
-        worker = AvailabilityWorker(targets, dict(self.client.cookies))
+        delay = float(app_settings().get("availabilityDelay", 0.3))
+        worker = AvailabilityWorker(targets, dict(self.client.cookies), delay=delay)
         worker.progress.connect(
             lambda node_id, state, message, w=worker: self._on_availability_progress(
                 w, node_id, state, message
@@ -1177,8 +1197,58 @@ class MainWindow(QMainWindow):
             return
         self._availability_worker = None
         self.act_check_availability.setEnabled(self.doc is not None)
+        self._compute_directory_availability()
+        self._sync_tree(select_id=self._current_id or "root")
         self.statusBar().clearMessage()
         self._log(f"可用性检查完成：正常 {ok}，失效/受限 {bad}，错误 {error}")
+
+    def _dir_availability_message(self, states: list[str]) -> str:
+        counts = {"bad": 0, "restricted": 0, "error": 0}
+        for state in states:
+            if state in counts:
+                counts[state] += 1
+        parts = []
+        for key, label in (("bad", "失效"), ("restricted", "受限"), ("error", "错误")):
+            if counts[key]:
+                parts.append(f"{counts[key]} {label}")
+        return "子项：" + " / ".join(parts) if parts else "全部正常"
+
+    def _compute_directory_availability(self) -> None:
+        """由下而上汇总目录可用性：普通目录取其子树最差状态，错误向上传导。"""
+        if self.doc is None:
+            return
+        priority = {"error": 3, "bad": 2, "restricted": 1, "ok": 0}
+
+        def worst_of(states: list[str]) -> str | None:
+            return max(states, key=lambda s: priority.get(s, -1)) if states else None
+
+        def compute(album: dict[str, Any]) -> str | None:
+            states: list[str] = []
+            for child in album.get("albums") or []:
+                child_state = compute(child)
+                if child_state:
+                    states.append(child_state)
+            for item in album.get("items") or []:
+                state = self._availability.get(str(item.get("id")), {}).get("state")
+                if state and state != "checking":
+                    states.append(state)
+            source_kind = (album.get("source") or {}).get("kind")
+            album_id = str(album.get("id"))
+            if source_kind in ("collection", "videoGroup"):
+                self_state = self._availability.get(album_id, {}).get("state")
+                if self_state and self_state != "checking":
+                    states.append(self_state)
+                return worst_of(states) or "ok"
+            worst = worst_of(states)
+            if worst:
+                self._availability[album_id] = {
+                    "state": worst,
+                    "message": self._dir_availability_message(states),
+                }
+                return worst
+            return None
+
+        compute(self.doc.root)
 
     def _update_availability_item(self, node_id: str) -> None:
         iterator = QTreeWidgetItemIterator(self.tree)
@@ -1216,6 +1286,12 @@ class MainWindow(QMainWindow):
             worker.requestInterruption()
             worker.wait(1500)
         self._availability_worker = None
+
+    def _open_settings(self) -> None:
+        dialog = SettingsDialog(self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            dialog.apply()
+            self._log("设置已保存")
 
     def _cover_icon(self, cover: str) -> QIcon | None:
         path = asset_path(cover) if cover else None
@@ -1580,6 +1656,7 @@ class MainWindow(QMainWindow):
             labels.append("刷新合集")
         elif source_kind == "videoGroup":
             labels.append("刷新视频组")
+        labels.append("检查可用性")
         if node.get("id") == "root":
             labels.append("重新统计视频数")
             labels.append("展开所有子目录")
@@ -1644,6 +1721,8 @@ class MainWindow(QMainWindow):
             self._refresh_collection(node_id)
         elif label == "刷新视频组":
             self._refresh_video_group(node_id)
+        elif label == "检查可用性":
+            self._check_availability(node_id)
         elif label == "排序":
             self._sort_children(node_id)
         elif label == "展开所有子目录":

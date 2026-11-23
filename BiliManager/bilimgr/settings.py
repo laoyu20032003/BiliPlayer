@@ -114,3 +114,35 @@ def save_tree_expanded(path: Path | str, expanded_ids: list[str]) -> None:
 def tree_expanded(path: Path | str) -> list[str]:
     key = str(_resolve(path))
     return [str(v) for v in _tree_expanded_map().get(key, [])]
+
+
+# --------------------------------------------------------------------------
+# 应用设置（可扩展的键值配置，编辑器「设置…」对话框里编辑）
+# --------------------------------------------------------------------------
+
+SETTINGS_KEY = "appSettings"
+DEFAULT_SETTINGS: dict[str, object] = {
+    "availabilityDelay": 0.3,  # 可用性检查每个请求的间隔（秒），越大越不易触发 B 站风控
+}
+
+
+def app_settings() -> dict[str, object]:
+    """返回合并了默认值的应用设置（未持久化的键用默认值）。"""
+    data: dict[str, object] = dict(DEFAULT_SETTINGS)
+    raw = _store().value(SETTINGS_KEY, "")
+    if raw:
+        try:
+            loaded = json.loads(str(raw))
+            if isinstance(loaded, dict):
+                data.update(loaded)
+        except (ValueError, TypeError):
+            pass
+    return data
+
+
+def set_app_setting(key: str, value: object) -> None:
+    """写一个应用设置项并持久化。"""
+    data = app_settings()
+    data[key] = value
+    _store().setValue(SETTINGS_KEY, json.dumps(data, ensure_ascii=False))
+    _store().sync()

@@ -20,8 +20,8 @@ if errorlevel 1 (
     exit /b 1
 )
 
-rem GUI 模式：pythonw 不创建控制台窗口。
-rem 运行日志：%LOCALAPPDATA%\BiliManager\manager.log
+rem GUI mode: pythonw runs without a console window.
+rem Log: %LOCALAPPDATA%\BiliManager\manager.log
 where pyw >nul 2>nul
 if not errorlevel 1 (
     start "" pyw -3.12 -m bilimgr

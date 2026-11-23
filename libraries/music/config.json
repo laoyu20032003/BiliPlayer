@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-11-23T07:03:22Z",
+    "updatedAt": "2026-11-23T08:47:56Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -4756,20 +4756,37 @@
             {
               "id": "alb_d650fddb",
               "title": "阿吉太",
-              "albums": [],
+              "albums": [
+                {
+                  "id": "alb_38962640",
+                  "title": "阿吉太组合翻唱过的歌曲合集（2017年至今）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 426333710,
+                    "seasonId": 3713093,
+                    "title": "阿吉太组合翻唱过的歌曲合集（2017年至今）",
+                    "url": "https://space.bilibili.com/426333710/channel/collectiondetail?sid=3713093&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-23T08:27:55Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ce5d51d072daf0b24ac568f826edabbb3e331372.jpg",
+                  "x-total": 22
+                }
+              ],
               "items": [
                 {
-                  "bvid": "BV1J75KzKELi",
-                  "aid": 114472538611374,
-                  "cid": 29856960265,
-                  "title": "阿衣莫 - 阿吉太组合【Hi-Res无损音质】",
-                  "cover": "https://i1.hdslb.com/bfs/archive/315e91655a9e698f942f907fdce8705492cfeafb.jpg",
-                  "durationSeconds": 315,
-                  "upName": "知己音乐",
-                  "upMid": 1938249283,
-                  "publishedAt": "2025-05-08T13:58:18Z",
+                  "bvid": "BV1uRpn6iE7b",
+                  "aid": 117422392675161,
+                  "cid": 42655942608,
+                  "title": "《阿衣莫》演唱:阿吉太组合",
+                  "cover": "https://i1.hdslb.com/bfs/archive/62fb155d9c1ef5df1cc011c7468efd39e28107f6.jpg",
+                  "durationSeconds": 261,
+                  "upName": "春鸿眯happy",
+                  "upMid": 1046461641,
+                  "publishedAt": "2026-10-11T13:01:01Z",
                   "kind": "video",
-                  "id": "vid_05332020"
+                  "id": "vid_2cb7b0e1"
                 },
                 {
                   "bvid": "BV1gv411u7rK",
@@ -4783,6 +4800,19 @@
                   "publishedAt": "2021-10-20T18:23:23Z",
                   "kind": "video",
                   "id": "vid_e62e8c03"
+                },
+                {
+                  "bvid": "BV1qA4y1d7eT",
+                  "aid": 897106762,
+                  "cid": 733134754,
+                  "title": "阿吉太组合《阿衣莫》彝族民歌火了尤其是那句阿依妞妞，让人动力满满",
+                  "cover": "https://i1.hdslb.com/bfs/archive/044d2786dca92dd642d63fe19bc6ba52daedc862.jpg",
+                  "durationSeconds": 283,
+                  "upName": "小壹哥OvO",
+                  "upMid": 59099816,
+                  "publishedAt": "2022-05-30T01:20:00Z",
+                  "kind": "video",
+                  "id": "vid_26c2c4ae"
                 },
                 {
                   "bvid": "BV1fq4y167Zz",
@@ -4811,30 +4841,17 @@
                   "id": "vid_0ebc7994"
                 },
                 {
-                  "bvid": "BV1uRpn6iE7b",
-                  "aid": 117422392675161,
-                  "cid": 42655942608,
-                  "title": "《阿衣莫》演唱:阿吉太组合",
-                  "cover": "https://i1.hdslb.com/bfs/archive/62fb155d9c1ef5df1cc011c7468efd39e28107f6.jpg",
-                  "durationSeconds": 261,
-                  "upName": "春鸿眯happy",
-                  "upMid": 1046461641,
-                  "publishedAt": "2026-10-11T13:01:01Z",
+                  "bvid": "BV1J75KzKELi",
+                  "aid": 114472538611374,
+                  "cid": 29856960265,
+                  "title": "阿衣莫 - 阿吉太组合【Hi-Res无损音质】",
+                  "cover": "https://i1.hdslb.com/bfs/archive/315e91655a9e698f942f907fdce8705492cfeafb.jpg",
+                  "durationSeconds": 315,
+                  "upName": "知己音乐",
+                  "upMid": 1938249283,
+                  "publishedAt": "2025-05-08T13:58:18Z",
                   "kind": "video",
-                  "id": "vid_2cb7b0e1"
-                },
-                {
-                  "bvid": "BV1qA4y1d7eT",
-                  "aid": 897106762,
-                  "cid": 733134754,
-                  "title": "阿吉太组合《阿衣莫》彝族民歌火了尤其是那句阿依妞妞，让人动力满满",
-                  "cover": "https://i1.hdslb.com/bfs/archive/044d2786dca92dd642d63fe19bc6ba52daedc862.jpg",
-                  "durationSeconds": 283,
-                  "upName": "小壹哥OvO",
-                  "upMid": 59099816,
-                  "publishedAt": "2022-05-30T01:20:00Z",
-                  "kind": "video",
-                  "id": "vid_26c2c4ae"
+                  "id": "vid_05332020"
                 }
               ],
               "circularCover": true,
@@ -43299,10 +43316,10 @@
                     "seasonId": 8575041,
                     "title": "Sarah Brightman歌曲合集",
                     "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=8575041&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-12T08:02:46Z"
+                    "updatedAt": "2026-11-23T08:30:57Z"
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/2d3703b5ad538890ea439622dab61bb5cca488a6.jpg",
-                  "x-total": 17
+                  "x-total": 18
                 }
               ],
               "items": [],
@@ -43843,6 +43860,13 @@
               "cover": "asset://assets/music/cover-a37568d0.jpg"
             },
             {
+              "id": "alb_4f6d2401",
+              "title": "李艺真 Ailee",
+              "albums": [],
+              "items": [],
+              "cover": "asset://assets/music/cover-52929573.jpg"
+            },
+            {
               "id": "alb_693e8d33",
               "title": "日韩破亿神曲！持续更新！",
               "albums": [],
@@ -43857,6 +43881,22 @@
               },
               "cover": "https://archive.biliimg.com/bfs/archive/5932ceeecc95df6f663463e1602865963192c1e6.jpg",
               "x-total": 170
+            },
+            {
+              "id": "alb_69616c0e",
+              "title": "韩国",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 5095336,
+                "seasonId": 8009798,
+                "title": "韩国",
+                "url": "https://space.bilibili.com/5095336/channel/collectiondetail?sid=8009798&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-11-23T08:41:29Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/9c58c5c7d8281bf3f06d0639840dc5aeeff40a90.jpg",
+              "x-total": 21
             }
           ],
           "items": [],
@@ -47267,6 +47307,22 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/c73e4f9eafdec44ea8fe84658bda9090549416dd.jpg",
                   "x-total": 6
+                },
+                {
+                  "id": "alb_836f5c72",
+                  "title": "华语乐坛佳作",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 2043250564,
+                    "seasonId": 8973507,
+                    "title": "华语乐坛佳作",
+                    "url": "https://space.bilibili.com/2043250564/channel/collectiondetail?sid=8973507&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-23T08:46:06Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/58e9f99e45a10c67589d29a7cded3254e8778274.jpg",
+                  "x-total": 392
                 }
               ],
               "items": []
@@ -48263,6 +48319,22 @@
               },
               "cover": "https://archive.biliimg.com/bfs/archive/0294cbeac5901a7aff2868a5ef3462a026de983d.jpg",
               "x-total": 17
+            },
+            {
+              "id": "alb_4e9a311f",
+              "title": "“这歌真好看！”",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 2043250564,
+                "seasonId": 4847993,
+                "title": "“这歌真好看！”",
+                "url": "https://space.bilibili.com/2043250564/channel/collectiondetail?sid=4847993&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-11-23T08:44:33Z"
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/1f1f0cdb6421cbb8fe18c5acfabe842dff160bf8.jpg",
+              "x-total": 45
             }
           ],
           "items": [],

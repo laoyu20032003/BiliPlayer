@@ -47,6 +47,12 @@ def _install_logging() -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Windows 控制台默认 GBK，显式把 stdout/stderr 切到 UTF-8，避免中文乱码。
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     _install_logging()
     install_hidden_subprocess_defaults()
     _LOGGER.info("BiliManager starting")

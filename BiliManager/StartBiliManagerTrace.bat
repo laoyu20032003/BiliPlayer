@@ -2,8 +2,8 @@
 setlocal
 cd /d "%~dp0"
 
-rem 诊断模式：不隐藏窗口，记录每一个新进程与控制台窗口。
-rem 复现闪窗后关闭 BiliManager，把日志发回即可定位。
+rem Diagnostic mode: do not hide windows; audit every new process and console window.
+rem Reproduce the flashing window, close BiliManager, and send back the log to locate it.
 set BILIMGR_PROCESS_AUDIT=1
 set BILIMGR_CONSOLE_AUDIT=1
 set BILIMGR_HIDE_CHILD_CONSOLE=0
