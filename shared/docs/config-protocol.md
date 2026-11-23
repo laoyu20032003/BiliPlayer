@@ -314,7 +314,7 @@ my-library.bilicfg
 | 限制 | 值 | 错误码 |
 | --- | --- | --- |
 | 最大深度（根 = 1） | 6 | `E_TOO_DEEP` |
-| 节点总数（album + item） | 3000 | `E_TOO_MANY_NODES` |
+| 节点总数（album + item） | 6000 | `E_TOO_MANY_NODES` |
 | 单专辑子目录 | 500 | Schema |
 | 单专辑条目 | 500 | Schema |
 
@@ -393,7 +393,7 @@ alb_music.items         → 音乐 01
 | `E_SCHEMA` | Schema 校验失败 | 编辑器定位字段；播放器拒绝加载 |
 | `E_DUP_NODE_ID` | album/item 的 `id` 全树唯一 | 阻止导出 |
 | `E_TOO_DEEP` | 深度 ≤ 6 | 阻止导出 |
-| `E_TOO_MANY_NODES` | 节点总数 ≤ 3000 | 阻止导出 |
+| `E_TOO_MANY_NODES` | 节点总数 ≤ 6000 | 阻止导出 |
 | `E_MISSING_ASSET` | `asset://` 文件存在且不越界 | 阻止导出 |
 
 编辑器警告（不阻断保存）：

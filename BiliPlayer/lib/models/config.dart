@@ -728,7 +728,7 @@ class FeatureFlags {
 
 class ConfigValidator {
   static const int maxDepth = 6;
-  static const int maxNodes = 3000;
+  static const int maxNodes = 6000;
 
   static List<ConfigIssue> validate(LibraryConfig config) {
     final issues = <ConfigIssue>[];

@@ -20,13 +20,6 @@ $variants = @(
 
 New-Item -ItemType Directory -Force $configsDir | Out-Null
 
-# 复制本地封面资源（asset://assets/... 引用）到 Flutter 资源目录
-$coversSrc = "$repoRoot\BiliManager\assets"
-if (Test-Path $coversSrc) {
-    Copy-Item "$coversSrc\*" "$PSScriptRoot\assets" -Force
-    Write-Host "==> 已复制封面资源：$coversSrc -> $PSScriptRoot\assets"
-}
-
 Write-Host "==> flutter clean"
 flutter clean
 if ($LASTEXITCODE -ne 0) { Write-Error "flutter clean 失败"; exit 1 }
@@ -46,6 +39,9 @@ foreach ($v in $variants) {
         exit 1
     }
     Copy-Item $json $dest -Force
+    # 只复制该 flavor 引用的封面（asset://assets/...）
+    py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --json $json --dest "$PSScriptRoot\assets"
+    if ($LASTEXITCODE -ne 0) { Write-Error "封面复制失败：$flavor"; exit 1 }
     flutter build apk --release --flavor $flavor --dart-define="CONFIG_ASSET=assets/configs/$flavor.json"
     if ($LASTEXITCODE -ne 0) {
         Write-Error "打包失败：$flavor"

@@ -203,7 +203,7 @@ Platform      Android Keystore, ExoPlayer
 | 模块 | 说明 |
 | --- | --- |
 | `models/config.dart` | 严格解析（未知字段报错）、ID/资源引用校验、`flatten`/`pathTo`/`findAlbum` |
-| `ConfigValidator` | 重复 ID、深度 ≤ 6、节点 ≤ 3000 |
+| `ConfigValidator` | 重复 ID、深度 ≤ 6、节点 ≤ 6000 |
 | 配置加载 | `assets/config.json` → 解析 → 语义校验；失败显示诊断页，不白屏 |
 | 浏览 | 根目录/子目录页；单列行；合集页打开时动态拉取（本地缓存） |
 | 队列 | 「播放全部」按 `playback.order` 展开，播放页显示队列与上一个/下一个 |

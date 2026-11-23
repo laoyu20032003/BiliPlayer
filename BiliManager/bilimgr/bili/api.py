@@ -704,7 +704,7 @@ class BiliClient:
                     "cid": int(entry.get("cid") or 0),
                     "part": part,
                     "durationSeconds": int(entry.get("duration") or 0),
-                    "title": f"{base_title} - {part}" if part else f"{base_title} P{index}",
+                    "title": part if part else f"P{index}",
                 }
             )
         title = base_title

@@ -100,6 +100,7 @@
 | `fetch_singer_covers.py` | 给歌手目录批量抓网易云头像（支持多目录 + 名称 OVERRIDES） |
 | `fetch_story_covers.py` | 给评书艺人批量抓百度百科肖像（B 站封面兜底） |
 | `match_covers.py` | 把本地图片按「目录标题」匹配设为封面（支持 `--manifest` 批量清单） |
+| `copy_covers.py` | 只复制 JSON 引用的封面到打包目录（避免每个 APK 带全部封面） |
 
 ### 如何适配新主题（改 4 处）
 
