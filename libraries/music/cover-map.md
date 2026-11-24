@@ -389,3 +389,11 @@
 | 我的播放库/纯音乐 | cover-8bbf29f0.jpg |
 | 李孝利 | cover-07f90049.jpg |
 | Wonder Girls | cover-8b1b6247.jpg |
+| 少女时代 | cover-aef93772.jpg |
+| T-ara | cover-378d7aa9.jpg |
+| Shila Amzah 茜拉 | cover-7e412307.jpg |
+| 光良 | cover-580bce33.jpg |
+| 李佩玲 | cover-e9c503c5.jpg |
+| 徐誉滕 | cover-bb71260e.jpg |
+| 欢子 | cover-fd867647.jpg |
+| 慕容晓晓 | cover-52ff4b62.jpg |

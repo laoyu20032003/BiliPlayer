@@ -2134,10 +2134,16 @@ class MainWindow(QMainWindow):
             or (node.get("source") or {}).get("kind") in ("collection", "videoGroup")
         ):
             return
+        flavor = self._current_flavor()
+        if flavor:
+            start_dir = LIBRARIES_DIR / flavor / "covers"
+            start_dir.mkdir(parents=True, exist_ok=True)
+        else:
+            start_dir = PROJECT_ROOT
         filename, _ = QFileDialog.getOpenFileName(
             self,
             "选择目录封面",
-            str(PROJECT_ROOT),
+            str(start_dir),
             "图片 (*.png *.jpg *.jpeg *.webp *.bmp)",
         )
         if not filename:
