@@ -1,0 +1,436 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "knots-library",
+    "name": "绳结知识库",
+    "version": "0.1.0",
+    "createdAt": "2026-11-25T01:45:00+08:00",
+    "updatedAt": "2026-11-24T18:47:01Z",
+    "locale": "zh-CN"
+  },
+  "branding": {
+    "appName": "绳结知识库",
+    "accentColor": "#C98A5E",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "绳结知识库",
+      "albums": [
+        {
+          "id": "type",
+          "title": "结构类型（结型）",
+          "albums": [
+            {
+              "id": "type-functional",
+              "title": "功能绳结",
+              "albums": [
+                {
+                  "id": "type-hitches",
+                  "title": "套结 hitches",
+                  "albums": [],
+                  "items": [],
+                  "desc": "把绳系到物体/另一条绳"
+                },
+                {
+                  "id": "type-loops",
+                  "title": "环状结 loops",
+                  "albums": [],
+                  "items": [],
+                  "desc": "固定/可调绳圈"
+                },
+                {
+                  "id": "type-bends",
+                  "title": "连接结 bends",
+                  "albums": [],
+                  "items": [],
+                  "desc": "连接两根或多根绳"
+                },
+                {
+                  "id": "type-stoppers",
+                  "title": "绳尾结 stoppers",
+                  "albums": [],
+                  "items": [],
+                  "desc": "绳端止索结构"
+                },
+                {
+                  "id": "type-whipping",
+                  "title": "绳端结 whipping",
+                  "albums": [],
+                  "items": [],
+                  "desc": "绳端防散封头"
+                },
+                {
+                  "id": "type-binding",
+                  "title": "捆缚结 binding",
+                  "albums": [],
+                  "items": [],
+                  "desc": "环抱物品捆束"
+                },
+                {
+                  "id": "type-lashings",
+                  "title": "编结 lashings",
+                  "albums": [],
+                  "items": [],
+                  "desc": "把杆件绑成结构"
+                },
+                {
+                  "id": "type-mats",
+                  "title": "垫结 mats",
+                  "albums": [],
+                  "items": [],
+                  "desc": "装饰垫交织路线"
+                },
+                {
+                  "id": "type-multi-loop",
+                  "title": "多圈结 multi-loop",
+                  "albums": [],
+                  "items": [],
+                  "desc": "多圈与复杂环路"
+                },
+                {
+                  "id": "type-coiling",
+                  "title": "盘绳结 coiling",
+                  "albums": [],
+                  "items": [],
+                  "desc": "盘放整理绳索"
+                },
+                {
+                  "id": "type-splices",
+                  "title": "绞接 splices",
+                  "albums": [],
+                  "items": [],
+                  "desc": "绳股拆分穿编绞接"
+                },
+                {
+                  "id": "type-special",
+                  "title": "特殊绳结 special",
+                  "albums": [],
+                  "items": [],
+                  "desc": "特殊用途/组合/辨别"
+                }
+              ]
+            },
+            {
+              "id": "type-chinese",
+              "title": "中国结·手串结",
+              "albums": [
+                {
+                  "id": "type-chinese-basic",
+                  "title": "基础结",
+                  "albums": [
+                    {
+                      "id": "结-蛇结",
+                      "title": "蛇结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-金刚结",
+                      "title": "金刚结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-双联结",
+                      "title": "双联结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-雀头结",
+                      "title": "雀头结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-双向平结",
+                      "title": "双向平结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-单向平结",
+                      "title": "单向平结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-十字结(玉米结)",
+                      "title": "十字结(玉米结)",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-凤尾结(八字结)",
+                      "title": "凤尾结(八字结)",
+                      "albums": [],
+                      "items": []
+                    }
+                  ]
+                },
+                {
+                  "id": "type-chinese-combo",
+                  "title": "组合结",
+                  "albums": [
+                    {
+                      "id": "结-双钱结",
+                      "title": "双钱结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-纽扣结",
+                      "title": "纽扣结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-琵琶结",
+                      "title": "琵琶结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-秘鲁结",
+                      "title": "秘鲁结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-酒窝结",
+                      "title": "酒窝结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-藻井结",
+                      "title": "藻井结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-酢浆草结",
+                      "title": "酢浆草结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-盘长结",
+                      "title": "盘长结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-同心结",
+                      "title": "同心结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-如意结",
+                      "title": "如意结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-文昌结",
+                      "title": "文昌结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-静心结",
+                      "title": "静心结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-曼陀罗结",
+                      "title": "曼陀罗结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-馨结",
+                      "title": "馨结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "结-相离结",
+                      "title": "相离结",
+                      "albums": [],
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "activity",
+          "title": "活动场景（用途）",
+          "albums": [
+            {
+              "id": "activity-functional",
+              "title": "功能场景",
+              "albums": [
+                {
+                  "id": "activity-outdoor",
+                  "title": "户外",
+                  "albums": [
+                    {
+                      "id": "act-camping",
+                      "title": "露营",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-climbing",
+                      "title": "攀岩·登山",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-caving",
+                      "title": "探洞",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-pioneering",
+                      "title": "先锋搭建",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-arborist",
+                      "title": "树艺",
+                      "albums": [],
+                      "items": []
+                    }
+                  ]
+                },
+                {
+                  "id": "activity-water",
+                  "title": "水上",
+                  "albums": [
+                    {
+                      "id": "act-fishing",
+                      "title": "钓鱼",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-boating",
+                      "title": "船艇·航海",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-diving",
+                      "title": "潜水",
+                      "albums": [],
+                      "items": []
+                    }
+                  ]
+                },
+                {
+                  "id": "activity-rescue",
+                  "title": "救援",
+                  "albums": [
+                    {
+                      "id": "act-fire-rescue",
+                      "title": "消防·救援",
+                      "albums": [],
+                      "items": []
+                    }
+                  ]
+                },
+                {
+                  "id": "activity-life",
+                  "title": "职业·生活",
+                  "albums": [
+                    {
+                      "id": "act-military",
+                      "title": "军事",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-scouting",
+                      "title": "童军",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-necktie",
+                      "title": "领带",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-theater",
+                      "title": "戏剧影视",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-rope-care",
+                      "title": "绳索护理",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "act-decorative",
+                      "title": "装饰(西方)",
+                      "albums": [],
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "activity-chinese",
+              "title": "中国用途",
+              "albums": [
+                {
+                  "id": "use-bracelet",
+                  "title": "文玩手串",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "use-jewelry",
+                  "title": "首饰配件",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "use-home",
+                  "title": "家居装饰",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "use-festival",
+                  "title": "婚庆·节庆·习俗",
+                  "albums": [],
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
