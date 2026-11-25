@@ -8,8 +8,9 @@
 | --- | --- |
 | `BiliManager/tools/` | 通用工具（封面抓取/匹配/生成/打包），跨 flavor |
 | `libraries/dance/tools/` | 舞蹈库专属的建库 / 爬取工具 |
+| `libraries/knots/tools/` | 绳结库专属的封面转换 / 图标生成工具 |
 
-> 通用脚本请在 `BiliManager/` 目录下执行；舞蹈库脚本请在 `libraries/dance/` 目录下执行（路径已在脚本内自动解析）。
+> 通用脚本请在 `BiliManager/` 目录下执行；舞蹈库脚本请在 `libraries/dance/`、绳结库脚本请在 `libraries/knots/` 目录下执行（路径已在脚本内自动解析）。
 
 ---
 
@@ -179,6 +180,39 @@ py -3.12 tools/fill_from_links.py
 cd libraries\dance
 # 先编辑 tools/fill_dance_singles.py 里的 FILL 列表
 py -3.12 tools/fill_dance_singles.py
+```
+
+---
+
+## 三、绳结库工具（`libraries/knots/tools/`）
+
+以下脚本在 `libraries/knots/` 目录下执行。
+
+### 11. `convert_knot_covers.py` — SVG 图标 → 两种色调封面
+
+把 3D 绳结的 SVG 图标转成两种色调的封面（应用场景=浅蓝、结的类型=浅琥珀），导入 `covers/` 并映射到 config.json。SVG 里的白色会替换成深色 `ICON_COLOR` 保证对比度。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/convert_knot_covers.py
+```
+
+### 12. `import_knot_images.py` — 绳结 webp 图片 → covers
+
+把单个绳结的 webp 图片导入 `covers/` 并生成 `knots-cover-map.md`（绳结名 → 封面文件）。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/import_knot_images.py
+```
+
+### 13. `gen_knots_launcher_icon.py` — 生成「结」启动图标
+
+生成 Android 桌面启动图标（棕底白「结」字，各密度 mipmap）+ `app_name`。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/gen_knots_launcher_icon.py
 ```
 
 ---

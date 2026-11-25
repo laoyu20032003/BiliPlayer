@@ -80,7 +80,8 @@ BiliPlayer/
 │  ├─ story/config.json + covers/ + build.ps1
 │  ├─ music/config.json + covers/ + build.ps1
 │  ├─ drama/config.json + covers/ + build.ps1
-│  └─ dance/config.json + covers/ + build.ps1
+│  ├─ dance/config.json + covers/ + build.ps1 + tools/   # 舞蹈库专属工具
+│  └─ knots/config.json + covers/ + build.ps1 + tools/   # 绳结库专属工具
 ├─ BiliPlayer/                        # Flutter 工程
 │  ├─ lib/models/config.dart          # 树模型 + 严格解析 + 语义校验
 │  ├─ lib/bili/                       # 登录、WBI、内容接口
