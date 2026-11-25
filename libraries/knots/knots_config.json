@@ -1,0 +1,5142 @@
+{
+  "meta": {
+    "name": "3D绳结",
+    "source": "https://knots3d.com/zh-CN/绳结",
+    "appVersion": "12.0.0",
+    "iconDir": "assets",
+    "categoryCount": 20,
+    "typeCount": 22,
+    "uniqueKnotCount": 246
+  },
+  "categories": [
+    {
+      "name": "必备绳结",
+      "icon": "assets/必备绳结.svg",
+      "knots": [
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "可调节绳结",
+          "id": "adjustablehitch",
+          "description": "调节绳索上的张力。",
+          "url": "/zh-CN/%E5%8F%AF%E8%B0%83%E8%8A%82%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/adjustablehitch.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "收缩结",
+          "id": "constrictorknot",
+          "description": "牢固的临时或半永久捆绑或夹紧。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/constrictorknot.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "滑结",
+          "id": "slipknot",
+          "description": "受拉时收紧的简易活套。",
+          "url": "/zh-CN/%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slipknot.webp"
+        },
+        {
+          "name": "环编双重半套钩结",
+          "id": "roundturntwohalfhitches",
+          "description": "将绳索牢固系在柱或环上的结。",
+          "url": "/zh-CN/%E7%8E%AF%E7%BC%96%E5%8F%8C%E9%87%8D%E5%8D%8A%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/roundturntwohalfhitches.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "自锁车夫结",
+          "id": "autolocktruckershitch",
+          "description": "使用复滑车机构固定货物的倍力系统。",
+          "url": "/zh-CN/%E8%87%AA%E9%94%81%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/autolocktruckershitch.webp"
+        },
+        {
+          "name": "舵副结",
+          "id": "midshipman",
+          "description": "可调摩擦结，用于受力绳索上。",
+          "url": "/zh-CN/%E8%88%B5%E5%89%AF%E7%BB%93",
+          "image": "assets/knots/midshipman.webp"
+        },
+        {
+          "name": "车夫结",
+          "id": "truckershitch",
+          "description": "使用滑轮组机制固定负荷的省力系统。",
+          "url": "/zh-CN/%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/truckershitch.webp"
+        },
+        {
+          "name": "锚结",
+          "id": "anchorhitch",
+          "description": "将绳索连接到锚、环或柱上。",
+          "url": "/zh-CN/%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/anchorhitch.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（手法）",
+          "id": "alpinebutterflyhandmethod",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E6%89%8B%E6%B3%95",
+          "image": "assets/knots/alpinebutterflyhandmethod.webp"
+        },
+        {
+          "name": "齐柏林结",
+          "id": "zeppelinbend",
+          "description": "连接两根绳索的出色抗卡死结。",
+          "url": "/zh-CN/%E9%BD%90%E6%9F%8F%E6%9E%97%E7%BB%93",
+          "image": "assets/knots/zeppelinbend.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "先锋",
+      "icon": "assets/先锋.svg",
+      "knots": [
+        {
+          "name": "三脚架编结",
+          "id": "tripodlashing",
+          "description": "创建用于营地和工程项目的三脚架结构。",
+          "url": "/zh-CN/%E4%B8%89%E8%84%9A%E6%9E%B6%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/tripodlashing.webp"
+        },
+        {
+          "name": "剪立编结",
+          "id": "shearlashing",
+          "description": "将两根杆子绑为支点，用于桥梁、杠杆或吊装。",
+          "url": "/zh-CN/%E5%89%AA%E7%AB%8B%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/shearlashing.webp"
+        },
+        {
+          "name": "十字编结",
+          "id": "diagonallashing",
+          "description": "将两根圆木或杆以一定角度捆绑在一起。",
+          "url": "/zh-CN/%E5%8D%81%E5%AD%97%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/diagonallashing.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "反穿结",
+          "id": "backsplice",
+          "description": "通过将绳股向后编织来防止绞合绳索散开。",
+          "url": "/zh-CN/%E5%8F%8D%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/backsplice.webp"
+        },
+        {
+          "name": "吊装结",
+          "id": "liftinghitch",
+          "description": "抓紧管子或杆子，承受纵向拉力或垂直吊装。",
+          "url": "/zh-CN/%E5%90%8A%E8%A3%85%E7%BB%93",
+          "image": "assets/knots/liftinghitch.webp"
+        },
+        {
+          "name": "四方编结",
+          "id": "squarelashing",
+          "description": "将两根杆直角牢固绑定的结。",
+          "url": "/zh-CN/%E5%9B%9B%E6%96%B9%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/squarelashing.webp"
+        },
+        {
+          "name": "圆周编结",
+          "id": "roundlashing",
+          "description": "将两根较短的杆接成一根较长的杆。",
+          "url": "/zh-CN/%E5%9C%86%E5%91%A8%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/roundlashing.webp"
+        },
+        {
+          "name": "日本四方编结",
+          "id": "japanesemarkII",
+          "description": "用于将两根杆子成直角捆绑在一起。",
+          "url": "/zh-CN/%E6%97%A5%E6%9C%AC%E5%9B%9B%E6%96%B9%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/japanesemarkII.webp"
+        },
+        {
+          "name": "林地扎带编结",
+          "id": "woodlandziptielashing",
+          "description": "将两根杆临时直角固定。",
+          "url": "/zh-CN/%E6%9E%97%E5%9C%B0%E6%89%8E%E5%B8%A6%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/woodlandziptielashing.webp"
+        },
+        {
+          "name": "横梁结",
+          "id": "transom",
+          "description": "用于直角绑定两根木棍或杆的轻型绑扎结。",
+          "url": "/zh-CN/%E6%A8%AA%E6%A2%81%E7%BB%93",
+          "image": "assets/knots/transom.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "西南部拉绳结",
+          "id": "westcountrylashing",
+          "description": "用较短的杆搭建一根长杆。",
+          "url": "/zh-CN/%E8%A5%BF%E5%8D%97%E9%83%A8%E6%8B%89%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/westcountrylashing.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "军事",
+      "icon": "assets/军事.svg",
+      "knots": [
+        {
+          "name": "三重滚结",
+          "id": "tripleroll",
+          "description": "简单的大型制动结。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%BB%9A%E7%BB%93",
+          "image": "assets/knots/tripleroll.webp"
+        },
+        {
+          "name": "三重称人结",
+          "id": "triplebowline",
+          "description": "在绳索中段形成三个固定环。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplebowline.webp"
+        },
+        {
+          "name": "乌利结",
+          "id": "uliknot",
+          "description": "为绳索末端增加重量以便远距离抛掷。",
+          "url": "/zh-CN/%E4%B9%8C%E5%88%A9%E7%BB%93",
+          "image": "assets/knots/uliknot.webp"
+        },
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字返穿结",
+          "id": "figure8followthru",
+          "description": "用于将绳索系到安全带或锚点的牢固绳环结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%94%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/figure8followthru.webp"
+        },
+        {
+          "name": "八字连接结",
+          "id": "figureeightbend",
+          "description": "牢固连接两条绳索,常用于攀登和救援作业。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/figureeightbend.webp"
+        },
+        {
+          "name": "单环结",
+          "id": "munter",
+          "description": "用于攀登和救援中受控下降或保护的摩擦结。",
+          "url": "/zh-CN/%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/munter.webp"
+        },
+        {
+          "name": "双套结（双环）",
+          "id": "clovehitchtwoloops",
+          "description": "无需使用绳端即可将绳索连接到铁锁上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E5%8F%8C%E7%8E%AF",
+          "image": "assets/knots/clovehitchtwoloops.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "反手结",
+          "id": "overhand",
+          "description": "简单的单股制动结。",
+          "url": "/zh-CN/%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/overhand.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "普鲁士结（绳尾）",
+          "id": "prusikendline",
+          "description": "将绳索连接到另一条绳索上的可移动摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E7%BB%93-%E7%BB%B3%E5%B0%BE",
+          "image": "assets/knots/prusikendline.webp"
+        },
+        {
+          "name": "水结",
+          "id": "waterknot",
+          "description": "连接两段扁带的结。",
+          "url": "/zh-CN/%E6%B0%B4%E7%BB%93",
+          "image": "assets/knots/waterknot.webp"
+        },
+        {
+          "name": "滑八字结",
+          "id": "slipfigureeight",
+          "description": "绳索中段可调节的绳套。",
+          "url": "/zh-CN/%E6%BB%91%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/slipfigureeight.webp"
+        },
+        {
+          "name": "环编双重半套钩结",
+          "id": "roundturntwohalfhitches",
+          "description": "将绳索牢固系在柱或环上的结。",
+          "url": "/zh-CN/%E7%8E%AF%E7%BC%96%E5%8F%8C%E9%87%8D%E5%8D%8A%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/roundturntwohalfhitches.webp"
+        },
+        {
+          "name": "瑞士腰胯结",
+          "id": "swissseat",
+          "description": "用绳索或扁带制作的基本速降安全带。",
+          "url": "/zh-CN/%E7%91%9E%E5%A3%AB%E8%85%B0%E8%83%AF%E7%BB%93",
+          "image": "assets/knots/swissseat.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "雀头结",
+          "id": "lanyardhitch",
+          "description": "临时将绳索系到柱子、环、口哨或姓名牌上。",
+          "url": "/zh-CN/%E9%9B%80%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/lanyardhitch.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "戏剧与电影",
+      "icon": "assets/戏剧与电影.svg",
+      "knots": [
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "后手套结",
+          "id": "backhandhitch",
+          "description": "将绳索固定到圆木或索具上。",
+          "url": "/zh-CN/%E5%90%8E%E6%89%8B%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/backhandhitch.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "束帆收绳结",
+          "id": "gasketcoil",
+          "description": "整齐存放绳索或细绳,防止缠绕以便处理。",
+          "url": "/zh-CN/%E6%9D%9F%E5%B8%86%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/gasketcoil.webp"
+        },
+        {
+          "name": "滑结",
+          "id": "slipknot",
+          "description": "受拉时收紧的简易活套。",
+          "url": "/zh-CN/%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slipknot.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "羊角结",
+          "id": "cleathitch",
+          "description": "将绳索固定到码头或船上的系缆桩上。",
+          "url": "/zh-CN/%E7%BE%8A%E8%A7%92%E7%BB%93",
+          "image": "assets/knots/cleathitch.webp"
+        },
+        {
+          "name": "自锁车夫结",
+          "id": "autolocktruckershitch",
+          "description": "使用复滑车机构固定货物的倍力系统。",
+          "url": "/zh-CN/%E8%87%AA%E9%94%81%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/autolocktruckershitch.webp"
+        },
+        {
+          "name": "车夫结",
+          "id": "truckershitch",
+          "description": "使用滑轮组机制固定负荷的省力系统。",
+          "url": "/zh-CN/%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/truckershitch.webp"
+        },
+        {
+          "name": "雀头结",
+          "id": "lanyardhitch",
+          "description": "临时将绳索系到柱子、环、口哨或姓名牌上。",
+          "url": "/zh-CN/%E9%9B%80%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/lanyardhitch.webp"
+        },
+        {
+          "name": "鞋带结",
+          "id": "bowknot",
+          "description": "常用于系鞋带。",
+          "url": "/zh-CN/%E9%9E%8B%E5%B8%A6%E7%BB%93",
+          "image": "assets/knots/bowknot.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "探洞",
+      "icon": "assets/探洞.svg",
+      "knots": [
+        {
+          "name": "三重渔人结",
+          "id": "triplefishermans",
+          "description": "牢固连接两条绳索或绳线，尤其适合细、易回弹或光滑的绳线。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplefishermans.webp"
+        },
+        {
+          "name": "九字结",
+          "id": "figurenineloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E4%B9%9D%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figurenineloop.webp"
+        },
+        {
+          "name": "克氏抓结",
+          "id": "klemheist",
+          "description": "方向性摩擦结，用于沿绳索上升或下降。",
+          "url": "/zh-CN/%E5%85%8B%E6%B0%8F%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/klemheist.webp"
+        },
+        {
+          "name": "兔耳结",
+          "id": "bunnyears",
+          "description": "在绳索中间形成两个牢固的绳环。",
+          "url": "/zh-CN/%E5%85%94%E8%80%B3%E7%BB%93",
+          "image": "assets/knots/bunnyears.webp"
+        },
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字返穿结",
+          "id": "figure8followthru",
+          "description": "用于将绳索系到安全带或锚点的牢固绳环结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%94%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/figure8followthru.webp"
+        },
+        {
+          "name": "八字连接结",
+          "id": "figureeightbend",
+          "description": "牢固连接两条绳索,常用于攀登和救援作业。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/figureeightbend.webp"
+        },
+        {
+          "name": "单环结",
+          "id": "munter",
+          "description": "用于攀登和救援中受控下降或保护的摩擦结。",
+          "url": "/zh-CN/%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/munter.webp"
+        },
+        {
+          "name": "双套结（双环）",
+          "id": "clovehitchtwoloops",
+          "description": "无需使用绳端即可将绳索连接到铁锁上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E5%8F%8C%E7%8E%AF",
+          "image": "assets/knots/clovehitchtwoloops.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "双称人结（绳中）",
+          "id": "bowlineonabight",
+          "description": "在绳索中间形成牢固的双绳环。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bowlineonabight.webp"
+        },
+        {
+          "name": "双重单结",
+          "id": "loopknot",
+          "description": "用于连接装备或形成锚点的简单牢固环。",
+          "url": "/zh-CN/%E5%8F%8C%E9%87%8D%E5%8D%95%E7%BB%93",
+          "image": "assets/knots/loopknot.webp"
+        },
+        {
+          "name": "收缩结",
+          "id": "constrictorknot",
+          "description": "牢固的临时或半永久捆绑或夹紧。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/constrictorknot.webp"
+        },
+        {
+          "name": "收缩结（绳中）",
+          "id": "constrictorinthebight",
+          "description": "不用绳端打成并从端头套到柱子上的收缩捆绑结。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/constrictorinthebight.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "水结",
+          "id": "waterknot",
+          "description": "连接两段扁带的结。",
+          "url": "/zh-CN/%E6%B0%B4%E7%BB%93",
+          "image": "assets/knots/waterknot.webp"
+        },
+        {
+          "name": "瑞士腰胯结",
+          "id": "swissseat",
+          "description": "用绳索或扁带制作的基本速降安全带。",
+          "url": "/zh-CN/%E7%91%9E%E5%A3%AB%E8%85%B0%E8%83%AF%E7%BB%93",
+          "image": "assets/knots/swissseat.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "约塞米蒂称人结",
+          "id": "yosemitebowline",
+          "description": "用于制作固定环的可靠称人结变体。",
+          "url": "/zh-CN/%E7%BA%A6%E5%A1%9E%E7%B1%B3%E8%92%82%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/yosemitebowline.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结",
+          "id": "alpinebutterfly",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93",
+          "image": "assets/knots/alpinebutterfly.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（回穿）",
+          "id": "alpinebutterflyrethread",
+          "description": "用绳端打成的阿尔卑斯蝴蝶结，可作绳端环或绕物系结。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/alpinebutterflyrethread.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（手法）",
+          "id": "alpinebutterflyhandmethod",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E6%89%8B%E6%B3%95",
+          "image": "assets/knots/alpinebutterflyhandmethod.webp"
+        },
+        {
+          "name": "雀头结",
+          "id": "lanyardhitch",
+          "description": "临时将绳索系到柱子、环、口哨或姓名牌上。",
+          "url": "/zh-CN/%E9%9B%80%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/lanyardhitch.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "攀岩",
+      "icon": "assets/攀岩.svg",
+      "knots": [
+        {
+          "name": "三重反手结",
+          "id": "tripleoverhand",
+          "description": "用于攀登和装饰应用的紧凑制动结。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/tripleoverhand.webp"
+        },
+        {
+          "name": "三重渔人结",
+          "id": "triplefishermans",
+          "description": "牢固连接两条绳索或绳线，尤其适合细、易回弹或光滑的绳线。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplefishermans.webp"
+        },
+        {
+          "name": "三重称人结",
+          "id": "triplebowline",
+          "description": "在绳索中段形成三个固定环。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplebowline.webp"
+        },
+        {
+          "name": "中间八字结",
+          "id": "directionalfigureeight",
+          "description": "绳索中间的牢固、定向、承重绳环。",
+          "url": "/zh-CN/%E4%B8%AD%E9%97%B4%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/directionalfigureeight.webp"
+        },
+        {
+          "name": "九字结",
+          "id": "figurenineloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E4%B9%9D%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figurenineloop.webp"
+        },
+        {
+          "name": "克氏抓结",
+          "id": "klemheist",
+          "description": "方向性摩擦结，用于沿绳索上升或下降。",
+          "url": "/zh-CN/%E5%85%8B%E6%B0%8F%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/klemheist.webp"
+        },
+        {
+          "name": "兔耳结",
+          "id": "bunnyears",
+          "description": "在绳索中间形成两个牢固的绳环。",
+          "url": "/zh-CN/%E5%85%94%E8%80%B3%E7%BB%93",
+          "image": "assets/knots/bunnyears.webp"
+        },
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "八字返穿结",
+          "id": "figure8followthru",
+          "description": "用于将绳索系到安全带或锚点的牢固绳环结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%94%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/figure8followthru.webp"
+        },
+        {
+          "name": "八字连接结",
+          "id": "figureeightbend",
+          "description": "牢固连接两条绳索,常用于攀登和救援作业。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/figureeightbend.webp"
+        },
+        {
+          "name": "冰柱结",
+          "id": "iciclehitch",
+          "description": "滑动抓握结，用于将绳索牢固地固定在光滑或锥形物体上。",
+          "url": "/zh-CN/%E5%86%B0%E6%9F%B1%E7%BB%93",
+          "image": "assets/knots/iciclehitch.webp"
+        },
+        {
+          "name": "单环结",
+          "id": "munter",
+          "description": "用于攀登和救援中受控下降或保护的摩擦结。",
+          "url": "/zh-CN/%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/munter.webp"
+        },
+        {
+          "name": "双反手结",
+          "id": "doubleoverhand",
+          "description": "绳端可靠的大型制动结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/doubleoverhand.webp"
+        },
+        {
+          "name": "双圈索结",
+          "id": "poachersknot",
+          "description": "用于攀登、钓鱼和陷阱的通用套索。",
+          "url": "/zh-CN/%E5%8F%8C%E5%9C%88%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/poachersknot.webp"
+        },
+        {
+          "name": "双套结（双环）",
+          "id": "clovehitchtwoloops",
+          "description": "无需使用绳端即可将绳索连接到铁锁上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E5%8F%8C%E7%8E%AF",
+          "image": "assets/knots/clovehitchtwoloops.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "双称人结",
+          "id": "doublebowline",
+          "description": "稍牢固的布林结变体。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublebowline.webp"
+        },
+        {
+          "name": "双称人结（回穿）",
+          "id": "retracedbowline",
+          "description": "双环穿入式连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/retracedbowline.webp"
+        },
+        {
+          "name": "双称人结（绳中）",
+          "id": "bowlineonabight",
+          "description": "在绳索中间形成牢固的双绳环。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bowlineonabight.webp"
+        },
+        {
+          "name": "反手连接结",
+          "id": "edk",
+          "description": "常用于下降的简单连接结。",
+          "url": "/zh-CN/%E5%8F%8D%E6%89%8B%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/edk.webp"
+        },
+        {
+          "name": "埃斯塔止索结",
+          "id": "estarstopper",
+          "description": "适用于标准和高模量绳索的大型制动结。",
+          "url": "/zh-CN/%E5%9F%83%E6%96%AF%E5%A1%94%E6%AD%A2%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/estarstopper.webp"
+        },
+        {
+          "name": "改良牛索结",
+          "id": "pedigreecowhitch",
+          "description": "牛结的更牢固变体。",
+          "url": "/zh-CN/%E6%94%B9%E8%89%AF%E7%89%9B%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/pedigreecowhitch.webp"
+        },
+        {
+          "name": "斯科特锁定称人结",
+          "id": "scottslockedbowline",
+          "description": "用于先锋攀登和锚点系统的可靠绑入结。",
+          "url": "/zh-CN/%E6%96%AF%E7%A7%91%E7%89%B9%E9%94%81%E5%AE%9A%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/scottslockedbowline.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "普鲁士结（绳尾）",
+          "id": "prusikendline",
+          "description": "将绳索连接到另一条绳索上的可移动摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E7%BB%93-%E7%BB%B3%E5%B0%BE",
+          "image": "assets/knots/prusikendline.webp"
+        },
+        {
+          "name": "束帆收绳结",
+          "id": "gasketcoil",
+          "description": "整齐存放绳索或细绳,防止缠绕以便处理。",
+          "url": "/zh-CN/%E6%9D%9F%E5%B8%86%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/gasketcoil.webp"
+        },
+        {
+          "name": "水结",
+          "id": "waterknot",
+          "description": "连接两段扁带的结。",
+          "url": "/zh-CN/%E6%B0%B4%E7%BB%93",
+          "image": "assets/knots/waterknot.webp"
+        },
+        {
+          "name": "爱德华兹称人结",
+          "id": "edwardsbowline",
+          "description": "增加牢固度的布林结变体。",
+          "url": "/zh-CN/%E7%88%B1%E5%BE%B7%E5%8D%8E%E5%85%B9%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/edwardsbowline.webp"
+        },
+        {
+          "name": "牛仔称人结",
+          "id": "cowboybowline",
+          "description": "尾端朝外的固定绳环布林结变体。",
+          "url": "/zh-CN/%E7%89%9B%E4%BB%94%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/cowboybowline.webp"
+        },
+        {
+          "name": "牛眼结（绳中）",
+          "id": "bullhitchbightmethod",
+          "description": "将绳索牢固地连接到柱子、圆木或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bullhitchbightmethod.webp"
+        },
+        {
+          "name": "牛眼结（绳端）",
+          "id": "bullhitchendmethod",
+          "description": "将绳索牢固地连接到圆木、柱子或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/bullhitchendmethod.webp"
+        },
+        {
+          "name": "瑞士腰胯结",
+          "id": "swissseat",
+          "description": "用绳索或扁带制作的基本速降安全带。",
+          "url": "/zh-CN/%E7%91%9E%E5%A3%AB%E8%85%B0%E8%83%AF%E7%BB%93",
+          "image": "assets/knots/swissseat.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "约塞米蒂称人结",
+          "id": "yosemitebowline",
+          "description": "用于制作固定环的可靠称人结变体。",
+          "url": "/zh-CN/%E7%BA%A6%E5%A1%9E%E7%B1%B3%E8%92%82%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/yosemitebowline.webp"
+        },
+        {
+          "name": "绞架结",
+          "id": "scaffoldknot",
+          "description": "用于将绳索牢固绑定到钩环或卸扣上的结。",
+          "url": "/zh-CN/%E7%BB%9E%E6%9E%B6%E7%BB%93",
+          "image": "assets/knots/scaffoldknot.webp"
+        },
+        {
+          "name": "葡萄牙称人结",
+          "id": "portuguesebowline",
+          "description": "可调双环结，用于在攀登、救援或航海中固定多个点。",
+          "url": "/zh-CN/%E8%91%A1%E8%90%84%E7%89%99%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/portuguesebowline.webp"
+        },
+        {
+          "name": "蒙特牵引结",
+          "id": "muntermuleoverhand",
+          "description": "可锁定结，用于在垂降过程中固定和释放受力绳索。",
+          "url": "/zh-CN/%E8%92%99%E7%89%B9%E7%89%B5%E5%BC%95%E7%BB%93",
+          "image": "assets/knots/muntermuleoverhand.webp"
+        },
+        {
+          "name": "里弗结",
+          "id": "reeverknot",
+          "description": "用于牢固连接两根绳索或弹力绳的结。",
+          "url": "/zh-CN/%E9%87%8C%E5%BC%97%E7%BB%93",
+          "image": "assets/knots/reeverknot.webp"
+        },
+        {
+          "name": "锁链结",
+          "id": "chainsinnet",
+          "description": "用于装饰和绳索收纳的连续绳环链。",
+          "url": "/zh-CN/%E9%94%81%E9%93%BE%E7%BB%93",
+          "image": "assets/knots/chainsinnet.webp"
+        },
+        {
+          "name": "阿什利结",
+          "id": "ashleysbend",
+          "description": "连接两条坚硬、光滑材质的绳索。",
+          "url": "/zh-CN/%E9%98%BF%E4%BB%80%E5%88%A9%E7%BB%93",
+          "image": "assets/knots/ashleysbend.webp"
+        },
+        {
+          "name": "阿尔卑斯收绳结",
+          "id": "alpinecoil",
+          "description": "收纳和搬运攀登绳。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/alpinecoil.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结",
+          "id": "alpinebutterfly",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93",
+          "image": "assets/knots/alpinebutterfly.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（回穿）",
+          "id": "alpinebutterflyrethread",
+          "description": "用绳端打成的阿尔卑斯蝴蝶结，可作绳端环或绕物系结。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/alpinebutterflyrethread.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（手法）",
+          "id": "alpinebutterflyhandmethod",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E6%89%8B%E6%B3%95",
+          "image": "assets/knots/alpinebutterflyhandmethod.webp"
+        },
+        {
+          "name": "齐柏林结",
+          "id": "zeppelinbend",
+          "description": "连接两根绳索的出色抗卡死结。",
+          "url": "/zh-CN/%E9%BD%90%E6%9F%8F%E6%9E%97%E7%BB%93",
+          "image": "assets/knots/zeppelinbend.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "树艺师",
+      "icon": "assets/树艺师.svg",
+      "knots": [
+        {
+          "name": "三重渔人结",
+          "id": "triplefishermans",
+          "description": "牢固连接两条绳索或绳线，尤其适合细、易回弹或光滑的绳线。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplefishermans.webp"
+        },
+        {
+          "name": "克氏抓结",
+          "id": "klemheist",
+          "description": "方向性摩擦结，用于沿绳索上升或下降。",
+          "url": "/zh-CN/%E5%85%8B%E6%B0%8F%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/klemheist.webp"
+        },
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "单环结",
+          "id": "munter",
+          "description": "用于攀登和救援中受控下降或保护的摩擦结。",
+          "url": "/zh-CN/%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/munter.webp"
+        },
+        {
+          "name": "双圈索结",
+          "id": "poachersknot",
+          "description": "用于攀登、钓鱼和陷阱的通用套索。",
+          "url": "/zh-CN/%E5%8F%8C%E5%9C%88%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/poachersknot.webp"
+        },
+        {
+          "name": "双套滑结",
+          "id": "slippedclovehitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedclovehitch.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "双称人结（绳中）",
+          "id": "bowlineonabight",
+          "description": "在绳索中间形成牢固的双绳环。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bowlineonabight.webp"
+        },
+        {
+          "name": "布莱克氏结",
+          "id": "blakes",
+          "description": "用于上升和下降的滑动抓握摩擦结。",
+          "url": "/zh-CN/%E5%B8%83%E8%8E%B1%E5%85%8B%E6%B0%8F%E7%BB%93",
+          "image": "assets/knots/blakes.webp"
+        },
+        {
+          "name": "帆脚结",
+          "id": "buntline",
+          "description": "牢固紧凑的结。",
+          "url": "/zh-CN/%E5%B8%86%E8%84%9A%E7%BB%93",
+          "image": "assets/knots/buntline.webp"
+        },
+        {
+          "name": "快速连接结",
+          "id": "quickhitch",
+          "description": "快速拉起第二根绳索的简便方法。",
+          "url": "/zh-CN/%E5%BF%AB%E9%80%9F%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/quickhitch.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "施瓦本结",
+          "id": "schwabisch",
+          "description": "可靠的定向摩擦结。",
+          "url": "/zh-CN/%E6%96%BD%E7%93%A6%E6%9C%AC%E7%BB%93",
+          "image": "assets/knots/schwabisch.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "水结",
+          "id": "waterknot",
+          "description": "连接两段扁带的结。",
+          "url": "/zh-CN/%E6%B0%B4%E7%BB%93",
+          "image": "assets/knots/waterknot.webp"
+        },
+        {
+          "name": "活称人结",
+          "id": "runningbowline",
+          "description": "用于航海和树木作业中固定或回收物体的活套。",
+          "url": "/zh-CN/%E6%B4%BB%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/runningbowline.webp"
+        },
+        {
+          "name": "滑接绳结",
+          "id": "tillershitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E6%BB%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/tillershitch.webp"
+        },
+        {
+          "name": "滑结",
+          "id": "slipknot",
+          "description": "受拉时收紧的简易活套。",
+          "url": "/zh-CN/%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slipknot.webp"
+        },
+        {
+          "name": "瑞士腰胯结",
+          "id": "swissseat",
+          "description": "用绳索或扁带制作的基本速降安全带。",
+          "url": "/zh-CN/%E7%91%9E%E5%A3%AB%E8%85%B0%E8%83%AF%E7%BB%93",
+          "image": "assets/knots/swissseat.webp"
+        },
+        {
+          "name": "瓦尔多斯坦结",
+          "id": "valdotain",
+          "description": "深受树艺师欢迎的定向摩擦结。",
+          "url": "/zh-CN/%E7%93%A6%E5%B0%94%E5%A4%9A%E6%96%AF%E5%9D%A6%E7%BB%93",
+          "image": "assets/knots/valdotain.webp"
+        },
+        {
+          "name": "相依套钩结",
+          "id": "snugglehitch",
+          "description": "在变化受力下可靠的结，适用于天然或合成绳索。",
+          "url": "/zh-CN/%E7%9B%B8%E4%BE%9D%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/snugglehitch.webp"
+        },
+        {
+          "name": "石锚结",
+          "id": "killickhitch",
+          "description": "临时结，用于将绳索固定在原木或临时锚上。",
+          "url": "/zh-CN/%E7%9F%B3%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/killickhitch.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "米却肯结",
+          "id": "michoacan",
+          "description": "用于攀登的方向性滑动抓握结。",
+          "url": "/zh-CN/%E7%B1%B3%E5%8D%B4%E8%82%AF%E7%BB%93",
+          "image": "assets/knots/michoacan.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "约塞米蒂称人结",
+          "id": "yosemitebowline",
+          "description": "用于制作固定环的可靠称人结变体。",
+          "url": "/zh-CN/%E7%BA%A6%E5%A1%9E%E7%B1%B3%E8%92%82%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/yosemitebowline.webp"
+        },
+        {
+          "name": "自锁车夫结",
+          "id": "autolocktruckershitch",
+          "description": "使用复滑车机构固定货物的倍力系统。",
+          "url": "/zh-CN/%E8%87%AA%E9%94%81%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/autolocktruckershitch.webp"
+        },
+        {
+          "name": "蚊虫结",
+          "id": "gnathitch",
+          "description": "将绳索连接到柱子或环上的紧凑结。",
+          "url": "/zh-CN/%E8%9A%8A%E8%99%AB%E7%BB%93",
+          "image": "assets/knots/gnathitch.webp"
+        },
+        {
+          "name": "超级单环结",
+          "id": "supermunter",
+          "description": "在钩环上打的高摩擦结，适合放下重物。",
+          "url": "/zh-CN/%E8%B6%85%E7%BA%A7%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/supermunter.webp"
+        },
+        {
+          "name": "车夫结",
+          "id": "truckershitch",
+          "description": "使用滑轮组机制固定负荷的省力系统。",
+          "url": "/zh-CN/%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/truckershitch.webp"
+        },
+        {
+          "name": "迪斯特尔结",
+          "id": "distel",
+          "description": "用于攀爬的定向滑动抓握结。",
+          "url": "/zh-CN/%E8%BF%AA%E6%96%AF%E7%89%B9%E5%B0%94%E7%BB%93",
+          "image": "assets/knots/distel.webp"
+        },
+        {
+          "name": "锁链结",
+          "id": "chainsinnet",
+          "description": "用于装饰和绳索收纳的连续绳环链。",
+          "url": "/zh-CN/%E9%94%81%E9%93%BE%E7%BB%93",
+          "image": "assets/knots/chainsinnet.webp"
+        },
+        {
+          "name": "锚结",
+          "id": "anchorhitch",
+          "description": "将绳索连接到锚、环或柱上。",
+          "url": "/zh-CN/%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/anchorhitch.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结",
+          "id": "alpinebutterfly",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93",
+          "image": "assets/knots/alpinebutterfly.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（回穿）",
+          "id": "alpinebutterflyrethread",
+          "description": "用绳端打成的阿尔卑斯蝴蝶结，可作绳端环或绕物系结。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/alpinebutterflyrethread.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（手法）",
+          "id": "alpinebutterflyhandmethod",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E6%89%8B%E6%B3%95",
+          "image": "assets/knots/alpinebutterflyhandmethod.webp"
+        },
+        {
+          "name": "雀头结",
+          "id": "lanyardhitch",
+          "description": "临时将绳索系到柱子、环、口哨或姓名牌上。",
+          "url": "/zh-CN/%E9%9B%80%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/lanyardhitch.webp"
+        },
+        {
+          "name": "齐柏林结",
+          "id": "zeppelinbend",
+          "description": "连接两根绳索的出色抗卡死结。",
+          "url": "/zh-CN/%E9%BD%90%E6%9F%8F%E6%9E%97%E7%BB%93",
+          "image": "assets/knots/zeppelinbend.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "消防与救援",
+      "icon": "assets/消防与救援.svg",
+      "knots": [
+        {
+          "name": "三重渔人结",
+          "id": "triplefishermans",
+          "description": "牢固连接两条绳索或绳线，尤其适合细、易回弹或光滑的绳线。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplefishermans.webp"
+        },
+        {
+          "name": "中间八字结",
+          "id": "directionalfigureeight",
+          "description": "绳索中间的牢固、定向、承重绳环。",
+          "url": "/zh-CN/%E4%B8%AD%E9%97%B4%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/directionalfigureeight.webp"
+        },
+        {
+          "name": "伏都结",
+          "id": "voodoohitch",
+          "description": "可调节的张力结。",
+          "url": "/zh-CN/%E4%BC%8F%E9%83%BD%E7%BB%93",
+          "image": "assets/knots/voodoohitch.webp"
+        },
+        {
+          "name": "克氏抓结",
+          "id": "klemheist",
+          "description": "方向性摩擦结，用于沿绳索上升或下降。",
+          "url": "/zh-CN/%E5%85%8B%E6%B0%8F%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/klemheist.webp"
+        },
+        {
+          "name": "兔耳结",
+          "id": "bunnyears",
+          "description": "在绳索中间形成两个牢固的绳环。",
+          "url": "/zh-CN/%E5%85%94%E8%80%B3%E7%BB%93",
+          "image": "assets/knots/bunnyears.webp"
+        },
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "八字返穿结",
+          "id": "figure8followthru",
+          "description": "用于将绳索系到安全带或锚点的牢固绳环结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%94%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/figure8followthru.webp"
+        },
+        {
+          "name": "八字连接结",
+          "id": "figureeightbend",
+          "description": "牢固连接两条绳索,常用于攀登和救援作业。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/figureeightbend.webp"
+        },
+        {
+          "name": "单环结",
+          "id": "munter",
+          "description": "用于攀登和救援中受控下降或保护的摩擦结。",
+          "url": "/zh-CN/%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/munter.webp"
+        },
+        {
+          "name": "双反手结",
+          "id": "doubleoverhand",
+          "description": "绳端可靠的大型制动结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/doubleoverhand.webp"
+        },
+        {
+          "name": "双套结（双环）",
+          "id": "clovehitchtwoloops",
+          "description": "无需使用绳端即可将绳索连接到铁锁上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E5%8F%8C%E7%8E%AF",
+          "image": "assets/knots/clovehitchtwoloops.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "双称人结（回穿）",
+          "id": "retracedbowline",
+          "description": "双环穿入式连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/retracedbowline.webp"
+        },
+        {
+          "name": "双称人结（绳中）",
+          "id": "bowlineonabight",
+          "description": "在绳索中间形成牢固的双绳环。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bowlineonabight.webp"
+        },
+        {
+          "name": "反手结",
+          "id": "overhand",
+          "description": "简单的单股制动结。",
+          "url": "/zh-CN/%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/overhand.webp"
+        },
+        {
+          "name": "手铐结",
+          "id": "handcuffknot",
+          "description": "用于狭小空间救援的两个可调绳环。",
+          "url": "/zh-CN/%E6%89%8B%E9%93%90%E7%BB%93",
+          "image": "assets/knots/handcuffknot.webp"
+        },
+        {
+          "name": "改良牛索结",
+          "id": "pedigreecowhitch",
+          "description": "牛结的更牢固变体。",
+          "url": "/zh-CN/%E6%94%B9%E8%89%AF%E7%89%9B%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/pedigreecowhitch.webp"
+        },
+        {
+          "name": "斯科特锁定称人结",
+          "id": "scottslockedbowline",
+          "description": "用于先锋攀登和锚点系统的可靠绑入结。",
+          "url": "/zh-CN/%E6%96%AF%E7%A7%91%E7%89%B9%E9%94%81%E5%AE%9A%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/scottslockedbowline.webp"
+        },
+        {
+          "name": "无张力结",
+          "id": "tensionlesshitch",
+          "description": "无打结的高强度结，保持绳索最大强度和可靠固定。",
+          "url": "/zh-CN/%E6%97%A0%E5%BC%A0%E5%8A%9B%E7%BB%93",
+          "image": "assets/knots/tensionlesshitch.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "束帆收绳结",
+          "id": "gasketcoil",
+          "description": "整齐存放绳索或细绳,防止缠绕以便处理。",
+          "url": "/zh-CN/%E6%9D%9F%E5%B8%86%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/gasketcoil.webp"
+        },
+        {
+          "name": "水结",
+          "id": "waterknot",
+          "description": "连接两段扁带的结。",
+          "url": "/zh-CN/%E6%B0%B4%E7%BB%93",
+          "image": "assets/knots/waterknot.webp"
+        },
+        {
+          "name": "波尔多滑轮结",
+          "id": "poldotackle",
+          "description": "专为快速收紧或放松而设计的机械优势张紧系统。",
+          "url": "/zh-CN/%E6%B3%A2%E5%B0%94%E5%A4%9A%E6%BB%91%E8%BD%AE%E7%BB%93",
+          "image": "assets/knots/poldotackle.webp"
+        },
+        {
+          "name": "消防员收绳结",
+          "id": "firemanscoil",
+          "description": "整齐地盘绕和存放绳索,并带有便于悬挂的环。",
+          "url": "/zh-CN/%E6%B6%88%E9%98%B2%E5%91%98%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/firemanscoil.webp"
+        },
+        {
+          "name": "消防员椅结",
+          "id": "firemanschair",
+          "description": "具有两个可调锁定绳环的临时救援吊带。",
+          "url": "/zh-CN/%E6%B6%88%E9%98%B2%E5%91%98%E6%A4%85%E7%BB%93",
+          "image": "assets/knots/firemanschair.webp"
+        },
+        {
+          "name": "瑞士腰胯结",
+          "id": "swissseat",
+          "description": "用绳索或扁带制作的基本速降安全带。",
+          "url": "/zh-CN/%E7%91%9E%E5%A3%AB%E8%85%B0%E8%83%AF%E7%BB%93",
+          "image": "assets/knots/swissseat.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "蒙特牵引结",
+          "id": "muntermuleoverhand",
+          "description": "可锁定结，用于在垂降过程中固定和释放受力绳索。",
+          "url": "/zh-CN/%E8%92%99%E7%89%B9%E7%89%B5%E5%BC%95%E7%BB%93",
+          "image": "assets/knots/muntermuleoverhand.webp"
+        },
+        {
+          "name": "超级单环结",
+          "id": "supermunter",
+          "description": "在钩环上打的高摩擦结，适合放下重物。",
+          "url": "/zh-CN/%E8%B6%85%E7%BA%A7%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/supermunter.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结",
+          "id": "alpinebutterfly",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93",
+          "image": "assets/knots/alpinebutterfly.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（手法）",
+          "id": "alpinebutterflyhandmethod",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E6%89%8B%E6%B3%95",
+          "image": "assets/knots/alpinebutterflyhandmethod.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "潜水",
+      "icon": "assets/潜水.svg",
+      "knots": [
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "环编双重半套钩结",
+          "id": "roundturntwohalfhitches",
+          "description": "将绳索牢固系在柱或环上的结。",
+          "url": "/zh-CN/%E7%8E%AF%E7%BC%96%E5%8F%8C%E9%87%8D%E5%8D%8A%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/roundturntwohalfhitches.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "锚结",
+          "id": "anchorhitch",
+          "description": "将绳索连接到锚、环或柱上。",
+          "url": "/zh-CN/%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/anchorhitch.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "童军",
+      "icon": "assets/童军.svg",
+      "knots": [
+        {
+          "name": "三脚架编结",
+          "id": "tripodlashing",
+          "description": "创建用于营地和工程项目的三脚架结构。",
+          "url": "/zh-CN/%E4%B8%89%E8%84%9A%E6%9E%B6%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/tripodlashing.webp"
+        },
+        {
+          "name": "剪立编结",
+          "id": "shearlashing",
+          "description": "将两根杆子绑为支点，用于桥梁、杠杆或吊装。",
+          "url": "/zh-CN/%E5%89%AA%E7%AB%8B%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/shearlashing.webp"
+        },
+        {
+          "name": "十字编结",
+          "id": "diagonallashing",
+          "description": "将两根圆木或杆以一定角度捆绑在一起。",
+          "url": "/zh-CN/%E5%8D%81%E5%AD%97%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/diagonallashing.webp"
+        },
+        {
+          "name": "友谊结",
+          "id": "friendshipknot",
+          "description": "用于系围巾的装饰结,在童军中象征友谊。",
+          "url": "/zh-CN/%E5%8F%8B%E8%B0%8A%E7%BB%93",
+          "image": "assets/knots/friendshipknot.webp"
+        },
+        {
+          "name": "双半结",
+          "id": "twohalfhitches",
+          "description": "用于将绳索与杆、环或树等固定物体成直角固定的结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8D%8A%E7%BB%93",
+          "image": "assets/knots/twohalfhitches.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "反穿结",
+          "id": "backsplice",
+          "description": "通过将绳股向后编织来防止绞合绳索散开。",
+          "url": "/zh-CN/%E5%8F%8D%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/backsplice.webp"
+        },
+        {
+          "name": "吊桶结",
+          "id": "barrelhitch",
+          "description": "用于吊起桶或水桶的吊索。",
+          "url": "/zh-CN/%E5%90%8A%E6%A1%B6%E7%BB%93",
+          "image": "assets/knots/barrelhitch.webp"
+        },
+        {
+          "name": "四方编结",
+          "id": "squarelashing",
+          "description": "将两根杆直角牢固绑定的结。",
+          "url": "/zh-CN/%E5%9B%9B%E6%96%B9%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/squarelashing.webp"
+        },
+        {
+          "name": "圆周编结",
+          "id": "roundlashing",
+          "description": "将两根较短的杆接成一根较长的杆。",
+          "url": "/zh-CN/%E5%9C%86%E5%91%A8%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/roundlashing.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "快解称人结",
+          "id": "slippedbowline",
+          "description": "拉动工作端即可解开的固定绳环。",
+          "url": "/zh-CN/%E5%BF%AB%E8%A7%A3%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/slippedbowline.webp"
+        },
+        {
+          "name": "惯用绳端结",
+          "id": "commonwhipping",
+          "description": "防止绳端散开的简单缠绕封头方法。",
+          "url": "/zh-CN/%E6%83%AF%E7%94%A8%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/commonwhipping.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "汉森圈结",
+          "id": "hansonknot",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E6%B1%89%E6%A3%AE%E5%9C%88%E7%BB%93",
+          "image": "assets/knots/hansonknot.webp"
+        },
+        {
+          "name": "皇冠结",
+          "id": "crownknot",
+          "description": "反编接和各种装饰结的组成部分。",
+          "url": "/zh-CN/%E7%9A%87%E5%86%A0%E7%BB%93",
+          "image": "assets/knots/crownknot.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "缩短结",
+          "id": "sheepshank",
+          "description": "在不切断或损坏绳索的情况下缩短绳索或收紧余量。",
+          "url": "/zh-CN/%E7%BC%A9%E7%9F%AD%E7%BB%93",
+          "image": "assets/knots/sheepshank.webp"
+        },
+        {
+          "name": "舵副结",
+          "id": "midshipman",
+          "description": "可调摩擦结，用于受力绳索上。",
+          "url": "/zh-CN/%E8%88%B5%E5%89%AF%E7%BB%93",
+          "image": "assets/knots/midshipman.webp"
+        },
+        {
+          "name": "营钉结",
+          "id": "tautline",
+          "description": "用于保持绳索和帐篷绳张力的可调节摩擦结。",
+          "url": "/zh-CN/%E8%90%A5%E9%92%89%E7%BB%93",
+          "image": "assets/knots/tautline.webp"
+        },
+        {
+          "name": "领圈结",
+          "id": "woggle",
+          "description": "用于手杖或作为领巾扣的装饰性编织结。",
+          "url": "/zh-CN/%E9%A2%86%E5%9C%88%E7%BB%93",
+          "image": "assets/knots/woggle.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "绳索护理",
+      "icon": "assets/绳索护理.svg",
+      "knots": [
+        {
+          "name": "压绑结",
+          "id": "strangleknot",
+          "description": "用于圆柱形物体或袋口的紧密捆扎结。",
+          "url": "/zh-CN/%E5%8E%8B%E7%BB%91%E7%BB%93",
+          "image": "assets/knots/strangleknot.webp"
+        },
+        {
+          "name": "双重收缩结",
+          "id": "doubleconstrictor",
+          "description": "用于半永久捆绑/夹紧的更牢固版本的收缩结。",
+          "url": "/zh-CN/%E5%8F%8C%E9%87%8D%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/doubleconstrictor.webp"
+        },
+        {
+          "name": "完美绳端结",
+          "id": "perfectwhipping",
+          "description": "惯用绳端结的改进形式，用于防止绳端散开。",
+          "url": "/zh-CN/%E5%AE%8C%E7%BE%8E%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/perfectwhipping.webp"
+        },
+        {
+          "name": "弗拉芒扁螺旋",
+          "id": "flemishflake",
+          "description": "盘成平螺旋,用于码头上整洁的临时存放。",
+          "url": "/zh-CN/%E5%BC%97%E6%8B%89%E8%8A%92%E6%89%81%E8%9E%BA%E6%97%8B-%E7%BB%93",
+          "image": "assets/knots/flemishflake.webp"
+        },
+        {
+          "name": "惯用绳端结",
+          "id": "commonwhipping",
+          "description": "防止绳端散开的简单缠绕封头方法。",
+          "url": "/zh-CN/%E6%83%AF%E7%94%A8%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/commonwhipping.webp"
+        },
+        {
+          "name": "敲钟人结",
+          "id": "bellringer",
+          "description": "缩短绳索以防止其触地或甲板。",
+          "url": "/zh-CN/%E6%95%B2%E9%92%9F%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bellringer.webp"
+        },
+        {
+          "name": "束帆收绳结",
+          "id": "gasketcoil",
+          "description": "整齐存放绳索或细绳,防止缠绕以便处理。",
+          "url": "/zh-CN/%E6%9D%9F%E5%B8%86%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/gasketcoil.webp"
+        },
+        {
+          "name": "水手收绳结",
+          "id": "sailorscoil",
+          "description": "整齐地盘绕并固定绳索以便存放。",
+          "url": "/zh-CN/%E6%B0%B4%E6%89%8B%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sailorscoil.webp"
+        },
+        {
+          "name": "消防员收绳结",
+          "id": "firemanscoil",
+          "description": "整齐地盘绕和存放绳索,并带有便于悬挂的环。",
+          "url": "/zh-CN/%E6%B6%88%E9%98%B2%E5%91%98%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/firemanscoil.webp"
+        },
+        {
+          "name": "西部绳端结",
+          "id": "westcountrywhipping",
+          "description": "一系列反手结，用于防止绳索末端散开。",
+          "url": "/zh-CN/%E8%A5%BF%E9%83%A8%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/westcountrywhipping.webp"
+        },
+        {
+          "name": "锁链结",
+          "id": "chainsinnet",
+          "description": "用于装饰和绳索收纳的连续绳环链。",
+          "url": "/zh-CN/%E9%94%81%E9%93%BE%E7%BB%93",
+          "image": "assets/knots/chainsinnet.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "船艇",
+      "icon": "assets/船艇.svg",
+      "knots": [
+        {
+          "name": "三向接绳结",
+          "id": "threewaysheetbend",
+          "description": "牢固连接三根粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E4%B8%89%E5%90%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/threewaysheetbend.webp"
+        },
+        {
+          "name": "三套结",
+          "id": "rollinghitch2v",
+          "description": "用于沿物体纵向拉动的简单摩擦结。",
+          "url": "/zh-CN/%E4%B8%89%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/rollinghitch2v.webp"
+        },
+        {
+          "name": "三重接绳结",
+          "id": "triplesheetbend",
+          "description": "牢固连接两根不同直径或材质的绳索。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/triplesheetbend.webp"
+        },
+        {
+          "name": "乌利结",
+          "id": "uliknot",
+          "description": "为绳索末端增加重量以便远距离抛掷。",
+          "url": "/zh-CN/%E4%B9%8C%E5%88%A9%E7%BB%93",
+          "image": "assets/knots/uliknot.webp"
+        },
+        {
+          "name": "克拉拉结",
+          "id": "clarahitch",
+          "description": "将细绳系在粗得多的绳索上，承受沿绳长方向的拉力。",
+          "url": "/zh-CN/%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/clarahitch.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "冰柱结",
+          "id": "iciclehitch",
+          "description": "滑动抓握结，用于将绳索牢固地固定在光滑或锥形物体上。",
+          "url": "/zh-CN/%E5%86%B0%E6%9F%B1%E7%BB%93",
+          "image": "assets/knots/iciclehitch.webp"
+        },
+        {
+          "name": "单向接绳结",
+          "id": "tuckedsheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E5%8D%95%E5%90%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/tuckedsheetbend.webp"
+        },
+        {
+          "name": "单套衔接结",
+          "id": "bowlinebend",
+          "description": "在两条绳索的末端各打一个称人结，互相套接以连接绳索。",
+          "url": "/zh-CN/%E5%8D%95%E5%A5%97%E8%A1%94%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/bowlinebend.webp"
+        },
+        {
+          "name": "双反手结",
+          "id": "doubleoverhand",
+          "description": "绳端可靠的大型制动结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/doubleoverhand.webp"
+        },
+        {
+          "name": "双套滑结",
+          "id": "slippedclovehitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedclovehitch.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双接绳结",
+          "id": "doublesheetbend",
+          "description": "牢固连接不同直径或材质的两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/doublesheetbend.webp"
+        },
+        {
+          "name": "双称人结（绳中）",
+          "id": "bowlineonabight",
+          "description": "在绳索中间形成牢固的双绳环。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bowlineonabight.webp"
+        },
+        {
+          "name": "双简西蒙结（上）",
+          "id": "doublesimonover",
+          "description": "连接直径或结构略有不同的两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8A",
+          "image": "assets/knots/doublesimonover.webp"
+        },
+        {
+          "name": "双简西蒙结（下）",
+          "id": "doublesimonunder",
+          "description": "连接直径或结构略有不同的两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8B",
+          "image": "assets/knots/doublesimonunder.webp"
+        },
+        {
+          "name": "双龙结",
+          "id": "doubledragonloop",
+          "description": "快速易打的牢固固定绳端环。",
+          "url": "/zh-CN/%E5%8F%8C%E9%BE%99%E7%BB%93",
+          "image": "assets/knots/doubledragonloop.webp"
+        },
+        {
+          "name": "吊装结",
+          "id": "liftinghitch",
+          "description": "抓紧管子或杆子，承受纵向拉力或垂直吊装。",
+          "url": "/zh-CN/%E5%90%8A%E8%A3%85%E7%BB%93",
+          "image": "assets/knots/liftinghitch.webp"
+        },
+        {
+          "name": "埃斯塔止索结",
+          "id": "estarstopper",
+          "description": "适用于标准和高模量绳索的大型制动结。",
+          "url": "/zh-CN/%E5%9F%83%E6%96%AF%E5%A1%94%E6%AD%A2%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/estarstopper.webp"
+        },
+        {
+          "name": "多重反手结",
+          "id": "multipleoverhand",
+          "description": "带额外绕圈以增加体积或装饰的制动结。",
+          "url": "/zh-CN/%E5%A4%9A%E9%87%8D%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/multipleoverhand.webp"
+        },
+        {
+          "name": "大皇后克拉拉结",
+          "id": "greatqueenclarahitch",
+          "description": "多圈缠绕的克拉拉结，用于在光滑圆杆上承受纵向拉力。",
+          "url": "/zh-CN/%E5%A4%A7%E7%9A%87%E5%90%8E%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/greatqueenclarahitch.webp"
+        },
+        {
+          "name": "大绳接结",
+          "id": "carrickbend",
+          "description": "牢固连接大而坚硬的绳索或缆绳。",
+          "url": "/zh-CN/%E5%A4%A7%E7%BB%B3%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/carrickbend.webp"
+        },
+        {
+          "name": "天线袋口结",
+          "id": "groundlinehitch",
+          "description": "将绳索牢固地连接到圆木、立柱或较粗的绳索上。",
+          "url": "/zh-CN/%E5%A4%A9%E7%BA%BF%E8%A2%8B%E5%8F%A3%E7%BB%93",
+          "image": "assets/knots/groundlinehitch.webp"
+        },
+        {
+          "name": "对称缆绳连接结（上）",
+          "id": "hawserbendover",
+          "description": "以扁平对称的交织方式连接两条粗细相近的绳索。",
+          "url": "/zh-CN/%E5%AF%B9%E7%A7%B0%E7%BC%86%E7%BB%B3%E8%BF%9E%E6%8E%A5%E7%BB%93-%E4%B8%8A",
+          "image": "assets/knots/hawserbendover.webp"
+        },
+        {
+          "name": "对称缆绳连接结（下）",
+          "id": "hawserbendunder",
+          "description": "连接粗细或结构略有不同的两条绳索。",
+          "url": "/zh-CN/%E5%AF%B9%E7%A7%B0%E7%BC%86%E7%BB%B3%E8%BF%9E%E6%8E%A5%E7%BB%93-%E4%B8%8B",
+          "image": "assets/knots/hawserbendunder.webp"
+        },
+        {
+          "name": "布罗奇连接结",
+          "id": "broachbend",
+          "description": "用紧凑、不卡紧的接绳结连接两条绳索。",
+          "url": "/zh-CN/%E5%B8%83%E7%BD%97%E5%A5%87%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/broachbend.webp"
+        },
+        {
+          "name": "帆杆结",
+          "id": "boomhitch",
+          "description": "用平行或直角受力将绳索固定到圆木上。",
+          "url": "/zh-CN/%E5%B8%86%E6%9D%86%E7%BB%93",
+          "image": "assets/knots/boomhitch.webp"
+        },
+        {
+          "name": "帆脚滑结",
+          "id": "slippedbuntline",
+          "description": "紧凑可靠且可速解的结。",
+          "url": "/zh-CN/%E5%B8%86%E8%84%9A%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedbuntline.webp"
+        },
+        {
+          "name": "帆脚结",
+          "id": "buntline",
+          "description": "牢固紧凑的结。",
+          "url": "/zh-CN/%E5%B8%86%E8%84%9A%E7%BB%93",
+          "image": "assets/knots/buntline.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "并蒂单套衔接结",
+          "id": "twinbowlinebend",
+          "description": "在另一条绳索的固定端上各打一个称人结，连接两条粗重的缆绳。",
+          "url": "/zh-CN/%E5%B9%B6%E8%92%82%E5%8D%95%E5%A5%97%E8%A1%94%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/twinbowlinebend.webp"
+        },
+        {
+          "name": "弗拉芒扁螺旋",
+          "id": "flemishflake",
+          "description": "盘成平螺旋,用于码头上整洁的临时存放。",
+          "url": "/zh-CN/%E5%BC%97%E6%8B%89%E8%8A%92%E6%89%81%E8%9E%BA%E6%97%8B-%E7%BB%93",
+          "image": "assets/knots/flemishflake.webp"
+        },
+        {
+          "name": "快解称人结",
+          "id": "slippedbowline",
+          "description": "拉动工作端即可解开的固定绳环。",
+          "url": "/zh-CN/%E5%BF%AB%E8%A7%A3%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/slippedbowline.webp"
+        },
+        {
+          "name": "抓紧克拉拉结",
+          "id": "clingingclarahitch",
+          "description": "更牢固的克拉拉结，工作端从两道绳下方穿过以增强抓力。",
+          "url": "/zh-CN/%E6%8A%93%E7%B4%A7%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/clingingclarahitch.webp"
+        },
+        {
+          "name": "抛绳结",
+          "id": "heavinglineknot",
+          "description": "为绳端提供重量以便远距离投掷。",
+          "url": "/zh-CN/%E6%8A%9B%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/heavinglineknot.webp"
+        },
+        {
+          "name": "捆扎结",
+          "id": "rackingbend",
+          "description": "连接两根不同直径的绳索。",
+          "url": "/zh-CN/%E6%8D%86%E6%89%8E%E7%BB%93",
+          "image": "assets/knots/rackingbend.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "握手结",
+          "id": "shakehandsbend",
+          "description": "抗锁紧、紧凑的两根绳索连接方法。",
+          "url": "/zh-CN/%E6%8F%A1%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/shakehandsbend.webp"
+        },
+        {
+          "name": "改良牛索结",
+          "id": "pedigreecowhitch",
+          "description": "牛结的更牢固变体。",
+          "url": "/zh-CN/%E6%94%B9%E8%89%AF%E7%89%9B%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/pedigreecowhitch.webp"
+        },
+        {
+          "name": "束帆收绳结",
+          "id": "gasketcoil",
+          "description": "整齐存放绳索或细绳,防止缠绕以便处理。",
+          "url": "/zh-CN/%E6%9D%9F%E5%B8%86%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/gasketcoil.webp"
+        },
+        {
+          "name": "桅顶结",
+          "id": "masthead",
+          "description": "装饰性三环结，可作为垫子的基础。",
+          "url": "/zh-CN/%E6%A1%85%E9%A1%B6%E7%BB%93",
+          "image": "assets/knots/masthead.webp"
+        },
+        {
+          "name": "桩结",
+          "id": "pile",
+          "description": "将船快速固定到码头柱上的方法。",
+          "url": "/zh-CN/%E6%A1%A9%E7%BB%93",
+          "image": "assets/knots/pile.webp"
+        },
+        {
+          "name": "水中称人结",
+          "id": "waterbowline",
+          "description": "在潮湿条件下使用且不会卡死的可靠称人结变体。",
+          "url": "/zh-CN/%E6%B0%B4%E4%B8%AD%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/waterbowline.webp"
+        },
+        {
+          "name": "水手收绳结",
+          "id": "sailorscoil",
+          "description": "整齐地盘绕并固定绳索以便存放。",
+          "url": "/zh-CN/%E6%B0%B4%E6%89%8B%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sailorscoil.webp"
+        },
+        {
+          "name": "活称人结",
+          "id": "runningbowline",
+          "description": "用于航海和树木作业中固定或回收物体的活套。",
+          "url": "/zh-CN/%E6%B4%BB%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/runningbowline.webp"
+        },
+        {
+          "name": "活索结",
+          "id": "mooringhitch",
+          "description": "用于临时系泊船只或将动物系在柱子上的快拆结。",
+          "url": "/zh-CN/%E6%B4%BB%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/mooringhitch.webp"
+        },
+        {
+          "name": "牛仔称人结",
+          "id": "cowboybowline",
+          "description": "尾端朝外的固定绳环布林结变体。",
+          "url": "/zh-CN/%E7%89%9B%E4%BB%94%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/cowboybowline.webp"
+        },
+        {
+          "name": "牛眼结（绳中）",
+          "id": "bullhitchbightmethod",
+          "description": "将绳索牢固地连接到柱子、圆木或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bullhitchbightmethod.webp"
+        },
+        {
+          "name": "牛眼结（绳端）",
+          "id": "bullhitchendmethod",
+          "description": "将绳索牢固地连接到圆木、柱子或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/bullhitchendmethod.webp"
+        },
+        {
+          "name": "环编双重半套钩结",
+          "id": "roundturntwohalfhitches",
+          "description": "将绳索牢固系在柱或环上的结。",
+          "url": "/zh-CN/%E7%8E%AF%E7%BC%96%E5%8F%8C%E9%87%8D%E5%8D%8A%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/roundturntwohalfhitches.webp"
+        },
+        {
+          "name": "皇后克拉拉结",
+          "id": "queenclarahitch",
+          "description": "更强的克拉拉变体，以一道反向缠绕提高牢固程度。",
+          "url": "/zh-CN/%E7%9A%87%E5%90%8E%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/queenclarahitch.webp"
+        },
+        {
+          "name": "相依套钩结",
+          "id": "snugglehitch",
+          "description": "在变化受力下可靠的结，适用于天然或合成绳索。",
+          "url": "/zh-CN/%E7%9B%B8%E4%BE%9D%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/snugglehitch.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "简西蒙结（上）",
+          "id": "simplesimonover",
+          "description": "连接两根绳索，尤其适合光滑的合成绳索。",
+          "url": "/zh-CN/%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8A",
+          "image": "assets/knots/simplesimonover.webp"
+        },
+        {
+          "name": "简西蒙结（下）",
+          "id": "simplesimonunder",
+          "description": "连接不同直径的绳索，尤其适合合成材质。",
+          "url": "/zh-CN/%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8B",
+          "image": "assets/knots/simplesimonunder.webp"
+        },
+        {
+          "name": "绞架结",
+          "id": "scaffoldknot",
+          "description": "用于将绳索牢固绑定到钩环或卸扣上的结。",
+          "url": "/zh-CN/%E7%BB%9E%E6%9E%B6%E7%BB%93",
+          "image": "assets/knots/scaffoldknot.webp"
+        },
+        {
+          "name": "绳针结",
+          "id": "marlinspikehitch",
+          "description": "使用快拆插销的牢固临时结。",
+          "url": "/zh-CN/%E7%BB%B3%E9%92%88%E7%BB%93",
+          "image": "assets/knots/marlinspikehitch.webp"
+        },
+        {
+          "name": "羊角结",
+          "id": "cleathitch",
+          "description": "将绳索固定到码头或船上的系缆桩上。",
+          "url": "/zh-CN/%E7%BE%8A%E8%A7%92%E7%BB%93",
+          "image": "assets/knots/cleathitch.webp"
+        },
+        {
+          "name": "舵副结",
+          "id": "midshipman",
+          "description": "可调摩擦结，用于受力绳索上。",
+          "url": "/zh-CN/%E8%88%B5%E5%89%AF%E7%BB%93",
+          "image": "assets/knots/midshipman.webp"
+        },
+        {
+          "name": "苦力结",
+          "id": "stevedoresknot",
+          "description": "用于防止绳索从滑轮中滑脱的中型制动结。",
+          "url": "/zh-CN/%E8%8B%A6%E5%8A%9B%E7%BB%93",
+          "image": "assets/knots/stevedoresknot.webp"
+        },
+        {
+          "name": "贝克特结",
+          "id": "beckethitch",
+          "description": "将绳索连接到固定的索眼或绳环上。",
+          "url": "/zh-CN/%E8%B4%9D%E5%85%8B%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/beckethitch.webp"
+        },
+        {
+          "name": "锚结",
+          "id": "anchorhitch",
+          "description": "将绳索连接到锚、环或柱上。",
+          "url": "/zh-CN/%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/anchorhitch.webp"
+        },
+        {
+          "name": "阿什利止索结",
+          "id": "ashleystopper",
+          "description": "在绳端形成大而牢固的制动结。",
+          "url": "/zh-CN/%E9%98%BF%E4%BB%80%E5%88%A9%E6%AD%A2%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/ashleystopper.webp"
+        },
+        {
+          "name": "马贼索",
+          "id": "highwaymans",
+          "description": "用于临时将船或动物系到栏杆上的快速释放结。",
+          "url": "/zh-CN/%E9%A9%AC%E8%B4%BC%E7%B4%A2-%E7%BB%93",
+          "image": "assets/knots/highwaymans.webp"
+        },
+        {
+          "name": "驳船结",
+          "id": "lightermanshitch",
+          "description": "将小型船只临时系泊到系船柱上的快捷方法。",
+          "url": "/zh-CN/%E9%A9%B3%E8%88%B9%E7%BB%93",
+          "image": "assets/knots/lightermanshitch.webp"
+        },
+        {
+          "name": "𢃇缆结",
+          "id": "halyardhitch",
+          "description": "将绳索牢固地连接到卸扣或环上以便吊起。",
+          "url": "/zh-CN/%F0%A2%83%87%E7%BC%86%E7%BB%93",
+          "image": "assets/knots/halyardhitch.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "装饰",
+      "icon": "assets/装饰.svg",
+      "knots": [
+        {
+          "name": "万字结",
+          "id": "sailorscross",
+          "description": "象征结合的装饰结，用于挂绳和中国结艺。",
+          "url": "/zh-CN/%E4%B8%87%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/sailorscross.webp"
+        },
+        {
+          "name": "三重反手结",
+          "id": "tripleoverhand",
+          "description": "用于攀登和装饰应用的紧凑制动结。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/tripleoverhand.webp"
+        },
+        {
+          "name": "凯尔特结",
+          "id": "celticknot",
+          "description": "装饰性的交织矩形垫。",
+          "url": "/zh-CN/%E5%87%AF%E5%B0%94%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/celticknot.webp"
+        },
+        {
+          "name": "卡里克垫结",
+          "id": "carrickmat",
+          "description": "以大绳接结为基础的装饰性平垫。",
+          "url": "/zh-CN/%E5%8D%A1%E9%87%8C%E5%85%8B%E5%9E%AB%E7%BB%93",
+          "image": "assets/knots/carrickmat.webp"
+        },
+        {
+          "name": "友谊结",
+          "id": "friendshipknot",
+          "description": "用于系围巾的装饰结,在童军中象征友谊。",
+          "url": "/zh-CN/%E5%8F%8B%E8%B0%8A%E7%BB%93",
+          "image": "assets/knots/friendshipknot.webp"
+        },
+        {
+          "name": "双钱结",
+          "id": "doublecoin",
+          "description": "基于Carrick Bend的装饰结,用于工艺品和垫子。",
+          "url": "/zh-CN/%E5%8F%8C%E9%92%B1%E7%BB%93",
+          "image": "assets/knots/doublecoin.webp"
+        },
+        {
+          "name": "土耳其头垫结（3L5B）",
+          "id": "turkshead3L5B",
+          "description": "装饰性编织垫。",
+          "url": "/zh-CN/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%A4%B4%E5%9E%AB%E7%BB%93-3l5b",
+          "image": "assets/knots/turkshead3L5B.webp"
+        },
+        {
+          "name": "土耳其头垫结（5L4B）",
+          "id": "turkshead5L4B",
+          "description": "装饰性圆垫。",
+          "url": "/zh-CN/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%A4%B4%E5%9E%AB%E7%BB%93-5l4b",
+          "image": "assets/knots/turkshead5L4B.webp"
+        },
+        {
+          "name": "土耳其头垫结（6L4B）",
+          "id": "turkshead6L4B",
+          "description": "由两根独立绳索编成的装饰性平垫。",
+          "url": "/zh-CN/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%A4%B4%E5%9E%AB%E7%BB%93-6l4b",
+          "image": "assets/knots/turkshead6L4B.webp"
+        },
+        {
+          "name": "多重反手结",
+          "id": "multipleoverhand",
+          "description": "带额外绕圈以增加体积或装饰的制动结。",
+          "url": "/zh-CN/%E5%A4%9A%E9%87%8D%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/multipleoverhand.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "桅顶结",
+          "id": "masthead",
+          "description": "装饰性三环结，可作为垫子的基础。",
+          "url": "/zh-CN/%E6%A1%85%E9%A1%B6%E7%BB%93",
+          "image": "assets/knots/masthead.webp"
+        },
+        {
+          "name": "海洋垫结",
+          "id": "oceanplait",
+          "description": "用一条绳编成的装饰性椭圆垫。",
+          "url": "/zh-CN/%E6%B5%B7%E6%B4%8B%E5%9E%AB%E7%BB%93",
+          "image": "assets/knots/oceanplait.webp"
+        },
+        {
+          "name": "牛眼结（绳中）",
+          "id": "bullhitchbightmethod",
+          "description": "将绳索牢固地连接到柱子、圆木或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bullhitchbightmethod.webp"
+        },
+        {
+          "name": "牛眼结（绳端）",
+          "id": "bullhitchendmethod",
+          "description": "将绳索牢固地连接到圆木、柱子或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/bullhitchendmethod.webp"
+        },
+        {
+          "name": "牛索结",
+          "id": "larkshead",
+          "description": "临时将绳索固定在柱子、杆或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/larkshead.webp"
+        },
+        {
+          "name": "猴拳结",
+          "id": "monkeysfist",
+          "description": "为绳端增加重量以便投掷或作为装饰。",
+          "url": "/zh-CN/%E7%8C%B4%E6%8B%B3%E7%BB%93",
+          "image": "assets/knots/monkeysfist.webp"
+        },
+        {
+          "name": "瓶口结（绳端）",
+          "id": "jugknot",
+          "description": "用于搬运罐子、瓶子或圆柱形容器的实用吊结。",
+          "url": "/zh-CN/%E7%93%B6%E5%8F%A3%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/jugknot.webp"
+        },
+        {
+          "name": "皮维奇结",
+          "id": "piwich",
+          "description": "将绳索简洁美观地系到环或杆上。",
+          "url": "/zh-CN/%E7%9A%AE%E7%BB%B4%E5%A5%87%E7%BB%93",
+          "image": "assets/knots/piwich.webp"
+        },
+        {
+          "name": "辫子结",
+          "id": "singlebraid",
+          "description": "用于手链、钥匙扣和其他工艺项目的装饰编辫。",
+          "url": "/zh-CN/%E8%BE%AB%E5%AD%90%E7%BB%93",
+          "image": "assets/knots/singlebraid.webp"
+        },
+        {
+          "name": "钻石结",
+          "id": "diamondknot",
+          "description": "用作制动结或挂绳的装饰结。",
+          "url": "/zh-CN/%E9%92%BB%E7%9F%B3%E7%BB%93",
+          "image": "assets/knots/diamondknot.webp"
+        },
+        {
+          "name": "锁链结",
+          "id": "chainsinnet",
+          "description": "用于装饰和绳索收纳的连续绳环链。",
+          "url": "/zh-CN/%E9%94%81%E9%93%BE%E7%BB%93",
+          "image": "assets/knots/chainsinnet.webp"
+        },
+        {
+          "name": "领圈结",
+          "id": "woggle",
+          "description": "用于手杖或作为领巾扣的装饰性编织结。",
+          "url": "/zh-CN/%E9%A2%86%E5%9C%88%E7%BB%93",
+          "image": "assets/knots/woggle.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "钓鱼",
+      "icon": "assets/钓鱼.svg",
+      "knots": [
+        {
+          "name": "FG结",
+          "id": "fgknot",
+          "description": "用于将编织线连接到mono或fluoro前导线的纤细牢固结。",
+          "url": "/zh-CN/fg%E7%BB%93",
+          "image": "assets/knots/fgknot.webp"
+        },
+        {
+          "name": "克雷圆环结",
+          "id": "krehloop",
+          "description": "将前导绳连接到飞蝇或拟饵上。",
+          "url": "/zh-CN/%E5%85%8B%E9%9B%B7%E5%9C%86%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/krehloop.webp"
+        },
+        {
+          "name": "内跨结",
+          "id": "snell",
+          "description": "将有眼鱼钩牢固地系到前导线上以实现直线受力。",
+          "url": "/zh-CN/%E5%86%85%E8%B7%A8%E7%BB%93",
+          "image": "assets/knots/snell.webp"
+        },
+        {
+          "name": "刺网套钩结",
+          "id": "osselhitch",
+          "description": "将细绳固定到较粗的绳索上。",
+          "url": "/zh-CN/%E5%88%BA%E7%BD%91%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/osselhitch.webp"
+        },
+        {
+          "name": "双反手环",
+          "id": "surgeonsloop",
+          "description": "易打的牢固固定环，常用于鱼线。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8F%8D%E6%89%8B%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/surgeonsloop.webp"
+        },
+        {
+          "name": "双圈索结",
+          "id": "poachersknot",
+          "description": "用于攀登、钓鱼和陷阱的通用套索。",
+          "url": "/zh-CN/%E5%8F%8C%E5%9C%88%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/poachersknot.webp"
+        },
+        {
+          "name": "双戴维结",
+          "id": "doubledavyknot",
+          "description": "更牢固的Davy Knot版本,用于将鱼线固定到钩上。",
+          "url": "/zh-CN/%E5%8F%8C%E6%88%B4%E7%BB%B4%E7%BB%93",
+          "image": "assets/knots/doubledavyknot.webp"
+        },
+        {
+          "name": "双邓肯环",
+          "id": "doubleuniknot",
+          "description": "连接相近或不同直径的鱼线。",
+          "url": "/zh-CN/%E5%8F%8C%E9%82%93%E8%82%AF%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/doubleuniknot.webp"
+        },
+        {
+          "name": "圣地亚哥锁结",
+          "id": "sandiegojam",
+          "description": "用于牢固连接拟饵、鱼钩或飞蝇的高强度末端结。",
+          "url": "/zh-CN/%E5%9C%A3%E5%9C%B0%E4%BA%9A%E5%93%A5%E9%94%81%E7%BB%93",
+          "image": "assets/knots/sandiegojam.webp"
+        },
+        {
+          "name": "外科结（钓鱼）",
+          "id": "surgeonsknot-fishing",
+          "description": "用于飞钓中连接两根鱼线的结。",
+          "url": "/zh-CN/%E5%A4%96%E7%A7%91%E7%BB%93-%E9%92%93%E9%B1%BC",
+          "image": "assets/knots/surgeonsknot-fishing.webp"
+        },
+        {
+          "name": "奥尔布赖特结",
+          "id": "albrightknot",
+          "description": "连接不同材质或直径的鱼线。",
+          "url": "/zh-CN/%E5%A5%A5%E5%B0%94%E5%B8%83%E8%B5%96%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/albrightknot.webp"
+        },
+        {
+          "name": "奥维斯结",
+          "id": "orvisknot",
+          "description": "用于将鱼线或前导绳系到鱼钩上的小巧强力结。",
+          "url": "/zh-CN/%E5%A5%A5%E7%BB%B4%E6%96%AF%E7%BB%93",
+          "image": "assets/knots/orvisknot.webp"
+        },
+        {
+          "name": "尤卡坦结",
+          "id": "yucatan",
+          "description": "用于将细线连接到较粗的缓冲前导线的牢固钓鱼结。",
+          "url": "/zh-CN/%E5%B0%A4%E5%8D%A1%E5%9D%A6%E7%BB%93",
+          "image": "assets/knots/yucatan.webp"
+        },
+        {
+          "name": "帕洛玛结",
+          "id": "palomar",
+          "description": "可靠的结，用于将鱼线固定到拟饵、鱼钩或转环上。",
+          "url": "/zh-CN/%E5%B8%95%E6%B4%9B%E7%8E%9B%E7%BB%93",
+          "image": "assets/knots/palomar.webp"
+        },
+        {
+          "name": "平尾结（方法一）",
+          "id": "spadehookknot",
+          "description": "将鱼线系到无眼的平尾钩上。",
+          "url": "/zh-CN/%E5%B9%B3%E5%B0%BE%E7%BB%93-%E6%96%B9%E6%B3%95%E4%B8%80",
+          "image": "assets/knots/spadehookknot.webp"
+        },
+        {
+          "name": "平尾结（方法三）",
+          "id": "spadehookknot3",
+          "description": "将鱼线系到无眼的平尾钩上。",
+          "url": "/zh-CN/%E5%B9%B3%E5%B0%BE%E7%BB%93-%E6%96%B9%E6%B3%95%E4%B8%89",
+          "image": "assets/knots/spadehookknot3.webp"
+        },
+        {
+          "name": "平尾结（方法二）",
+          "id": "spadehookknot2",
+          "description": "将鱼线系到无眼的平尾钩上。",
+          "url": "/zh-CN/%E5%B9%B3%E5%B0%BE%E7%BB%93-%E6%96%B9%E6%B3%95%E4%BA%8C",
+          "image": "assets/knots/spadehookknot2.webp"
+        },
+        {
+          "name": "戴维结",
+          "id": "davyknot",
+          "description": "将鱼线连接到钩或飞蝇上的简单快捷方法。",
+          "url": "/zh-CN/%E6%88%B4%E7%BB%B4%E7%BB%93",
+          "image": "assets/knots/davyknot.webp"
+        },
+        {
+          "name": "手足结",
+          "id": "bloodknot",
+          "description": "连接相近尺寸的鱼线。",
+          "url": "/zh-CN/%E6%89%8B%E8%B6%B3%E7%BB%93",
+          "image": "assets/knots/bloodknot.webp"
+        },
+        {
+          "name": "拉帕拉结",
+          "id": "rapalaknot",
+          "description": "用于系结拟饵或飞蝇并保持自然动作的末端环结。",
+          "url": "/zh-CN/%E6%8B%89%E5%B8%95%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/rapalaknot.webp"
+        },
+        {
+          "name": "捕兽结",
+          "id": "fishermanseye",
+          "description": "绳索中间的牢固绳环。",
+          "url": "/zh-CN/%E6%8D%95%E5%85%BD%E7%BB%93",
+          "image": "assets/knots/fishermanseye.webp"
+        },
+        {
+          "name": "改进的扭抱结",
+          "id": "clinchknotimproved",
+          "description": "将鱼线连接到钩或转环上。",
+          "url": "/zh-CN/%E6%94%B9%E8%BF%9B%E7%9A%84%E6%89%AD%E6%8A%B1%E7%BB%93",
+          "image": "assets/knots/clinchknotimproved.webp"
+        },
+        {
+          "name": "改进邓肯环",
+          "id": "fishnfool",
+          "description": "用于将编织线连接到渔线轮、拟饵和飞蝇的多功能钓鱼结。",
+          "url": "/zh-CN/%E6%94%B9%E8%BF%9B%E9%82%93%E8%82%AF%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/fishnfool.webp"
+        },
+        {
+          "name": "渔人结",
+          "id": "fishermansknot",
+          "description": "连接两条绳索或鱼线。",
+          "url": "/zh-CN/%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/fishermansknot.webp"
+        },
+        {
+          "name": "点滴环结",
+          "id": "dropperloop",
+          "description": "鱼线上用于连接额外鱼钩的垂直绳环。",
+          "url": "/zh-CN/%E7%82%B9%E6%BB%B4%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/dropperloop.webp"
+        },
+        {
+          "name": "特里林结",
+          "id": "trileneknot",
+          "description": "用于将单丝线连接到鱼钩、转环或拟饵上的牢固可靠的结。",
+          "url": "/zh-CN/%E7%89%B9%E9%87%8C%E6%9E%97%E7%BB%93",
+          "image": "assets/knots/trileneknot.webp"
+        },
+        {
+          "name": "皮岑结",
+          "id": "pitzen",
+          "description": "牢固地将鱼线系到鱼钩、拟饵和飞蝇上。",
+          "url": "/zh-CN/%E7%9A%AE%E5%B2%91%E7%BB%93",
+          "image": "assets/knots/pitzen.webp"
+        },
+        {
+          "name": "络头结",
+          "id": "perfectionloop",
+          "description": "绳索或鱼线上的小巧牢固固定环。",
+          "url": "/zh-CN/%E7%BB%9C%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/perfectionloop.webp"
+        },
+        {
+          "name": "轱辘结",
+          "id": "arborknot",
+          "description": "将鱼线固定到渔线轮上。",
+          "url": "/zh-CN/%E8%BD%B1%E8%BE%98%E7%BB%93",
+          "image": "assets/knots/arborknot.webp"
+        },
+        {
+          "name": "邓肯环",
+          "id": "uniknot",
+          "description": "用途广泛的钓鱼结，用于将鱼线连接到卷线器、拟饵和飞蝇上。",
+          "url": "/zh-CN/%E9%82%93%E8%82%AF%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/uniknot.webp"
+        },
+        {
+          "name": "钉子结",
+          "id": "nail",
+          "description": "连接不同直径的鱼线。",
+          "url": "/zh-CN/%E9%92%89%E5%AD%90%E7%BB%93",
+          "image": "assets/knots/nail.webp"
+        },
+        {
+          "name": "钩孔结",
+          "id": "turle",
+          "description": "用于将偏置钩或飞蝇连接到前导线上的钓鱼结。",
+          "url": "/zh-CN/%E9%92%A9%E5%AD%94%E7%BB%93",
+          "image": "assets/knots/turle.webp"
+        },
+        {
+          "name": "阿尔贝托结",
+          "id": "albertoknot",
+          "description": "连接不同直径的鱼线。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E8%B4%9D%E6%89%98%E7%BB%93",
+          "image": "assets/knots/albertoknot.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "露营",
+      "icon": "assets/露营.svg",
+      "knots": [
+        {
+          "name": "三脚架编结",
+          "id": "tripodlashing",
+          "description": "创建用于营地和工程项目的三脚架结构。",
+          "url": "/zh-CN/%E4%B8%89%E8%84%9A%E6%9E%B6%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/tripodlashing.webp"
+        },
+        {
+          "name": "加拿大锁结",
+          "id": "canadianjam",
+          "description": "用于捆绑或固定货物的棘轮式绳环。",
+          "url": "/zh-CN/%E5%8A%A0%E6%8B%BF%E5%A4%A7%E9%94%81%E7%BB%93",
+          "image": "assets/knots/canadianjam.webp"
+        },
+        {
+          "name": "单向接绳结",
+          "id": "tuckedsheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E5%8D%95%E5%90%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/tuckedsheetbend.webp"
+        },
+        {
+          "name": "卡尔梅克结",
+          "id": "kalmyk",
+          "description": "绳端的快拆固定环结。",
+          "url": "/zh-CN/%E5%8D%A1%E5%B0%94%E6%A2%85%E5%85%8B%E7%BB%93",
+          "image": "assets/knots/kalmyk.webp"
+        },
+        {
+          "name": "压绑结",
+          "id": "strangleknot",
+          "description": "用于圆柱形物体或袋口的紧密捆扎结。",
+          "url": "/zh-CN/%E5%8E%8B%E7%BB%91%E7%BB%93",
+          "image": "assets/knots/strangleknot.webp"
+        },
+        {
+          "name": "双半结",
+          "id": "twohalfhitches",
+          "description": "用于将绳索与杆、环或树等固定物体成直角固定的结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8D%8A%E7%BB%93",
+          "image": "assets/knots/twohalfhitches.webp"
+        },
+        {
+          "name": "双套滑结",
+          "id": "slippedclovehitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedclovehitch.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "双重收缩结",
+          "id": "doubleconstrictor",
+          "description": "用于半永久捆绑/夹紧的更牢固版本的收缩结。",
+          "url": "/zh-CN/%E5%8F%8C%E9%87%8D%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/doubleconstrictor.webp"
+        },
+        {
+          "name": "双马具连接结",
+          "id": "doubleharnessbend",
+          "description": "以平行尾端牢固地连接两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E9%A9%AC%E5%85%B7%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/doubleharnessbend.webp"
+        },
+        {
+          "name": "双龙结",
+          "id": "doubledragonloop",
+          "description": "快速易打的牢固固定绳端环。",
+          "url": "/zh-CN/%E5%8F%8C%E9%BE%99%E7%BB%93",
+          "image": "assets/knots/doubledragonloop.webp"
+        },
+        {
+          "name": "双龙连接结",
+          "id": "doubledragonbend",
+          "description": "适用于等尺寸绳索的牢固连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E9%BE%99%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/doubledragonbend.webp"
+        },
+        {
+          "name": "可调节绳结",
+          "id": "adjustablehitch",
+          "description": "调节绳索上的张力。",
+          "url": "/zh-CN/%E5%8F%AF%E8%B0%83%E8%8A%82%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/adjustablehitch.webp"
+        },
+        {
+          "name": "吊床结",
+          "id": "beckethitchslipped",
+          "description": "快速将绳索连接/脱离固定绳环。",
+          "url": "/zh-CN/%E5%90%8A%E5%BA%8A%E7%BB%93",
+          "image": "assets/knots/beckethitchslipped.webp"
+        },
+        {
+          "name": "后手套结",
+          "id": "backhandhitch",
+          "description": "将绳索固定到圆木或索具上。",
+          "url": "/zh-CN/%E5%90%8E%E6%89%8B%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/backhandhitch.webp"
+        },
+        {
+          "name": "哥萨克结",
+          "id": "eskimobowline",
+          "description": "适用于合成绳的牢固固定绳环。",
+          "url": "/zh-CN/%E5%93%A5%E8%90%A8%E5%85%8B%E7%BB%93",
+          "image": "assets/knots/eskimobowline.webp"
+        },
+        {
+          "name": "埃斯塔止索结",
+          "id": "estarstopper",
+          "description": "适用于标准和高模量绳索的大型制动结。",
+          "url": "/zh-CN/%E5%9F%83%E6%96%AF%E5%A1%94%E6%AD%A2%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/estarstopper.webp"
+        },
+        {
+          "name": "塔巴克结",
+          "id": "tarbuck",
+          "description": "用于固定帐篷绳、天幕和吊床的可调节摩擦结。",
+          "url": "/zh-CN/%E5%A1%94%E5%B7%B4%E5%85%8B%E7%BB%93",
+          "image": "assets/knots/tarbuck.webp"
+        },
+        {
+          "name": "布罗奇连接结",
+          "id": "broachbend",
+          "description": "用紧凑、不卡紧的接绳结连接两条绳索。",
+          "url": "/zh-CN/%E5%B8%83%E7%BD%97%E5%A5%87%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/broachbend.webp"
+        },
+        {
+          "name": "布莱克氏结",
+          "id": "blakes",
+          "description": "用于上升和下降的滑动抓握摩擦结。",
+          "url": "/zh-CN/%E5%B8%83%E8%8E%B1%E5%85%8B%E6%B0%8F%E7%BB%93",
+          "image": "assets/knots/blakes.webp"
+        },
+        {
+          "name": "帆脚滑结",
+          "id": "slippedbuntline",
+          "description": "紧凑可靠且可速解的结。",
+          "url": "/zh-CN/%E5%B8%86%E8%84%9A%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedbuntline.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "快解称人结",
+          "id": "slippedbowline",
+          "description": "拉动工作端即可解开的固定绳环。",
+          "url": "/zh-CN/%E5%BF%AB%E8%A7%A3%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/slippedbowline.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "收缩结",
+          "id": "constrictorknot",
+          "description": "牢固的临时或半永久捆绑或夹紧。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/constrictorknot.webp"
+        },
+        {
+          "name": "收缩结（绳中）",
+          "id": "constrictorinthebight",
+          "description": "不用绳端打成并从端头套到柱子上的收缩捆绑结。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/constrictorinthebight.webp"
+        },
+        {
+          "name": "林地扎带结",
+          "id": "woodlandziptie",
+          "description": "可收紧并锁定在位的捆扎结。",
+          "url": "/zh-CN/%E6%9E%97%E5%9C%B0%E6%89%8E%E5%B8%A6%E7%BB%93",
+          "image": "assets/knots/woodlandziptie.webp"
+        },
+        {
+          "name": "法里蒙德摩擦结",
+          "id": "farrimond",
+          "description": "用于受力绳索的快速释放可调摩擦结。",
+          "url": "/zh-CN/%E6%B3%95%E9%87%8C%E8%92%99%E5%BE%B7%E6%91%A9%E6%93%A6%E7%BB%93",
+          "image": "assets/knots/farrimond.webp"
+        },
+        {
+          "name": "波尔多滑轮结",
+          "id": "poldotackle",
+          "description": "专为快速收紧或放松而设计的机械优势张紧系统。",
+          "url": "/zh-CN/%E6%B3%A2%E5%B0%94%E5%A4%9A%E6%BB%91%E8%BD%AE%E7%BB%93",
+          "image": "assets/knots/poldotackle.webp"
+        },
+        {
+          "name": "滑接绳结",
+          "id": "tillershitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E6%BB%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/tillershitch.webp"
+        },
+        {
+          "name": "滑收缩结",
+          "id": "slippedconstrictorknot",
+          "description": "可速解的临时捆绑结。",
+          "url": "/zh-CN/%E6%BB%91%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/slippedconstrictorknot.webp"
+        },
+        {
+          "name": "滑米勒结",
+          "id": "slippedmillersknot",
+          "description": "用于封闭袋或麻袋的速解捆扎结。",
+          "url": "/zh-CN/%E6%BB%91%E7%B1%B3%E5%8B%92%E7%BB%93",
+          "image": "assets/knots/slippedmillersknot.webp"
+        },
+        {
+          "name": "牛眼结（绳中）",
+          "id": "bullhitchbightmethod",
+          "description": "将绳索牢固地连接到柱子、圆木或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bullhitchbightmethod.webp"
+        },
+        {
+          "name": "牛眼结（绳端）",
+          "id": "bullhitchendmethod",
+          "description": "将绳索牢固地连接到圆木、柱子或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/bullhitchendmethod.webp"
+        },
+        {
+          "name": "瓶口结（绳中）",
+          "id": "jugknotbight",
+          "description": "用于搬运罐子、瓶子或圆柱形容器的实用吊结。",
+          "url": "/zh-CN/%E7%93%B6%E5%8F%A3%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/jugknotbight.webp"
+        },
+        {
+          "name": "瓶口结（绳端）",
+          "id": "jugknot",
+          "description": "用于搬运罐子、瓶子或圆柱形容器的实用吊结。",
+          "url": "/zh-CN/%E7%93%B6%E5%8F%A3%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/jugknot.webp"
+        },
+        {
+          "name": "相依套钩结",
+          "id": "snugglehitch",
+          "description": "在变化受力下可靠的结，适用于天然或合成绳索。",
+          "url": "/zh-CN/%E7%9B%B8%E4%BE%9D%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/snugglehitch.webp"
+        },
+        {
+          "name": "石锚结",
+          "id": "killickhitch",
+          "description": "临时结，用于将绳索固定在原木或临时锚上。",
+          "url": "/zh-CN/%E7%9F%B3%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/killickhitch.webp"
+        },
+        {
+          "name": "米勒结",
+          "id": "millersknot",
+          "description": "用于封闭袋口或麻袋口的捆扎结。",
+          "url": "/zh-CN/%E7%B1%B3%E5%8B%92%E7%BB%93",
+          "image": "assets/knots/millersknot.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "绳针结",
+          "id": "marlinspikehitch",
+          "description": "使用快拆插销的牢固临时结。",
+          "url": "/zh-CN/%E7%BB%B3%E9%92%88%E7%BB%93",
+          "image": "assets/knots/marlinspikehitch.webp"
+        },
+        {
+          "name": "缰绳套钩结",
+          "id": "halterhitch",
+          "description": "用于拴动物或固定绳索的快速释放结。",
+          "url": "/zh-CN/%E7%BC%B0%E7%BB%B3%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/halterhitch.webp"
+        },
+        {
+          "name": "背纤结",
+          "id": "artilleryloop",
+          "description": "在绳索中间形成固定绳环。",
+          "url": "/zh-CN/%E8%83%8C%E7%BA%A4%E7%BB%93",
+          "image": "assets/knots/artilleryloop.webp"
+        },
+        {
+          "name": "自锁车夫结",
+          "id": "autolocktruckershitch",
+          "description": "使用复滑车机构固定货物的倍力系统。",
+          "url": "/zh-CN/%E8%87%AA%E9%94%81%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/autolocktruckershitch.webp"
+        },
+        {
+          "name": "舵副结",
+          "id": "midshipman",
+          "description": "可调摩擦结，用于受力绳索上。",
+          "url": "/zh-CN/%E8%88%B5%E5%89%AF%E7%BB%93",
+          "image": "assets/knots/midshipman.webp"
+        },
+        {
+          "name": "营钉结",
+          "id": "tautline",
+          "description": "用于保持绳索和帐篷绳张力的可调节摩擦结。",
+          "url": "/zh-CN/%E8%90%A5%E9%92%89%E7%BB%93",
+          "image": "assets/knots/tautline.webp"
+        },
+        {
+          "name": "蚊虫结",
+          "id": "gnathitch",
+          "description": "将绳索连接到柱子或环上的紧凑结。",
+          "url": "/zh-CN/%E8%9A%8A%E8%99%AB%E7%BB%93",
+          "image": "assets/knots/gnathitch.webp"
+        },
+        {
+          "name": "西伯利亚套结",
+          "id": "siberianhitch",
+          "description": "速解结，适合戴手套在寒冷条件下使用。",
+          "url": "/zh-CN/%E8%A5%BF%E4%BC%AF%E5%88%A9%E4%BA%9A%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/siberianhitch.webp"
+        },
+        {
+          "name": "里弗结",
+          "id": "reeverknot",
+          "description": "用于牢固连接两根绳索或弹力绳的结。",
+          "url": "/zh-CN/%E9%87%8C%E5%BC%97%E7%BB%93",
+          "image": "assets/knots/reeverknot.webp"
+        },
+        {
+          "name": "雀头结",
+          "id": "lanyardhitch",
+          "description": "临时将绳索系到柱子、环、口哨或姓名牌上。",
+          "url": "/zh-CN/%E9%9B%80%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/lanyardhitch.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "领带",
+      "icon": "assets/领带.svg",
+      "knots": [
+        {
+          "name": "半温莎结",
+          "id": "halfwindsor",
+          "description": "中等大小的对称领带结,适合正式和专业场合。",
+          "url": "/zh-CN/%E5%8D%8A%E6%B8%A9%E8%8E%8E%E7%BB%93",
+          "image": "assets/knots/halfwindsor.webp"
+        },
+        {
+          "name": "温莎结",
+          "id": "fullwindsor",
+          "description": "对称宽大的领带结,适合正式场合。",
+          "url": "/zh-CN/%E6%B8%A9%E8%8E%8E%E7%BB%93",
+          "image": "assets/knots/fullwindsor.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "农牧",
+      "code": "FARM",
+      "description": "农场与牧场的干活绳结：拴牲口、扎饲料袋、捆货物和修围栏。",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "急救",
+      "code": "FIRST_AID",
+      "description": "",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "数学结",
+      "code": "MATHEMATICAL",
+      "description": "数学把结当作闭合环圈来研究，其中三叶结是纽结理论中最简单的真结。",
+      "icon": "assets/数学结.svg",
+      "url": "/zh-CN/%E6%95%B0%E5%AD%A6%E7%BB%93",
+      "mapped": true,
+      "knots": [
+        {
+          "name": "三叶结",
+          "id": "trefoil",
+          "description": "出现于数学、宗教和艺术中的简单对称结。",
+          "url": "/zh-CN/%E4%B8%89%E5%8F%B6%E7%BB%93",
+          "image": "assets/knots/trefoil.webp"
+        }
+      ]
+    },
+    {
+      "name": "杂项",
+      "code": "MISC",
+      "description": "",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    }
+  ],
+  "types": [
+    {
+      "name": "垫结",
+      "icon": "assets/垫结.svg",
+      "knots": [
+        {
+          "name": "凯尔特结",
+          "id": "celticknot",
+          "description": "装饰性的交织矩形垫。",
+          "url": "/zh-CN/%E5%87%AF%E5%B0%94%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/celticknot.webp"
+        },
+        {
+          "name": "卡里克垫结",
+          "id": "carrickmat",
+          "description": "以大绳接结为基础的装饰性平垫。",
+          "url": "/zh-CN/%E5%8D%A1%E9%87%8C%E5%85%8B%E5%9E%AB%E7%BB%93",
+          "image": "assets/knots/carrickmat.webp"
+        },
+        {
+          "name": "土耳其头垫结（3L5B）",
+          "id": "turkshead3L5B",
+          "description": "装饰性编织垫。",
+          "url": "/zh-CN/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%A4%B4%E5%9E%AB%E7%BB%93-3l5b",
+          "image": "assets/knots/turkshead3L5B.webp"
+        },
+        {
+          "name": "土耳其头垫结（5L4B）",
+          "id": "turkshead5L4B",
+          "description": "装饰性圆垫。",
+          "url": "/zh-CN/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%A4%B4%E5%9E%AB%E7%BB%93-5l4b",
+          "image": "assets/knots/turkshead5L4B.webp"
+        },
+        {
+          "name": "土耳其头垫结（6L4B）",
+          "id": "turkshead6L4B",
+          "description": "由两根独立绳索编成的装饰性平垫。",
+          "url": "/zh-CN/%E5%9C%9F%E8%80%B3%E5%85%B6%E5%A4%B4%E5%9E%AB%E7%BB%93-6l4b",
+          "image": "assets/knots/turkshead6L4B.webp"
+        },
+        {
+          "name": "海洋垫结",
+          "id": "oceanplait",
+          "description": "用一条绳编成的装饰性椭圆垫。",
+          "url": "/zh-CN/%E6%B5%B7%E6%B4%8B%E5%9E%AB%E7%BB%93",
+          "image": "assets/knots/oceanplait.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "多圈结",
+      "icon": "assets/多圈结.svg",
+      "knots": [
+        {
+          "name": "万字结",
+          "id": "sailorscross",
+          "description": "象征结合的装饰结，用于挂绳和中国结艺。",
+          "url": "/zh-CN/%E4%B8%87%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/sailorscross.webp"
+        },
+        {
+          "name": "兔耳结",
+          "id": "bunnyears",
+          "description": "在绳索中间形成两个牢固的绳环。",
+          "url": "/zh-CN/%E5%85%94%E8%80%B3%E7%BB%93",
+          "image": "assets/knots/bunnyears.webp"
+        },
+        {
+          "name": "双称人结（回穿）",
+          "id": "retracedbowline",
+          "description": "双环穿入式连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/retracedbowline.webp"
+        },
+        {
+          "name": "双称人结（绳中）",
+          "id": "bowlineonabight",
+          "description": "在绳索中间形成牢固的双绳环。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bowlineonabight.webp"
+        },
+        {
+          "name": "手铐结",
+          "id": "handcuffknot",
+          "description": "用于狭小空间救援的两个可调绳环。",
+          "url": "/zh-CN/%E6%89%8B%E9%93%90%E7%BB%93",
+          "image": "assets/knots/handcuffknot.webp"
+        },
+        {
+          "name": "桅顶结",
+          "id": "masthead",
+          "description": "装饰性三环结，可作为垫子的基础。",
+          "url": "/zh-CN/%E6%A1%85%E9%A1%B6%E7%BB%93",
+          "image": "assets/knots/masthead.webp"
+        },
+        {
+          "name": "消防员椅结",
+          "id": "firemanschair",
+          "description": "具有两个可调锁定绳环的临时救援吊带。",
+          "url": "/zh-CN/%E6%B6%88%E9%98%B2%E5%91%98%E6%A4%85%E7%BB%93",
+          "image": "assets/knots/firemanschair.webp"
+        },
+        {
+          "name": "葡萄牙称人结",
+          "id": "portuguesebowline",
+          "description": "可调双环结，用于在攀登、救援或航海中固定多个点。",
+          "url": "/zh-CN/%E8%91%A1%E8%90%84%E7%89%99%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/portuguesebowline.webp"
+        },
+        {
+          "name": "西班牙称人结",
+          "id": "spanishbowline",
+          "description": "用于双点吊装或固定的双环结。",
+          "url": "/zh-CN/%E8%A5%BF%E7%8F%AD%E7%89%99%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/spanishbowline.webp"
+        },
+        {
+          "name": "鞋带结",
+          "id": "bowknot",
+          "description": "常用于系鞋带。",
+          "url": "/zh-CN/%E9%9E%8B%E5%B8%A6%E7%BB%93",
+          "image": "assets/knots/bowknot.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "套结",
+      "icon": "assets/套结.svg",
+      "knots": [
+        {
+          "name": "三套结",
+          "id": "rollinghitch2v",
+          "description": "用于沿物体纵向拉动的简单摩擦结。",
+          "url": "/zh-CN/%E4%B8%89%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/rollinghitch2v.webp"
+        },
+        {
+          "name": "伏都结",
+          "id": "voodoohitch",
+          "description": "可调节的张力结。",
+          "url": "/zh-CN/%E4%BC%8F%E9%83%BD%E7%BB%93",
+          "image": "assets/knots/voodoohitch.webp"
+        },
+        {
+          "name": "克拉拉结",
+          "id": "clarahitch",
+          "description": "将细绳系在粗得多的绳索上，承受沿绳长方向的拉力。",
+          "url": "/zh-CN/%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/clarahitch.webp"
+        },
+        {
+          "name": "克氏抓结",
+          "id": "klemheist",
+          "description": "方向性摩擦结，用于沿绳索上升或下降。",
+          "url": "/zh-CN/%E5%85%8B%E6%B0%8F%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/klemheist.webp"
+        },
+        {
+          "name": "克雷圆环结",
+          "id": "krehloop",
+          "description": "将前导绳连接到飞蝇或拟饵上。",
+          "url": "/zh-CN/%E5%85%8B%E9%9B%B7%E5%9C%86%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/krehloop.webp"
+        },
+        {
+          "name": "内跨结",
+          "id": "snell",
+          "description": "将有眼鱼钩牢固地系到前导线上以实现直线受力。",
+          "url": "/zh-CN/%E5%86%85%E8%B7%A8%E7%BB%93",
+          "image": "assets/knots/snell.webp"
+        },
+        {
+          "name": "冰柱结",
+          "id": "iciclehitch",
+          "description": "滑动抓握结，用于将绳索牢固地固定在光滑或锥形物体上。",
+          "url": "/zh-CN/%E5%86%B0%E6%9F%B1%E7%BB%93",
+          "image": "assets/knots/iciclehitch.webp"
+        },
+        {
+          "name": "刺网套钩结",
+          "id": "osselhitch",
+          "description": "将细绳固定到较粗的绳索上。",
+          "url": "/zh-CN/%E5%88%BA%E7%BD%91%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/osselhitch.webp"
+        },
+        {
+          "name": "半扣结",
+          "id": "halfhitch",
+          "description": "用作更复杂绳结组件的简单结。",
+          "url": "/zh-CN/%E5%8D%8A%E6%89%A3%E7%BB%93",
+          "image": "assets/knots/halfhitch.webp"
+        },
+        {
+          "name": "单环结",
+          "id": "munter",
+          "description": "用于攀登和救援中受控下降或保护的摩擦结。",
+          "url": "/zh-CN/%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/munter.webp"
+        },
+        {
+          "name": "双半结",
+          "id": "twohalfhitches",
+          "description": "用于将绳索与杆、环或树等固定物体成直角固定的结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8D%8A%E7%BB%93",
+          "image": "assets/knots/twohalfhitches.webp"
+        },
+        {
+          "name": "双套滑结",
+          "id": "slippedclovehitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedclovehitch.webp"
+        },
+        {
+          "name": "双套结（双环）",
+          "id": "clovehitchtwoloops",
+          "description": "无需使用绳端即可将绳索连接到铁锁上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E5%8F%8C%E7%8E%AF",
+          "image": "assets/knots/clovehitchtwoloops.webp"
+        },
+        {
+          "name": "双套结（绳中）",
+          "id": "clovehitch-on-bight",
+          "description": "无需使用绳端即可将绳索系到柱子上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/clovehitch-on-bight.webp"
+        },
+        {
+          "name": "双套结（绳端）",
+          "id": "clovehitch",
+          "description": "将绳索固定到柱子或圆木上。",
+          "url": "/zh-CN/%E5%8F%8C%E5%A5%97%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/clovehitch.webp"
+        },
+        {
+          "name": "双戴维结",
+          "id": "doubledavyknot",
+          "description": "更牢固的Davy Knot版本,用于将鱼线固定到钩上。",
+          "url": "/zh-CN/%E5%8F%8C%E6%88%B4%E7%BB%B4%E7%BB%93",
+          "image": "assets/knots/doubledavyknot.webp"
+        },
+        {
+          "name": "可调节绳结",
+          "id": "adjustablehitch",
+          "description": "调节绳索上的张力。",
+          "url": "/zh-CN/%E5%8F%AF%E8%B0%83%E8%8A%82%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/adjustablehitch.webp"
+        },
+        {
+          "name": "吊床结",
+          "id": "beckethitchslipped",
+          "description": "快速将绳索连接/脱离固定绳环。",
+          "url": "/zh-CN/%E5%90%8A%E5%BA%8A%E7%BB%93",
+          "image": "assets/knots/beckethitchslipped.webp"
+        },
+        {
+          "name": "吊桶结",
+          "id": "barrelhitch",
+          "description": "用于吊起桶或水桶的吊索。",
+          "url": "/zh-CN/%E5%90%8A%E6%A1%B6%E7%BB%93",
+          "image": "assets/knots/barrelhitch.webp"
+        },
+        {
+          "name": "吊装结",
+          "id": "liftinghitch",
+          "description": "抓紧管子或杆子，承受纵向拉力或垂直吊装。",
+          "url": "/zh-CN/%E5%90%8A%E8%A3%85%E7%BB%93",
+          "image": "assets/knots/liftinghitch.webp"
+        },
+        {
+          "name": "后手套结",
+          "id": "backhandhitch",
+          "description": "将绳索固定到圆木或索具上。",
+          "url": "/zh-CN/%E5%90%8E%E6%89%8B%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/backhandhitch.webp"
+        },
+        {
+          "name": "圣地亚哥锁结",
+          "id": "sandiegojam",
+          "description": "用于牢固连接拟饵、鱼钩或飞蝇的高强度末端结。",
+          "url": "/zh-CN/%E5%9C%A3%E5%9C%B0%E4%BA%9A%E5%93%A5%E9%94%81%E7%BB%93",
+          "image": "assets/knots/sandiegojam.webp"
+        },
+        {
+          "name": "塔巴克结",
+          "id": "tarbuck",
+          "description": "用于固定帐篷绳、天幕和吊床的可调节摩擦结。",
+          "url": "/zh-CN/%E5%A1%94%E5%B7%B4%E5%85%8B%E7%BB%93",
+          "image": "assets/knots/tarbuck.webp"
+        },
+        {
+          "name": "大皇后克拉拉结",
+          "id": "greatqueenclarahitch",
+          "description": "多圈缠绕的克拉拉结，用于在光滑圆杆上承受纵向拉力。",
+          "url": "/zh-CN/%E5%A4%A7%E7%9A%87%E5%90%8E%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/greatqueenclarahitch.webp"
+        },
+        {
+          "name": "天线袋口滑结",
+          "id": "slippedgroundlinehitch",
+          "description": "将绳索临时系到杆上的速解结。",
+          "url": "/zh-CN/%E5%A4%A9%E7%BA%BF%E8%A2%8B%E5%8F%A3%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedgroundlinehitch.webp"
+        },
+        {
+          "name": "天线袋口结",
+          "id": "groundlinehitch",
+          "description": "将绳索牢固地连接到圆木、立柱或较粗的绳索上。",
+          "url": "/zh-CN/%E5%A4%A9%E7%BA%BF%E8%A2%8B%E5%8F%A3%E7%BB%93",
+          "image": "assets/knots/groundlinehitch.webp"
+        },
+        {
+          "name": "奥维斯结",
+          "id": "orvisknot",
+          "description": "用于将鱼线或前导绳系到鱼钩上的小巧强力结。",
+          "url": "/zh-CN/%E5%A5%A5%E7%BB%B4%E6%96%AF%E7%BB%93",
+          "image": "assets/knots/orvisknot.webp"
+        },
+        {
+          "name": "布莱克氏结",
+          "id": "blakes",
+          "description": "用于上升和下降的滑动抓握摩擦结。",
+          "url": "/zh-CN/%E5%B8%83%E8%8E%B1%E5%85%8B%E6%B0%8F%E7%BB%93",
+          "image": "assets/knots/blakes.webp"
+        },
+        {
+          "name": "帆杆结",
+          "id": "boomhitch",
+          "description": "用平行或直角受力将绳索固定到圆木上。",
+          "url": "/zh-CN/%E5%B8%86%E6%9D%86%E7%BB%93",
+          "image": "assets/knots/boomhitch.webp"
+        },
+        {
+          "name": "帆脚滑结",
+          "id": "slippedbuntline",
+          "description": "紧凑可靠且可速解的结。",
+          "url": "/zh-CN/%E5%B8%86%E8%84%9A%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slippedbuntline.webp"
+        },
+        {
+          "name": "帆脚结",
+          "id": "buntline",
+          "description": "牢固紧凑的结。",
+          "url": "/zh-CN/%E5%B8%86%E8%84%9A%E7%BB%93",
+          "image": "assets/knots/buntline.webp"
+        },
+        {
+          "name": "帕洛玛结",
+          "id": "palomar",
+          "description": "可靠的结，用于将鱼线固定到拟饵、鱼钩或转环上。",
+          "url": "/zh-CN/%E5%B8%95%E6%B4%9B%E7%8E%9B%E7%BB%93",
+          "image": "assets/knots/palomar.webp"
+        },
+        {
+          "name": "平尾结（方法一）",
+          "id": "spadehookknot",
+          "description": "将鱼线系到无眼的平尾钩上。",
+          "url": "/zh-CN/%E5%B9%B3%E5%B0%BE%E7%BB%93-%E6%96%B9%E6%B3%95%E4%B8%80",
+          "image": "assets/knots/spadehookknot.webp"
+        },
+        {
+          "name": "平尾结（方法三）",
+          "id": "spadehookknot3",
+          "description": "将鱼线系到无眼的平尾钩上。",
+          "url": "/zh-CN/%E5%B9%B3%E5%B0%BE%E7%BB%93-%E6%96%B9%E6%B3%95%E4%B8%89",
+          "image": "assets/knots/spadehookknot3.webp"
+        },
+        {
+          "name": "平尾结（方法二）",
+          "id": "spadehookknot2",
+          "description": "将鱼线系到无眼的平尾钩上。",
+          "url": "/zh-CN/%E5%B9%B3%E5%B0%BE%E7%BB%93-%E6%96%B9%E6%B3%95%E4%BA%8C",
+          "image": "assets/knots/spadehookknot2.webp"
+        },
+        {
+          "name": "快速车夫结",
+          "id": "truckie",
+          "description": "用于固定负荷或天幕的临时省力系统。",
+          "url": "/zh-CN/%E5%BF%AB%E9%80%9F%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/truckie.webp"
+        },
+        {
+          "name": "快速连接结",
+          "id": "quickhitch",
+          "description": "快速拉起第二根绳索的简便方法。",
+          "url": "/zh-CN/%E5%BF%AB%E9%80%9F%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/quickhitch.webp"
+        },
+        {
+          "name": "戴维结",
+          "id": "davyknot",
+          "description": "将鱼线连接到钩或飞蝇上的简单快捷方法。",
+          "url": "/zh-CN/%E6%88%B4%E7%BB%B4%E7%BB%93",
+          "image": "assets/knots/davyknot.webp"
+        },
+        {
+          "name": "抓紧克拉拉结",
+          "id": "clingingclarahitch",
+          "description": "更牢固的克拉拉结，工作端从两道绳下方穿过以增强抓力。",
+          "url": "/zh-CN/%E6%8A%93%E7%B4%A7%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/clingingclarahitch.webp"
+        },
+        {
+          "name": "改良牛索结",
+          "id": "pedigreecowhitch",
+          "description": "牛结的更牢固变体。",
+          "url": "/zh-CN/%E6%94%B9%E8%89%AF%E7%89%9B%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/pedigreecowhitch.webp"
+        },
+        {
+          "name": "改进的扭抱结",
+          "id": "clinchknotimproved",
+          "description": "将鱼线连接到钩或转环上。",
+          "url": "/zh-CN/%E6%94%B9%E8%BF%9B%E7%9A%84%E6%89%AD%E6%8A%B1%E7%BB%93",
+          "image": "assets/knots/clinchknotimproved.webp"
+        },
+        {
+          "name": "改进邓肯环",
+          "id": "fishnfool",
+          "description": "用于将编织线连接到渔线轮、拟饵和飞蝇的多功能钓鱼结。",
+          "url": "/zh-CN/%E6%94%B9%E8%BF%9B%E9%82%93%E8%82%AF%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/fishnfool.webp"
+        },
+        {
+          "name": "施瓦本结",
+          "id": "schwabisch",
+          "description": "可靠的定向摩擦结。",
+          "url": "/zh-CN/%E6%96%BD%E7%93%A6%E6%9C%AC%E7%BB%93",
+          "image": "assets/knots/schwabisch.webp"
+        },
+        {
+          "name": "无张力结",
+          "id": "tensionlesshitch",
+          "description": "无打结的高强度结，保持绳索最大强度和可靠固定。",
+          "url": "/zh-CN/%E6%97%A0%E5%BC%A0%E5%8A%9B%E7%BB%93",
+          "image": "assets/knots/tensionlesshitch.webp"
+        },
+        {
+          "name": "普鲁士抓结",
+          "id": "prusik",
+          "description": "用于沿绳索上升或下降的双向摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E6%8A%93%E7%BB%93",
+          "image": "assets/knots/prusik.webp"
+        },
+        {
+          "name": "普鲁士结（绳尾）",
+          "id": "prusikendline",
+          "description": "将绳索连接到另一条绳索上的可移动摩擦结。",
+          "url": "/zh-CN/%E6%99%AE%E9%B2%81%E5%A3%AB%E7%BB%93-%E7%BB%B3%E5%B0%BE",
+          "image": "assets/knots/prusikendline.webp"
+        },
+        {
+          "name": "桩结",
+          "id": "pile",
+          "description": "将船快速固定到码头柱上的方法。",
+          "url": "/zh-CN/%E6%A1%A9%E7%BB%93",
+          "image": "assets/knots/pile.webp"
+        },
+        {
+          "name": "法里蒙德摩擦结",
+          "id": "farrimond",
+          "description": "用于受力绳索的快速释放可调摩擦结。",
+          "url": "/zh-CN/%E6%B3%95%E9%87%8C%E8%92%99%E5%BE%B7%E6%91%A9%E6%93%A6%E7%BB%93",
+          "image": "assets/knots/farrimond.webp"
+        },
+        {
+          "name": "波尔多滑轮结",
+          "id": "poldotackle",
+          "description": "专为快速收紧或放松而设计的机械优势张紧系统。",
+          "url": "/zh-CN/%E6%B3%A2%E5%B0%94%E5%A4%9A%E6%BB%91%E8%BD%AE%E7%BB%93",
+          "image": "assets/knots/poldotackle.webp"
+        },
+        {
+          "name": "活索结",
+          "id": "mooringhitch",
+          "description": "用于临时系泊船只或将动物系在柱子上的快拆结。",
+          "url": "/zh-CN/%E6%B4%BB%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/mooringhitch.webp"
+        },
+        {
+          "name": "滑接绳结",
+          "id": "tillershitch",
+          "description": "可速解的临时连接结。",
+          "url": "/zh-CN/%E6%BB%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/tillershitch.webp"
+        },
+        {
+          "name": "滑收缩结",
+          "id": "slippedconstrictorknot",
+          "description": "可速解的临时捆绑结。",
+          "url": "/zh-CN/%E6%BB%91%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/slippedconstrictorknot.webp"
+        },
+        {
+          "name": "牛眼结（绳中）",
+          "id": "bullhitchbightmethod",
+          "description": "将绳索牢固地连接到柱子、圆木或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/bullhitchbightmethod.webp"
+        },
+        {
+          "name": "牛眼结（绳端）",
+          "id": "bullhitchendmethod",
+          "description": "将绳索牢固地连接到圆木、柱子或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%9C%BC%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/bullhitchendmethod.webp"
+        },
+        {
+          "name": "牛索结",
+          "id": "larkshead",
+          "description": "临时将绳索固定在柱子、杆或环上。",
+          "url": "/zh-CN/%E7%89%9B%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/larkshead.webp"
+        },
+        {
+          "name": "特里林结",
+          "id": "trileneknot",
+          "description": "用于将单丝线连接到鱼钩、转环或拟饵上的牢固可靠的结。",
+          "url": "/zh-CN/%E7%89%B9%E9%87%8C%E6%9E%97%E7%BB%93",
+          "image": "assets/knots/trileneknot.webp"
+        },
+        {
+          "name": "环编双重半套钩结",
+          "id": "roundturntwohalfhitches",
+          "description": "将绳索牢固系在柱或环上的结。",
+          "url": "/zh-CN/%E7%8E%AF%E7%BC%96%E5%8F%8C%E9%87%8D%E5%8D%8A%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/roundturntwohalfhitches.webp"
+        },
+        {
+          "name": "瓦尔多斯坦结",
+          "id": "valdotain",
+          "description": "深受树艺师欢迎的定向摩擦结。",
+          "url": "/zh-CN/%E7%93%A6%E5%B0%94%E5%A4%9A%E6%96%AF%E5%9D%A6%E7%BB%93",
+          "image": "assets/knots/valdotain.webp"
+        },
+        {
+          "name": "皇后克拉拉结",
+          "id": "queenclarahitch",
+          "description": "更强的克拉拉变体，以一道反向缠绕提高牢固程度。",
+          "url": "/zh-CN/%E7%9A%87%E5%90%8E%E5%85%8B%E6%8B%89%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/queenclarahitch.webp"
+        },
+        {
+          "name": "皮岑结",
+          "id": "pitzen",
+          "description": "牢固地将鱼线系到鱼钩、拟饵和飞蝇上。",
+          "url": "/zh-CN/%E7%9A%AE%E5%B2%91%E7%BB%93",
+          "image": "assets/knots/pitzen.webp"
+        },
+        {
+          "name": "皮维奇结",
+          "id": "piwich",
+          "description": "将绳索简洁美观地系到环或杆上。",
+          "url": "/zh-CN/%E7%9A%AE%E7%BB%B4%E5%A5%87%E7%BB%93",
+          "image": "assets/knots/piwich.webp"
+        },
+        {
+          "name": "相依套钩结",
+          "id": "snugglehitch",
+          "description": "在变化受力下可靠的结，适用于天然或合成绳索。",
+          "url": "/zh-CN/%E7%9B%B8%E4%BE%9D%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/snugglehitch.webp"
+        },
+        {
+          "name": "石锚结",
+          "id": "killickhitch",
+          "description": "临时结，用于将绳索固定在原木或临时锚上。",
+          "url": "/zh-CN/%E7%9F%B3%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/killickhitch.webp"
+        },
+        {
+          "name": "秋千结",
+          "id": "swinghitch",
+          "description": "将秋千绳系到杆或树枝上的结。",
+          "url": "/zh-CN/%E7%A7%8B%E5%8D%83%E7%BB%93",
+          "image": "assets/knots/swinghitch.webp"
+        },
+        {
+          "name": "米却肯结",
+          "id": "michoacan",
+          "description": "用于攀登的方向性滑动抓握结。",
+          "url": "/zh-CN/%E7%B1%B3%E5%8D%B4%E8%82%AF%E7%BB%93",
+          "image": "assets/knots/michoacan.webp"
+        },
+        {
+          "name": "系木结",
+          "id": "timberhitch",
+          "description": "用于拖拽木材、起始绑扎、连接弓弦或吉他弦的简单结。",
+          "url": "/zh-CN/%E7%B3%BB%E6%9C%A8%E7%BB%93",
+          "image": "assets/knots/timberhitch.webp"
+        },
+        {
+          "name": "绳针结",
+          "id": "marlinspikehitch",
+          "description": "使用快拆插销的牢固临时结。",
+          "url": "/zh-CN/%E7%BB%B3%E9%92%88%E7%BB%93",
+          "image": "assets/knots/marlinspikehitch.webp"
+        },
+        {
+          "name": "缰绳套钩结",
+          "id": "halterhitch",
+          "description": "用于拴动物或固定绳索的快速释放结。",
+          "url": "/zh-CN/%E7%BC%B0%E7%BB%B3%E5%A5%97%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/halterhitch.webp"
+        },
+        {
+          "name": "羊角结",
+          "id": "cleathitch",
+          "description": "将绳索固定到码头或船上的系缆桩上。",
+          "url": "/zh-CN/%E7%BE%8A%E8%A7%92%E7%BB%93",
+          "image": "assets/knots/cleathitch.webp"
+        },
+        {
+          "name": "自锁车夫结",
+          "id": "autolocktruckershitch",
+          "description": "使用复滑车机构固定货物的倍力系统。",
+          "url": "/zh-CN/%E8%87%AA%E9%94%81%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/autolocktruckershitch.webp"
+        },
+        {
+          "name": "舵副结",
+          "id": "midshipman",
+          "description": "可调摩擦结，用于受力绳索上。",
+          "url": "/zh-CN/%E8%88%B5%E5%89%AF%E7%BB%93",
+          "image": "assets/knots/midshipman.webp"
+        },
+        {
+          "name": "营钉结",
+          "id": "tautline",
+          "description": "用于保持绳索和帐篷绳张力的可调节摩擦结。",
+          "url": "/zh-CN/%E8%90%A5%E9%92%89%E7%BB%93",
+          "image": "assets/knots/tautline.webp"
+        },
+        {
+          "name": "蒙特牵引结",
+          "id": "muntermuleoverhand",
+          "description": "可锁定结，用于在垂降过程中固定和释放受力绳索。",
+          "url": "/zh-CN/%E8%92%99%E7%89%B9%E7%89%B5%E5%BC%95%E7%BB%93",
+          "image": "assets/knots/muntermuleoverhand.webp"
+        },
+        {
+          "name": "蚊虫结",
+          "id": "gnathitch",
+          "description": "将绳索连接到柱子或环上的紧凑结。",
+          "url": "/zh-CN/%E8%9A%8A%E8%99%AB%E7%BB%93",
+          "image": "assets/knots/gnathitch.webp"
+        },
+        {
+          "name": "西伯利亚套结",
+          "id": "siberianhitch",
+          "description": "速解结，适合戴手套在寒冷条件下使用。",
+          "url": "/zh-CN/%E8%A5%BF%E4%BC%AF%E5%88%A9%E4%BA%9A%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/siberianhitch.webp"
+        },
+        {
+          "name": "贝克特结",
+          "id": "beckethitch",
+          "description": "将绳索连接到固定的索眼或绳环上。",
+          "url": "/zh-CN/%E8%B4%9D%E5%85%8B%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/beckethitch.webp"
+        },
+        {
+          "name": "超级单环结",
+          "id": "supermunter",
+          "description": "在钩环上打的高摩擦结，适合放下重物。",
+          "url": "/zh-CN/%E8%B6%85%E7%BA%A7%E5%8D%95%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/supermunter.webp"
+        },
+        {
+          "name": "车夫结",
+          "id": "truckershitch",
+          "description": "使用滑轮组机制固定负荷的省力系统。",
+          "url": "/zh-CN/%E8%BD%A6%E5%A4%AB%E7%BB%93",
+          "image": "assets/knots/truckershitch.webp"
+        },
+        {
+          "name": "轱辘结",
+          "id": "arborknot",
+          "description": "将鱼线固定到渔线轮上。",
+          "url": "/zh-CN/%E8%BD%B1%E8%BE%98%E7%BB%93",
+          "image": "assets/knots/arborknot.webp"
+        },
+        {
+          "name": "迪斯特尔结",
+          "id": "distel",
+          "description": "用于攀爬的定向滑动抓握结。",
+          "url": "/zh-CN/%E8%BF%AA%E6%96%AF%E7%89%B9%E5%B0%94%E7%BB%93",
+          "image": "assets/knots/distel.webp"
+        },
+        {
+          "name": "邓肯环",
+          "id": "uniknot",
+          "description": "用途广泛的钓鱼结，用于将鱼线连接到卷线器、拟饵和飞蝇上。",
+          "url": "/zh-CN/%E9%82%93%E8%82%AF%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/uniknot.webp"
+        },
+        {
+          "name": "钩孔结",
+          "id": "turle",
+          "description": "用于将偏置钩或飞蝇连接到前导线上的钓鱼结。",
+          "url": "/zh-CN/%E9%92%A9%E5%AD%94%E7%BB%93",
+          "image": "assets/knots/turle.webp"
+        },
+        {
+          "name": "钩结",
+          "id": "catspaw",
+          "description": "将绳索连接到钩上。",
+          "url": "/zh-CN/%E9%92%A9%E7%BB%93",
+          "image": "assets/knots/catspaw.webp"
+        },
+        {
+          "name": "锚结",
+          "id": "anchorhitch",
+          "description": "将绳索连接到锚、环或柱上。",
+          "url": "/zh-CN/%E9%94%9A%E7%BB%93",
+          "image": "assets/knots/anchorhitch.webp"
+        },
+        {
+          "name": "雀头结",
+          "id": "lanyardhitch",
+          "description": "临时将绳索系到柱子、环、口哨或姓名牌上。",
+          "url": "/zh-CN/%E9%9B%80%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/lanyardhitch.webp"
+        },
+        {
+          "name": "马格努斯结",
+          "id": "magnus",
+          "description": "可调摩擦结，用于受力绳索上。",
+          "url": "/zh-CN/%E9%A9%AC%E6%A0%BC%E5%8A%AA%E6%96%AF%E7%BB%93",
+          "image": "assets/knots/magnus.webp"
+        },
+        {
+          "name": "马槽结",
+          "id": "mangerhitch",
+          "description": "即使在潮湿时也易解开的快拆结。",
+          "url": "/zh-CN/%E9%A9%AC%E6%A7%BD%E7%BB%93",
+          "image": "assets/knots/mangerhitch.webp"
+        },
+        {
+          "name": "马贼索",
+          "id": "highwaymans",
+          "description": "用于临时将船或动物系到栏杆上的快速释放结。",
+          "url": "/zh-CN/%E9%A9%AC%E8%B4%BC%E7%B4%A2-%E7%BB%93",
+          "image": "assets/knots/highwaymans.webp"
+        },
+        {
+          "name": "驳船结",
+          "id": "lightermanshitch",
+          "description": "将小型船只临时系泊到系船柱上的快捷方法。",
+          "url": "/zh-CN/%E9%A9%B3%E8%88%B9%E7%BB%93",
+          "image": "assets/knots/lightermanshitch.webp"
+        },
+        {
+          "name": "𢃇缆结",
+          "id": "halyardhitch",
+          "description": "将绳索牢固地连接到卸扣或环上以便吊起。",
+          "url": "/zh-CN/%F0%A2%83%87%E7%BC%86%E7%BB%93",
+          "image": "assets/knots/halyardhitch.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "捆缚结",
+      "icon": "assets/捆缚结.svg",
+      "knots": [
+        {
+          "name": "加拿大锁结",
+          "id": "canadianjam",
+          "description": "用于捆绑或固定货物的棘轮式绳环。",
+          "url": "/zh-CN/%E5%8A%A0%E6%8B%BF%E5%A4%A7%E9%94%81%E7%BB%93",
+          "image": "assets/knots/canadianjam.webp"
+        },
+        {
+          "name": "包裹结",
+          "id": "packersknot",
+          "description": "牢固地捆扎肉类、包裹、捆包或草捆。",
+          "url": "/zh-CN/%E5%8C%85%E8%A3%B9%E7%BB%93",
+          "image": "assets/knots/packersknot.webp"
+        },
+        {
+          "name": "压绑结",
+          "id": "strangleknot",
+          "description": "用于圆柱形物体或袋口的紧密捆扎结。",
+          "url": "/zh-CN/%E5%8E%8B%E7%BB%91%E7%BB%93",
+          "image": "assets/knots/strangleknot.webp"
+        },
+        {
+          "name": "双重收缩结",
+          "id": "doubleconstrictor",
+          "description": "用于半永久捆绑/夹紧的更牢固版本的收缩结。",
+          "url": "/zh-CN/%E5%8F%8C%E9%87%8D%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/doubleconstrictor.webp"
+        },
+        {
+          "name": "外科结",
+          "id": "surgeonsknot",
+          "description": "略比平结更可靠的变化。",
+          "url": "/zh-CN/%E5%A4%96%E7%A7%91%E7%BB%93",
+          "image": "assets/knots/surgeonsknot.webp"
+        },
+        {
+          "name": "平结",
+          "id": "squareknot",
+          "description": "用于固定物体的简单捆扎结，不适合连接两根绳索。",
+          "url": "/zh-CN/%E5%B9%B3%E7%BB%93",
+          "image": "assets/knots/squareknot.webp"
+        },
+        {
+          "name": "收缩结",
+          "id": "constrictorknot",
+          "description": "牢固的临时或半永久捆绑或夹紧。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93",
+          "image": "assets/knots/constrictorknot.webp"
+        },
+        {
+          "name": "收缩结（绳中）",
+          "id": "constrictorinthebight",
+          "description": "不用绳端打成并从端头套到柱子上的收缩捆绑结。",
+          "url": "/zh-CN/%E6%94%B6%E7%BC%A9%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/constrictorinthebight.webp"
+        },
+        {
+          "name": "林地扎带结",
+          "id": "woodlandziptie",
+          "description": "可收紧并锁定在位的捆扎结。",
+          "url": "/zh-CN/%E6%9E%97%E5%9C%B0%E6%89%8E%E5%B8%A6%E7%BB%93",
+          "image": "assets/knots/woodlandziptie.webp"
+        },
+        {
+          "name": "滑拉普结",
+          "id": "slippedlappknot",
+          "description": "可调节的抽绳捆扎结。",
+          "url": "/zh-CN/%E6%BB%91%E6%8B%89%E6%99%AE%E7%BB%93",
+          "image": "assets/knots/slippedlappknot.webp"
+        },
+        {
+          "name": "滑米勒结",
+          "id": "slippedmillersknot",
+          "description": "用于封闭袋或麻袋的速解捆扎结。",
+          "url": "/zh-CN/%E6%BB%91%E7%B1%B3%E5%8B%92%E7%BB%93",
+          "image": "assets/knots/slippedmillersknot.webp"
+        },
+        {
+          "name": "瓶口结（绳中）",
+          "id": "jugknotbight",
+          "description": "用于搬运罐子、瓶子或圆柱形容器的实用吊结。",
+          "url": "/zh-CN/%E7%93%B6%E5%8F%A3%E7%BB%93-%E7%BB%B3%E4%B8%AD",
+          "image": "assets/knots/jugknotbight.webp"
+        },
+        {
+          "name": "瓶口结（绳端）",
+          "id": "jugknot",
+          "description": "用于搬运罐子、瓶子或圆柱形容器的实用吊结。",
+          "url": "/zh-CN/%E7%93%B6%E5%8F%A3%E7%BB%93-%E7%BB%B3%E7%AB%AF",
+          "image": "assets/knots/jugknot.webp"
+        },
+        {
+          "name": "祖母结",
+          "id": "grannyknot",
+          "description": "简单但不牢固、易滑动或卡紧的捆绑结。",
+          "url": "/zh-CN/%E7%A5%96%E6%AF%8D%E7%BB%93",
+          "image": "assets/knots/grannyknot.webp"
+        },
+        {
+          "name": "米勒结",
+          "id": "millersknot",
+          "description": "用于封闭袋口或麻袋口的捆扎结。",
+          "url": "/zh-CN/%E7%B1%B3%E5%8B%92%E7%BB%93",
+          "image": "assets/knots/millersknot.webp"
+        },
+        {
+          "name": "贼结",
+          "id": "thiefknot",
+          "description": "用于检测是否被人动过的捆扎结。",
+          "url": "/zh-CN/%E8%B4%BC%E7%BB%93",
+          "image": "assets/knots/thiefknot.webp"
+        },
+        {
+          "name": "领圈结",
+          "id": "woggle",
+          "description": "用于手杖或作为领巾扣的装饰性编织结。",
+          "url": "/zh-CN/%E9%A2%86%E5%9C%88%E7%BB%93",
+          "image": "assets/knots/woggle.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "环状结",
+      "icon": "assets/环状结.svg",
+      "knots": [
+        {
+          "name": "三重称人结",
+          "id": "triplebowline",
+          "description": "在绳索中段形成三个固定环。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplebowline.webp"
+        },
+        {
+          "name": "中间八字结",
+          "id": "directionalfigureeight",
+          "description": "绳索中间的牢固、定向、承重绳环。",
+          "url": "/zh-CN/%E4%B8%AD%E9%97%B4%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/directionalfigureeight.webp"
+        },
+        {
+          "name": "九字结",
+          "id": "figurenineloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E4%B9%9D%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figurenineloop.webp"
+        },
+        {
+          "name": "八字套结",
+          "id": "figureeightloop",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E5%A5%97%E7%BB%93",
+          "image": "assets/knots/figureeightloop.webp"
+        },
+        {
+          "name": "八字返穿结",
+          "id": "figure8followthru",
+          "description": "用于将绳索系到安全带或锚点的牢固绳环结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%94%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/figure8followthru.webp"
+        },
+        {
+          "name": "卡尔梅克结",
+          "id": "kalmyk",
+          "description": "绳端的快拆固定环结。",
+          "url": "/zh-CN/%E5%8D%A1%E5%B0%94%E6%A2%85%E5%85%8B%E7%BB%93",
+          "image": "assets/knots/kalmyk.webp"
+        },
+        {
+          "name": "友谊结",
+          "id": "friendshipknot",
+          "description": "用于系围巾的装饰结,在童军中象征友谊。",
+          "url": "/zh-CN/%E5%8F%8B%E8%B0%8A%E7%BB%93",
+          "image": "assets/knots/friendshipknot.webp"
+        },
+        {
+          "name": "双反手环",
+          "id": "surgeonsloop",
+          "description": "易打的牢固固定环，常用于鱼线。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8F%8D%E6%89%8B%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/surgeonsloop.webp"
+        },
+        {
+          "name": "双圈索结",
+          "id": "poachersknot",
+          "description": "用于攀登、钓鱼和陷阱的通用套索。",
+          "url": "/zh-CN/%E5%8F%8C%E5%9C%88%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/poachersknot.webp"
+        },
+        {
+          "name": "双称人结",
+          "id": "doublebowline",
+          "description": "稍牢固的布林结变体。",
+          "url": "/zh-CN/%E5%8F%8C%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublebowline.webp"
+        },
+        {
+          "name": "双重单结",
+          "id": "loopknot",
+          "description": "用于连接装备或形成锚点的简单牢固环。",
+          "url": "/zh-CN/%E5%8F%8C%E9%87%8D%E5%8D%95%E7%BB%93",
+          "image": "assets/knots/loopknot.webp"
+        },
+        {
+          "name": "双龙结",
+          "id": "doubledragonloop",
+          "description": "快速易打的牢固固定绳端环。",
+          "url": "/zh-CN/%E5%8F%8C%E9%BE%99%E7%BB%93",
+          "image": "assets/knots/doubledragonloop.webp"
+        },
+        {
+          "name": "哥萨克结",
+          "id": "eskimobowline",
+          "description": "适用于合成绳的牢固固定绳环。",
+          "url": "/zh-CN/%E5%93%A5%E8%90%A8%E5%85%8B%E7%BB%93",
+          "image": "assets/knots/eskimobowline.webp"
+        },
+        {
+          "name": "快解称人结",
+          "id": "slippedbowline",
+          "description": "拉动工作端即可解开的固定绳环。",
+          "url": "/zh-CN/%E5%BF%AB%E8%A7%A3%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/slippedbowline.webp"
+        },
+        {
+          "name": "拉帕拉结",
+          "id": "rapalaknot",
+          "description": "用于系结拟饵或飞蝇并保持自然动作的末端环结。",
+          "url": "/zh-CN/%E6%8B%89%E5%B8%95%E6%8B%89%E7%BB%93",
+          "image": "assets/knots/rapalaknot.webp"
+        },
+        {
+          "name": "捕兽结",
+          "id": "fishermanseye",
+          "description": "绳索中间的牢固绳环。",
+          "url": "/zh-CN/%E6%8D%95%E5%85%BD%E7%BB%93",
+          "image": "assets/knots/fishermanseye.webp"
+        },
+        {
+          "name": "斯科特锁定称人结",
+          "id": "scottslockedbowline",
+          "description": "用于先锋攀登和锚点系统的可靠绑入结。",
+          "url": "/zh-CN/%E6%96%AF%E7%A7%91%E7%89%B9%E9%94%81%E5%AE%9A%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/scottslockedbowline.webp"
+        },
+        {
+          "name": "水中称人结",
+          "id": "waterbowline",
+          "description": "在潮湿条件下使用且不会卡死的可靠称人结变体。",
+          "url": "/zh-CN/%E6%B0%B4%E4%B8%AD%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/waterbowline.webp"
+        },
+        {
+          "name": "汉森圈结",
+          "id": "hansonknot",
+          "description": "绳端的牢固固定绳环。",
+          "url": "/zh-CN/%E6%B1%89%E6%A3%AE%E5%9C%88%E7%BB%93",
+          "image": "assets/knots/hansonknot.webp"
+        },
+        {
+          "name": "活称人结",
+          "id": "runningbowline",
+          "description": "用于航海和树木作业中固定或回收物体的活套。",
+          "url": "/zh-CN/%E6%B4%BB%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/runningbowline.webp"
+        },
+        {
+          "name": "滑八字结",
+          "id": "slipfigureeight",
+          "description": "绳索中段可调节的绳套。",
+          "url": "/zh-CN/%E6%BB%91%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/slipfigureeight.webp"
+        },
+        {
+          "name": "滑结",
+          "id": "slipknot",
+          "description": "受拉时收紧的简易活套。",
+          "url": "/zh-CN/%E6%BB%91%E7%BB%93",
+          "image": "assets/knots/slipknot.webp"
+        },
+        {
+          "name": "点滴环结",
+          "id": "dropperloop",
+          "description": "鱼线上用于连接额外鱼钩的垂直绳环。",
+          "url": "/zh-CN/%E7%82%B9%E6%BB%B4%E7%8E%AF%E7%BB%93",
+          "image": "assets/knots/dropperloop.webp"
+        },
+        {
+          "name": "爱德华兹称人结",
+          "id": "edwardsbowline",
+          "description": "增加牢固度的布林结变体。",
+          "url": "/zh-CN/%E7%88%B1%E5%BE%B7%E5%8D%8E%E5%85%B9%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/edwardsbowline.webp"
+        },
+        {
+          "name": "牛仔称人结",
+          "id": "cowboybowline",
+          "description": "尾端朝外的固定绳环布林结变体。",
+          "url": "/zh-CN/%E7%89%9B%E4%BB%94%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/cowboybowline.webp"
+        },
+        {
+          "name": "牧童结",
+          "id": "lariatloop",
+          "description": "套索的组成部分，用于套捕牛马。",
+          "url": "/zh-CN/%E7%89%A7%E7%AB%A5%E7%BB%93",
+          "image": "assets/knots/lariatloop.webp"
+        },
+        {
+          "name": "称人结",
+          "id": "bowline",
+          "description": "在绳端形成相对牢固的固定绳环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bowline.webp"
+        },
+        {
+          "name": "称人结（快速）",
+          "id": "snapbowline",
+          "description": "可快速打结的相对可靠的固定环。",
+          "url": "/zh-CN/%E7%A7%B0%E4%BA%BA%E7%BB%93-%E5%BF%AB%E9%80%9F",
+          "image": "assets/knots/snapbowline.webp"
+        },
+        {
+          "name": "约塞米蒂称人结",
+          "id": "yosemitebowline",
+          "description": "用于制作固定环的可靠称人结变体。",
+          "url": "/zh-CN/%E7%BA%A6%E5%A1%9E%E7%B1%B3%E8%92%82%E7%A7%B0%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/yosemitebowline.webp"
+        },
+        {
+          "name": "络头结",
+          "id": "perfectionloop",
+          "description": "绳索或鱼线上的小巧牢固固定环。",
+          "url": "/zh-CN/%E7%BB%9C%E5%A4%B4%E7%BB%93",
+          "image": "assets/knots/perfectionloop.webp"
+        },
+        {
+          "name": "绞架结",
+          "id": "scaffoldknot",
+          "description": "用于将绳索牢固绑定到钩环或卸扣上的结。",
+          "url": "/zh-CN/%E7%BB%9E%E6%9E%B6%E7%BB%93",
+          "image": "assets/knots/scaffoldknot.webp"
+        },
+        {
+          "name": "背纤结",
+          "id": "artilleryloop",
+          "description": "在绳索中间形成固定绳环。",
+          "url": "/zh-CN/%E8%83%8C%E7%BA%A4%E7%BB%93",
+          "image": "assets/knots/artilleryloop.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结",
+          "id": "alpinebutterfly",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93",
+          "image": "assets/knots/alpinebutterfly.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（回穿）",
+          "id": "alpinebutterflyrethread",
+          "description": "用绳端打成的阿尔卑斯蝴蝶结，可作绳端环或绕物系结。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E5%9B%9E%E7%A9%BF",
+          "image": "assets/knots/alpinebutterflyrethread.webp"
+        },
+        {
+          "name": "阿尔卑斯蝴蝶结（手法）",
+          "id": "alpinebutterflyhandmethod",
+          "description": "在绳索中间形成牢固的绳环。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E8%9D%B4%E8%9D%B6%E7%BB%93-%E6%89%8B%E6%B3%95",
+          "image": "assets/knots/alpinebutterflyhandmethod.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "绳尾结",
+      "icon": "assets/绳尾结.svg",
+      "knots": [
+        {
+          "name": "三重反手结",
+          "id": "tripleoverhand",
+          "description": "用于攀登和装饰应用的紧凑制动结。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/tripleoverhand.webp"
+        },
+        {
+          "name": "三重滚结",
+          "id": "tripleroll",
+          "description": "简单的大型制动结。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%BB%9A%E7%BB%93",
+          "image": "assets/knots/tripleroll.webp"
+        },
+        {
+          "name": "乌利结",
+          "id": "uliknot",
+          "description": "为绳索末端增加重量以便远距离抛掷。",
+          "url": "/zh-CN/%E4%B9%8C%E5%88%A9%E7%BB%93",
+          "image": "assets/knots/uliknot.webp"
+        },
+        {
+          "name": "八字结",
+          "id": "figureeight",
+          "description": "防止绳索从保护器或孔中滑出的简单制动结。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E7%BB%93",
+          "image": "assets/knots/figureeight.webp"
+        },
+        {
+          "name": "双反手结",
+          "id": "doubleoverhand",
+          "description": "绳端可靠的大型制动结。",
+          "url": "/zh-CN/%E5%8F%8C%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/doubleoverhand.webp"
+        },
+        {
+          "name": "反手结",
+          "id": "overhand",
+          "description": "简单的单股制动结。",
+          "url": "/zh-CN/%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/overhand.webp"
+        },
+        {
+          "name": "埃斯塔止索结",
+          "id": "estarstopper",
+          "description": "适用于标准和高模量绳索的大型制动结。",
+          "url": "/zh-CN/%E5%9F%83%E6%96%AF%E5%A1%94%E6%AD%A2%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/estarstopper.webp"
+        },
+        {
+          "name": "多重反手结",
+          "id": "multipleoverhand",
+          "description": "带额外绕圈以增加体积或装饰的制动结。",
+          "url": "/zh-CN/%E5%A4%9A%E9%87%8D%E5%8F%8D%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/multipleoverhand.webp"
+        },
+        {
+          "name": "抛绳结",
+          "id": "heavinglineknot",
+          "description": "为绳端提供重量以便远距离投掷。",
+          "url": "/zh-CN/%E6%8A%9B%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/heavinglineknot.webp"
+        },
+        {
+          "name": "猴拳结",
+          "id": "monkeysfist",
+          "description": "为绳端增加重量以便投掷或作为装饰。",
+          "url": "/zh-CN/%E7%8C%B4%E6%8B%B3%E7%BB%93",
+          "image": "assets/knots/monkeysfist.webp"
+        },
+        {
+          "name": "电工结",
+          "id": "underwritersknot",
+          "description": "减轻电线端子接头的张力。",
+          "url": "/zh-CN/%E7%94%B5%E5%B7%A5%E7%BB%93",
+          "image": "assets/knots/underwritersknot.webp"
+        },
+        {
+          "name": "苦力结",
+          "id": "stevedoresknot",
+          "description": "用于防止绳索从滑轮中滑脱的中型制动结。",
+          "url": "/zh-CN/%E8%8B%A6%E5%8A%9B%E7%BB%93",
+          "image": "assets/knots/stevedoresknot.webp"
+        },
+        {
+          "name": "阿什利止索结",
+          "id": "ashleystopper",
+          "description": "在绳端形成大而牢固的制动结。",
+          "url": "/zh-CN/%E9%98%BF%E4%BB%80%E5%88%A9%E6%AD%A2%E7%B4%A2%E7%BB%93",
+          "image": "assets/knots/ashleystopper.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "绳端结",
+      "icon": "assets/绳端结.svg",
+      "knots": [
+        {
+          "name": "完美绳端结",
+          "id": "perfectwhipping",
+          "description": "惯用绳端结的改进形式，用于防止绳端散开。",
+          "url": "/zh-CN/%E5%AE%8C%E7%BE%8E%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/perfectwhipping.webp"
+        },
+        {
+          "name": "惯用绳端结",
+          "id": "commonwhipping",
+          "description": "防止绳端散开的简单缠绕封头方法。",
+          "url": "/zh-CN/%E6%83%AF%E7%94%A8%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/commonwhipping.webp"
+        },
+        {
+          "name": "西部绳端结",
+          "id": "westcountrywhipping",
+          "description": "一系列反手结，用于防止绳索末端散开。",
+          "url": "/zh-CN/%E8%A5%BF%E9%83%A8%E7%BB%B3%E7%AB%AF%E7%BB%93",
+          "image": "assets/knots/westcountrywhipping.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "编结",
+      "icon": "assets/编结.svg",
+      "knots": [
+        {
+          "name": "三脚架编结",
+          "id": "tripodlashing",
+          "description": "创建用于营地和工程项目的三脚架结构。",
+          "url": "/zh-CN/%E4%B8%89%E8%84%9A%E6%9E%B6%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/tripodlashing.webp"
+        },
+        {
+          "name": "剪立编结",
+          "id": "shearlashing",
+          "description": "将两根杆子绑为支点，用于桥梁、杠杆或吊装。",
+          "url": "/zh-CN/%E5%89%AA%E7%AB%8B%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/shearlashing.webp"
+        },
+        {
+          "name": "十字编结",
+          "id": "diagonallashing",
+          "description": "将两根圆木或杆以一定角度捆绑在一起。",
+          "url": "/zh-CN/%E5%8D%81%E5%AD%97%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/diagonallashing.webp"
+        },
+        {
+          "name": "四方编结",
+          "id": "squarelashing",
+          "description": "将两根杆直角牢固绑定的结。",
+          "url": "/zh-CN/%E5%9B%9B%E6%96%B9%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/squarelashing.webp"
+        },
+        {
+          "name": "圆周编结",
+          "id": "roundlashing",
+          "description": "将两根较短的杆接成一根较长的杆。",
+          "url": "/zh-CN/%E5%9C%86%E5%91%A8%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/roundlashing.webp"
+        },
+        {
+          "name": "日本四方编结",
+          "id": "japanesemarkII",
+          "description": "用于将两根杆子成直角捆绑在一起。",
+          "url": "/zh-CN/%E6%97%A5%E6%9C%AC%E5%9B%9B%E6%96%B9%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/japanesemarkII.webp"
+        },
+        {
+          "name": "林地扎带编结",
+          "id": "woodlandziptielashing",
+          "description": "将两根杆临时直角固定。",
+          "url": "/zh-CN/%E6%9E%97%E5%9C%B0%E6%89%8E%E5%B8%A6%E7%BC%96%E7%BB%93",
+          "image": "assets/knots/woodlandziptielashing.webp"
+        },
+        {
+          "name": "横梁结",
+          "id": "transom",
+          "description": "用于直角绑定两根木棍或杆的轻型绑扎结。",
+          "url": "/zh-CN/%E6%A8%AA%E6%A2%81%E7%BB%93",
+          "image": "assets/knots/transom.webp"
+        },
+        {
+          "name": "西南部拉绳结",
+          "id": "westcountrylashing",
+          "description": "用较短的杆搭建一根长杆。",
+          "url": "/zh-CN/%E8%A5%BF%E5%8D%97%E9%83%A8%E6%8B%89%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/westcountrylashing.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "连接结",
+      "icon": "assets/连接结.svg",
+      "knots": [
+        {
+          "name": "FG结",
+          "id": "fgknot",
+          "description": "用于将编织线连接到mono或fluoro前导线的纤细牢固结。",
+          "url": "/zh-CN/fg%E7%BB%93",
+          "image": "assets/knots/fgknot.webp"
+        },
+        {
+          "name": "三向接绳结",
+          "id": "threewaysheetbend",
+          "description": "牢固连接三根粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E4%B8%89%E5%90%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/threewaysheetbend.webp"
+        },
+        {
+          "name": "三重接绳结",
+          "id": "triplesheetbend",
+          "description": "牢固连接两根不同直径或材质的绳索。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/triplesheetbend.webp"
+        },
+        {
+          "name": "三重渔人结",
+          "id": "triplefishermans",
+          "description": "牢固连接两条绳索或绳线，尤其适合细、易回弹或光滑的绳线。",
+          "url": "/zh-CN/%E4%B8%89%E9%87%8D%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/triplefishermans.webp"
+        },
+        {
+          "name": "亨特结",
+          "id": "huntersbend",
+          "description": "牢固连接两条相近尺寸的绳索，特别适用于合成绳。",
+          "url": "/zh-CN/%E4%BA%A8%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/huntersbend.webp"
+        },
+        {
+          "name": "八字连接结",
+          "id": "figureeightbend",
+          "description": "牢固连接两条绳索,常用于攀登和救援作业。",
+          "url": "/zh-CN/%E5%85%AB%E5%AD%97%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/figureeightbend.webp"
+        },
+        {
+          "name": "单向接绳结",
+          "id": "tuckedsheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E5%8D%95%E5%90%91%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/tuckedsheetbend.webp"
+        },
+        {
+          "name": "单套衔接结",
+          "id": "bowlinebend",
+          "description": "在两条绳索的末端各打一个称人结，互相套接以连接绳索。",
+          "url": "/zh-CN/%E5%8D%95%E5%A5%97%E8%A1%94%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/bowlinebend.webp"
+        },
+        {
+          "name": "双接绳结",
+          "id": "doublesheetbend",
+          "description": "牢固连接不同直径或材质的两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/doublesheetbend.webp"
+        },
+        {
+          "name": "双渔人结",
+          "id": "doublefishermans",
+          "description": "牢固连接两条相近尺寸的绳索,常用于攀登。",
+          "url": "/zh-CN/%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/doublefishermans.webp"
+        },
+        {
+          "name": "双简西蒙结（上）",
+          "id": "doublesimonover",
+          "description": "连接直径或结构略有不同的两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8A",
+          "image": "assets/knots/doublesimonover.webp"
+        },
+        {
+          "name": "双简西蒙结（下）",
+          "id": "doublesimonunder",
+          "description": "连接直径或结构略有不同的两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8B",
+          "image": "assets/knots/doublesimonunder.webp"
+        },
+        {
+          "name": "双邓肯环",
+          "id": "doubleuniknot",
+          "description": "连接相近或不同直径的鱼线。",
+          "url": "/zh-CN/%E5%8F%8C%E9%82%93%E8%82%AF%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/doubleuniknot.webp"
+        },
+        {
+          "name": "双马具连接结",
+          "id": "doubleharnessbend",
+          "description": "以平行尾端牢固地连接两条绳索。",
+          "url": "/zh-CN/%E5%8F%8C%E9%A9%AC%E5%85%B7%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/doubleharnessbend.webp"
+        },
+        {
+          "name": "双龙连接结",
+          "id": "doubledragonbend",
+          "description": "适用于等尺寸绳索的牢固连接结。",
+          "url": "/zh-CN/%E5%8F%8C%E9%BE%99%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/doubledragonbend.webp"
+        },
+        {
+          "name": "反复结",
+          "id": "viceversa",
+          "description": "用于连接合成绳索或弹力绳的牢固结。",
+          "url": "/zh-CN/%E5%8F%8D%E5%A4%8D%E7%BB%93",
+          "image": "assets/knots/viceversa.webp"
+        },
+        {
+          "name": "反手连接结",
+          "id": "edk",
+          "description": "常用于下降的简单连接结。",
+          "url": "/zh-CN/%E5%8F%8D%E6%89%8B%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/edk.webp"
+        },
+        {
+          "name": "同心结",
+          "id": "truelovers",
+          "description": "象征两人之间爱情的装饰结。",
+          "url": "/zh-CN/%E5%90%8C%E5%BF%83%E7%BB%93",
+          "image": "assets/knots/truelovers.webp"
+        },
+        {
+          "name": "外科结（钓鱼）",
+          "id": "surgeonsknot-fishing",
+          "description": "用于飞钓中连接两根鱼线的结。",
+          "url": "/zh-CN/%E5%A4%96%E7%A7%91%E7%BB%93-%E9%92%93%E9%B1%BC",
+          "image": "assets/knots/surgeonsknot-fishing.webp"
+        },
+        {
+          "name": "大绳接结",
+          "id": "carrickbend",
+          "description": "牢固连接大而坚硬的绳索或缆绳。",
+          "url": "/zh-CN/%E5%A4%A7%E7%BB%B3%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/carrickbend.webp"
+        },
+        {
+          "name": "奥尔布赖特结",
+          "id": "albrightknot",
+          "description": "连接不同材质或直径的鱼线。",
+          "url": "/zh-CN/%E5%A5%A5%E5%B0%94%E5%B8%83%E8%B5%96%E7%89%B9%E7%BB%93",
+          "image": "assets/knots/albrightknot.webp"
+        },
+        {
+          "name": "对称简西蒙结",
+          "id": "symmetricsimplesimonover",
+          "description": "在动态载荷下连接光滑或异质绳索的可靠接绳结。",
+          "url": "/zh-CN/%E5%AF%B9%E7%A7%B0%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93",
+          "image": "assets/knots/symmetricsimplesimonover.webp"
+        },
+        {
+          "name": "对称缆绳连接结（上）",
+          "id": "hawserbendover",
+          "description": "以扁平对称的交织方式连接两条粗细相近的绳索。",
+          "url": "/zh-CN/%E5%AF%B9%E7%A7%B0%E7%BC%86%E7%BB%B3%E8%BF%9E%E6%8E%A5%E7%BB%93-%E4%B8%8A",
+          "image": "assets/knots/hawserbendover.webp"
+        },
+        {
+          "name": "对称缆绳连接结（下）",
+          "id": "hawserbendunder",
+          "description": "连接粗细或结构略有不同的两条绳索。",
+          "url": "/zh-CN/%E5%AF%B9%E7%A7%B0%E7%BC%86%E7%BB%B3%E8%BF%9E%E6%8E%A5%E7%BB%93-%E4%B8%8B",
+          "image": "assets/knots/hawserbendunder.webp"
+        },
+        {
+          "name": "尤卡坦结",
+          "id": "yucatan",
+          "description": "用于将细线连接到较粗的缓冲前导线的牢固钓鱼结。",
+          "url": "/zh-CN/%E5%B0%A4%E5%8D%A1%E5%9D%A6%E7%BB%93",
+          "image": "assets/knots/yucatan.webp"
+        },
+        {
+          "name": "布罗奇连接结",
+          "id": "broachbend",
+          "description": "用紧凑、不卡紧的接绳结连接两条绳索。",
+          "url": "/zh-CN/%E5%B8%83%E7%BD%97%E5%A5%87%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/broachbend.webp"
+        },
+        {
+          "name": "并蒂单套衔接结",
+          "id": "twinbowlinebend",
+          "description": "在另一条绳索的固定端上各打一个称人结，连接两条粗重的缆绳。",
+          "url": "/zh-CN/%E5%B9%B6%E8%92%82%E5%8D%95%E5%A5%97%E8%A1%94%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/twinbowlinebend.webp"
+        },
+        {
+          "name": "扁八字连接结",
+          "id": "doublefigureeight",
+          "description": "不安全且较差的连接结。",
+          "url": "/zh-CN/%E6%89%81%E5%85%AB%E5%AD%97%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/doublefigureeight.webp"
+        },
+        {
+          "name": "手足结",
+          "id": "bloodknot",
+          "description": "连接相近尺寸的鱼线。",
+          "url": "/zh-CN/%E6%89%8B%E8%B6%B3%E7%BB%93",
+          "image": "assets/knots/bloodknot.webp"
+        },
+        {
+          "name": "拉普结",
+          "id": "lappknot",
+          "description": "用于连接两根绳索的简单接绳结。",
+          "url": "/zh-CN/%E6%8B%89%E6%99%AE%E7%BB%93",
+          "image": "assets/knots/lappknot.webp"
+        },
+        {
+          "name": "捆扎结",
+          "id": "rackingbend",
+          "description": "连接两根不同直径的绳索。",
+          "url": "/zh-CN/%E6%8D%86%E6%89%8E%E7%BB%93",
+          "image": "assets/knots/rackingbend.webp"
+        },
+        {
+          "name": "接绳结",
+          "id": "sheetbend",
+          "description": "牢固连接粗细相同或不同的绳索。",
+          "url": "/zh-CN/%E6%8E%A5%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sheetbend.webp"
+        },
+        {
+          "name": "握手结",
+          "id": "shakehandsbend",
+          "description": "抗锁紧、紧凑的两根绳索连接方法。",
+          "url": "/zh-CN/%E6%8F%A1%E6%89%8B%E7%BB%93",
+          "image": "assets/knots/shakehandsbend.webp"
+        },
+        {
+          "name": "桑索姆连接结",
+          "id": "sansomebend",
+          "description": "牢固连接光滑或合成材质绳索的结。",
+          "url": "/zh-CN/%E6%A1%91%E7%B4%A2%E5%A7%86%E8%BF%9E%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/sansomebend.webp"
+        },
+        {
+          "name": "水结",
+          "id": "waterknot",
+          "description": "连接两段扁带的结。",
+          "url": "/zh-CN/%E6%B0%B4%E7%BB%93",
+          "image": "assets/knots/waterknot.webp"
+        },
+        {
+          "name": "渔人结",
+          "id": "fishermansknot",
+          "description": "连接两条绳索或鱼线。",
+          "url": "/zh-CN/%E6%B8%94%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/fishermansknot.webp"
+        },
+        {
+          "name": "简西蒙结（上）",
+          "id": "simplesimonover",
+          "description": "连接两根绳索，尤其适合光滑的合成绳索。",
+          "url": "/zh-CN/%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8A",
+          "image": "assets/knots/simplesimonover.webp"
+        },
+        {
+          "name": "简西蒙结（下）",
+          "id": "simplesimonunder",
+          "description": "连接不同直径的绳索，尤其适合合成材质。",
+          "url": "/zh-CN/%E7%AE%80%E8%A5%BF%E8%92%99%E7%BB%93-%E4%B8%8B",
+          "image": "assets/knots/simplesimonunder.webp"
+        },
+        {
+          "name": "里弗结",
+          "id": "reeverknot",
+          "description": "用于牢固连接两根绳索或弹力绳的结。",
+          "url": "/zh-CN/%E9%87%8C%E5%BC%97%E7%BB%93",
+          "image": "assets/knots/reeverknot.webp"
+        },
+        {
+          "name": "钉子结",
+          "id": "nail",
+          "description": "连接不同直径的鱼线。",
+          "url": "/zh-CN/%E9%92%89%E5%AD%90%E7%BB%93",
+          "image": "assets/knots/nail.webp"
+        },
+        {
+          "name": "钻石结",
+          "id": "diamondknot",
+          "description": "用作制动结或挂绳的装饰结。",
+          "url": "/zh-CN/%E9%92%BB%E7%9F%B3%E7%BB%93",
+          "image": "assets/knots/diamondknot.webp"
+        },
+        {
+          "name": "阿什利结",
+          "id": "ashleysbend",
+          "description": "连接两条坚硬、光滑材质的绳索。",
+          "url": "/zh-CN/%E9%98%BF%E4%BB%80%E5%88%A9%E7%BB%93",
+          "image": "assets/knots/ashleysbend.webp"
+        },
+        {
+          "name": "阿尔卑斯中间衔接结",
+          "id": "alpinebutterflybend",
+          "description": "牢固连接两条相近尺寸的绳索。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E4%B8%AD%E9%97%B4%E8%A1%94%E6%8E%A5%E7%BB%93",
+          "image": "assets/knots/alpinebutterflybend.webp"
+        },
+        {
+          "name": "阿尔贝托结",
+          "id": "albertoknot",
+          "description": "连接不同直径的鱼线。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E8%B4%9D%E6%89%98%E7%BB%93",
+          "image": "assets/knots/albertoknot.webp"
+        },
+        {
+          "name": "齐柏林环",
+          "id": "zeppelinloop",
+          "description": "出色的抗卡死环圈。",
+          "url": "/zh-CN/%E9%BD%90%E6%9F%8F%E6%9E%97%E7%8E%AF-%E7%BB%93",
+          "image": "assets/knots/zeppelinloop.webp"
+        },
+        {
+          "name": "齐柏林结",
+          "id": "zeppelinbend",
+          "description": "连接两根绳索的出色抗卡死结。",
+          "url": "/zh-CN/%E9%BD%90%E6%9F%8F%E6%9E%97%E7%BB%93",
+          "image": "assets/knots/zeppelinbend.webp"
+        }
+      ],
+      "mapped": true
+    },
+    {
+      "name": "称人结系列",
+      "code": "BOWLINE_FAMILY",
+      "description": "以称人结为核心结构的绳结。",
+      "icon": "assets/称人结系列.svg",
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "盘绳结",
+      "code": "COIL",
+      "description": "用于紧凑地固定、储存和运输绳索的同心缠绕方法。",
+      "icon": "assets/盘绳结.svg",
+      "url": "/zh-CN/%E7%9B%98%E7%BB%B3%E6%96%B9%E6%B3%95",
+      "mapped": true,
+      "knots": [
+        {
+          "name": "弗拉芒扁螺旋",
+          "id": "flemishflake",
+          "description": "盘成平螺旋,用于码头上整洁的临时存放。",
+          "url": "/zh-CN/%E5%BC%97%E6%8B%89%E8%8A%92%E6%89%81%E8%9E%BA%E6%97%8B-%E7%BB%93",
+          "image": "assets/knots/flemishflake.webp"
+        },
+        {
+          "name": "束帆收绳结",
+          "id": "gasketcoil",
+          "description": "整齐存放绳索或细绳,防止缠绕以便处理。",
+          "url": "/zh-CN/%E6%9D%9F%E5%B8%86%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/gasketcoil.webp"
+        },
+        {
+          "name": "水手收绳结",
+          "id": "sailorscoil",
+          "description": "整齐地盘绕并固定绳索以便存放。",
+          "url": "/zh-CN/%E6%B0%B4%E6%89%8B%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/sailorscoil.webp"
+        },
+        {
+          "name": "消防员收绳结",
+          "id": "firemanscoil",
+          "description": "整齐地盘绕和存放绳索,并带有便于悬挂的环。",
+          "url": "/zh-CN/%E6%B6%88%E9%98%B2%E5%91%98%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/firemanscoil.webp"
+        },
+        {
+          "name": "阿尔卑斯收绳结",
+          "id": "alpinecoil",
+          "description": "收纳和搬运攀登绳。",
+          "url": "/zh-CN/%E9%98%BF%E5%B0%94%E5%8D%91%E6%96%AF%E6%94%B6%E7%BB%B3%E7%BB%93",
+          "image": "assets/knots/alpinecoil.webp"
+        }
+      ]
+    },
+    {
+      "name": "端线环结",
+      "code": "END_LOOP",
+      "description": "",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "八字结系列",
+      "code": "FIGURE8_FAMILY",
+      "description": "具有八字结核心结构和形状的结。",
+      "icon": "assets/八字结系列.svg",
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "摩擦结",
+      "code": "FRICTION",
+      "description": "一种在受力时抓紧，松弛时松开的绳结。",
+      "icon": "assets/摩擦结.svg",
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "互锁反手结",
+      "code": "INTERLOCKING_OVERHAND",
+      "description": "",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "省力系统",
+      "code": "MECHANICAL_ADVANTAGE",
+      "description": "",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "中段环结",
+      "code": "MID_LOOP",
+      "description": "",
+      "icon": null,
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "反手结系列",
+      "code": "OVERHAND_FAMILY",
+      "description": "共享反手结核心结构的绳结。",
+      "icon": "assets/反手结系列.svg",
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "快松结",
+      "code": "QUICK_RELEASE",
+      "description": "一种可以通过拉动特定绳端快速解开的结。",
+      "icon": "assets/快松结.svg",
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "接绳结系列",
+      "code": "SHEET_BEND_FAMILY",
+      "description": "以接绳结为核心结构的绳结。",
+      "icon": "assets/接绳结系列.svg",
+      "url": null,
+      "mapped": false,
+      "knots": []
+    },
+    {
+      "name": "特殊绳结",
+      "code": "SPECIAL",
+      "description": "",
+      "icon": "assets/特殊绳结.svg",
+      "url": "/zh-CN/%E7%89%B9%E6%AE%8A%E7%BB%B3%E7%BB%93",
+      "mapped": true,
+      "knots": [
+        {
+          "name": "三叶结",
+          "id": "trefoil",
+          "description": "出现于数学、宗教和艺术中的简单对称结。",
+          "url": "/zh-CN/%E4%B8%89%E5%8F%B6%E7%BB%93",
+          "image": "assets/knots/trefoil.webp"
+        },
+        {
+          "name": "半温莎结",
+          "id": "halfwindsor",
+          "description": "中等大小的对称领带结,适合正式和专业场合。",
+          "url": "/zh-CN/%E5%8D%8A%E6%B8%A9%E8%8E%8E%E7%BB%93",
+          "image": "assets/knots/halfwindsor.webp"
+        },
+        {
+          "name": "双钱结",
+          "id": "doublecoin",
+          "description": "基于Carrick Bend的装饰结,用于工艺品和垫子。",
+          "url": "/zh-CN/%E5%8F%8C%E9%92%B1%E7%BB%93",
+          "image": "assets/knots/doublecoin.webp"
+        },
+        {
+          "name": "悲伤结",
+          "id": "griefknot",
+          "description": "受力时会变形的薄弱、不可靠的戏法结。",
+          "url": "/zh-CN/%E6%82%B2%E4%BC%A4%E7%BB%93",
+          "image": "assets/knots/griefknot.webp"
+        },
+        {
+          "name": "敲钟人结",
+          "id": "bellringer",
+          "description": "缩短绳索以防止其触地或甲板。",
+          "url": "/zh-CN/%E6%95%B2%E9%92%9F%E4%BA%BA%E7%BB%93",
+          "image": "assets/knots/bellringer.webp"
+        },
+        {
+          "name": "温莎结",
+          "id": "fullwindsor",
+          "description": "对称宽大的领带结,适合正式场合。",
+          "url": "/zh-CN/%E6%B8%A9%E8%8E%8E%E7%BB%93",
+          "image": "assets/knots/fullwindsor.webp"
+        },
+        {
+          "name": "瑞士腰胯结",
+          "id": "swissseat",
+          "description": "用绳索或扁带制作的基本速降安全带。",
+          "url": "/zh-CN/%E7%91%9E%E5%A3%AB%E8%85%B0%E8%83%AF%E7%BB%93",
+          "image": "assets/knots/swissseat.webp"
+        },
+        {
+          "name": "皇冠结",
+          "id": "crownknot",
+          "description": "反编接和各种装饰结的组成部分。",
+          "url": "/zh-CN/%E7%9A%87%E5%86%A0%E7%BB%93",
+          "image": "assets/knots/crownknot.webp"
+        },
+        {
+          "name": "缩短结",
+          "id": "sheepshank",
+          "description": "在不切断或损坏绳索的情况下缩短绳索或收紧余量。",
+          "url": "/zh-CN/%E7%BC%A9%E7%9F%AD%E7%BB%93",
+          "image": "assets/knots/sheepshank.webp"
+        },
+        {
+          "name": "辫子结",
+          "id": "singlebraid",
+          "description": "用于手链、钥匙扣和其他工艺项目的装饰编辫。",
+          "url": "/zh-CN/%E8%BE%AB%E5%AD%90%E7%BB%93",
+          "image": "assets/knots/singlebraid.webp"
+        },
+        {
+          "name": "锁链结",
+          "id": "chainsinnet",
+          "description": "用于装饰和绳索收纳的连续绳环链。",
+          "url": "/zh-CN/%E9%94%81%E9%93%BE%E7%BB%93",
+          "image": "assets/knots/chainsinnet.webp"
+        }
+      ]
+    },
+    {
+      "name": "绞接",
+      "code": "SPLICE",
+      "description": "",
+      "icon": null,
+      "url": "/zh-CN/%E7%BB%9E%E6%8E%A5%E7%BB%B3%E7%BB%93",
+      "mapped": true,
+      "knots": [
+        {
+          "name": "反穿结",
+          "id": "backsplice",
+          "description": "通过将绳股向后编织来防止绞合绳索散开。",
+          "url": "/zh-CN/%E5%8F%8D%E7%A9%BF%E7%BB%93",
+          "image": "assets/knots/backsplice.webp"
+        }
+      ]
+    }
+  ]
+}
