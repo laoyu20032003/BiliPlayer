@@ -36,3 +36,6 @@
 | 钓鱼 | cover-ee509330.jpg | 应用场景 |
 | 露营 | cover-677c3536.jpg | 应用场景 |
 | 领带 | cover-5b0f0aac.jpg | 应用场景 |
+| 绞接 | cover-a17e5c01.jpg | 结的类型 |
+| 中国结 | cover-c411e5e0.jpg | 结的类型 |
+| 盘扣 | cover-b6a2c0de.jpg | 结的类型 |
