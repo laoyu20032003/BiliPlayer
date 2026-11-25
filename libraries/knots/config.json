@@ -5,7 +5,7 @@
     "name": "绳结知识库",
     "version": "0.1.0",
     "createdAt": "2026-11-25T01:45:00+08:00",
-    "updatedAt": "2026-11-24T18:47:01Z",
+    "updatedAt": "2026-11-25T01:53:56Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -23,380 +23,141 @@
       "title": "绳结知识库",
       "albums": [
         {
-          "id": "type",
-          "title": "结构类型（结型）",
+          "id": "activity",
+          "title": "活动场景",
           "albums": [
             {
-              "id": "type-functional",
-              "title": "功能绳结",
+              "id": "activity-outdoor",
+              "title": "户外",
               "albums": [
                 {
-                  "id": "type-hitches",
-                  "title": "套结 hitches",
+                  "id": "act-camping",
+                  "title": "露营",
                   "albums": [],
                   "items": [],
-                  "desc": "把绳系到物体/另一条绳"
+                  "cover": "asset://assets/knots/cover-677c3536.jpg"
                 },
                 {
-                  "id": "type-loops",
-                  "title": "环状结 loops",
+                  "id": "act-climbing",
+                  "title": "攀岩·登山",
                   "albums": [],
                   "items": [],
-                  "desc": "固定/可调绳圈"
+                  "cover": "asset://assets/knots/cover-61ccbdbc.jpg"
                 },
                 {
-                  "id": "type-bends",
-                  "title": "连接结 bends",
+                  "id": "act-caving",
+                  "title": "探洞",
                   "albums": [],
                   "items": [],
-                  "desc": "连接两根或多根绳"
+                  "cover": "asset://assets/knots/cover-7c87b8f8.jpg"
                 },
                 {
-                  "id": "type-stoppers",
-                  "title": "绳尾结 stoppers",
+                  "id": "act-pioneering",
+                  "title": "先锋搭建",
                   "albums": [],
                   "items": [],
-                  "desc": "绳端止索结构"
+                  "cover": "asset://assets/knots/cover-5ebff90b.jpg"
                 },
                 {
-                  "id": "type-whipping",
-                  "title": "绳端结 whipping",
+                  "id": "act-arborist",
+                  "title": "树艺",
                   "albums": [],
                   "items": [],
-                  "desc": "绳端防散封头"
-                },
-                {
-                  "id": "type-binding",
-                  "title": "捆缚结 binding",
-                  "albums": [],
-                  "items": [],
-                  "desc": "环抱物品捆束"
-                },
-                {
-                  "id": "type-lashings",
-                  "title": "编结 lashings",
-                  "albums": [],
-                  "items": [],
-                  "desc": "把杆件绑成结构"
-                },
-                {
-                  "id": "type-mats",
-                  "title": "垫结 mats",
-                  "albums": [],
-                  "items": [],
-                  "desc": "装饰垫交织路线"
-                },
-                {
-                  "id": "type-multi-loop",
-                  "title": "多圈结 multi-loop",
-                  "albums": [],
-                  "items": [],
-                  "desc": "多圈与复杂环路"
-                },
-                {
-                  "id": "type-coiling",
-                  "title": "盘绳结 coiling",
-                  "albums": [],
-                  "items": [],
-                  "desc": "盘放整理绳索"
-                },
-                {
-                  "id": "type-splices",
-                  "title": "绞接 splices",
-                  "albums": [],
-                  "items": [],
-                  "desc": "绳股拆分穿编绞接"
-                },
-                {
-                  "id": "type-special",
-                  "title": "特殊绳结 special",
-                  "albums": [],
-                  "items": [],
-                  "desc": "特殊用途/组合/辨别"
+                  "cover": "asset://assets/knots/cover-78395ab5.jpg"
                 }
-              ]
+              ],
+              "items": []
             },
             {
-              "id": "type-chinese",
-              "title": "中国结·手串结",
+              "id": "activity-water",
+              "title": "水上",
               "albums": [
                 {
-                  "id": "type-chinese-basic",
-                  "title": "基础结",
-                  "albums": [
-                    {
-                      "id": "结-蛇结",
-                      "title": "蛇结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-金刚结",
-                      "title": "金刚结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-双联结",
-                      "title": "双联结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-雀头结",
-                      "title": "雀头结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-双向平结",
-                      "title": "双向平结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-单向平结",
-                      "title": "单向平结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-十字结(玉米结)",
-                      "title": "十字结(玉米结)",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-凤尾结(八字结)",
-                      "title": "凤尾结(八字结)",
-                      "albums": [],
-                      "items": []
-                    }
-                  ]
+                  "id": "act-fishing",
+                  "title": "钓鱼",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-ee509330.jpg"
                 },
                 {
-                  "id": "type-chinese-combo",
-                  "title": "组合结",
-                  "albums": [
-                    {
-                      "id": "结-双钱结",
-                      "title": "双钱结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-纽扣结",
-                      "title": "纽扣结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-琵琶结",
-                      "title": "琵琶结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-秘鲁结",
-                      "title": "秘鲁结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-酒窝结",
-                      "title": "酒窝结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-藻井结",
-                      "title": "藻井结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-酢浆草结",
-                      "title": "酢浆草结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-盘长结",
-                      "title": "盘长结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-同心结",
-                      "title": "同心结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-如意结",
-                      "title": "如意结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-文昌结",
-                      "title": "文昌结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-静心结",
-                      "title": "静心结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-曼陀罗结",
-                      "title": "曼陀罗结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-馨结",
-                      "title": "馨结",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "结-相离结",
-                      "title": "相离结",
-                      "albums": [],
-                      "items": []
-                    }
-                  ]
+                  "id": "act-boating",
+                  "title": "船艇·航海",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-edb7667b.jpg"
+                },
+                {
+                  "id": "act-diving",
+                  "title": "潜水",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-bc2e301e.jpg"
                 }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "activity",
-          "title": "活动场景（用途）",
-          "albums": [
+              ],
+              "items": []
+            },
             {
-              "id": "activity-functional",
-              "title": "功能场景",
+              "id": "activity-rescue",
+              "title": "救援",
               "albums": [
                 {
-                  "id": "activity-outdoor",
-                  "title": "户外",
-                  "albums": [
-                    {
-                      "id": "act-camping",
-                      "title": "露营",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-climbing",
-                      "title": "攀岩·登山",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-caving",
-                      "title": "探洞",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-pioneering",
-                      "title": "先锋搭建",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-arborist",
-                      "title": "树艺",
-                      "albums": [],
-                      "items": []
-                    }
-                  ]
-                },
-                {
-                  "id": "activity-water",
-                  "title": "水上",
-                  "albums": [
-                    {
-                      "id": "act-fishing",
-                      "title": "钓鱼",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-boating",
-                      "title": "船艇·航海",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-diving",
-                      "title": "潜水",
-                      "albums": [],
-                      "items": []
-                    }
-                  ]
-                },
-                {
-                  "id": "activity-rescue",
-                  "title": "救援",
-                  "albums": [
-                    {
-                      "id": "act-fire-rescue",
-                      "title": "消防·救援",
-                      "albums": [],
-                      "items": []
-                    }
-                  ]
-                },
-                {
-                  "id": "activity-life",
-                  "title": "职业·生活",
-                  "albums": [
-                    {
-                      "id": "act-military",
-                      "title": "军事",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-scouting",
-                      "title": "童军",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-necktie",
-                      "title": "领带",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-theater",
-                      "title": "戏剧影视",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-rope-care",
-                      "title": "绳索护理",
-                      "albums": [],
-                      "items": []
-                    },
-                    {
-                      "id": "act-decorative",
-                      "title": "装饰(西方)",
-                      "albums": [],
-                      "items": []
-                    }
-                  ]
+                  "id": "act-fire-rescue",
+                  "title": "消防·救援",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-bc93fe7b.jpg"
                 }
-              ]
+              ],
+              "items": []
+            },
+            {
+              "id": "activity-life",
+              "title": "职业·生活",
+              "albums": [
+                {
+                  "id": "act-military",
+                  "title": "军事",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-9c5f2b91.jpg"
+                },
+                {
+                  "id": "act-scouting",
+                  "title": "童军",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-3c7279d0.jpg"
+                },
+                {
+                  "id": "act-necktie",
+                  "title": "领带",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-5b0f0aac.jpg"
+                },
+                {
+                  "id": "act-theater",
+                  "title": "戏剧影视",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-92960779.jpg"
+                },
+                {
+                  "id": "act-rope-care",
+                  "title": "绳索护理",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-5a29593c.jpg"
+                },
+                {
+                  "id": "act-decorative",
+                  "title": "装饰(西方)",
+                  "albums": [],
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-af3a695d.jpg"
+                }
+              ],
+              "items": []
             },
             {
               "id": "activity-chinese",
@@ -418,7 +179,8 @@
                   "id": "use-home",
                   "title": "家居装饰",
                   "albums": [],
-                  "items": []
+                  "items": [],
+                  "cover": "asset://assets/knots/cover-af3a695d.jpg"
                 },
                 {
                   "id": "use-festival",
@@ -426,11 +188,275 @@
                   "albums": [],
                   "items": []
                 }
-              ]
+              ],
+              "items": []
             }
-          ]
+          ],
+          "items": []
+        },
+        {
+          "id": "type",
+          "title": "结型",
+          "albums": [
+            {
+              "id": "type-hitches",
+              "title": "套结 hitches",
+              "albums": [],
+              "items": [],
+              "description": "把绳系到物体/另一条绳",
+              "cover": "asset://assets/knots/cover-c27e434f.jpg"
+            },
+            {
+              "id": "type-loops",
+              "title": "环状结 loops",
+              "albums": [],
+              "items": [],
+              "description": "固定/可调绳圈",
+              "cover": "asset://assets/knots/cover-466cdffc.jpg"
+            },
+            {
+              "id": "type-bends",
+              "title": "连接结 bends",
+              "albums": [],
+              "items": [],
+              "description": "连接两根或多根绳",
+              "cover": "asset://assets/knots/cover-9ed9140a.jpg"
+            },
+            {
+              "id": "type-stoppers",
+              "title": "绳尾结 stoppers",
+              "albums": [],
+              "items": [],
+              "description": "绳端止索结构",
+              "cover": "asset://assets/knots/cover-aa7d2e05.jpg"
+            },
+            {
+              "id": "type-whipping",
+              "title": "绳端结 whipping",
+              "albums": [],
+              "items": [],
+              "description": "绳端防散封头",
+              "cover": "asset://assets/knots/cover-2d5d0dae.jpg"
+            },
+            {
+              "id": "type-binding",
+              "title": "捆缚结 binding",
+              "albums": [],
+              "items": [],
+              "description": "环抱物品捆束",
+              "cover": "asset://assets/knots/cover-1e2b92a9.jpg"
+            },
+            {
+              "id": "type-lashings",
+              "title": "编结 lashings",
+              "albums": [],
+              "items": [],
+              "description": "把杆件绑成结构",
+              "cover": "asset://assets/knots/cover-292b0c04.jpg"
+            },
+            {
+              "id": "type-mats",
+              "title": "垫结 mats",
+              "albums": [],
+              "items": [],
+              "description": "装饰垫交织路线",
+              "cover": "asset://assets/knots/cover-e2f41ac5.jpg"
+            },
+            {
+              "id": "type-multi-loop",
+              "title": "多圈结 multi-loop",
+              "albums": [],
+              "items": [],
+              "description": "多圈与复杂环路",
+              "cover": "asset://assets/knots/cover-4c14d44e.jpg"
+            },
+            {
+              "id": "type-coiling",
+              "title": "盘绳结 coiling",
+              "albums": [],
+              "items": [],
+              "description": "盘放整理绳索",
+              "cover": "asset://assets/knots/cover-496d09aa.jpg"
+            },
+            {
+              "id": "type-splices",
+              "title": "绞接 splices",
+              "albums": [],
+              "items": [],
+              "description": "绳股拆分穿编绞接"
+            },
+            {
+              "id": "type-special",
+              "title": "特殊绳结 special",
+              "albums": [],
+              "items": [],
+              "description": "特殊用途/组合/辨别",
+              "cover": "asset://assets/knots/cover-2f1cdc75.jpg"
+            },
+            {
+              "id": "type-chinese",
+              "title": "中国结·手串结",
+              "albums": [
+                {
+                  "id": "type-chinese-basic",
+                  "title": "基础结",
+                  "albums": [
+                    {
+                      "id": "knot-1",
+                      "title": "蛇结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-2",
+                      "title": "金刚结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-3",
+                      "title": "双联结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-4",
+                      "title": "雀头结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-5",
+                      "title": "双向平结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-6",
+                      "title": "单向平结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-7",
+                      "title": "十字结(玉米结)",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-8",
+                      "title": "凤尾结(八字结)",
+                      "albums": [],
+                      "items": []
+                    }
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "type-chinese-combo",
+                  "title": "组合结",
+                  "albums": [
+                    {
+                      "id": "knot-9",
+                      "title": "双钱结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-10",
+                      "title": "纽扣结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-11",
+                      "title": "琵琶结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-12",
+                      "title": "秘鲁结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-13",
+                      "title": "酒窝结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-14",
+                      "title": "藻井结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-15",
+                      "title": "酢浆草结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-16",
+                      "title": "盘长结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-17",
+                      "title": "同心结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-18",
+                      "title": "如意结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-19",
+                      "title": "文昌结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-20",
+                      "title": "静心结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-21",
+                      "title": "曼陀罗结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-22",
+                      "title": "馨结",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "knot-23",
+                      "title": "相离结",
+                      "albums": [],
+                      "items": []
+                    }
+                  ],
+                  "items": []
+                }
+              ],
+              "items": []
+            }
+          ],
+          "items": []
         }
-      ]
+      ],
+      "items": []
     }
   }
 }

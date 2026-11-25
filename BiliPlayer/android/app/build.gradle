@@ -48,6 +48,10 @@ android {
             dimension "app"
             applicationIdSuffix ".dance"
         }
+        knots {
+            dimension "app"
+            applicationIdSuffix ".knots"
+        }
     }
 
     buildTypes {
