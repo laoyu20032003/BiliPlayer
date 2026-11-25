@@ -11,6 +11,8 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
+import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.MergingMediaSource
@@ -36,13 +38,15 @@ class BiliPlayerPlugin : FlutterPlugin {
         internal var currentView: BiliPlayerPlatformView? = null
         private var eventSink: EventChannel.EventSink? = null
 
-        internal fun sendEvent(type: String, positionMs: Long, durationMs: Long, playing: Boolean, message: String? = null) {
+        internal fun sendEvent(type: String, positionMs: Long, durationMs: Long, playing: Boolean, message: String? = null, videoWidth: Int = 0, videoHeight: Int = 0) {
             val payload = hashMapOf<String, Any?>(
                 "type" to type,
                 "positionMs" to positionMs,
                 "durationMs" to durationMs,
                 "playing" to playing,
                 "message" to message,
+                "videoWidth" to videoWidth,
+                "videoHeight" to videoHeight,
             )
             eventSink?.success(payload)
         }
@@ -122,6 +126,8 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
         this.player = this@BiliPlayerPlatformView.player
     }
     private var keepScreenOnWhenPlaying = true
+    private var videoWidth = 0
+    private var videoHeight = 0
     private val handler = Handler(Looper.getMainLooper())
     private val ticker = object : Runnable {
         override fun run() {
@@ -160,6 +166,12 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
             override fun onPlayerError(error: PlaybackException) {
                 emit("error", error.message ?: error.errorCodeName)
             }
+
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                videoWidth = videoSize.width
+                videoHeight = videoSize.height
+                emit("videoSize")
+            }
         })
         handler.post(ticker)
     }
@@ -175,10 +187,12 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
             "Origin" to "https://www.bilibili.com",
             "User-Agent" to USER_AGENT,
         )
-        val dataSourceFactory = DefaultHttpDataSource.Factory()
+        val httpFactory = DefaultHttpDataSource.Factory()
             .setDefaultRequestProperties(headers)
             .setAllowCrossProtocolRedirects(true)
             .setUserAgent(USER_AGENT)
+        // DefaultDataSource 在 http 之外，还支持 asset:/// 与 file://（本地视频）
+        val dataSourceFactory = DefaultDataSource.Factory(container.context, httpFactory)
 
         val videoSource = ProgressiveMediaSource.Factory(dataSourceFactory)
             .createMediaSource(MediaItem.fromUri(videoUrl))
@@ -195,6 +209,10 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
     }
 
     fun play() {
+        // 播完后（STATE_ENDED）再点播放：回到起点重播，而不是停在结尾
+        if (player.playbackState == Player.STATE_ENDED) {
+            player.seekTo(0)
+        }
         player.play()
     }
 
@@ -229,6 +247,8 @@ class BiliPlayerPlatformView(context: Context) : PlatformView {
             durationMs = if (duration > 0) duration else 0L,
             playing = player.isPlaying,
             message = message,
+            videoWidth = videoWidth,
+            videoHeight = videoHeight,
         )
     }
 }

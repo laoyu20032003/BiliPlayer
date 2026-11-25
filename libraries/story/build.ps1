@@ -26,6 +26,10 @@ Write-Host "==> copied config: $json -> $dest"
 py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --config $json --dest "$flutterDir\assets"
 if ($LASTEXITCODE -ne 0) { Write-Error "cover copy failed: $flavor"; exit 1 }
 
+# 2b. Copy only the local videos referenced by this flavor's JSON
+py -3.12 "$repoRoot\BiliManager\tools\copy_local_videos.py" --config $json --dest "$flutterDir\android\app\src\main\assets\videos"
+if ($LASTEXITCODE -ne 0) { Write-Error "video copy failed: $flavor"; exit 1 }
+
 # 3. Build (run from the Flutter project directory)
 Write-Host "==> flutter build apk --release --flavor $flavor"
 Push-Location $flutterDir

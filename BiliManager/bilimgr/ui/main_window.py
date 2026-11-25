@@ -142,6 +142,10 @@ Write-Host "==> copied config: $json -> $dest"
 py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --config $json --dest "$flutterDir\assets"
 if ($LASTEXITCODE -ne 0) { Write-Error "cover copy failed: $flavor"; exit 1 }
 
+# 2b. Copy only the local videos referenced by this flavor's JSON
+py -3.12 "$repoRoot\BiliManager\tools\copy_local_videos.py" --config $json --dest "$flutterDir\android\app\src\main\assets\videos"
+if ($LASTEXITCODE -ne 0) { Write-Error "video copy failed: $flavor"; exit 1 }
+
 # 3. Build (run from the Flutter project directory)
 Write-Host "==> flutter build apk --release --flavor $flavor"
 Push-Location $flutterDir
@@ -742,6 +746,21 @@ class MainWindow(QMainWindow):
         form.addRow("B 站链接", self.bili_link_row)
         self.bili_link_row.setVisible(False)
 
+        self.node_link_value = QLabel("-")
+        self.node_link_value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.node_link_value.setWordWrap(True)
+        self.node_link_value.setStyleSheet("color: #4A9EFF;")
+        self.node_link_jump = QPushButton("跳转")
+        self.node_link_jump.clicked.connect(self._jump_to_link_target)
+        self.node_link_row = QWidget()
+        node_link_layout = QHBoxLayout(self.node_link_row)
+        node_link_layout.setContentsMargins(0, 0, 0, 0)
+        node_link_layout.setSpacing(6)
+        node_link_layout.addWidget(self.node_link_value, 1)
+        node_link_layout.addWidget(self.node_link_jump)
+        form.addRow("连接目标", self.node_link_row)
+        self.node_link_row.setVisible(False)
+
         layout.addLayout(form)
 
         self.item_box = QGroupBox("视频信息（B 站自动获取）")
@@ -959,13 +978,17 @@ class MainWindow(QMainWindow):
 
         raw_title = str(node.get("title", "未命名"))
         title = str(node.get("displayName") or raw_title)
+        is_local_video = kind == "item" and bool(node.get("localVideo"))
+        display_title = f"[本地] {title}" if is_local_video else title
         avail, avail_tip, avail_color = self._availability_view(str(node.get("id") or ""), kind, node)
-        tree_item.setText(0, title)
+        tree_item.setText(0, display_title)
         tree_item.setText(1, self._link_summary(node) if is_link else self._node_summary(node, kind))
         tree_item.setText(2, status)
         tree_item.setText(3, avail)
-        tree_item.setToolTip(0, raw_title if title != raw_title else "")
+        tree_item.setToolTip(0, raw_title if display_title != raw_title else "")
         tree_item.setIcon(0, icon)
+        if is_local_video:
+            tree_item.setForeground(0, QBrush(QColor("#0a7d32")))
         tree_item.setTextAlignment(2, Qt.AlignmentFlag.AlignCenter)
         tree_item.setTextAlignment(3, Qt.AlignmentFlag.AlignCenter)
         tree_item.setToolTip(3, avail_tip or "")
@@ -1011,6 +1034,30 @@ class MainWindow(QMainWindow):
         )
         has_children = bool(target and (target.get("albums") or target.get("items")))
         return f"→ {target_title}" + (" ▸" if has_children else "")
+
+    def _jump_to_link_target(self, node_id: str | None = None) -> None:
+        """跳转到当前（或指定）节点的连接目标：展开祖先、滚动进视窗并选中。"""
+        if self.doc is None:
+            return
+        nid = node_id or self._current_id
+        if not nid:
+            return
+        found = self.doc.find(nid)
+        if found is None:
+            return
+        target = self._link_target(found[0])
+        if target is None:
+            QMessageBox.information(self, "无法跳转", "连接目标不存在。")
+            return
+        target_id = str(target.get("id"))
+        tree_item = self._find_tree_item(target_id)
+        if tree_item is None:
+            QMessageBox.information(self, "无法跳转", "目标节点不在当前树中。")
+            return
+        self._expand_ancestors(tree_item)
+        self.tree.scrollToItem(tree_item)
+        self.tree.setCurrentItem(tree_item)
+        self._select_node(target_id)
 
     def _sync_tree(self, select_id: str | None = None) -> None:
         """按 id 复用树节点，只更新内容；保留展开状态和滚动位置。"""
@@ -1355,6 +1402,9 @@ class MainWindow(QMainWindow):
             if total:
                 parts.append(f"{total} 视频")
             return " · ".join(parts) if parts else ""
+        if node.get("localVideo"):
+            duration = node.get("durationSeconds")
+            return f"本地 · {node['localVideo']}" + (f" · {duration}s" if duration else "")
         target = node.get("bvid") or node.get("epId") or node.get("roomId") or ""
         duration = node.get("durationSeconds")
         return f"{target}" + (f" · {duration}s" if duration else "")
@@ -1647,6 +1697,7 @@ class MainWindow(QMainWindow):
         labels = [
             "添加目录…",
             "增加单个视频…",
+            "添加本地视频…",
             "选择用户视频…",
             "增加单个合集…",
             "从合集中添加多个子项…",
@@ -1667,6 +1718,7 @@ class MainWindow(QMainWindow):
         labels.append("收起所有子目录")
         is_link = isinstance(node.get("link"), dict) and bool((node.get("link") or {}).get("target"))
         if is_link:
+            labels.append("跳转到连接目标")
             labels.append("删除连接")
         elif source_kind not in ("collection", "videoGroup"):
             labels.append("设为连接…")
@@ -1711,6 +1763,8 @@ class MainWindow(QMainWindow):
             self._add_album_to(node_id)
         elif label == "增加单个视频…":
             self._prompt_add_single_video(node_id)
+        elif label == "添加本地视频…":
+            self._add_local_video(node_id)
         elif label == "选择用户视频…":
             self._prompt_add_user_videos(node_id)
         elif label == "增加单个合集…":
@@ -1731,6 +1785,8 @@ class MainWindow(QMainWindow):
             self._collapse_all(node_id)
         elif label == "设为连接…":
             self._prompt_set_link(node_id)
+        elif label == "跳转到连接目标":
+            self._jump_to_link_target(node_id)
         elif label == "删除连接":
             self._clear_link(node_id)
         elif label in ("设为圆形封面", "取消圆形封面"):
@@ -1936,6 +1992,20 @@ class MainWindow(QMainWindow):
         self.bili_link_row.setVisible(self._current_link is not None)
         self.bili_link_value.setText(self._current_link or "")
         self.bili_open_button.setEnabled(self._current_link is not None)
+        is_link = (
+            kind == "album"
+            and isinstance(node.get("link"), dict)
+            and bool((node.get("link") or {}).get("target"))
+        )
+        link_target = self._link_target(node)
+        self.node_link_row.setVisible(is_link)
+        if is_link:
+            self.node_link_value.setText(
+                str(link_target.get("displayName") or link_target.get("title") or "")
+                if link_target
+                else str((node.get("link") or {}).get("target") or "")
+            )
+            self.node_link_jump.setEnabled(link_target is not None)
         if (
             is_item
             and str(node.get("kind") or "video") == "video"
@@ -1999,6 +2069,15 @@ class MainWindow(QMainWindow):
         kind = str(item.get("kind") or "video")
         if kind != "video":
             raise BiliError("预览暂只支持普通视频")
+        local = item.get("localVideo")
+        if local:
+            flavor = self._current_flavor()
+            if not flavor:
+                raise BiliError("本地视频需要 flavor 库")
+            path = LIBRARIES_DIR / flavor / "assets" / str(local)
+            if not path.is_file():
+                raise BiliError(f"本地视频不存在：{local}")
+            return {"localFile": str(path)}
         bvid = item.get("bvid")
         aid = item.get("aid")
         if not bvid and not aid:
@@ -2120,6 +2199,9 @@ class MainWindow(QMainWindow):
         self.bili_link_row.setVisible(False)
         self.bili_link_value.setText("")
         self.bili_open_button.setEnabled(False)
+        self.node_link_row.setVisible(False)
+        self.node_link_value.setText("")
+        self.node_link_jump.setEnabled(False)
 
     def _browse_cover(self) -> None:
         if self.doc is None or self._current_id is None:
@@ -2694,6 +2776,50 @@ class MainWindow(QMainWindow):
             return
         context = self._context_album() or self.doc.root
         self._prompt_add_single_video(str(context["id"]))
+
+    def _add_local_video(self, parent_id: str) -> None:
+        """添加本地视频（mp4）：复制到 libraries/<flavor>/assets/ 并建 localVideo 条目。"""
+        if self.doc is None:
+            return
+        found = self.doc.find(parent_id)
+        if found is None or found[2] != "album":
+            return
+        flavor = self._current_flavor()
+        if not flavor:
+            QMessageBox.warning(self, "无法添加本地视频", "只有 flavor 库支持本地视频。")
+            return
+        filename, _ = QFileDialog.getOpenFileName(
+            self, "选择本地视频", str(PROJECT_ROOT), "视频 (*.mp4)"
+        )
+        if not filename:
+            return
+        src = Path(filename)
+        if src.suffix.lower() != ".mp4":
+            QMessageBox.warning(self, "仅支持 mp4", "本地视频仅支持 mp4 格式。")
+            return
+        dest_dir = LIBRARIES_DIR / flavor / "assets"
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / src.name
+        try:
+            # 幂等：源与目标相同、或目标已存在且大小一致时跳过复制，避免覆盖被占用的文件
+            if dest.resolve() != src.resolve():
+                if not dest.exists() or dest.stat().st_size != src.stat().st_size:
+                    shutil.copy2(src, dest)
+        except OSError as exc:
+            QMessageBox.critical(
+                self,
+                "复制失败",
+                f"无法复制到：\n{dest}\n\n{exc}\n\n"
+                "如果目标文件正被占用（例如正在预览播放），请先停止播放再重试。",
+            )
+            return
+        payload = self.doc.make_item(
+            {"kind": "video", "title": src.stem, "localVideo": src.name}
+        )
+        self.undo_stack.push(
+            AddItemsCommand(self, parent_id, [payload], f"添加本地视频「{src.stem}」")
+        )
+        self._log(f"已添加本地视频：{src.name}")
 
     def _prompt_add_single_video(self, parent_id: str) -> None:
         dialog = AddContentDialog(self, mode="video")

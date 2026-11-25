@@ -199,6 +199,13 @@
           "description": "本地显示名；非空时覆盖 title 用于条目展示。"
         },
         "cover": { "$ref": "#/$defs/assetRef" },
+        "localVideo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9._-]+\\.mp4$",
+          "description": "本地视频文件名（打包进 assets/videos/）；存在时优先播放本地视频，可省略 bvid/aid。"
+        },
         "durationSeconds": { "type": "integer", "minimum": 0, "maximum": 86400 },
         "bvid": { "$ref": "#/$defs/bvid" },
         "aid": { "type": "integer", "minimum": 1 },
@@ -214,7 +221,7 @@
       "allOf": [
         {
           "if": { "properties": { "kind": { "const": "video" } }, "required": ["kind"] },
-          "then": { "anyOf": [{ "required": ["bvid"] }, { "required": ["aid"] }] }
+          "then": { "anyOf": [{ "required": ["bvid"] }, { "required": ["aid"] }, { "required": ["localVideo"] }] }
         },
         {
           "if": { "properties": { "kind": { "const": "bangumi" } }, "required": ["kind"] },

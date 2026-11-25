@@ -13,9 +13,14 @@ class NativePlayerController extends ChangeNotifier {
   StreamSubscription<dynamic>? _subscription;
   int positionMs = 0;
   int durationMs = 0;
+  int videoWidth = 0;
+  int videoHeight = 0;
   bool playing = false;
   String state = 'idle';
   String? error;
+
+  /// 视频是否为竖屏（宽高都已知且高 > 宽）。
+  bool get isPortrait => videoWidth > 0 && videoHeight > 0 && videoHeight > videoWidth;
 
   Future<void> init() async {
     _subscription ??= _events.receiveBroadcastStream().listen(_onEvent);
@@ -26,6 +31,8 @@ class NativePlayerController extends ChangeNotifier {
     final type = raw['type']?.toString() ?? '';
     positionMs = (raw['positionMs'] as num?)?.toInt() ?? positionMs;
     durationMs = (raw['durationMs'] as num?)?.toInt() ?? durationMs;
+    videoWidth = (raw['videoWidth'] as num?)?.toInt() ?? videoWidth;
+    videoHeight = (raw['videoHeight'] as num?)?.toInt() ?? videoHeight;
     playing = raw['playing'] == true;
     state = type;
     if (type == 'error') {

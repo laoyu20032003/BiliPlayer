@@ -628,9 +628,10 @@ class PreviewPane(QWidget):
         self.stack.setCurrentIndex(2)
         self.player_back_button.setVisible(self._collection_showing_parts)
         self._stop_playback()
+        is_local = bool(item.get("localVideo"))
         self.title_label.setText(display_title(item))
         self.subtitle_label.setText(
-            str(item.get("upName") or item.get("bvid") or "预览播放")
+            str(item.get("upName") or item.get("bvid") or ("本地视频" if is_local else "预览播放"))
         )
         self.player_title.setText(display_title(item))
         self.player_meta.setText(
@@ -639,7 +640,13 @@ class PreviewPane(QWidget):
                 for part in (
                     str(item.get("upName") or ""),
                     format_duration(item.get("durationSeconds")),
-                    str(item.get("bvid") or item.get("epId") or item.get("roomId") or ""),
+                    str(
+                        item.get("localVideo")
+                        or item.get("bvid")
+                        or item.get("epId")
+                        or item.get("roomId")
+                        or ""
+                    ),
                 )
                 if part
             )
@@ -649,6 +656,10 @@ class PreviewPane(QWidget):
         self.player_placeholder.show()
         if not self._player_enabled:
             self.player_placeholder.setText("无界面/测试模式：播放器已禁用")
+            return
+        if is_local:
+            # 本地视频：不依赖 bvid/epId/roomId，直接请求播放
+            self.playbackRequested.emit(item)
             return
         if not self._browser_url:
             self.player_placeholder.setText("无法生成播放地址（缺少 bvid/epId/roomId）")
@@ -665,6 +676,16 @@ class PreviewPane(QWidget):
             self.player_placeholder.show()
             return
         try:
+            local_file = source.get("localFile")
+            if local_file:
+                # 本地视频：直接播放文件，不走 B 站代理
+                self._proxy = None
+                self._current_url = str(local_file)
+                self.player_placeholder.hide()
+                self._video.show()
+                player.setSource(QUrl.fromLocalFile(str(local_file)))
+                player.play()
+                return
             proxy = StreamProxy(str(source["url"]), dict(source.get("headers") or {}))
             local_url = proxy.start()
         except Exception as exc:  # noqa: BLE001

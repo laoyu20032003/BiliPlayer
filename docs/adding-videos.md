@@ -6,12 +6,14 @@
 
 ```text
 增加单个视频…
+添加本地视频…
 增加单个合集…
 从合集中添加多个子项…
 选择用户视频…
 ```
 
 - **增加单个视频…**：视频链接 / BV / av / 分 P；
+- **添加本地视频…**：选一个本地 mp4，复制进 `libraries/<flavor>/assets/` 并建 `localVideo` 条目（见 §1.3）；
 - **增加单个合集…**：合集链接，创建可刷新合集节点；
 - **从合集中添加多个子项…**：合集链接，把第一层子项平铺为「视频组」（见 §1.2）；
 - **选择用户视频…**：输入 UP 主空间链接，分页勾选视频导入（见 §1.1）。
@@ -32,6 +34,21 @@
 - **不再向下探测**每个子项是单 P 还是多 P（不做 `view` 逐条探测），`pages` 字段省略，播放时再懒加载真实分 P；
 - 子项即视频组：点开按 `view.pages` 展开分 P；
 - 整次导入是**一个撤销步骤**（批量命令，只刷新一次，避免大合集逐个刷新卡顿）。
+
+### 1.3 添加本地视频（离线嵌入）
+
+把本地 mp4 打进 APK，播放时**不请求 B 站**（离线可用）：
+
+1. 右键目录 →「添加本地视频…」，选一个 `.mp4` 文件；
+2. 编辑器把它复制到 `libraries/<flavor>/assets/<文件名>.mp4`；
+3. 生成条目：`kind=video` + `localVideo=<文件名>`（标题=文件名去扩展名），**不要求 bvid/aid**；
+4. 树里本地视频带 **`[本地]` 前缀 + 绿色**，摘要显示 `本地 · xxx.mp4`；选中后点预览即可在编辑器里直接播放。
+
+规则：
+
+- 同名文件重复导入是**幂等**的（目标已存在且大小一致则跳过复制，不会报「文件被占用」）；
+- 打包时只把 config **引用到**的 `localVideo` mp4 复制进 APK（`copy_local_videos.py`），未引用的不打；
+- 播放器把 `localVideo` 映射为 `asset:///videos/<文件名>`，走 `DefaultDataSource`（支持 asset/file）。
 
 ## 2. 多 P 视频（没有独立列表链接）
 
@@ -86,10 +103,11 @@ libraries/                            # 绝对路径：D:\GitHub\BiliPlayer\libr
 ├─ music/config.json                  # 正式播放库配置（+ covers/ 封面）
 ├─ story/config.json
 ├─ drama/config.json
-└─ dance/config.json
+├─ dance/config.json
+└─ knots/config.json + assets/*.mp4   # 绳结库（+ 本地视频 assets/）
 ```
 
-管理器打开 `libraries/<flavor>/config.json` 即可；个人库内容可按需提交（旧目录 `BiliManager/BiliPlayerData/` 与 `BiliManager/assets/` 已删除，封面统一放 `libraries/<flavor>/covers/`）。
+管理器打开 `libraries/<flavor>/config.json` 即可；个人库内容可按需提交（旧目录 `BiliManager/BiliPlayerData/` 与 `BiliManager/assets/` 已删除，封面统一放 `libraries/<flavor>/covers/`，本地视频放 `libraries/<flavor>/assets/`）。
 
 ## 5. 相关代码
 

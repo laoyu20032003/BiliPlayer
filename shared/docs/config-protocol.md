@@ -31,7 +31,7 @@
 ```
 
 - **树枝** = `album`：目录名、封面、简介，可嵌套。
-- **树叶** = `playItem`：可播放条目，目前支持 `video`（BV/av）、`bangumi`（epId）、`live`（roomId）。
+- **树叶** = `playItem`：可播放条目，目前支持 `video`（BV/av 或本地 `localVideo`）、`bangumi`（epId）、`live`（roomId）。
 - 编辑器只编辑这棵树；播放器只做两件事：**浏览树**、**按顺序遍历叶子播放**。
 
 设计原则：
@@ -262,6 +262,7 @@ my-library.bilicfg
   "title": "Flutter 布局从入门到精通",
   "displayName": "布局教程",
   "cover": "https://i0.hdslb.com/bfs/archive/xxx.jpg",
+  "localVideo": "layout.mp4",
   "durationSeconds": 1832,
   "bvid": "BV1xx411c7mD",
   "cid": 123456789,
@@ -278,15 +279,16 @@ my-library.bilicfg
 | `kind` | 是 | `video` / `bangumi` / `live` |
 | `title` | 是 | 1–120 字；B 站标题 |
 | `displayName` | 否 | 1–60 字；本地显示名，非空时覆盖 `title` |
-| `target` | 是 | `video` 需 `bvid` 或 `aid`；`bangumi` 需 `epId`；`live` 需 `roomId` |
+| `target` | 是 | `video` 需 `bvid` / `aid` / `localVideo` 之一；`bangumi` 需 `epId`；`live` 需 `roomId` |
 | `cover` | 否 | 资源引用；视频封面由 B 站接口自动写入，不要求手工提供 |
+| `localVideo` | 否 | 本地视频文件名（`.mp4`），打进 APK 后离线播放；存在时优先播放本地、不再请求 B 站 |
 | `durationSeconds` | 否 | 0–86400 |
 | `cid` | 否 | 分 P 的 cid；缺省取第一 P |
 | `seasonId` | 否 | 番剧季 ID |
 | `upName` / `upMid` | 否 | UP 主信息 |
 | `publishedAt` / `addedAt` | 否 | RFC 3339 |
 
-播放器取流时：`video` 用 `bvid/aid + cid`，`bangumi` 用 `epId`，`live` 用 `roomId`。
+播放器取流时：`video` 用 `bvid/aid + cid`（或直接播 `localVideo` 的本地文件），`bangumi` 用 `epId`，`live` 用 `roomId`。
 
 ### 多 P 视频的三种表示
 

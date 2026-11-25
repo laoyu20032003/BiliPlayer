@@ -441,6 +441,7 @@ class PlayItem {
     required this.title,
     this.displayName,
     this.cover,
+    this.localVideo,
     this.durationSeconds,
     this.bvid,
     this.aid,
@@ -459,6 +460,7 @@ class PlayItem {
   final String title;
   final String? displayName;
   final String? cover;
+  final String? localVideo;
   final int? durationSeconds;
   final String? bvid;
   final int? aid;
@@ -482,6 +484,7 @@ class PlayItem {
       'title': title,
       if (displayName != null) 'displayName': displayName,
       if (cover != null) 'cover': cover,
+      if (localVideo != null) 'localVideo': localVideo,
       if (durationSeconds != null) 'durationSeconds': durationSeconds,
       if (bvid != null) 'bvid': bvid,
       if (aid != null) 'aid': aid,
@@ -513,6 +516,7 @@ class PlayItem {
         'title',
         'displayName',
         'cover',
+        'localVideo',
         'durationSeconds',
         'bvid',
         'aid',
@@ -536,11 +540,12 @@ class PlayItem {
     final aid = _optionalInt(json, 'aid', '$pointer/aid');
     final epId = _optionalInt(json, 'epId', '$pointer/epId');
     final roomId = _optionalInt(json, 'roomId', '$pointer/roomId');
+    final localVideo = _optionalString(json, 'localVideo', '$pointer/localVideo');
 
     switch (kind) {
       case 'video':
-        if (bvid == null && aid == null) {
-          throw ConfigFormatException('E_SCHEMA', pointer, 'video 条目必须提供 bvid 或 aid');
+        if (bvid == null && aid == null && localVideo == null) {
+          throw ConfigFormatException('E_SCHEMA', pointer, 'video 条目必须提供 bvid / aid / localVideo');
         }
       case 'bangumi':
         if (epId == null) {
@@ -560,6 +565,7 @@ class PlayItem {
       title: title,
       displayName: _optionalString(json, 'displayName', '$pointer/displayName'),
       cover: _optionalAssetRef(json, 'cover', '$pointer/cover'),
+      localVideo: localVideo,
       durationSeconds: _optionalInt(json, 'durationSeconds', '$pointer/durationSeconds'),
       bvid: bvid,
       aid: aid,

@@ -417,7 +417,7 @@ class AlbumContentView extends StatelessWidget {
             circular: child.circularCover,
             title: child.displayTitle,
             description: child.link != null ? '连接 → ${_linkTargetTitle(child)}' : child.description,
-            meta: '${child.totalItems} 个视频',
+            meta: _albumMeta(child),
             showChevron: child.link != null ? _linkTargetHasChildren(child) : true,
             onTap: () => _openChild(context, child),
           ),
@@ -450,6 +450,13 @@ class AlbumContentView extends StatelessWidget {
 
   String _linkTargetTitle(Album child) =>
       _linkTarget(child)?.displayTitle ?? child.link!.target;
+
+  /// 目录卡片右侧的视频数：link 目录显示目标目录的视频数（避免误显示「0 个视频」）。
+  String _albumMeta(Album child) {
+    if (child.link == null) return '${child.totalItems} 个视频';
+    final target = _linkTarget(child);
+    return target == null ? '连接' : '${target.totalItems} 个视频';
+  }
 
   bool _linkTargetHasChildren(Album child) =>
       (_linkTarget(child)?.albums ?? const <Album>[]).isNotEmpty;

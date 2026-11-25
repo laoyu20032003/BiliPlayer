@@ -42,6 +42,9 @@ foreach ($v in $variants) {
     # 只复制该 flavor 引用的封面
     py -3.12 "$repoRoot\BiliManager\tools\copy_covers.py" --config $json --dest "$PSScriptRoot\assets"
     if ($LASTEXITCODE -ne 0) { Write-Error "封面复制失败：$flavor"; exit 1 }
+    # 只复制该 flavor 引用的本地视频
+    py -3.12 "$repoRoot\BiliManager\tools\copy_local_videos.py" --config $json --dest "$PSScriptRoot\android\app\src\main\assets\videos"
+    if ($LASTEXITCODE -ne 0) { Write-Error "视频复制失败：$flavor"; exit 1 }
     flutter build apk --release --flavor $flavor --dart-define="CONFIG_ASSET=assets/configs/$flavor.json"
     if ($LASTEXITCODE -ne 0) {
         Write-Error "打包失败：$flavor"

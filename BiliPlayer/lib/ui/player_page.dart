@@ -94,10 +94,17 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
     setState(() => _fullscreen = value);
     if (value) {
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-      await SystemChrome.setPreferredOrientations(const [
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-      ]);
+      // 竖屏视频全屏时保持竖屏，横屏视频才转横屏
+      final portrait = _native.isPortrait;
+      await SystemChrome.setPreferredOrientations(portrait
+          ? const [
+              DeviceOrientation.portraitUp,
+              DeviceOrientation.portraitDown,
+            ]
+          : const [
+              DeviceOrientation.landscapeLeft,
+              DeviceOrientation.landscapeRight,
+            ]);
     } else {
       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
       await SystemChrome.setPreferredOrientations(
@@ -187,6 +194,19 @@ class _PlayerPageState extends ConsumerState<PlayerPage>
       _error = null;
     });
     try {
+      if (item.localVideo != null) {
+        // 本地视频：直接播放打包的 asset，不请求 B 站
+        setState(() => _started = true);
+        await _native.load(
+          videoUrl: 'asset:///videos/${item.localVideo}',
+          audioUrl: null,
+          keepScreenOn: !widget.config.playback.backgroundAudio,
+        );
+        if (widget.initialPositionMs > 0) {
+          await _native.seek(widget.initialPositionMs);
+        }
+        return;
+      }
       final api = ref.read(biliApiProvider);
       final cookies = ref.read(authControllerProvider).cookies;
       var cid = item.cid;

@@ -24,6 +24,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
         assert window._context_menu_labels("root") == [
             "添加目录…",
             "增加单个视频…",
+            "添加本地视频…",
             "选择用户视频…",
             "增加单个合集…",
             "从合集中添加多个子项…",
@@ -35,6 +36,7 @@ def test_context_menu_labels_by_node_type(app) -> None:
         assert window._context_menu_labels("alb_tech") == [
             "添加目录…",
             "增加单个视频…",
+            "添加本地视频…",
             "选择用户视频…",
             "增加单个合集…",
             "从合集中添加多个子项…",

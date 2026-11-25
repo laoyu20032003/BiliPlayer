@@ -125,13 +125,26 @@ py -3.12 tools/export_cover_map.py                     # 默认 music,story
 py -3.12 tools/export_cover_map.py --flavors music,story,drama
 ```
 
+### 7. `copy_local_videos.py` — 打包时按需复制本地视频
+
+只复制 config **引用到**的 `localVideo` mp4 到 Android `assets/videos/`（`asset:///videos/<文件>`），未引用的不打。**通常由 `build.ps1` 自动调用**。
+
+```powershell
+py -3.12 tools/copy_local_videos.py --config libraries/knots/config.json --dest BiliPlayer/android/app/src/main/assets/videos
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `--config` | `libraries/<flavor>/config.json` |
+| `--dest` | Android assets 的 videos 目录 |
+
 ---
 
 ## 二、舞蹈库工具（`libraries/dance/tools/`）
 
 以下脚本在 `libraries/dance/` 目录下执行。
 
-### 7. `build_dance_library.py` — 建库（合集优先，初版）
+### 8. `build_dance_library.py` — 建库（合集优先，初版）
 
 按预设的分类树 + UP 主列表，拉合集并挂成可刷新目录。
 
@@ -148,7 +161,7 @@ py -3.12 tools/build_dance_library.py --build     # 生成 config.json
 | `--max-collections` | 每个 UP 主最多收 N 个合集（默认 8） |
 | `--delay` | 请求间隔（默认 0.3） |
 
-### 8. `crawl_dance_ups.py` — 雪球爬虫
+### 9. `crawl_dance_ups.py` — 雪球爬虫
 
 种子 UP 主 → 合集 → 相关推荐 → 新 UP 主 → 循环累积。状态存在 `BiliManager/cache/dance_up_state.json`。
 
@@ -162,7 +175,7 @@ py -3.12 tools/crawl_dance_ups.py --max-ups 30 --delay 0.3
 | `--max-ups` | 单次最多发现多少个 UP 主（默认 30） |
 | `--delay` | 请求间隔（默认 0.3） |
 
-### 9. `fill_from_links.py` — 链接「上溯」填充
+### 10. `fill_from_links.py` — 链接「上溯」填充
 
 给视频链接 / UP 主空间链接，上溯到对应合集并入库。**无命令行参数**：直接改脚本里的 `LINKS` 列表再运行。
 
@@ -172,7 +185,7 @@ cd libraries\dance
 py -3.12 tools/fill_from_links.py
 ```
 
-### 10. `fill_dance_singles.py` — 补单视频 / 视频组
+### 11. `fill_dance_singles.py` — 补单视频 / 视频组
 
 用 UP 主的单视频 / 多 P 视频组填充空分类。**无命令行参数**：直接改脚本里的 `FILL` 列表再运行。
 
@@ -188,7 +201,7 @@ py -3.12 tools/fill_dance_singles.py
 
 以下脚本在 `libraries/knots/` 目录下执行。
 
-### 11. `convert_knot_covers.py` — SVG 图标 → 两种色调封面
+### 12. `convert_knot_covers.py` — SVG 图标 → 两种色调封面
 
 把 3D 绳结的 SVG 图标转成两种色调的封面（应用场景=浅蓝、结的类型=浅琥珀），导入 `covers/` 并映射到 config.json。SVG 里的白色会替换成深色 `ICON_COLOR` 保证对比度。
 
@@ -197,7 +210,7 @@ cd libraries\knots
 py -3.12 tools/convert_knot_covers.py
 ```
 
-### 12. `import_knot_images.py` — 绳结 webp 图片 → covers
+### 13. `import_knot_images.py` — 绳结 webp 图片 → covers
 
 把单个绳结的 webp 图片导入 `covers/` 并生成 `knots-cover-map.md`（绳结名 → 封面文件）。
 
@@ -206,13 +219,49 @@ cd libraries\knots
 py -3.12 tools/import_knot_images.py
 ```
 
-### 13. `gen_knots_launcher_icon.py` — 生成「结」启动图标
+### 14. `gen_knots_launcher_icon.py` — 生成「结」启动图标
 
 生成 Android 桌面启动图标（棕底白「结」字，各密度 mipmap）+ `app_name`。
 
 ```powershell
 cd libraries\knots
 py -3.12 tools/gen_knots_launcher_icon.py
+```
+
+### 15. `add_local_videos.py` — 给每个绳结目录挂一条「本地演示」
+
+按 `knots_config.json` 的绳结英文 id，给每个匹配的绳结目录最前面插入一条 `localVideo` 条目（`本地演示`，指向 `assets/<id>.mp4`）。幂等：重复运行会跳过已有条目。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/add_local_videos.py
+```
+
+### 16. `expand_knot_covers.py` — 方形绳结图扩充成 16:9
+
+把 `covers/` 里的方形图（1:1）左右用背景色填充成 16:9，替换原图并更新 `knots-cover-map.md`，避免圆角矩形显示时上下裁切。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/expand_knot_covers.py
+```
+
+### 17. `fix_knot_cover_refs.py` — 修复 config 里旧的绳结封面引用
+
+封面扩充（16:9）后文件名变了，用它把 config.json 里绳结节点的旧 `cover` 引用更新成 `knots-cover-map.md` 里的新文件名。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/fix_knot_cover_refs.py
+```
+
+### 18. `normalize_knot_items.py` — 规范化播放条目字段
+
+把程序生成的条目修正为 schema 合规：`kind: collection/videoGroup → video`、`id` 转小写、`cover: http:// → https://`、移除 `None` 字段。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/normalize_knot_items.py
 ```
 
 ---
