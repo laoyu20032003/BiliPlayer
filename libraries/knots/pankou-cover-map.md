@@ -1,0 +1,32 @@
+# 封面映射（名称 → 封面文件）
+
+| 名称 | 封面文件 |
+| --- | --- |
+| 一字扣 | cover-1b960f30.jpg |
+| 三耳扣 | cover-3d7d6c74.jpg |
+| 凤凰扣 | cover-24a79e64.jpg |
+| 双耳扣 | cover-18fa58bb.jpg |
+| 喜字扣 | cover-b636b424.jpg |
+| 四方扣 | cover-99c316c8.jpg |
+| 大型铜丝手工扣 | cover-752d213e.jpg |
+| 如意扣 | cover-207f46c1.jpg |
+| 寿字扣 | cover-98f2e97a.jpg |
+| 柿子扣 | cover-8689f186.jpg |
+| 树叶扣 | cover-f11addbb.jpg |
+| 树枝扣 | cover-2a4b2411.jpg |
+| 梅花扣 | cover-f6166bda.jpg |
+| 燕子扣 | cover-ab2d1917.jpg |
+| 琵琶扣 | cover-3428c770.jpg |
+| 福字扣 | cover-47e1cfc8.jpg |
+| 缠丝扣 | cover-363d87d5.jpg |
+| 花篮扣 | cover-d387ce7b.jpg |
+| 花蕾扣 | cover-10ed738b.jpg |
+| 莲花扣 | cover-1c86573f.jpg |
+| 菊花扣 | cover-a442d88e.jpg |
+| 葫芦扣 | cover-f8038609.jpg |
+| 蜜蜂扣 | cover-25825157.jpg |
+| 蝙蝠扣 | cover-e08cfb7c.jpg |
+| 蝴蝶扣 | cover-3482c8e9.jpg |
+| 金鱼扣 | cover-f617883d.jpg |
+| 镂花扣 | cover-7373a5b4.jpg |
+| 青蛙扣 | cover-f3a03cdf.jpg |

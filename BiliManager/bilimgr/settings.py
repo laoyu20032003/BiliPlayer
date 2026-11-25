@@ -122,7 +122,10 @@ def tree_expanded(path: Path | str) -> list[str]:
 
 SETTINGS_KEY = "appSettings"
 DEFAULT_SETTINGS: dict[str, object] = {
-    "availabilityDelay": 0.3,  # 可用性检查每个请求的间隔（秒），越大越不易触发 B 站风控
+    "availabilityDelay": 0.3,          # 可用性检查每个请求的基线间隔（秒）
+    "availabilityBatchSize": 150,      # 每批请求数量，批间主动冷却
+    "availabilityBatchCooldown": 90,   # 批间冷却时长（秒），用于排空风控窗口
+    "availabilityLongPause": 600,      # 撞到风控（-352/-412/-799）后的长停时长（秒）
 }
 
 

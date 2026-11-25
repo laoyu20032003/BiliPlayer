@@ -56,6 +56,7 @@ from ..commands import (
     AddAlbumsCommand,
     AddAlbumWithContentCommand,
     AddItemsCommand,
+    BulkEditNodesCommand,
     DeleteNodesCommand,
     EditNodeCommand,
     FeatureFlagsCommand,
@@ -198,25 +199,72 @@ class _Task(QRunnable):
             self.signals.ok.emit(result)
 
 
-class AvailabilityWorker(QThread):
+class _SlowCrawlThread(QThread):
+    """慢速爬取基类：可中断 sleep + 批间冷却 + 撞风控长停。"""
+
+    pausing = pyqtSignal(str)
+
+    def __init__(
+        self,
+        *,
+        delay: float = 0.3,
+        batch_size: int = 150,
+        batch_cooldown: float = 90,
+        long_pause: float = 600,
+    ) -> None:
+        super().__init__()
+        self.delay = delay
+        self.batch_size = max(1, int(batch_size))
+        self.batch_cooldown = batch_cooldown
+        self.long_pause = long_pause
+
+    def _sleep(self, seconds: float) -> None:
+        import time
+
+        end = time.time() + max(0.0, seconds)
+        while time.time() < end:
+            if self.isInterruptionRequested():
+                return
+            time.sleep(0.1)
+
+    def _pause(self, seconds: float, reason: str) -> None:
+        if seconds <= 0:
+            return
+        self.pausing.emit(f"{reason} {int(seconds)}s")
+        self._sleep(seconds)
+
+    def _pace(self, index: int, restricted: bool) -> None:
+        """一次请求后的节奏：撞风控长停 > 批间冷却 > 基线间隔。"""
+        if restricted:
+            self._pause(self.long_pause, "风控长停")
+        elif (index + 1) % self.batch_size == 0:
+            self._pause(self.batch_cooldown, "批间冷却")
+        else:
+            self._sleep(self.delay)
+
+
+class AvailabilityWorker(_SlowCrawlThread):
     progress = pyqtSignal(str, str, str)
     finished_all = pyqtSignal(int, int, int)
 
-    def __init__(self, targets: list[tuple[str, str, dict[str, Any]]], cookies: dict[str, str], delay: float = 0.3) -> None:
-        super().__init__()
+    def __init__(
+        self,
+        targets: list[tuple[str, str, dict[str, Any]]],
+        cookies: dict[str, str],
+        **pacing: Any,
+    ) -> None:
+        super().__init__(**pacing)
         self.targets = targets
         self.cookies = cookies
-        self.delay = delay
 
     def run(self) -> None:  # noqa: D401
-        import time
-
         ok = bad = error = 0
         client = BiliClient(cookies=self.cookies)
         try:
-            for node_id, kind, payload in self.targets:
+            for index, (node_id, kind, payload) in enumerate(self.targets):
                 if self.isInterruptionRequested():
                     break
+                restricted = False
                 try:
                     if kind == "video":
                         ident = str(payload.get("bvid") or f"av{payload.get('aid') or ''}")
@@ -241,9 +289,10 @@ class AvailabilityWorker(QThread):
                     code = getattr(exc, "code", None)
                     if code in (-404, 62002, 62004, 62012):
                         state = "bad"
-                    elif code in (-403, -101, 87007, 87008, -352, -412):
-                        # -352 风控 / -412 请求被拦截：限流导致，属「受限」而非内容失效
+                    elif code in (-403, -101, 87007, 87008, -352, -412, -799):
+                        # -352 风控 / -412 拦截 / -799 请求过于频繁：限流导致，属「受限」
                         state = "restricted"
+                        restricted = True
                     else:
                         state = "error"
                     self.progress.emit(node_id, state, str(exc))
@@ -254,10 +303,60 @@ class AvailabilityWorker(QThread):
                 except Exception as exc:  # noqa: BLE001
                     self.progress.emit(node_id, "error", str(exc))
                     error += 1
-                time.sleep(self.delay)  # 间隔可在「设置」里调，避免触发 B 站风控（-352/-412）
+                self._pace(index, restricted)
         finally:
             client.close()
             self.finished_all.emit(ok, bad, error)
+
+
+class CollectionRefreshWorker(_SlowCrawlThread):
+    """低速刷新所有合集/视频组：逐个拿元数据，主线程负责应用。"""
+
+    result = pyqtSignal(str, str, dict)  # album_id, kind(collection/videoGroup), info
+    progress = pyqtSignal(str, str)      # album_id, message
+    finished_all = pyqtSignal(int, int)  # refreshed, failed
+
+    def __init__(
+        self,
+        targets: list[tuple[str, str, dict[str, Any]]],
+        cookies: dict[str, str],
+        **pacing: Any,
+    ) -> None:
+        super().__init__(**pacing)
+        self.targets = targets
+        self.cookies = cookies
+
+    def run(self) -> None:  # noqa: D401
+        refreshed = failed = 0
+        client = BiliClient(cookies=self.cookies)
+        try:
+            for index, (album_id, kind, source) in enumerate(self.targets):
+                if self.isInterruptionRequested():
+                    break
+                restricted = False
+                try:
+                    if kind == "collection":
+                        info = client.collection_info(
+                            int(source.get("mid") or 0),
+                            int(source.get("seasonId") or 0),
+                        )
+                    else:  # videoGroup
+                        info = client.video_info(str(source.get("bvid") or ""))
+                    self.result.emit(album_id, kind, info)
+                    self.progress.emit(album_id, "ok")
+                    refreshed += 1
+                except BiliError as exc:
+                    code = getattr(exc, "code", None)
+                    restricted = code in (-352, -412, -799)
+                    failed += 1
+                    self.progress.emit(album_id, str(exc))
+                except Exception as exc:  # noqa: BLE001
+                    failed += 1
+                    self.progress.emit(album_id, str(exc))
+                self._pace(index, restricted)
+        finally:
+            client.close()
+            self.finished_all.emit(refreshed, failed)
 
 
 class LibraryTree(QTreeWidget):
@@ -419,6 +518,10 @@ class MainWindow(QMainWindow):
         self._availability_worker: AvailabilityWorker | None = None
         self._availability_total = 0
         self._availability_done = 0
+        self._collection_refresh_worker: CollectionRefreshWorker | None = None
+        self._refresh_total = 0
+        self._refresh_done = 0
+        self._pending_refresh_edits: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
 
         self._build_actions()
         self._build_menus()
@@ -553,6 +656,10 @@ class MainWindow(QMainWindow):
         self.act_check_availability.setToolTip("扫描所有视频和合集链接；普通目录忽略")
         self.act_check_availability.triggered.connect(self._check_availability)
 
+        self.act_refresh_all = QAction("刷新所有合集/分P（低速）", self)
+        self.act_refresh_all.setToolTip("低速刷新全部合集与视频组元数据（数量/标题/封面），避免触发限流")
+        self.act_refresh_all.triggered.connect(self._refresh_all_collections)
+
         self.act_clear_availability = QAction("清除可用性结果", self)
         self.act_clear_availability.triggered.connect(self._clear_availability)
 
@@ -602,6 +709,7 @@ class MainWindow(QMainWindow):
 
         tool_menu = self.menuBar().addMenu("工具(&T)")
         tool_menu.addAction(self.act_check_availability)
+        tool_menu.addAction(self.act_refresh_all)
         tool_menu.addAction(self.act_clear_availability)
         tool_menu.addSeparator()
         tool_menu.addAction(self.act_settings)
@@ -1181,33 +1289,88 @@ class MainWindow(QMainWindow):
                 collect(found[0])
         return targets
 
+    def _availability_cache_path(self) -> Path | None:
+        if self.doc is None:
+            return None
+        flavor = self._current_flavor()
+        base = cache_root() / flavor if flavor else cache_root()
+        if flavor:
+            return base / "availability.json"
+        return base / f"availability-{self.doc.path.stem}.json" if self.doc.path else base / "availability.json"
+
+    def _load_availability_cache(self) -> dict[str, dict[str, str]]:
+        path = self._availability_cache_path()
+        if path is None or not path.is_file():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except (ValueError, OSError):
+            return {}
+
+    def _save_availability_cache(self, results: dict[str, dict[str, str]]) -> None:
+        path = self._availability_cache_path()
+        if path is None:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     def _check_availability(self, node_id: str | None = None) -> None:
         if self.doc is None:
             return
         worker = self._availability_worker
         if worker is not None and worker.isRunning():
             return
+        cached = self._load_availability_cache()
         targets = self._availability_targets(node_id)
         if not targets:
             QMessageBox.information(self, "没有可检查项", "这个范围内没有视频或合集。")
             return
+        # 断点续跑：跳过已有缓存结果的节点，只查没查过的
+        pending = [(n, k, p) for n, k, p in targets if n not in cached]
+        if not pending:
+            QMessageBox.information(
+                self, "已全部检查", "范围内所有项都有缓存结果，无需重复检查。"
+            )
+            return
+        skipped = len(targets) - len(pending)
         self._availability = {
-            node_id: {"state": "checking", "message": ""}
-            for node_id, _kind, _payload in targets
+            node_id: dict(cached[node_id])
+            for node_id, _k, _p in targets
+            if node_id in cached
         }
+        for node_id, _k, _p in pending:
+            self._availability[node_id] = {"state": "checking", "message": ""}
         self._availability_total = len(targets)
-        self._availability_done = 0
+        self._availability_done = skipped
         self._sync_tree(select_id=self._current_id or "root")
-        self.statusBar().showMessage(f"正在检查可用性 0/{self._availability_total}…")
-        self._log(f"开始检查可用性：{self._availability_total} 项")
+        self.statusBar().showMessage(
+            f"正在检查可用性 {self._availability_done}/{self._availability_total}…"
+        )
+        self._log(
+            f"开始检查可用性：共 {self._availability_total} 项，"
+            f"跳过缓存 {skipped}，待查 {len(pending)}"
+        )
 
-        delay = float(app_settings().get("availabilityDelay", 0.3))
-        worker = AvailabilityWorker(targets, dict(self.client.cookies), delay=delay)
+        settings = app_settings()
+        delay = float(settings.get("availabilityDelay", 0.3))
+        batch_size = int(settings.get("availabilityBatchSize", 150))
+        batch_cooldown = float(settings.get("availabilityBatchCooldown", 90))
+        long_pause = float(settings.get("availabilityLongPause", 600))
+        worker = AvailabilityWorker(
+            pending,
+            dict(self.client.cookies),
+            delay=delay,
+            batch_size=batch_size,
+            batch_cooldown=batch_cooldown,
+            long_pause=long_pause,
+        )
         worker.progress.connect(
             lambda node_id, state, message, w=worker: self._on_availability_progress(
                 w, node_id, state, message
             )
         )
+        worker.pausing.connect(self._on_availability_pausing)
         worker.finished_all.connect(
             lambda ok, bad, error, w=worker: self._on_availability_finished(w, ok, bad, error)
         )
@@ -1215,6 +1378,9 @@ class MainWindow(QMainWindow):
         self._availability_worker = worker
         self.act_check_availability.setEnabled(False)
         worker.start()
+
+    def _on_availability_pausing(self, reason: str) -> None:
+        self.statusBar().showMessage(f"可用性检查：{reason}…")
 
     def _on_availability_progress(
         self,
@@ -1232,6 +1398,9 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage(
                 f"正在检查可用性 {self._availability_done}/{self._availability_total}…"
             )
+        # 定期保存断点（每 50 项），中途退出/崩溃后可续跑
+        if self._availability_done % 50 == 0:
+            self._save_availability_cache(self._availability)
 
     def _on_availability_finished(
         self,
@@ -1246,6 +1415,7 @@ class MainWindow(QMainWindow):
         self.act_check_availability.setEnabled(self.doc is not None)
         self._compute_directory_availability()
         self._sync_tree(select_id=self._current_id or "root")
+        self._save_availability_cache(self._availability)
         self.statusBar().clearMessage()
         self._log(f"可用性检查完成：正常 {ok}，失效/受限 {bad}，错误 {error}")
 
@@ -1323,6 +1493,10 @@ class MainWindow(QMainWindow):
     def _clear_availability(self) -> None:
         self._stop_availability()
         self._availability.clear()
+        # 同时清除断点缓存
+        path = self._availability_cache_path()
+        if path is not None:
+            path.unlink(missing_ok=True)
         self._sync_tree(select_id=self._current_id)
         self.act_check_availability.setEnabled(self.doc is not None)
         self._log("已清除可用性结果")
@@ -3453,21 +3627,15 @@ class MainWindow(QMainWindow):
                 return child
         return None
 
-    def _apply_collection_meta(
+    def _collection_meta_after(
         self,
-        album_id: str,
+        album: dict[str, Any],
         result: dict[str, Any],
         source_url: str | None = None,
-    ) -> None:
-        if self.doc is None:
-            return
-        found = self.doc.find(album_id)
-        if found is None or found[2] != "album":
-            return
-        album = found[0]
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """计算合集刷新后的节点（before, after），不写回、不 push。"""
         before = copy.deepcopy(album)
         after = copy.deepcopy(album)
-
         source = after.setdefault("source", {})
         source.update({"kind": "collection", "updatedAt": utc_now()})
         if result.get("title"):
@@ -3481,7 +3649,20 @@ class MainWindow(QMainWindow):
         total = result.get("total")
         if isinstance(total, int) and total > 0:
             after["x-total"] = total
+        return before, after
 
+    def _apply_collection_meta(
+        self,
+        album_id: str,
+        result: dict[str, Any],
+        source_url: str | None = None,
+    ) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        before, after = self._collection_meta_after(found[0], result, source_url)
         if after == before:
             self._log("合集信息没有变化")
             return
@@ -3495,6 +3676,129 @@ class MainWindow(QMainWindow):
             )
         )
         self._log(f"已刷新合集信息「{after.get('title', '')}」（内容运行时动态加载）")
+
+    def _refresh_all_collections(self) -> None:
+        """低速刷新全部合集 + 视频组元数据（数量/标题/封面）。"""
+        if self.doc is None:
+            return
+        worker = self._collection_refresh_worker
+        if worker is not None and worker.isRunning():
+            return
+        targets = self._collection_refresh_targets()
+        if not targets:
+            QMessageBox.information(self, "没有可刷新项", "这个范围内没有合集或视频组。")
+            return
+        self._refresh_total = len(targets)
+        self._refresh_done = 0
+        self.statusBar().showMessage(f"正在刷新合集/分P 0/{self._refresh_total}…")
+        self._log(f"开始刷新全部合集/分P：{self._refresh_total} 项")
+
+        settings = app_settings()
+        worker = CollectionRefreshWorker(
+            targets,
+            dict(self.client.cookies),
+            delay=float(settings.get("availabilityDelay", 0.3)),
+            batch_size=int(settings.get("availabilityBatchSize", 150)),
+            batch_cooldown=float(settings.get("availabilityBatchCooldown", 90)),
+            long_pause=float(settings.get("availabilityLongPause", 600)),
+        )
+        worker.result.connect(self._on_collection_refresh_result)
+        worker.progress.connect(self._on_collection_refresh_progress)
+        worker.pausing.connect(
+            lambda reason: self.statusBar().showMessage(f"刷新合集/分P：{reason}…")
+        )
+        worker.finished_all.connect(self._on_collection_refresh_finished)
+        worker.finished.connect(worker.deleteLater)
+        self._collection_refresh_worker = worker
+        self.act_refresh_all.setEnabled(False)
+        worker.start()
+
+    def _collection_refresh_targets(self) -> list[tuple[str, str, dict[str, Any]]]:
+        if self.doc is None:
+            return []
+        targets: list[tuple[str, str, dict[str, Any]]] = []
+
+        def collect(album: dict[str, Any]) -> None:
+            source = album.get("source") or {}
+            kind = source.get("kind")
+            if kind == "collection":
+                targets.append((str(album.get("id")), "collection", source))
+            elif kind == "videoGroup":
+                targets.append((str(album.get("id")), "videoGroup", source))
+            for child in album.get("albums") or []:
+                collect(child)
+
+        collect(self.doc.root)
+        return targets
+
+    def _on_collection_refresh_result(
+        self, album_id: str, kind: str, info: dict[str, Any]
+    ) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        album = found[0]
+        if kind == "collection":
+            before, after = self._collection_meta_after(
+                album, info, str((album.get("source") or {}).get("url") or "")
+            )
+        else:
+            before, after = self._video_group_meta_after(album, info)
+        if after != before:
+            # 累积改动，结束时一次性批量提交（避免逐项刷新树卡 UI）
+            self._pending_refresh_edits.append((album_id, before, after))
+            self._log(self._refresh_change_summary(album_id, kind, before, after))
+
+    def _on_collection_refresh_progress(self, album_id: str, message: str) -> None:
+        self._refresh_done += 1
+        if self._refresh_total:
+            self.statusBar().showMessage(
+                f"正在刷新合集/分P {self._refresh_done}/{self._refresh_total}…"
+            )
+        if message and message != "ok":
+            self._log(f"刷新失败：{self._album_title(album_id)} — {message}")
+
+    def _album_title(self, node_id: str) -> str:
+        if self.doc is None:
+            return node_id
+        found = self.doc.find(node_id)
+        if found is None:
+            return node_id
+        return str(found[0].get("title") or found[0].get("displayName") or node_id)
+
+    def _refresh_change_summary(
+        self, album_id: str, kind: str, before: dict[str, Any], after: dict[str, Any]
+    ) -> str:
+        title = str(after.get("title") or before.get("title") or album_id)
+        if kind == "collection":
+            old = before.get("x-total")
+            new = after.get("x-total")
+            if old != new:
+                return (
+                    f"合集「{title}」数量："
+                    f"{old if isinstance(old, int) else '?'} → {new if isinstance(new, int) else '?'}"
+                )
+            return f"合集「{title}」信息已更新"
+        old = (before.get("source") or {}).get("pages")
+        new = (after.get("source") or {}).get("pages")
+        if old != new:
+            return f"分P「{title}」分P数：{old if isinstance(old, int) else '?'} → {new if isinstance(new, int) else '?'}"
+        return f"分P「{title}」信息已更新"
+
+    def _on_collection_refresh_finished(self, refreshed: int, failed: int) -> None:
+        self._collection_refresh_worker = None
+        self.act_refresh_all.setEnabled(self.doc is not None)
+        if self._pending_refresh_edits:
+            self.undo_stack.push(
+                BulkEditNodesCommand(
+                    self, self._pending_refresh_edits, "刷新全部合集/分P"
+                )
+            )
+            self._pending_refresh_edits = []
+        self.statusBar().clearMessage()
+        self._log(f"刷新全部合集/分P完成：成功 {refreshed}，失败 {failed}")
 
     def _refresh_collection(self, album_id: str) -> None:
         if self.doc is None:
@@ -3539,13 +3843,12 @@ class MainWindow(QMainWindow):
             self._on_video_error,
         )
 
-    def _apply_video_group_meta(self, album_id: str, info: dict[str, Any]) -> None:
-        if self.doc is None:
-            return
-        found = self.doc.find(album_id)
-        if found is None or found[2] != "album":
-            return
-        album = found[0]
+    def _video_group_meta_after(
+        self,
+        album: dict[str, Any],
+        info: dict[str, Any],
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """计算视频组刷新后的节点（before, after），不写回、不 push。"""
         before = copy.deepcopy(album)
         after = copy.deepcopy(album)
         pages = info.get("pages") or []
@@ -3559,6 +3862,16 @@ class MainWindow(QMainWindow):
         if info.get("cover"):
             after["cover"] = info["cover"]
         after["items"] = []
+        return before, after
+
+    def _apply_video_group_meta(self, album_id: str, info: dict[str, Any]) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        before, after = self._video_group_meta_after(found[0], info)
+        pages = info.get("pages") or []
         if after == before:
             self._log("视频组信息没有变化")
             return
@@ -3811,6 +4124,11 @@ class MainWindow(QMainWindow):
         )
         self.act_check_availability.setEnabled(has_doc and not checking)
         self.act_clear_availability.setEnabled(has_doc)
+        refreshing = (
+            self._collection_refresh_worker is not None
+            and self._collection_refresh_worker.isRunning()
+        )
+        self.act_refresh_all.setEnabled(has_doc and not refreshing)
         self.act_export.setEnabled(has_doc)
         self.act_clean_assets.setEnabled(has_doc)
         self.act_logout.setEnabled(self._profile is not None)

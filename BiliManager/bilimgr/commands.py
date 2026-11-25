@@ -414,6 +414,41 @@ class EditNodeCommand(EditorCommand):
         self._apply(self.before)
 
 
+class BulkEditNodesCommand(EditorCommand):
+    """批量修改多个节点，只刷新一次树（用于低速批量刷新等场景）。"""
+
+    def __init__(
+        self,
+        window: Any,
+        edits: list[tuple[str, dict[str, Any], dict[str, Any]]],
+        text: str = "批量修改",
+    ) -> None:
+        super().__init__(window, text)
+        self.order = [str(node_id) for node_id, _before, _after in edits]
+        self.before_map = {str(n): copy.deepcopy(b) for n, b, _a in edits}
+        self.after_map = {str(n): copy.deepcopy(a) for n, _b, a in edits}
+
+    def _apply_all(self, snapshot_map: dict[str, dict[str, Any]]) -> None:
+        for node_id in self.order:
+            snapshot = snapshot_map.get(node_id)
+            if snapshot is None:
+                continue
+            found = self.doc.find(node_id)
+            if found is None:
+                continue
+            node = found[0]
+            node.clear()
+            node.update(copy.deepcopy(snapshot))
+        self.doc.touch()
+        self.refresh(None)
+
+    def redo(self) -> None:
+        self._apply_all(self.after_map)
+
+    def undo(self) -> None:
+        self._apply_all(self.before_map)
+
+
 class SortChildrenCommand(EditorCommand):
     """排序某目录的直接子项：目录在上、文件在下，各按名称自然排序（不递归）。"""
 

@@ -1,0 +1,1166 @@
+{
+  "meta": {
+    "name": "中国结分类配置",
+    "scope": "中国结及其扩展（传统定名 / 现代手绳技法 / 网络命名）",
+    "language": "zh-CN",
+    "generatedDate": "2026-11-26",
+    "iconDir": "assets/chinese_knots",
+    "classification": {
+      "tiers": [
+        "基本结",
+        "变化结",
+        "组合结"
+      ],
+      "structuralSystems": [
+        "耳圈叠交系统",
+        "耳圈叠压系统",
+        "单平结系统",
+        "耳圈穿包系统"
+      ],
+      "families": [
+        "平结族",
+        "蛇结族",
+        "雀头结族",
+        "十字族",
+        "盘长族",
+        "酢浆草族",
+        "双钱族",
+        "团锦族",
+        "纽扣族",
+        "仿物结族",
+        "调节结族",
+        "双环互锁族"
+      ],
+      "uses": [
+        "首饰",
+        "挂饰",
+        "服饰盘扣",
+        "喜庆",
+        "连接固定",
+        "结尾穗饰",
+        "边缘编织"
+      ],
+      "naming": [
+        "传统定名",
+        "现代手绳技法",
+        "网络/商业命名"
+      ]
+    },
+    "sources": [
+      "故宫博物院·陈夏生《中国结的源流、应用与发展》（基本结四系统、断代）",
+      "汉声杂志·陈夏生《中国结》（1982，11基本结+14变化结，现代命名源头）",
+      "《中国结传统基本结》（云南人民出版社，29种基本结及基本组合结目录）",
+      "《中国结基础技法》《中国结基本结法全书》（基本结/组合结划分与别名）"
+    ],
+    "note": "原图24结由 inSource24=true 与 sourceOrder(1-24) 标识；扩展项 icon 为 null。structuralSystem 仅在文献可确证时填写，其余为 null，不作推测。"
+  },
+  "knots": [
+    {
+      "name": "凤尾结",
+      "id": "fengwei",
+      "tier": "基本结",
+      "family": "仿物结族",
+      "structuralSystem": null,
+      "uses": [
+        "结尾穗饰",
+        "首饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "上方小结、下方散开多股弯曲穗线，形似凤凰尾羽，多作结尾装饰。",
+      "icon": "assets/chinese_knots/凤尾结.png",
+      "inSource24": true,
+      "sourceOrder": 10
+    },
+    {
+      "name": "琵琶结",
+      "id": "pipa",
+      "tier": "基本结",
+      "family": "仿物结族",
+      "structuralSystem": null,
+      "uses": [
+        "服饰盘扣",
+        "首饰",
+        "结尾穗饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "形似古乐器琵琶，长柄圆腹，常与纽扣结组合成盘扣，也作耳环、挂坠结尾。",
+      "icon": "assets/chinese_knots/琵琶结.png",
+      "inSource24": true,
+      "sourceOrder": 14
+    },
+    {
+      "name": "锦囊结",
+      "id": "jinnang",
+      "tier": "基本结",
+      "family": "仿物结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "形如锦囊袋状的装饰结。",
+      "icon": "assets/chinese_knots/锦囊结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "鲤鱼结",
+      "id": "liyu",
+      "tier": "基本结",
+      "family": "仿物结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "形似鲤鱼的仿物结，寓意年年有余。",
+      "icon": "assets/chinese_knots/鲤鱼结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "十字结",
+      "id": "shizi",
+      "tier": "基本结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "连接固定",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "四端朝上下左右对称伸出，中心交织，一面口字、一面十字。",
+      "icon": "assets/chinese_knots/十字结.png",
+      "inSource24": true,
+      "sourceOrder": 7
+    },
+    {
+      "name": "吉祥结",
+      "id": "jixiang",
+      "tier": "基本结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "由十字结延伸的四耳结，编法简易、变化多端，寓意吉祥如意。",
+      "icon": "assets/chinese_knots/吉祥结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "同心结",
+      "id": "tongxin",
+      "tier": "基本结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "传统同心结为双带相绾的田字结，与双联结同源；现代多作心形，象征永结同心。",
+      "icon": "assets/chinese_knots/同心结.png",
+      "inSource24": true,
+      "sourceOrder": 20
+    },
+    {
+      "name": "攀缘结",
+      "id": "panyuan",
+      "tier": "基本结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "边缘编织"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "一品结"
+      ],
+      "description": "攀绕而成的装饰结，又称一品结。",
+      "icon": "assets/chinese_knots/攀缘结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "方平结",
+      "id": "fangping",
+      "tier": "基本结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "连接固定"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "四面扣",
+        "四方结"
+      ],
+      "description": "两根线为一组编成四方造型，又称四面扣、四方结。",
+      "icon": "assets/chinese_knots/方平结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "绶带结",
+      "id": "shoudai",
+      "tier": "基本结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "服饰盘扣",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "有复耳的双线十字结，古代绶带用以标识身份等级。",
+      "icon": "assets/chinese_knots/绶带结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "双钱结",
+      "id": "shuangqian",
+      "tier": "基本结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "金钱结",
+        "双金钱结",
+        "双金线结"
+      ],
+      "description": "两个古铜钱状环相叠相连，象征好事成双、财源广进，又称金钱结。",
+      "icon": "assets/chinese_knots/双钱结.png",
+      "inSource24": true,
+      "sourceOrder": 15
+    },
+    {
+      "name": "龟背结",
+      "id": "guibei",
+      "tier": "基本结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "外圆内方、纹如龟背，寓意长寿。",
+      "icon": "assets/chinese_knots/龟背结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "团锦结",
+      "id": "tuanjin",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "六花结"
+      ],
+      "description": "六个环聚成圆满花形，又称六花结，小巧不易松，常嵌珠。",
+      "icon": "assets/chinese_knots/团锦结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "星辰结",
+      "id": "xingchen",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "圆形结体带放射星芒，如星辰罗列。",
+      "icon": "assets/chinese_knots/星辰结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "梅花结",
+      "id": "meihua",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "四花结"
+      ],
+      "description": "四瓣花形，又称四花结，形似梅花。",
+      "icon": "assets/chinese_knots/梅花结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "玉米结",
+      "id": "yumi",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "圆形玉米结"
+      ],
+      "description": "四股编成圆柱状，表面整齐颗粒纹如玉米，有圆形玉米结等变化。",
+      "icon": "assets/chinese_knots/玉米结.png",
+      "inSource24": true,
+      "sourceOrder": 21
+    },
+    {
+      "name": "祥云结",
+      "id": "xiangyun",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "桂花结"
+      ],
+      "description": "云头卷曲、形似祥云，又称桂花结。",
+      "icon": "assets/chinese_knots/祥云结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "菊花结",
+      "id": "juhua",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多瓣层叠如菊花的圆形花结。",
+      "icon": "assets/chinese_knots/菊花结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "高升结",
+      "id": "gaosheng",
+      "tier": "基本结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "层叠向上、寓意步步高升的装饰结。",
+      "icon": "assets/chinese_knots/高升结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "单向平结",
+      "id": "danxiangping",
+      "tier": "基本结",
+      "family": "平结族",
+      "structuralSystem": "单平结系统",
+      "uses": [
+        "首饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "绳股始终朝同一方向打结，形成连续螺旋斜纹，是平结的单向编法。",
+      "icon": "assets/chinese_knots/单向平结.png",
+      "inSource24": true,
+      "sourceOrder": 6
+    },
+    {
+      "name": "卷结",
+      "id": "juanjie",
+      "tier": "基本结",
+      "family": "平结族",
+      "structuralSystem": "单平结系统",
+      "uses": [
+        "连接固定",
+        "边缘编织"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "两个同向单平结相连，连续编成扭转状带，与平结同源。",
+      "icon": "assets/chinese_knots/卷结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "双向平结",
+      "id": "shuangxiangping",
+      "tier": "基本结",
+      "family": "平结族",
+      "structuralSystem": "单平结系统",
+      "uses": [
+        "首饰",
+        "连接固定"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "两侧绳股左右交替打结，表面形成对称人字纹，扁平平整，是平结的双向编法。",
+      "icon": "assets/chinese_knots/双向平结.png",
+      "inSource24": true,
+      "sourceOrder": 5
+    },
+    {
+      "name": "双联结",
+      "id": "shuanglian",
+      "tier": "基本结",
+      "family": "平结族",
+      "structuralSystem": "单平结系统",
+      "uses": [
+        "首饰",
+        "挂饰",
+        "连接固定"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "同心结"
+      ],
+      "description": "两个单结相套相扣形成X状，稳固不滑，多用于作品顶部固定挂环，象征佳偶成对。",
+      "icon": "assets/chinese_knots/双联结.png",
+      "inSource24": true,
+      "sourceOrder": 1
+    },
+    {
+      "name": "万字结",
+      "id": "wanzi",
+      "tier": "基本结",
+      "family": "盘长族",
+      "structuralSystem": "单平结系统",
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "结体呈卍字回纹，隋唐已用于腰带，与藻井结仅一步之差。",
+      "icon": "assets/chinese_knots/万字结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "盘长结",
+      "id": "panchang",
+      "tier": "基本结",
+      "family": "盘长族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆",
+        "首饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "线圈结",
+        "庙宇结",
+        "黄花结",
+        "无尽结"
+      ],
+      "description": "菱形回环交织、无始无终，四耳对称，是佛教八吉祥之一，最经典的中国结。",
+      "icon": "assets/chinese_knots/盘长结.png",
+      "inSource24": true,
+      "sourceOrder": 24
+    },
+    {
+      "name": "藻井结",
+      "id": "zaojing",
+      "tier": "基本结",
+      "family": "盘长族",
+      "structuralSystem": "单平结系统",
+      "uses": [
+        "挂饰",
+        "首饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "方正结体，中心井字、四周对称斜纹，形似古建筑穹顶藻井，寓意井然有序。",
+      "icon": "assets/chinese_knots/藻井结.png",
+      "inSource24": true,
+      "sourceOrder": 9
+    },
+    {
+      "name": "套箍结",
+      "id": "taogu",
+      "tier": "基本结",
+      "family": "纽扣族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "连接固定"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "空心扣结"
+      ],
+      "description": "中空可套线的扣结，又称空心扣结。",
+      "icon": "assets/chinese_knots/套箍结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "纽扣结",
+      "id": "niukou",
+      "tier": "基本结",
+      "family": "纽扣族",
+      "structuralSystem": null,
+      "uses": [
+        "服饰盘扣",
+        "首饰",
+        "连接固定"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "盘扣结",
+        "玉结",
+        "宝石结",
+        "葡萄扣",
+        "刀系索结",
+        "水手哨结"
+      ],
+      "description": "紧实圆球状结，中心菱形交织，形如纽扣，传统服饰盘扣常用。",
+      "icon": "assets/chinese_knots/纽扣结.png",
+      "inSource24": true,
+      "sourceOrder": 12
+    },
+    {
+      "name": "菠萝结",
+      "id": "boluo",
+      "tier": "基本结",
+      "family": "纽扣族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "服饰盘扣"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多面立体、形似菠萝，是纽扣结的多面变化，有四边、六边之分。",
+      "icon": "assets/chinese_knots/菠萝结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "释迦结",
+      "id": "shijia",
+      "tier": "基本结",
+      "family": "纽扣族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "连接固定"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "紧凑圆润的小结，名称取自释迦。",
+      "icon": "assets/chinese_knots/释迦结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "蛇结",
+      "id": "shejie",
+      "tier": "基本结",
+      "family": "蛇结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "串粽结",
+        "鱼鳞结"
+      ],
+      "description": "结体圆润如蛇骨、微有弹性，可左右摇摆，常用于项链、手链。",
+      "icon": "assets/chinese_knots/蛇结.png",
+      "inSource24": true,
+      "sourceOrder": 3
+    },
+    {
+      "name": "金刚结",
+      "id": "jingang",
+      "tier": "基本结",
+      "family": "蛇结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "蛇结的连续加固版，翻转编法使结体扁平紧密、牢固稳定，本命年红绳常用。",
+      "icon": "assets/chinese_knots/金刚结.png",
+      "inSource24": true,
+      "sourceOrder": 4
+    },
+    {
+      "name": "秘鲁结",
+      "id": "bilu",
+      "tier": "基本结",
+      "family": "调节结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰"
+      ],
+      "naming": "现代手绳技法",
+      "aliases": [],
+      "description": "可滑动调节的单环套结，用于手绳结尾收放，属现代手绳外来技法。",
+      "icon": "assets/chinese_knots/秘鲁结.png",
+      "inSource24": true,
+      "sourceOrder": 13
+    },
+    {
+      "name": "草花结",
+      "id": "caohua",
+      "tier": "基本结",
+      "family": "酢浆草族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "边缘编织"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多耳如草花的小型装饰结。",
+      "icon": "assets/chinese_knots/草花结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "酢浆草结",
+      "id": "cujiangcao",
+      "tier": "基本结",
+      "family": "酢浆草族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰",
+        "边缘编织"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "中国式蝴蝶结",
+        "幸运结"
+      ],
+      "description": "三或四个圆润耳翼自中心放射，如酢浆草叶片，又称中国式蝴蝶结、幸运结。",
+      "icon": "assets/chinese_knots/酢浆草结.png",
+      "inSource24": true,
+      "sourceOrder": 11
+    },
+    {
+      "name": "雀头结",
+      "id": "quetou",
+      "tier": "基本结",
+      "family": "雀头结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "边缘编织",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "左雀头结",
+        "右雀头结"
+      ],
+      "description": "在轴线上连续套出朝向一致的小环，形如雀鸟头部，分左、右雀头结，常作装饰边。",
+      "icon": "assets/chinese_knots/雀头结.png",
+      "inSource24": true,
+      "sourceOrder": 2
+    },
+    {
+      "name": "文昌结",
+      "id": "wenchang",
+      "tier": "变化结",
+      "family": "十字族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰"
+      ],
+      "naming": "网络/商业命名",
+      "aliases": [],
+      "description": "左右对称双圈互穿，正反两面皆可用，常作手绳主结，为现代命名。",
+      "icon": "assets/chinese_knots/文昌结.png",
+      "inSource24": true,
+      "sourceOrder": 18
+    },
+    {
+      "name": "莫相离结",
+      "id": "moxiangli",
+      "tier": "变化结",
+      "family": "双环互锁族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "网络/商业命名",
+      "aliases": [],
+      "description": "两环相互穿插互锁、紧密不分离，象征不离不弃，为现代命名结。",
+      "icon": "assets/chinese_knots/莫相离结.png",
+      "inSource24": true,
+      "sourceOrder": 16
+    },
+    {
+      "name": "长双钱结",
+      "id": "changshuangqian",
+      "tier": "变化结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "边缘编织"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "双钱结连续拉长而成，可作腰带。",
+      "icon": "assets/chinese_knots/长双钱结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "曼陀罗结",
+      "id": "mantuluo",
+      "tier": "变化结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "首饰"
+      ],
+      "naming": "网络/商业命名",
+      "aliases": [],
+      "description": "圆形放射、多层瓣环对称展开，形似曼陀罗花纹，为现代命名。",
+      "icon": "assets/chinese_knots/曼陀罗结.png",
+      "inSource24": true,
+      "sourceOrder": 22
+    },
+    {
+      "name": "静心结",
+      "id": "jingxin",
+      "tier": "变化结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "网络/商业命名",
+      "aliases": [],
+      "description": "圆形对称回纹，圆满简洁，为现代命名的静心装饰结。",
+      "icon": "assets/chinese_knots/静心结.png",
+      "inSource24": true,
+      "sourceOrder": 19
+    },
+    {
+      "name": "复翼盘长结",
+      "id": "fuyipanchang",
+      "tier": "变化结",
+      "family": "盘长族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "盘长结加复耳翼的变体，造型更繁复。",
+      "icon": "assets/chinese_knots/复翼盘长结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "复翼磬结",
+      "id": "fuyiqing",
+      "tier": "变化结",
+      "family": "盘长族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "磬结加复耳翼的变体。",
+      "icon": "assets/chinese_knots/复翼磬结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "磬结",
+      "id": "qing",
+      "tier": "变化结",
+      "family": "盘长族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [
+        "庆结"
+      ],
+      "description": "盘长结的磬形变体，形似古代玉磬，寓意吉庆，又称庆结。",
+      "icon": "assets/chinese_knots/磬结.png",
+      "inSource24": true,
+      "sourceOrder": 23
+    },
+    {
+      "name": "长盘长结",
+      "id": "changpanchang",
+      "tier": "变化结",
+      "family": "盘长族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "盘长结拉长的矩形变体。",
+      "icon": "assets/chinese_knots/长盘长结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "酒窝结",
+      "id": "jiuwo",
+      "tier": "变化结",
+      "family": "蛇结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "网络/商业命名",
+      "aliases": [
+        "双蛇结"
+      ],
+      "description": "由两个蛇结组成，结体有两个对称凹陷如酒窝，俗名酒窝结，结构名双蛇结。",
+      "icon": "assets/chinese_knots/酒窝结.png",
+      "inSource24": true,
+      "sourceOrder": 8
+    },
+    {
+      "name": "凤蝶结",
+      "id": "fengdie",
+      "tier": "组合结",
+      "family": "仿物结族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多结组合成凤蝶造型。",
+      "icon": "assets/chinese_knots/凤蝶结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "方胜结",
+      "id": "fangsheng",
+      "tier": "组合结",
+      "family": "双环互锁族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "两个菱形互锁相扣，寓意同心相连。",
+      "icon": "assets/chinese_knots/方胜结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "五福结",
+      "id": "wufu",
+      "tier": "组合结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "由五个双钱结组合，寓意五福临门。",
+      "icon": "assets/chinese_knots/五福结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "六合结",
+      "id": "liuhe",
+      "tier": "组合结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "由六个双钱结组合，寓意六合同春。",
+      "icon": "assets/chinese_knots/六合结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "十全结",
+      "id": "shiquan",
+      "tier": "组合结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "由多个双钱结组合，寓意十全十美。",
+      "icon": "assets/chinese_knots/十全结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "宝结",
+      "id": "bao",
+      "tier": "组合结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "结构繁复如宝物的组合结，常作蝴蝶结主体。",
+      "icon": "assets/chinese_knots/宝结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "蝴蝶结",
+      "id": "hudie",
+      "tier": "组合结",
+      "family": "双钱族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "以宝结为体、双钱结为两翼组合成蝴蝶形。",
+      "icon": "assets/chinese_knots/蝴蝶结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "双喜结",
+      "id": "shuangxi",
+      "tier": "组合结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "组合成双喜字形，寓意双喜临门。",
+      "icon": "assets/chinese_knots/双喜结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "寿字结",
+      "id": "shouzi",
+      "tier": "组合结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "组合成寿字形，寓意长寿。",
+      "icon": "assets/chinese_knots/寿字结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "法轮结",
+      "id": "falun",
+      "tier": "组合结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "组合成佛教法轮造型，寓意圆满。",
+      "icon": "assets/chinese_knots/法轮结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "绣球结",
+      "id": "xiuqiu",
+      "tier": "组合结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "首饰",
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多结组合成圆滚绣球造型。",
+      "icon": "assets/chinese_knots/绣球结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "花团结",
+      "id": "huatuan",
+      "tier": "组合结",
+      "family": "团锦族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多结组合成花团造型，寓意花团锦簇。",
+      "icon": "assets/chinese_knots/花团结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "戟结",
+      "id": "ji",
+      "tier": "组合结",
+      "family": "盘长族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "组合成古代兵器戟形，谐音吉，寓意吉祥。",
+      "icon": "assets/chinese_knots/戟结.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "事事如意",
+      "id": "shishiruyi",
+      "tier": "组合结",
+      "family": "酢浆草族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "多个如意结组合，寓意事事如意。",
+      "icon": "assets/chinese_knots/事事如意.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "吉祥如意",
+      "id": "jixiangruyi",
+      "tier": "组合结",
+      "family": "酢浆草族",
+      "structuralSystem": null,
+      "uses": [
+        "喜庆",
+        "挂饰"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "吉祥结与如意结构组合，寓意吉祥如意。",
+      "icon": "assets/chinese_knots/吉祥如意.png",
+      "inSource24": false,
+      "sourceOrder": null
+    },
+    {
+      "name": "如意结",
+      "id": "ruyi",
+      "tier": "组合结",
+      "family": "酢浆草族",
+      "structuralSystem": null,
+      "uses": [
+        "挂饰",
+        "喜庆"
+      ],
+      "naming": "传统定名",
+      "aliases": [],
+      "description": "以多个酢浆草结围绕中心组合，云头对称，形似如意，寓意事事如意。",
+      "icon": "assets/chinese_knots/如意结.png",
+      "inSource24": true,
+      "sourceOrder": 17
+    }
+  ]
+}
