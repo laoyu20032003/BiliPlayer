@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-11-25T19:14:03Z",
+    "updatedAt": "2026-11-26T08:33:37Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -42632,7 +42632,7 @@
         },
         {
           "id": "alb_82fb7e70",
-          "title": "华人歌手",
+          "title": "华裔歌手",
           "albums": [
             {
               "id": "alb_88e0a9e9",
@@ -44228,6 +44228,106 @@
                   "items": [],
                   "circularCover": true,
                   "cover": "asset://assets/music/cover-f67a88bc.jpg"
+                },
+                {
+                  "id": "alb_6a557fa0",
+                  "title": "Avril Lavigne 艾薇儿",
+                  "albums": [],
+                  "items": [
+                    {
+                      "bvid": "BV15fyGz4Etm",
+                      "aid": 117659119127807,
+                      "cid": 43822874770,
+                      "title": "艾薇儿 Avril Lavigne - 《12\" Masters - The Essential Mixes》[FLAC+分轨]",
+                      "cover": "https://i2.hdslb.com/bfs/archive/928da3b5c46fe3a05ab8a3e88f8cc17155f28284.jpg",
+                      "durationSeconds": 2368,
+                      "upName": "来自南通州春雨",
+                      "upMid": 385339128,
+                      "publishedAt": "2026-11-22T08:25:57Z",
+                      "kind": "video",
+                      "id": "vid_7d719aa6"
+                    },
+                    {
+                      "bvid": "BV1zweyzbEC1",
+                      "aid": 115099704494195,
+                      "cid": 31974294177,
+                      "title": "艾薇儿·拉维尼Avril Lavigne-《Goodbye Lullaby (Expanded Edition) 》2011 [FLAC/分轨]",
+                      "cover": "https://i2.hdslb.com/bfs/archive/f081e53c3dd4b26de69908c093450c0819a6e6e1.jpg",
+                      "durationSeconds": 4553,
+                      "upName": "来自南通州春雨",
+                      "upMid": 385339128,
+                      "publishedAt": "2025-08-27T08:13:34Z",
+                      "kind": "video",
+                      "id": "vid_b1cfe9e9"
+                    },
+                    {
+                      "bvid": "BV1sz421e7vP",
+                      "aid": 1355009435,
+                      "cid": 1563153161,
+                      "title": "Avril Lavigne -《Under My Skin》 2004[FLAC/分轨]",
+                      "cover": "https://i0.hdslb.com/bfs/archive/411211bed407a422bb8086f4ff5a4527f0802207.jpg",
+                      "durationSeconds": 2830,
+                      "upName": "来自南通州春雨",
+                      "upMid": 385339128,
+                      "publishedAt": "2024-05-28T12:38:33Z",
+                      "kind": "video",
+                      "id": "vid_c72f753b"
+                    },
+                    {
+                      "bvid": "BV1q4421c7Bj",
+                      "aid": 1750397233,
+                      "cid": 1432055807,
+                      "title": "艾薇儿 Avril Lavigne-《试音天碟》德母盘24K金碟[WAV+CUE]",
+                      "cover": "https://i0.hdslb.com/bfs/archive/789489ec960d598c8ab790b95a3b8a2e6c031e56.jpg",
+                      "durationSeconds": 2767,
+                      "upName": "来自南通州春雨",
+                      "upMid": 385339128,
+                      "publishedAt": "2024-02-06T08:30:27Z",
+                      "kind": "video",
+                      "id": "vid_22a0e6ca"
+                    },
+                    {
+                      "bvid": "BV1ce411D7Bu",
+                      "aid": 238228380,
+                      "cid": 1391254342,
+                      "title": "摇滚精灵Avril Lavigne - 《Let Go展翅高飞 》[FLAC/分轨]",
+                      "cover": "https://i2.hdslb.com/bfs/archive/9354d20d4bc8d3292a79c66c84d55b0d7b6139af.jpg",
+                      "durationSeconds": 2946,
+                      "upName": "来自南通州春雨",
+                      "upMid": 385339128,
+                      "publishedAt": "2024-01-02T08:04:41Z",
+                      "kind": "video",
+                      "id": "vid_010c976e"
+                    },
+                    {
+                      "bvid": "BV1MCgLzvEKw",
+                      "aid": 114891616682133,
+                      "cid": 31191925271,
+                      "title": "【艾薇儿】最好听的10首歌、无损音质，同步歌词（提醒评论区点击时间快速切歌）",
+                      "cover": "https://i0.hdslb.com/bfs/archive/bdb07ca175787b81f9bbd1f6749175f56e4faa53.jpg",
+                      "durationSeconds": 2343,
+                      "upName": "畅听音乐",
+                      "upMid": 3546622612999035,
+                      "publishedAt": "2025-07-22T10:30:00Z",
+                      "kind": "video",
+                      "id": "vid_8991e5da"
+                    },
+                    {
+                      "bvid": "BV1ge411P7gn",
+                      "aid": 263559851,
+                      "cid": 916878929,
+                      "title": "【艾薇儿】精选艾薇儿·拉维尼30首热门好听的歌曲，有歌词，有字幕！",
+                      "cover": "https://i2.hdslb.com/bfs/archive/3cdaaf6d926f74305234ff51dc05368c17dd68ec.jpg",
+                      "durationSeconds": 6356,
+                      "upName": "music跨世代",
+                      "upMid": 1752712678,
+                      "publishedAt": "2022-12-08T16:15:00Z",
+                      "kind": "video",
+                      "id": "vid_16bea0ed"
+                    }
+                  ],
+                  "cover": "asset://assets/music/cover-c9f01762.jpg",
+                  "circularCover": true
                 },
                 {
                   "id": "alb_dda62ddf",
