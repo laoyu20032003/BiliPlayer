@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -11,7 +12,9 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parents[3]
 KNOTS_DIR = REPO / "libraries" / "knots"
-SRC_DIR = Path(r"D:\Doubao\Knots\assets\chinese_knots")
+# 外部暂存目录，可用环境变量 KNOTS_STAGING 覆盖
+STAGING_ROOT = Path(os.environ.get("KNOTS_STAGING", KNOTS_DIR / "_staging"))
+SRC_DIR = STAGING_ROOT / "assets" / "chinese_knots"
 
 sys.path.insert(0, str(REPO / "BiliManager"))
 from bilimgr.assets import import_image  # noqa: E402

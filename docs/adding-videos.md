@@ -99,7 +99,7 @@ https://www.bilibili.com/video/BV1ZY4y1L7Qy/?p=2
 正式配置、素材链接、带个人库的 bundle 等放在仓库内的本地目录，通过 `.gitignore` 排除、不提交 Git：
 
 ```text
-libraries/                            # 绝对路径：D:\GitHub\BiliPlayer\libraries
+libraries/                            # 仓库内 libraries/ 目录
 ├─ music/config.json                  # 正式播放库配置（+ covers/ 封面）
 ├─ story/config.json
 ├─ drama/config.json

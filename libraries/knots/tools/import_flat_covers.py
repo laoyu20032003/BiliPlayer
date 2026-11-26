@@ -2,7 +2,7 @@
 """把某个素材目录里的方形图扩充成 16:9 矩形封面，导入 covers 并生成 cover-map。
 
 用法：
-  py -3.12 tools/import_flat_covers.py --src "D:\\Doubao\\Knots\\assets\\pankou" --out pankou-cover-map.md
+  py -3.12 tools/import_flat_covers.py --src "_staging/assets/pankou" --out pankou-cover-map.md
 """
 
 from __future__ import annotations

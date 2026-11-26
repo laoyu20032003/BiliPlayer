@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 KNOTS_DIR = REPO / "libraries" / "knots"
 CFG = KNOTS_DIR / "config.json"
-SRC_CONFIG = Path(r"D:\Doubao\Knots\knots_config.json")
+# 外部暂存目录（含 knot_config.json），可用环境变量 KNOTS_STAGING 覆盖
+STAGING_ROOT = Path(os.environ.get("KNOTS_STAGING", KNOTS_DIR / "_staging"))
+SRC_CONFIG = STAGING_ROOT / "knots_config.json"
 
 
 def main() -> int:

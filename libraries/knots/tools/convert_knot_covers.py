@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -17,8 +18,10 @@ from PyQt6.QtGui import QGuiApplication, QImage, QPainter, QColor
 from PyQt6.QtSvg import QSvgRenderer
 
 REPO = Path(__file__).resolve().parents[3]  # 仓库根（脚本在 libraries/knots/tools/）
-SRC_DIR = Path(r"D:\Doubao\Knots\assets")
-SRC_CONFIG = Path(r"D:\Doubao\Knots\knots_config.json")
+# 外部暂存目录（含 knot_config.json 与 assets），可用环境变量 KNOTS_STAGING 覆盖
+STAGING_ROOT = Path(os.environ.get("KNOTS_STAGING", KNOTS_DIR / "_staging"))
+SRC_DIR = STAGING_ROOT / "assets"
+SRC_CONFIG = STAGING_ROOT / "knots_config.json"
 KNOTS_DIR = REPO / "libraries" / "knots"
 
 sys.path.insert(0, str(REPO / "BiliManager"))

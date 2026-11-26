@@ -71,7 +71,7 @@ py -3.12 tools/fetch_cover.py --flavor story --name 单田芳 --source baike --d
 ```
 蔡琴 -> cover-a6090caa.jpg（网易云）
 引用：asset://assets/music/cover-a6090caa.jpg
-已追加映射：D:\GitHub\BiliPlayer\libraries\music\cover-map.md
+已追加映射：libraries/music/cover-map.md
 ```
 
 ### 3. `match_covers.py` — 本地图片按「标题」匹配设为封面

@@ -4,12 +4,15 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]  # 仓库根（脚本在 libraries/knots/tools/）
-SRC_CONFIG = Path(r"D:\Doubao\Knots\knots_config.json")
-SRC_KNOTS = Path(r"D:\Doubao\Knots\assets\knots")
+# 外部暂存目录（含 knot_config.json 与 assets），可用环境变量 KNOTS_STAGING 覆盖
+STAGING_ROOT = Path(os.environ.get("KNOTS_STAGING", KNOTS_DIR / "_staging"))
+SRC_CONFIG = STAGING_ROOT / "knots_config.json"
+SRC_KNOTS = STAGING_ROOT / "assets" / "knots"
 KNOTS_DIR = REPO / "libraries" / "knots"
 
 sys.path.insert(0, str(REPO / "BiliManager"))
