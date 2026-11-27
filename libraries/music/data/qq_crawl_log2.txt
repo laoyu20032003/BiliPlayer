@@ -1,0 +1,4 @@
+[华语男] key=cn_man_all total=23882 累计去重=23882
+[华语女] key=cn_woman_all total=13989 累计去重=37871
+[华语组合] key=cn_team_all total=4898 累计去重=42769
+完成：去重歌手 42769，翻页 428，用时 12.4 分钟

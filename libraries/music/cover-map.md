@@ -399,3 +399,5 @@
 | 慕容晓晓 | cover-52ff4b62.jpg |
 | 李光羲 | cover-1374b01e.jpg |
 | Avril Lavigne | cover-c9f01762.jpg |
+| 米津玄師 | cover-e4526e78.jpg |
+| 松たか子 | cover-f9a34d72.jpg |
