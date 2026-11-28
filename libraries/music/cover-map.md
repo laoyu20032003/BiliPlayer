@@ -22,6 +22,7 @@
 | 我的播放库/传奇歌手/蒋大为 | cover-35535607.jpg |
 | 我的播放库/传奇歌手/鞠秀芳 | cover-3a3d675f.jpg |
 | 我的播放库/传奇歌手/李谷一 | cover-55537d49.jpg |
+| 我的播放库/传奇歌手/李光羲 | cover-1374b01e.jpg |
 | 我的播放库/传奇歌手/李双江 | cover-4bbaa415.jpg |
 | 我的播放库/传奇歌手/李宗盛 | cover-cc933623.jpg |
 | 我的播放库/传奇歌手/廖昌永 | cover-8cd6917b.jpg |
@@ -80,7 +81,6 @@
 | 我的播放库/内地歌手/刀郎 | cover-0bdc02d2.jpg |
 | 我的播放库/内地歌手/丁文军 | cover-842c6a07.jpg |
 | 我的播放库/内地歌手/董文华 | cover-d96a4f5d.jpg |
-| 我的播放库/内地歌手/方大同 | cover-13922926.jpg |
 | 我的播放库/内地歌手/凤凰传奇 | cover-e57136ad.jpg |
 | 我的播放库/内地歌手/高枫 | cover-0b8be8c7.jpg |
 | 我的播放库/内地歌手/龚玥 | cover-f6b92568.jpg |
@@ -90,9 +90,11 @@
 | 我的播放库/内地歌手/韩红 | cover-28e479a0.jpg |
 | 我的播放库/内地歌手/韩磊 | cover-2eb75857.jpg |
 | 我的播放库/内地歌手/杭天琪 | cover-4ac05d79.jpg |
+| 我的播放库/内地歌手/黑豹乐队 | cover-7d1e5766.jpg |
 | 我的播放库/内地歌手/黑鸭子 | cover-dfb14589.jpg |
 | 我的播放库/内地歌手/胡夏 | cover-8339c380.jpg |
 | 我的播放库/内地歌手/花儿乐队 | cover-75bb8416.jpg |
+| 我的播放库/内地歌手/欢子 | cover-fd867647.jpg |
 | 我的播放库/内地歌手/黄格选 | cover-46d59641.jpg |
 | 我的播放库/内地歌手/黄龄 | cover-cd9f9866.jpg |
 | 我的播放库/内地歌手/黄绮珊 | cover-1d88b551.jpg |
@@ -106,10 +108,11 @@
 | 我的播放库/内地歌手/狼戈 | cover-e2963660.jpg |
 | 我的播放库/内地歌手/老狼 | cover-e215ba62.jpg |
 | 我的播放库/内地歌手/雷婷 | cover-4fccb8e7.jpg |
-| 我的播放库/内地歌手/黎明 | cover-a1f8e20f.jpg |
 | 我的播放库/内地歌手/李春波 | cover-6f7aa12c.jpg |
+| 我的播放库/内地歌手/李健 | cover-9348a01c.jpg |
 | 我的播放库/内地歌手/李玲玉 | cover-3a0f8420.jpg |
 | 我的播放库/内地歌手/李娜 | cover-125db1ff.jpg |
+| 我的播放库/内地歌手/李荣浩 | cover-ce2535e1.jpg |
 | 我的播放库/内地歌手/李宇春 | cover-b7bf48f8.jpg |
 | 我的播放库/内地歌手/刘欢 | cover-fd1f1411.jpg |
 | 我的播放库/内地歌手/龙梅子 | cover-76101263.jpg |
@@ -119,8 +122,8 @@
 | 我的播放库/内地歌手/毛宁 | cover-c3c2b902.jpg |
 | 我的播放库/内地歌手/勐巴娜西乐团•德宏五兄弟 | cover-67507483.jpg |
 | 我的播放库/内地歌手/梦然 | cover-9b15203d.jpg |
+| 我的播放库/内地歌手/慕容晓晓 | cover-52ff4b62.jpg |
 | 我的播放库/内地歌手/那英 | cover-1836cd6c.jpg |
-| 我的播放库/内地歌手/潘玮柏 | cover-43e9d3aa.jpg |
 | 我的播放库/内地歌手/庞龙 | cover-7c16ceb6.jpg |
 | 我的播放库/内地歌手/彭筝 | cover-8ce94779.jpg |
 | 我的播放库/内地歌手/朴树 | cover-2817fa4b.jpg |
@@ -155,21 +158,18 @@
 | 我的播放库/内地歌手/王志文 | cover-8ce20600.jpg |
 | 我的播放库/内地歌手/韦唯 | cover-96885860.jpg |
 | 我的播放库/内地歌手/温奕心 | cover-2788afe8.jpg |
-| 我的播放库/内地歌手/文章 | cover-2e1ddefd.jpg |
 | 我的播放库/内地歌手/窝窝 | cover-4ab142d7.jpg |
-| 我的播放库/内地歌手/五月天 | cover-6242f451.jpg |
 | 我的播放库/内地歌手/萧忆情 | cover-c42d77b2.jpg |
 | 我的播放库/内地歌手/小阿七 | cover-a537f193.jpg |
 | 我的播放库/内地歌手/小石头和孩子们 | cover-850f3e9a.jpg |
 | 我的播放库/内地歌手/谢东 | cover-454f3852.jpg |
-| 我的播放库/内地歌手/徐佳莹 | cover-3d0ecc87.jpg |
+| 我的播放库/内地歌手/徐誉滕 | cover-bb71260e.jpg |
 | 我的播放库/内地歌手/许巍 | cover-b0e3b001.jpg |
 | 我的播放库/内地歌手/雪十郎 | cover-ea7cf472.jpg |
 | 我的播放库/内地歌手/岩贵 | cover-de86eb58.jpg |
 | 我的播放库/内地歌手/颜人中 | cover-c339ab32.jpg |
 | 我的播放库/内地歌手/杨坤 | cover-cd461802.jpg |
 | 我的播放库/内地歌手/杨钰莹 | cover-71bc5032.jpg |
-| 我的播放库/内地歌手/杨宗纬 | cover-1de00e41.jpg |
 | 我的播放库/内地歌手/洋澜一 | cover-73bc402e.jpg |
 | 我的播放库/内地歌手/姚斯婷 | cover-836483f1.jpg |
 | 我的播放库/内地歌手/姚璎格 | cover-7948c5e3.jpg |
@@ -193,6 +193,39 @@
 | 我的播放库/内地歌手/郑源 | cover-7bc26240.jpg |
 | 我的播放库/内地歌手/周笔畅 | cover-cc1dc090.jpg |
 | 我的播放库/内地歌手/周深 | cover-767d09f2.jpg |
+| 我的播放库/内地歌手/庄心妍 | cover-563fd0a9.jpg |
+| 我的播放库/内地歌手/本兮 | cover-795e03b8.jpg |
+| 我的播放库/内地歌手/曾轶可 | cover-950bb852.jpg |
+| 我的播放库/内地歌手/何洁 | cover-fe40e315.jpg |
+| 我的播放库/内地歌手/姚贝娜 | cover-101edff2.jpg |
+| 我的播放库/内地歌手/戚薇 | cover-6908fe95.jpg |
+| 我的播放库/内地歌手/吉克隽逸 | cover-2d7c3119.jpg |
+| 我的播放库/内地歌手/王蓉 | cover-ff28bc9e.jpg |
+| 我的播放库/内地歌手/乌兰托娅 | cover-f5110a4f.jpg |
+| 我的播放库/内地歌手/王奕心 | cover-129719f8.jpg |
+| 我的播放库/内地歌手/吴莫愁 | cover-e4621125.jpg |
+| 我的播放库/内地歌手/金池 | cover-3f19fab6.jpg |
+| 我的播放库/内地歌手/冯提莫 | cover-e0603255.jpg |
+| 我的播放库/内地歌手/于文文 | cover-acca1665.jpg |
+| 我的播放库/内地歌手/安又琪 | cover-48ad0b72.jpg |
+| 我的播放库/内地歌手/格格 | cover-17ed74e8.jpg |
+| 我的播放库/内地歌手/汪小敏 | cover-fda34852.jpg |
+| 我的播放库/内地歌手/陈洁丽 | cover-18076917.jpg |
+| 我的播放库/内地歌手/龚琳娜 | cover-975819fa.jpg |
+| 我的播放库/内地歌手/任静 | cover-2661f713.jpg |
+| 我的播放库/内地歌手/范琳琳 | cover-c1c5b796.jpg |
+| 我的播放库/内地歌手/汪苏泷 | cover-46e5dae2.jpg |
+| 我的播放库/内地歌手/金志文 | cover-4eb8094f.jpg |
+| 我的播放库/内地歌手/易烊千玺 | cover-c1bb36de.jpg |
+| 我的播放库/内地歌手/王俊凯 | cover-fbf01381.jpg |
+| 我的播放库/内地歌手/小沈阳 | cover-3ab190cd.jpg |
+| 我的播放库/内地歌手/大张伟 | cover-8c065c43.jpg |
+| 我的播放库/内地歌手/付笛声 | cover-ff3b68a0.png |
+| 我的播放库/内地歌手/江涛 | cover-c83c18c3.jpg |
+| 我的播放库/内地歌手/梁博 | cover-b740d0bc.jpg |
+| 我的播放库/内地歌手/金润吉 | cover-59c14dfb.jpg |
+| 我的播放库/内地歌手/陈佳 | cover-ad66a85a.jpg |
+| 我的播放库/内地歌手/窦唯 | cover-c1baf633.jpg |
 | 我的播放库/港台歌手 | cover-c9a10be8.jpg |
 | 我的播放库/港台歌手/Beyond乐队 | cover-c36bc7f0.jpg |
 | 我的播放库/港台歌手/F4 | cover-0e9859a6.jpg |
@@ -217,6 +250,7 @@
 | 我的播放库/港台歌手/邓紫棋 | cover-e6869d6a.jpg |
 | 我的播放库/港台歌手/动力火车 | cover-980fc63b.jpg |
 | 我的播放库/港台歌手/范晓萱 | cover-74481e79.jpg |
+| 我的播放库/港台歌手/方大同 | cover-13922926.jpg |
 | 我的播放库/港台歌手/费玉清 | cover-facca321.jpg |
 | 我的播放库/港台歌手/凤飞飞 | cover-b57644ab.jpg |
 | 我的播放库/港台歌手/高胜美 | cover-7af5d9e3.jpg |
@@ -224,18 +258,15 @@
 | 我的播放库/港台歌手/关淑怡 | cover-062f0bb5.jpg |
 | 我的播放库/港台歌手/郭富城 | cover-8722fff0.jpg |
 | 我的播放库/港台歌手/韩宝仪 | cover-c0841ac8.jpg |
-| 我的播放库/港台歌手/黑豹乐队 | cover-7d1e5766.jpg |
 | 我的播放库/港台歌手/黄安 | cover-12d19f05.jpg |
 | 我的播放库/港台歌手/黄品源 | cover-209dfea4.jpg |
 | 我的播放库/港台歌手/姜育恒 | cover-fca960a9.jpg |
 | 我的播放库/港台歌手/邝美云 | cover-6810f55a.jpg |
-| 我的播放库/港台歌手/李健 | cover-9348a01c.jpg |
+| 我的播放库/港台歌手/黎明 | cover-a1f8e20f.jpg |
 | 我的播放库/港台歌手/李克勤 | cover-6cb0e3fa.jpg |
-| 我的播放库/港台歌手/李荣浩 | cover-ce2535e1.jpg |
 | 我的播放库/港台歌手/李玟 | cover-ef84d56c.jpg |
 | 我的播放库/港台歌手/李翊君 | cover-800a8799.jpg |
 | 我的播放库/港台歌手/李宗盛 | cover-cc933623.jpg |
-| 我的播放库/港台歌手/梁咏琪 | cover-bf6bc433.jpg |
 | 我的播放库/港台歌手/林忆莲 | cover-86dd5d32.jpg |
 | 我的播放库/港台歌手/林志炫 | cover-b5d97286.jpg |
 | 我的播放库/港台歌手/林志颖 | cover-098599bc.jpg |
@@ -252,6 +283,7 @@
 | 我的播放库/港台歌手/孟庭苇 | cover-f1902cf3.jpg |
 | 我的播放库/港台歌手/莫文蔚 | cover-532a5b1a.jpg |
 | 我的播放库/港台歌手/潘美辰 | cover-16b90e50.jpg |
+| 我的播放库/港台歌手/潘玮柏 | cover-43e9d3aa.jpg |
 | 我的播放库/港台歌手/潘越云 | cover-b2ccea3f.jpg |
 | 我的播放库/港台歌手/彭佳慧 | cover-c5c342de.jpg |
 | 我的播放库/港台歌手/齐秦 | cover-85252b48.jpg |
@@ -269,8 +301,10 @@
 | 我的播放库/港台歌手/王杰 | cover-8c6d9ae3.jpg |
 | 我的播放库/港台歌手/王心凌 | cover-4b9afb1b.jpg |
 | 我的播放库/港台歌手/王馨平 | cover-9f5fb364.jpg |
+| 我的播放库/港台歌手/文章 | cover-2e1ddefd.jpg |
 | 我的播放库/港台歌手/吴倩莲 | cover-16562d8d.jpg |
 | 我的播放库/港台歌手/吴雨霏 | cover-b534b268.jpg |
+| 我的播放库/港台歌手/五月天 | cover-6242f451.jpg |
 | 我的播放库/港台歌手/伍佰 | cover-53bb6398.jpg |
 | 我的播放库/港台歌手/伍思凯 | cover-4a123108.jpg |
 | 我的播放库/港台歌手/奚秀兰 | cover-b6490da8.jpg |
@@ -279,10 +313,12 @@
 | 我的播放库/港台歌手/小虎队 | cover-ecd739e5.jpg |
 | 我的播放库/港台歌手/谢采妘 | cover-31b76778.jpg |
 | 我的播放库/港台歌手/辛晓琪 | cover-f2700c9d.jpg |
+| 我的播放库/港台歌手/徐佳莹 | cover-3d0ecc87.jpg |
 | 我的播放库/港台歌手/徐小凤 | cover-f391250e.jpg |
 | 我的播放库/港台歌手/许美静 | cover-3d66840c.jpg |
 | 我的播放库/港台歌手/许茹芸 | cover-4b9f7179.jpg |
 | 我的播放库/港台歌手/杨丞琳 | cover-4ca58bf8.jpg |
+| 我的播放库/港台歌手/杨宗纬 | cover-1de00e41.jpg |
 | 我的播放库/港台歌手/叶倩文 | cover-d53e171c.jpg |
 | 我的播放库/港台歌手/伊能静 | cover-19717587.jpg |
 | 我的播放库/港台歌手/庾澄庆 | cover-42bdd405.jpg |
@@ -303,8 +339,11 @@
 | 我的播放库/港台歌手/周华健 | cover-4f750845.jpg |
 | 我的播放库/港台歌手/周慧敏 | cover-c990d675.jpg |
 | 我的播放库/港台歌手/周杰伦 | cover-3e71413d.jpg |
-| 我的播放库/港台歌手/庄心妍 | cover-563fd0a9.jpg |
 | 我的播放库/港台歌手/卓依婷 | cover-72f84c4c.jpg |
+| 我的播放库/港台歌手/苏打绿 | cover-c9cdafb4.jpg |
+| 我的播放库/港台歌手/南拳妈妈 | cover-3bd31622.jpg |
+| 我的播放库/港台歌手/飞儿乐团 | cover-ba6f2b88.png |
+| 我的播放库/港台歌手/Twins | cover-25c820e1.jpg |
 | 我的播放库/古风歌手 | cover-74bdb1e9.jpg |
 | 我的播放库/古风歌手/（416）女团 | cover-f6f6fb49.jpg |
 | 我的播放库/古风歌手/HITA | cover-5fe7224f.jpg |
@@ -345,8 +384,10 @@
 | 我的播放库/华裔歌手/陈洁仪 | cover-e4a405fc.jpg |
 | 我的播放库/华裔歌手/戴佩妮 | cover-fdb118ec.jpg |
 | 我的播放库/华裔歌手/费翔 | cover-46b3cb5e.jpg |
+| 我的播放库/华裔歌手/光良 | cover-580bce33.jpg |
 | 我的播放库/华裔歌手/郭美美 | cover-8e7b5962.jpg |
 | 我的播放库/华裔歌手/梁静茹 | cover-328cd554.jpg |
+| 我的播放库/华裔歌手/梁咏琪 | cover-bf6bc433.jpg |
 | 我的播放库/华裔歌手/林必媜 | cover-6351ec51.jpg |
 | 我的播放库/华裔歌手/林俊杰 | cover-d230b109.jpg |
 | 我的播放库/华裔歌手/孙燕姿 | cover-ea6946aa.jpg |
@@ -356,6 +397,7 @@
 | 我的播放库/外国歌手/欧美歌手 | cover-445b523d.jpg |
 | 我的播放库/外国歌手/欧美歌手/Adele  阿黛尔 | cover-7aa7a53c.jpg |
 | 我的播放库/外国歌手/欧美歌手/Alicia Keys 艾丽西亚·凯斯 | cover-f67a88bc.jpg |
+| 我的播放库/外国歌手/欧美歌手/Avril Lavigne 艾薇儿 | cover-c9f01762.jpg |
 | 我的播放库/外国歌手/欧美歌手/Billie Eilish 比莉·艾利什 | cover-e5581d4e.jpg |
 | 我的播放库/外国歌手/欧美歌手/Céline Dion 席琳·迪翁 | cover-b9c38eca.jpg |
 | 我的播放库/外国歌手/欧美歌手/Enya 恩雅·帕特里夏·布伦南 | cover-8c778189.jpg |
@@ -368,36 +410,31 @@
 | 我的播放库/外国歌手/欧美歌手/Taylor Swift 泰勒·斯威夫特 | cover-97db3937.jpg |
 | 我的播放库/外国歌手/欧美歌手/Whitney Houston 惠特尼·休斯顿 | cover-3254ce0d.jpg |
 | 我的播放库/外国歌手/日本歌手 | cover-d2292448.jpg |
-| 我的播放库/外国歌手/日本歌手/滨崎步浜崎あゆみ | cover-4b9bee8a.jpg |
+| 我的播放库/外国歌手/日本歌手/浜崎あゆみ | cover-4b9bee8a.jpg |
 | 我的播放库/外国歌手/日本歌手/倉木麻衣 | cover-b395b8b8.jpg |
 | 我的播放库/外国歌手/日本歌手/島谷ひとみ | cover-061274c8.jpg |
 | 我的播放库/外国歌手/日本歌手/谷村新司 | cover-a0dadc2d.jpg |
 | 我的播放库/外国歌手/日本歌手/美依礼芽 MARiA | cover-50bbff00.jpg |
+| 我的播放库/外国歌手/日本歌手/米津玄師 | cover-e4526e78.jpg |
 | 我的播放库/外国歌手/日本歌手/山口百恵 | cover-64aeb1f4.jpg |
+| 我的播放库/外国歌手/日本歌手/松たか子 | cover-f9a34d72.jpg |
 | 我的播放库/外国歌手/日本歌手/宇多田ヒカル | cover-6e51e41d.jpg |
 | 我的播放库/外国歌手/日本歌手/玉置浩二 | cover-ca78523f.jpg |
 | 我的播放库/外国歌手/日本歌手/中島みゆき | cover-0aba2311.jpg |
 | 我的播放库/外国歌手/日本歌手/中森明菜 | cover-d4b3d357.jpg |
 | 我的播放库/外国歌手/韩国歌手 | cover-0083d8dc.jpg |
 | 我的播放库/外国歌手/韩国歌手/PSY 朴载相（鸟叔） | cover-d6b99518.jpg |
+| 我的播放库/外国歌手/韩国歌手/T-ara | cover-378d7aa9.jpg |
+| 我的播放库/外国歌手/韩国歌手/Wonder Girls | cover-8b1b6247.jpg |
 | 我的播放库/外国歌手/韩国歌手/金泫雅 | cover-a37568d0.jpg |
+| 我的播放库/外国歌手/韩国歌手/李孝利 | cover-07f90049.jpg |
 | 我的播放库/外国歌手/韩国歌手/李艺真 Ailee | cover-52929573.jpg |
+| 我的播放库/外国歌手/韩国歌手/少女时代 | cover-aef93772.jpg |
 | 我的播放库/外国歌手/印尼歌手 | cover-c9a34b01.jpg |
 | 我的播放库/外国歌手/印尼歌手/Vanny Vabiola 万尼·瓦比奥拉 | cover-a57fdf02.jpg |
+| 我的播放库/外国歌手/马来西亚歌手 | cover-539774d6.jpg |
+| 我的播放库/外国歌手/马来西亚歌手/Jeryl 李佩玲 | cover-e9c503c5.jpg |
+| 我的播放库/外国歌手/马来西亚歌手/Shila Amzah 茜拉 | cover-7e412307.jpg |
 | 我的播放库/华语歌曲 | cover-74098328.jpg |
 | 我的播放库/外国歌曲 | cover-07b5fe6e.jpg |
 | 我的播放库/纯音乐 | cover-8bbf29f0.jpg |
-| 李孝利 | cover-07f90049.jpg |
-| Wonder Girls | cover-8b1b6247.jpg |
-| 少女时代 | cover-aef93772.jpg |
-| T-ara | cover-378d7aa9.jpg |
-| Shila Amzah 茜拉 | cover-7e412307.jpg |
-| 光良 | cover-580bce33.jpg |
-| 李佩玲 | cover-e9c503c5.jpg |
-| 徐誉滕 | cover-bb71260e.jpg |
-| 欢子 | cover-fd867647.jpg |
-| 慕容晓晓 | cover-52ff4b62.jpg |
-| 李光羲 | cover-1374b01e.jpg |
-| Avril Lavigne | cover-c9f01762.jpg |
-| 米津玄師 | cover-e4526e78.jpg |
-| 松たか子 | cover-f9a34d72.jpg |

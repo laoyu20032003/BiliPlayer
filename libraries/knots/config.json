@@ -20310,7 +20310,20 @@
                           "id": "ck-liyu",
                           "title": "鲤鱼结",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1VA411H7KN",
+                              "title": "中国结之鲤鱼结的编法",
+                              "kind": "video",
+                              "id": "vid_1265",
+                              "aid": 331095414,
+                              "cover": "https://i0.hdslb.com/bfs/archive/46b45f4c6d6e71b038127eba4e51ecb9cb2a985d.jpg",
+                              "durationSeconds": 881,
+                              "upName": "不酸不是lemon",
+                              "upMid": 411334000,
+                              "publishedAt": "2021-01-08T06:23:47Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-2826b583.jpg",
                           "description": "形似鲤鱼的仿物结，寓意年年有余。"
                         },
@@ -27724,7 +27737,128 @@
                           "id": "pk-yizi",
                           "title": "一字扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1xy4y1m7uL",
+                              "title": "【一字扣制作】详细教程 一字直扣均匀美观的秘诀",
+                              "kind": "video",
+                              "id": "vid_1266",
+                              "aid": 798719494,
+                              "cover": "https://i2.hdslb.com/bfs/archive/498962925c1777ac5aa4aab04ff4d738497d6546.jpg",
+                              "durationSeconds": 492,
+                              "upName": "裁缝池鱼",
+                              "upMid": 32004570,
+                              "publishedAt": "2021-01-15T12:00:07Z"
+                            },
+                            {
+                              "bvid": "BV1Ue411W7Fq",
+                              "title": "【一字扣条缝制】详细教程 饱满又立体的一字扣条手工缝制方法 一字扣必备工序",
+                              "kind": "video",
+                              "id": "vid_1267",
+                              "aid": 242747315,
+                              "cover": "https://i0.hdslb.com/bfs/archive/74ae3894335063dc88f5c59c87bf0f3e86599ca1.jpg",
+                              "durationSeconds": 458,
+                              "upName": "裁缝池鱼",
+                              "upMid": 32004570,
+                              "publishedAt": "2020-04-06T03:58:35Z"
+                            },
+                            {
+                              "bvid": "BV1T5411T7ZJ",
+                              "title": "非遗盘扣3一字扣",
+                              "kind": "video",
+                              "id": "vid_1268",
+                              "aid": 461210476,
+                              "cover": "https://i2.hdslb.com/bfs/archive/88a3208ccc5bb779bca4cf161fb7a58a852d13a2.jpg",
+                              "durationSeconds": 277,
+                              "upName": "金珠joy",
+                              "upMid": 16996520,
+                              "publishedAt": "2021-06-14T22:07:23Z"
+                            },
+                            {
+                              "bvid": "BV1sF411779N",
+                              "title": "一字扣尾部处理方法，钉一字扣详细教程",
+                              "kind": "video",
+                              "id": "vid_1269",
+                              "aid": 299020302,
+                              "cover": "https://i1.hdslb.com/bfs/archive/0e02d5d560086817497f25ed305930fe49d45b02.jpg",
+                              "durationSeconds": 509,
+                              "upName": "彭明希-传统旗袍",
+                              "upMid": 271119086,
+                              "publishedAt": "2022-05-16T23:00:00Z"
+                            },
+                            {
+                              "bvid": "BV1PF4m1j7Fm",
+                              "title": "旗袍一字扣详细教程",
+                              "kind": "video",
+                              "id": "vid_1270",
+                              "aid": 1200953253,
+                              "cover": "https://i2.hdslb.com/bfs/archive/4408ea606aa8ba3c10e896372b926950ac60fc6f.jpg",
+                              "durationSeconds": 220,
+                              "upName": "素客古法旗袍",
+                              "upMid": 445047983,
+                              "publishedAt": "2024-02-22T14:11:35Z"
+                            },
+                            {
+                              "bvid": "BV15x421C7Ts",
+                              "title": "一字扣尾巴处理细节",
+                              "kind": "video",
+                              "id": "vid_1271",
+                              "aid": 1751692733,
+                              "cover": "https://i1.hdslb.com/bfs/archive/0b67a2c81f6ac959d7c281185f5fd03407510829.jpg",
+                              "durationSeconds": 270,
+                              "upName": "素客古法旗袍",
+                              "upMid": 445047983,
+                              "publishedAt": "2024-03-11T17:49:06Z"
+                            },
+                            {
+                              "bvid": "BV15Lo2YBEYV",
+                              "title": "一字扣制作",
+                              "kind": "video",
+                              "id": "vid_1272",
+                              "aid": 114217927580934,
+                              "cover": "https://i2.hdslb.com/bfs/archive/0446d8bb31c395aeaac2ef0b442d625454882bb7.jpg",
+                              "durationSeconds": 155,
+                              "upName": "素客古法旗袍",
+                              "upMid": 445047983,
+                              "publishedAt": "2025-03-24T14:58:13Z"
+                            },
+                            {
+                              "bvid": "BV1digneNEFK",
+                              "title": "一字扣制作教程：从盘头编法到扣尾处理全过程慢动作讲解",
+                              "kind": "video",
+                              "id": "vid_1273",
+                              "aid": 112635416674765,
+                              "cover": "https://i0.hdslb.com/bfs/archive/dacaa54cd984882378328222f08540ba96e4a4e1.jpg",
+                              "durationSeconds": 163,
+                              "upName": "南歆一做盘扣的",
+                              "upMid": 3546702038436681,
+                              "publishedAt": "2024-06-18T03:20:05Z"
+                            },
+                            {
+                              "bvid": "BV1VahAeqEXv",
+                              "title": "1min教你制作绕线一字扣，看完你也会",
+                              "kind": "video",
+                              "id": "vid_1274",
+                              "aid": 112714101820719,
+                              "cover": "https://i1.hdslb.com/bfs/archive/a6dabe6f1480f3f51268a5f2033e087e56a554ec.jpg",
+                              "durationSeconds": 44,
+                              "upName": "南歆一做盘扣的",
+                              "upMid": 3546702038436681,
+                              "publishedAt": "2024-07-02T00:40:15Z"
+                            },
+                            {
+                              "bvid": "BV1aGkjBqEr6",
+                              "title": "非遗盘l扣：一字扣制作～",
+                              "kind": "video",
+                              "id": "vid_1275",
+                              "aid": 115927408449384,
+                              "cover": "https://i1.hdslb.com/bfs/archive/9deb9069c432bfc6c8e47f1084a8ad287de87bac.jpg",
+                              "durationSeconds": 150,
+                              "upName": "遇见盘扣",
+                              "upMid": 1885475778,
+                              "publishedAt": "2026-01-20T12:34:52Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-1b960f30.jpg",
                           "description": "一根襻条编球扣坨、另一根对折扣带，造型如一字，最简单常用。（寓意：立身方正、一心一意）"
                         }
@@ -27744,7 +27878,56 @@
                           "id": "pk-sifang",
                           "title": "四方扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV14w411d7N2",
+                              "title": "盘扣的常见花型之四方扣，好看又好学",
+                              "kind": "video",
+                              "id": "vid_1276",
+                              "aid": 334152284,
+                              "cover": "https://i2.hdslb.com/bfs/archive/e87928679c56d6aaa1edfec4774a268dbdfe54cd.png",
+                              "durationSeconds": 259,
+                              "upName": "手工服饰",
+                              "upMid": 2124146177,
+                              "publishedAt": "2021-07-16T16:15:53Z"
+                            },
+                            {
+                              "bvid": "BV1C72xBfE7N",
+                              "title": "岫玉，小件，开箱分享！蝴蝶与四方扣",
+                              "kind": "video",
+                              "id": "vid_1277",
+                              "aid": 115655617545668,
+                              "cover": "https://i2.hdslb.com/bfs/archive/3de25a25561ce8495394bb174a178b3e5596bc5f.jpg",
+                              "durationSeconds": 92,
+                              "upName": "山竹和南瓜",
+                              "upMid": 50980167,
+                              "publishedAt": "2025-12-03T12:29:02Z"
+                            },
+                            {
+                              "bvid": "BV1HrqHBsEJ1",
+                              "title": "搭配在手串里的配件，岫玉类，3四方扣",
+                              "kind": "video",
+                              "id": "vid_1278",
+                              "aid": 115740560595093,
+                              "cover": "https://i1.hdslb.com/bfs/archive/828eaa782f1d88e1049a830b7c1970ae7fbe3b39.jpg",
+                              "durationSeconds": 25,
+                              "upName": "山竹和南瓜",
+                              "upMid": 50980167,
+                              "publishedAt": "2025-12-18T12:29:29Z"
+                            },
+                            {
+                              "bvid": "BV1xc516gEai",
+                              "title": "搭配在手串里的配件，岫玉类5四方扣",
+                              "kind": "video",
+                              "id": "vid_1279",
+                              "aid": 116567174025238,
+                              "cover": "https://i2.hdslb.com/bfs/archive/9e0783ba2940c2fdaa3d9e9d55322bfa5a495e87.jpg",
+                              "durationSeconds": 42,
+                              "upName": "山竹和南瓜",
+                              "upMid": 50980167,
+                              "publishedAt": "2026-05-13T12:06:18Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-99c316c8.jpg",
                           "description": "左右对称的方形回纹襻花，由襻条盘成四方造型，结构规整。"
                         },
@@ -27752,7 +27935,32 @@
                           "id": "pk-saner",
                           "title": "三耳扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1eFKP6nEj3",
+                              "title": "三耳扣的做法",
+                              "kind": "video",
+                              "id": "vid_1280",
+                              "aid": 116940735515444,
+                              "cover": "https://i0.hdslb.com/bfs/archive/76719fe3fc86cffb773b5099fe682f7d8778da19.jpg",
+                              "durationSeconds": 18,
+                              "upName": "风雅颂服装工作室",
+                              "upMid": 3546961621814013,
+                              "publishedAt": "2026-07-18T11:29:06Z"
+                            },
+                            {
+                              "bvid": "BV1hKKP6jEkf",
+                              "title": "三耳扣漂亮不",
+                              "kind": "video",
+                              "id": "vid_1281",
+                              "aid": 116940936839360,
+                              "cover": "https://i0.hdslb.com/bfs/archive/1cb588a79bf5a0ac6cc2c79ce933f1b06d3aa2f3.jpg",
+                              "durationSeconds": 10,
+                              "upName": "风雅颂服装工作室",
+                              "upMid": 3546961621814013,
+                              "publishedAt": "2026-07-18T12:30:46Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-3d7d6c74.jpg",
                           "description": "左右各盘三个环状耳翼，耳圈对称排列。"
                         },
@@ -27760,7 +27968,68 @@
                           "id": "pk-shuanger",
                           "title": "双耳扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1X54y1D7DC",
+                              "title": "【双耳扣制作】详细教程 传统盘扣双耳扣的制作方法",
+                              "kind": "video",
+                              "id": "vid_1282",
+                              "aid": 840804739,
+                              "cover": "https://i0.hdslb.com/bfs/archive/6311e365d797fde9cbbfc367583850e865040498.jpg",
+                              "durationSeconds": 516,
+                              "upName": "裁缝池鱼",
+                              "upMid": 32004570,
+                              "publishedAt": "2020-05-24T00:34:10Z"
+                            },
+                            {
+                              "bvid": "BV15QYtemEfX",
+                              "title": "双耳扣制作教程",
+                              "kind": "video",
+                              "id": "vid_1283",
+                              "aid": 112927004691742,
+                              "cover": "https://i2.hdslb.com/bfs/archive/a1cc55bb39f7ff36affa6146e0481beedbfe4ae8.jpg",
+                              "durationSeconds": 87,
+                              "upName": "素客古法旗袍",
+                              "upMid": 445047983,
+                              "publishedAt": "2024-08-08T15:03:11Z"
+                            },
+                            {
+                              "bvid": "BV1MD3c67Eif",
+                              "title": "双耳扣制作教程",
+                              "kind": "video",
+                              "id": "vid_1284",
+                              "aid": 116992325459716,
+                              "cover": "https://i2.hdslb.com/bfs/archive/51f6808b0e59b04614c8ecfaf5640b9769b9b693.jpg",
+                              "durationSeconds": 89,
+                              "upName": "素客古法旗袍",
+                              "upMid": 445047983,
+                              "publishedAt": "2026-07-27T14:07:18Z"
+                            },
+                            {
+                              "bvid": "BV1Zr4y1J75r",
+                              "title": "串珠戒指串制方式｜橡筋打结｜项链配件双耳扣使用",
+                              "kind": "video",
+                              "id": "vid_1285",
+                              "aid": 768487127,
+                              "cover": "https://i2.hdslb.com/bfs/archive/de0cfe790c58c815aa6ede7fa04e53780764d140.jpg",
+                              "durationSeconds": 221,
+                              "upName": "绿色的史特",
+                              "upMid": 7808899,
+                              "publishedAt": "2022-04-23T12:19:08Z"
+                            },
+                            {
+                              "bvid": "BV1syqzBjEqD",
+                              "title": "双耳扣教程",
+                              "kind": "video",
+                              "id": "vid_1286",
+                              "aid": 115750777981426,
+                              "cover": "https://i0.hdslb.com/bfs/archive/464810a6fc7503b62203ef7471dc8d4c7582446c.jpg",
+                              "durationSeconds": 72,
+                              "upName": "奶盐小芸",
+                              "upMid": 178526427,
+                              "publishedAt": "2025-12-20T07:49:41Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-18fa58bb.jpg",
                           "description": "左右各盘两个环状耳翼，造型简洁对称。"
                         },
@@ -27776,7 +28045,20 @@
                           "id": "pk-louhua",
                           "title": "镂花扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV137HCzjE7Q",
+                              "title": "镂花扣住一寸春：雕花翡翠扣里的凿痕藏韵与开合间的匠心#翡翠#翡翠雕刻#翡翠原石#手艺人#珠宝#吊坠#",
+                              "kind": "video",
+                              "id": "vid_1287",
+                              "aid": 115174832867699,
+                              "cover": "https://i0.hdslb.com/bfs/archive/8600c75534e18c15508ea86c9a1e8eb3cf3f6ad1.jpg",
+                              "durationSeconds": 59,
+                              "upName": "翡翠雕刻工艺A",
+                              "upMid": 3546850007190202,
+                              "publishedAt": "2025-09-10T08:30:00Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-7373a5b4.jpg",
                           "description": "襻条盘成镂空纹样，中空通透，玲珑剔透。"
                         }
@@ -27812,7 +28094,20 @@
                           "id": "pk-shuye",
                           "title": "树叶扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1sH4y1D7Fd",
+                              "title": "【旗袍教学】旗袍盘扣制作教学——盘树叶扣",
+                              "kind": "video",
+                              "id": "vid_1288",
+                              "aid": 960855605,
+                              "cover": "https://i1.hdslb.com/bfs/archive/db5494c4fba4d04f2d6a2bfe1c7e1ef6b6e36d54.jpg",
+                              "durationSeconds": 260,
+                              "upName": "采裟旗袍织造坊",
+                              "upMid": 506478346,
+                              "publishedAt": "2023-09-15T00:00:00Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-f11addbb.jpg",
                           "description": "襻条盘成叶片轮廓，带叶尖与叶脉，左右相对。"
                         },
@@ -27820,7 +28115,20 @@
                           "id": "pk-huale",
                           "title": "花蕾扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1jC411H7EW",
+                              "title": "双色花蕾扣制作",
+                              "kind": "video",
+                              "id": "vid_1289",
+                              "aid": 1953666440,
+                              "cover": "https://i0.hdslb.com/bfs/archive/19537513b7566bf4361a1be8c90f5612c6a4dc53.jpg",
+                              "durationSeconds": 413,
+                              "upName": "赵江帆bud",
+                              "upMid": 1681046912,
+                              "publishedAt": "2024-04-26T02:59:58Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-10ed738b.jpg",
                           "description": "盘成含苞花蕾造型，圆润饱满，又称蓓蕾扣。（寓意：含苞待放）"
                         },
@@ -28078,7 +28386,20 @@
                           "id": "pk-mifeng",
                           "title": "蜜蜂扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1qbnPzrEuN",
+                              "title": "没有我你能看见小蜜蜂扣屁股吗？",
+                              "kind": "video",
+                              "id": "vid_1290",
+                              "aid": 115248451297092,
+                              "cover": "https://i1.hdslb.com/bfs/archive/73cf9799a02fb0ee94caef0099bcac1afc8c8bcb.jpg",
+                              "durationSeconds": 16,
+                              "upName": "郑正好zzh",
+                              "upMid": 388296654,
+                              "publishedAt": "2025-09-22T14:39:04Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-25825157.jpg",
                           "description": "襻条盘成蜜蜂造型，带翅与躯体，小巧生动。"
                         },
@@ -28123,7 +28444,32 @@
                           "id": "pk-jinyu",
                           "title": "金鱼扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1LW411a71p",
+                              "title": "兰若庭-流年   金鱼扣立领 第三批",
+                              "kind": "video",
+                              "id": "vid_1291",
+                              "aid": 17298345,
+                              "cover": "https://i1.hdslb.com/bfs/archive/bf2b6c9c3c8727310b78d9d3b77f1b34f48c7c05.jpg",
+                              "durationSeconds": 260,
+                              "upName": "曜带你看星星",
+                              "upMid": 8482446,
+                              "publishedAt": "2017-12-15T15:50:10Z"
+                            },
+                            {
+                              "bvid": "BV1xW41167f2",
+                              "title": "199元一套的兰若庭汉服 立领金鱼扣  二版流年 基友装",
+                              "kind": "video",
+                              "id": "vid_1292",
+                              "aid": 32005112,
+                              "cover": "https://i1.hdslb.com/bfs/archive/293e2399dc7378ca99dfdb76dcf2c1501368c898.jpg",
+                              "durationSeconds": 122,
+                              "upName": "七月是个憨憨",
+                              "upMid": 20421661,
+                              "publishedAt": "2018-09-18T16:44:21Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-f617883d.jpg",
                           "description": "盘出金鱼身形与尾鳍，谐音金玉，寓意富余。（寓意：金玉满堂、年年有余）"
                         },
@@ -28178,7 +28524,20 @@
                           "id": "pk-shizi",
                           "title": "柿子扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV18a4y1U7ku",
+                              "title": "扭扭棒柿子扣挂件教程来喽(^.^)，又解锁一个新技能.",
+                              "kind": "video",
+                              "id": "vid_1293",
+                              "aid": 663617748,
+                              "cover": "https://i0.hdslb.com/bfs/archive/e0ec882b8c5d0ce2bd9305a1d5c85f9b0de71770.jpg",
+                              "durationSeconds": 149,
+                              "upName": "知否知否手作",
+                              "upMid": 65797445,
+                              "publishedAt": "2023-11-18T06:58:55Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-8689f186.jpg",
                           "description": "圆果带蒂叶、形似柿子，柿谐音事，寓意事事如意。（寓意：事事如意）"
                         }

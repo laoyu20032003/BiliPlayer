@@ -100,12 +100,14 @@ def _duration_seconds(value: Any) -> int | None:
 
 
 def normalize_cover_url(value: str | None) -> str | None:
-    """view 接口的 pic 常见为 http://，配置协议只允许 https 或 asset://。"""
+    """view 接口的 pic 常见为 http:// 或协议相对 //，配置只允许 https 或 asset://。"""
     text = (value or "").strip()
     if not text:
         return None
     if text.startswith("http://"):
         return "https://" + text[len("http://") :]
+    if text.startswith("//"):
+        return "https:" + text
     return text
 
 
