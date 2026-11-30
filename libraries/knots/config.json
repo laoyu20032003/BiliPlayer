@@ -808,6 +808,112 @@
                   "items": []
                 }
               ]
+            },
+            {
+              "id": "task-farming",
+              "title": "农牧",
+              "albums": [
+                {
+                  "id": "task-farming-1",
+                  "title": "套马/套牲畜",
+                  "albums": [
+                    {
+                      "id": "link-task-farming-1-knot-mooringhitch",
+                      "title": "活索结",
+                      "albums": [],
+                      "items": [],
+                      "link": {
+                        "target": "knot-mooringhitch"
+                      },
+                      "cover": "asset://assets/knots/cover-2c5aaa5c.jpg"
+                    }
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "task-farming-2",
+                  "title": "拴马/拴牲畜",
+                  "albums": [
+                    {
+                      "id": "link-task-farming-2-knot-clovehitch",
+                      "title": "双套结（绳端）",
+                      "albums": [],
+                      "items": [],
+                      "link": {
+                        "target": "knot-clovehitch"
+                      },
+                      "cover": "asset://assets/knots/cover-33429264.jpg"
+                    },
+                    {
+                      "id": "link-task-farming-2-knot-bowline",
+                      "title": "称人结",
+                      "albums": [],
+                      "items": [],
+                      "link": {
+                        "target": "knot-bowline"
+                      },
+                      "cover": "asset://assets/knots/cover-d1c3bba9.jpg"
+                    }
+                  ],
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "task-logistics",
+              "title": "物流运输",
+              "albums": [
+                {
+                  "id": "task-logistics-1",
+                  "title": "拖车/货物固定",
+                  "albums": [
+                    {
+                      "id": "link-task-logistics-1-knot-truckershitch",
+                      "title": "车夫结",
+                      "albums": [],
+                      "items": [],
+                      "link": {
+                        "target": "knot-truckershitch"
+                      },
+                      "cover": "asset://assets/knots/cover-f13fb785.jpg"
+                    },
+                    {
+                      "id": "link-task-logistics-1-knot-autolocktruckershitch",
+                      "title": "自锁车夫结",
+                      "albums": [],
+                      "items": [],
+                      "link": {
+                        "target": "knot-autolocktruckershitch"
+                      },
+                      "cover": "asset://assets/knots/cover-34fe6e9d.jpg"
+                    }
+                  ],
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "task-medical",
+              "title": "医疗",
+              "albums": [
+                {
+                  "id": "task-medical-1",
+                  "title": "手术缝合",
+                  "albums": [
+                    {
+                      "id": "link-task-medical-1-knot-surgeonsknot",
+                      "title": "外科结",
+                      "albums": [],
+                      "items": [],
+                      "link": {
+                        "target": "knot-surgeonsknot"
+                      },
+                      "cover": "asset://assets/knots/cover-51027ac5.jpg"
+                    }
+                  ],
+                  "items": []
+                }
+              ]
             }
           ]
         },
