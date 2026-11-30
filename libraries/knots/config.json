@@ -28407,7 +28407,20 @@
                           "id": "pk-yanzi",
                           "title": "燕子扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1Z5411u7Pk",
+                              "title": "＃非遗旗袍学习＃盘扣学习＃燕子盘扣＃旗袍学习第七节课分享",
+                              "kind": "video",
+                              "id": "vid_1294",
+                              "aid": 460746978,
+                              "cover": "https://i2.hdslb.com/bfs/archive/973944144abcc3a2a4ef10818c05d77c5cecac58.jpg",
+                              "durationSeconds": 176,
+                              "upName": "沐清盘扣艺术",
+                              "upMid": 472736236,
+                              "publishedAt": "2021-05-19T02:25:33Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-ab2d1917.jpg",
                           "description": "襻条盘出燕尾分叉与展翅，形似春燕。"
                         },
@@ -28436,7 +28449,44 @@
                           "id": "pk-fenghuang",
                           "title": "凤凰扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1vB36ebEUx",
+                              "title": "我承认，凤凰盘扣确实很狠狠费手！",
+                              "kind": "video",
+                              "id": "vid_1295",
+                              "aid": 112685446334732,
+                              "cover": "https://i1.hdslb.com/bfs/archive/603155e1e876a05e6603dab31deb6de0dfe6a0ab.jpg",
+                              "durationSeconds": 88,
+                              "upName": "南歆一做盘扣的",
+                              "upMid": 3546702038436681,
+                              "publishedAt": "2024-06-26T23:13:27Z"
+                            },
+                            {
+                              "bvid": "BV1WR3iewEvf",
+                              "title": "我承认，凤凰盘扣真的很狠狠费手！",
+                              "kind": "video",
+                              "id": "vid_1296",
+                              "aid": 112683667949618,
+                              "cover": "https://i1.hdslb.com/bfs/archive/210a26837b4146173f43f2417731a028f7aa0806.jpg",
+                              "durationSeconds": 88,
+                              "upName": "南歆一做盘扣的",
+                              "upMid": 3546702038436681,
+                              "publishedAt": "2024-06-27T23:00:18Z"
+                            },
+                            {
+                              "bvid": "BV1Fv411V7gw",
+                              "title": "＃非遗旗袍＃旗袍学习＃凤凰盘扣＃传统手工艺 ［第十一节课］",
+                              "kind": "video",
+                              "id": "vid_1297",
+                              "aid": 248285109,
+                              "cover": "https://i2.hdslb.com/bfs/archive/05422fbdb641955187578f69fee6856e484768b8.jpg",
+                              "durationSeconds": 244,
+                              "upName": "沐清盘扣艺术",
+                              "upMid": 472736236,
+                              "publishedAt": "2021-05-25T01:15:41Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-24a79e64.jpg",
                           "description": "盘出长尾与冠羽，形似凤凰，造型华丽。（寓意：福瑞吉祥）"
                         },
@@ -28707,7 +28757,20 @@
                           "id": "pk-shouzi",
                           "title": "寿字扣",
                           "albums": [],
-                          "items": [],
+                          "items": [
+                            {
+                              "bvid": "BV1Fo4y1D7pv",
+                              "title": "［传统手工艺］-非遗旗袍传承-寿字盘扣",
+                              "kind": "video",
+                              "id": "vid_1298",
+                              "aid": 377140301,
+                              "cover": "https://i2.hdslb.com/bfs/archive/044ca1eab14bc06832dbea77a9e0f28c0084b425.jpg",
+                              "durationSeconds": 238,
+                              "upName": "沐清盘扣艺术",
+                              "upMid": 472736236,
+                              "publishedAt": "2021-08-10T12:09:30Z"
+                            }
+                          ],
                           "cover": "asset://assets/knots/cover-98f2e97a.jpg",
                           "description": "襻条盘成寿字造型，多用于长辈寿宴礼服。（寓意：福寿绵长、双寿双福）"
                         },
