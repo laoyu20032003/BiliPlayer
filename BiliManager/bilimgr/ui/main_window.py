@@ -47,6 +47,7 @@ from PyQt6.QtWidgets import (
 )
 
 from ..assets import AssetError, asset_path, import_image, unused_assets
+from .._paths import app_dir, home
 from ..bili.api import BiliClient, BiliError
 from ..bili.urls import BiliUrlError, parse_bilibili_url
 from ..bili.session import SessionStore
@@ -109,9 +110,9 @@ def _node_sort_name(node: dict[str, Any]) -> str:
     return str(node.get("displayName") or node.get("title") or "")
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = app_dir()
 PUBLISHED_DIR = PROJECT_ROOT / "published"
-REPO_ROOT = PROJECT_ROOT.parent  # 仓库根（libraries/ 所在）
+REPO_ROOT = home()  # 仓库根（libraries/ 所在）
 LIBRARIES_DIR = REPO_ROOT / "libraries"
 
 # 新建 flavor 时写入的通用打包脚本（flavor 由目录名自动推断；纯 ASCII 避免 PowerShell GBK 乱码）。

@@ -14,7 +14,9 @@ from pathlib import Path
 
 from PIL import Image, UnidentifiedImageError
 
-REPO_ROOT = Path(__file__).resolve().parents[2]  # 仓库根（libraries/ 所在）
+from ._paths import home
+
+REPO_ROOT = home()  # 仓库根（libraries/ 所在）
 LIBRARIES_DIR = "libraries"
 ASSET_PREFIX = "asset://assets/"
 

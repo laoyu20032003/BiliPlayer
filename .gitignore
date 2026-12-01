@@ -29,6 +29,7 @@ BiliPlayer/ios/Pods/
 # 构建产物
 build/
 dist/
+*.spec
 *.bilicfg.bak
 
 # BiliManager 本地快照

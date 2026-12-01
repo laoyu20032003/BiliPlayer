@@ -13,8 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-_TOOLS = REPO_ROOT / "shared" / "tools"
+from ._paths import bundle_dir
+
+_TOOLS = bundle_dir() / "shared" / "tools"
 if str(_TOOLS) not in sys.path:
     sys.path.insert(0, str(_TOOLS))
 
