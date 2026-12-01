@@ -260,7 +260,7 @@ Cookie 存 Android Keystore（`flutter_secure_storage`），键 `biliplayer.cook
 ### 7.5 播放（M3）
 
 - 已实现：Kotlin 插件（`BiliPlayerPlugin.kt`）内置 media3 ExoPlayer，`MergingMediaSource(video, audio)` 合并 DASH 双轨；进度条/seek、播放/暂停、上一个/下一个、自动连播。
-- 全屏：`SystemChrome` 切到沉浸式 + 横屏；退出恢复竖屏；页面 dispose 也会恢复方向。
+- 全屏：`SystemChrome` 切到沉浸式；**竖屏视频按竖屏、横屏视频按横屏**（依据 ExoPlayer `onVideoSizeChanged` 判定），退出恢复竖屏；页面 dispose 也会恢复方向。
 - 生命周期：默认 `WidgetsBindingObserver` 在 inactive/paused/hidden 时暂停，播放时 `keepScreenOn`；`playback.backgroundAudio=true` 时跳过暂停并关闭常亮，用 wake lock 支持熄屏音频。音频焦点/耳机拔出始终处理。
 - 取流：`nav` 取 WBI key（未登录时 `code=-101` 但 `data.wbi_img` 仍可用）→ 签名 `player/wbi/playurl` → 选 AVC 轨与最高码率音轨。
 - 游客最高约 480P；登录后实测 `quality=80`（1080P），选择 AVC 轨并合并最高码率音轨。
@@ -279,7 +279,7 @@ Cookie 存 Android Keystore（`flutter_secure_storage`），键 `biliplayer.cook
 
 - 内容区固定**单列**：每行封面 + 多行信息，手机竖屏为基准。
 - pad/TV 先保持单列、加宽内容与封面；多列网格、rail 导航与遥控器焦点在 M4 评估。
-- 播放页竖屏为 16:9 播放区 + 控制条；全屏切横屏，退出恢复竖屏。
+- 播放页竖屏为 16:9 播放区 + 控制条；全屏时横屏视频切横屏、竖屏视频切竖屏，退出恢复竖屏。
 
 ---
 

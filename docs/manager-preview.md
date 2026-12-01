@@ -82,7 +82,8 @@ badge.setVisible(True)             # 父窗口隐藏时不会显示
 - 进度条：`QMediaPlayer.positionChanged/durationChanged` 驱动；拖动 `sliderMoved` 调 `setPosition`。
 - 控制：播放/暂停、全屏、重载、浏览器打开。
 - 全屏：预览外框从 380px 竖屏切到 520×340 横屏，隐藏标题/简介，保留视频与控制条；再次点击恢复。
-- APK 端对应真横屏：`SystemChrome` 沉浸式 + 横屏方向，退出恢复竖屏。
+- APK 端对应真横屏：`SystemChrome` 沉浸式；**竖屏视频切竖屏、横屏视频切横屏**，退出恢复竖屏。
+- **本地视频**：条目带 `localVideo` 时直接播放 `libraries/<flavor>/assets/<文件>`（`QUrl.fromLocalFile`），不走 B 站代理。
 
 - 预览中点击子目录：发出 `albumActivated`，主窗口选中对应树节点，预览随之切换。
 - 预览中点击视频/分集：直接播放，并发出 `itemActivated`（当前仅用于日志/扩展）。

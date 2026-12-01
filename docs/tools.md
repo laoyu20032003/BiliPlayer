@@ -264,6 +264,29 @@ cd libraries\knots
 py -3.12 tools/normalize_knot_items.py
 ```
 
+### 19. `import_flat_covers.py` — 方形图 → 16:9 封面 + cover-map（通用）
+
+把某素材目录里的方形图左右用背景色填充成 16:9，导入 `covers/` 并生成 `libraries/knots/<out>.md` 映射表。幂等。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/import_flat_covers.py --src "D:\Doubao\Knots\assets\pankou" --out pankou-cover-map.md
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `--src` | 素材目录（png/jpg/webp） |
+| `--out` | cover-map 文件名，写到 `libraries/knots/` |
+
+### 20. `import_chinese_knots.py` — 中国结方形图 → 16:9 封面
+
+`import_flat_covers.py` 的中国结专用版（`--src chinese_knots` + `--out chinese-knots-cover-map.md`），等价于通用版，保留便于单独重跑。
+
+```powershell
+cd libraries\knots
+py -3.12 tools/import_chinese_knots.py
+```
+
 ---
 
 ## 通用注意事项

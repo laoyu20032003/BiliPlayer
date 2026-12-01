@@ -13,7 +13,7 @@
 
 ## 当前状态
 
-**M0 完成，M1 主链路可用。**
+**M0 完成，M1 主链路可用，M2–M4 进行中。**
 
 | 能力 | BiliPlayer | BiliManager |
 | --- | --- | --- |
@@ -30,11 +30,11 @@
 | 封面 | 自动取 B 站封面 | ✅ 目录封面导入、去重、导出过滤 |
 | 本地改名 | ✅ `displayName` 优先显示 | ✅ 视频/合集只改名称 |
 | 读取 `.bilicfg` | ✅ 内置包 ZIP + sha256 | ✅ 导出 |
-| 真实播放 | ✅ ExoPlayer DASH（游客 480P / 登录 1080P） | ✅ 预览 360P MP4（QtMultimedia） |
+| 真实播放 | ✅ ExoPlayer DASH（游客 480P / 登录 1080P）+ 本地 mp4（asset） | ✅ 预览 360P MP4（QtMultimedia）+ 本地视频直播 |
 
 已落地细节：
 
-- **树模型**：album 可多层嵌套；playItem 支持 `video`（bvid/aid + cid）、`bangumi`（epId）、`live`（roomId）。
+- **树模型**：album 可多层嵌套；playItem 支持 `video`（bvid/aid + cid，或本地 `localVideo`）、`bangumi`（epId）、`live`（roomId）。
 - **增加入口**：「增加单个视频…」只加一条；「增加单个合集…」加一个可刷新合集节点；「从合集中添加多个子项…」把合集第一层平铺为「视频组」（不探测分P）；「选择用户视频…」分页勾选导入。
 - **合集单行**：合集目录在树中只占一行，选中后属性栏/预览显示分集。
 - **遍历**：`depthFirst` / `breadthFirst`，节点 ID 全局唯一，作为进度与缓存键。
@@ -105,7 +105,7 @@ BiliPlayer/
    ├─ published/                      # .bilicfg 导出输出
    ├─ cache/                          # 快照（本地，不提交）
    ├─ samples/demo.json
-   └─ tests/                          # 102 个测试
+   └─ tests/                          # 106 个测试
 ```
 
 ---
@@ -127,7 +127,7 @@ py -3.12 shared/tools/validate_config.py --cases
 cd BiliPlayer
 flutter pub get
 flutter analyze
-flutter test          # 25 个测试
+flutter test          # 28 个测试
 flutter run -d <device>
 ```
 
@@ -148,7 +148,7 @@ cd BiliManager
 # 方式二：需要控制台日志时
 py -3.12 -m bilimgr
 
-py -3.12 -m pytest -q   # 102 个测试
+py -3.12 -m pytest -q   # 106 个测试
 
 # 运行日志（pythonw 模式）
 %LOCALAPPDATA%\BiliManager\manager.log
@@ -169,8 +169,8 @@ py -3.12 -m pytest -q   # 102 个测试
 | jsonschema | 4.26.0 |
 | Android SDK | 36.0.0，debug APK 构建通过 |
 | 契约用例 | 8/8 |
-| Flutter 测试 | 25 |
-| Python 测试 | 102 |
+| Flutter 测试 | 28 |
+| Python 测试 | 106 |
 
 ---
 
@@ -192,7 +192,7 @@ py -3.12 -m pytest -q   # 102 个测试
 12. [`docs/availability.md`](docs/availability.md)：可用性扫描范围、状态与限制。
 13. [`docs/drag-drop.md`](docs/drag-drop.md)：从浏览器拖入视频。
 14. [`docs/build-knowledge-base.md`](docs/build-knowledge-base.md)：主题播放库搭建方法（搭架构 + 爬虫滚雪球，通用）。
-15. [`docs/tools.md`](docs/tools.md)：工具脚本用法（封面抓取/匹配/打包/舞蹈库爬取）。
+15. [`docs/tools.md`](docs/tools.md)：工具脚本用法（封面抓取/匹配/打包/本地视频/舞蹈与绳结库工具）。
 16. 动手前先跑 `validate_config.py --cases`。
 
 ---
@@ -203,7 +203,7 @@ py -3.12 -m pytest -q   # 102 个测试
 | --- | --- | --- |
 | M0 设计与契约 | ✅ | 文档、Schema、fixtures、校验器、WBI 向量 |
 | M1 骨架 | 🟡 | 树编辑/三列预览/导出、登录、配置包、播放链路、撤销重做、flavor 维护 |
-| M2 真实数据 | 🟡 | 视频/合集/分P/用户视频导入已通；4 个主题库（评书/音乐/戏曲/舞蹈）已建；搜索、收藏夹、番剧、直播选材待补 |
+| M2 真实数据 | 🟡 | 视频/合集/分P/用户视频/本地视频导入已通；5 个主题库（评书/音乐/戏曲/舞蹈/绳结）已建；搜索、收藏夹、番剧、直播选材待补 |
 | M3 播放 | 🟡 | 播放器 DASH + 登录 1080P；管理器预览 360P MP4；清晰度切换、弹幕待补 |
 | M4 分发与适配 | 🟡 | 多 flavor 打包、外置 config.json、.bilicfg 导入已通；远端更新、pad/TV、release 签名待补 |
 
