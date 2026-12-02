@@ -24,6 +24,20 @@
 
 - 目录 1774 个，条目 2648 个
 
+## 抓取歌手封面
+
+补封面用 [`fetch_cover.py`](../../BiliManager/tools/fetch_cover.py)（在 `BiliManager` 目录下执行）：
+
+```powershell
+# 单个歌手（默认网易云来源）
+py -3.12 tools/fetch_cover.py --flavor music --name 蔡琴
+
+# 指定来源 + 先预览
+py -3.12 tools/fetch_cover.py --flavor music --name "Alicia Keys 艾丽西亚·凯斯" --source netease --dry-run
+```
+
+脚本会：搜 → 下载 → 导入 `covers/` → 把「歌手 → 封面文件」追加到 `cover-map.md`。它**不自动挂到目录**（歌手可能嵌套在任意层级），导入后在编辑器里手动设封面即可。
+
 ## 截图
 
 | 主页 | 歌手 | 专辑 |

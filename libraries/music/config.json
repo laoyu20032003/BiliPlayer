@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-12-02T07:20:12Z",
+    "updatedAt": "2026-12-02T16:36:14Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -55134,6 +55134,178 @@
                   "id": "vid_a675d5f3"
                 }
               ]
+            },
+            {
+              "id": "alb_67292f16",
+              "title": "同一首歌",
+              "albums": [
+                {
+                  "id": "alb_cc026fb3",
+                  "title": "同一首歌系列",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 57477834,
+                    "seasonId": 3698819,
+                    "title": "同一首歌系列",
+                    "url": "https://space.bilibili.com/57477834/channel/collectiondetail?sid=3698819&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-02T16:21:34Z"
+                  },
+                  "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 85
+                },
+                {
+                  "id": "alb_e6a823a0",
+                  "title": "“同唱一首歌”-副歌版",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 512265805,
+                    "seasonId": 4592406,
+                    "title": "“同唱一首歌”-副歌版",
+                    "url": "https://space.bilibili.com/512265805/channel/collectiondetail?sid=4592406&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-02T16:25:27Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/fca6ffd95299fdcb0ca479a4301307d135d9806f.jpg",
+                  "x-total": 7
+                },
+                {
+                  "id": "alb_5d07dc06",
+                  "title": "同唱一首",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3461581264390879,
+                    "seasonId": 8708221,
+                    "title": "同唱一首",
+                    "url": "https://space.bilibili.com/3461581264390879/channel/collectiondetail?sid=8708221&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-02T16:29:04Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/06201e2a706d7f541cdcb6b17b912601c1489f90.jpg",
+                  "x-total": 46
+                },
+                {
+                  "id": "alb_287ac72f",
+                  "title": "天王星幻想",
+                  "albums": [],
+                  "items": [
+                    {
+                      "aid": 117405783230046,
+                      "bvid": "BV1GfHX6FE8J",
+                      "cover": "https://i0.hdslb.com/bfs/archive/c589899a5a586b233b3bf323d43ec4636a504d60.jpg",
+                      "durationSeconds": 476,
+                      "publishedAt": "2026-10-08T14:36:34Z",
+                      "title": "【国庆档音乐节锐评】歌手演员各显神通，夯中有拉，Let's 享受音乐｜万青陈楚生陈粒陶喆陈绮贞揽佬范丞丞颜人中李耕耘",
+                      "kind": "video",
+                      "id": "vid_bf1e8b89"
+                    },
+                    {
+                      "aid": 117304398447600,
+                      "bvid": "BV1wLha63E9J",
+                      "cover": "https://i1.hdslb.com/bfs/archive/2e4dd7b141f4406ab03ecff84daad7c9361ba024.jpg",
+                      "durationSeconds": 710,
+                      "publishedAt": "2026-09-20T16:56:51Z",
+                      "title": "【26湾区升明月锐评】BLX慎入，一年一度乐子品鉴中，谁夯谁拉？｜齐豫齐秦陈楚生周深张杰王力宏李宇春张凌赫",
+                      "kind": "video",
+                      "id": "vid_de7bee6a"
+                    },
+                    {
+                      "aid": 117065943878337,
+                      "bvid": "BV1zquS6YExs",
+                      "cover": "https://i1.hdslb.com/bfs/archive/6852b85dd1bf68ec62ec44a48c328051306b4704.jpg",
+                      "durationSeconds": 685,
+                      "publishedAt": "2026-08-09T14:12:57Z",
+                      "title": "《歌手》直播季三位歌王大对比！242526，谁的含金量更高？｜那英vs陈楚生vs胡彦斌",
+                      "kind": "video",
+                      "id": "vid_c9594538"
+                    },
+                    {
+                      "aid": 116901208459730,
+                      "bvid": "BV1geNc6qEnu",
+                      "cover": "https://i1.hdslb.com/bfs/archive/c91be293b0ffd8e246bd42e112ede8f1df2f198e.jpg",
+                      "durationSeconds": 854,
+                      "publishedAt": "2026-07-11T11:58:32Z",
+                      "title": "歌手2026最幽如默做如局的一集，原唱翻唱大pk，《庙堂之外》&《天空没有极限》｜陈楚生胡彦斌&邓紫棋尤长靖",
+                      "kind": "video",
+                      "id": "vid_e861ee52"
+                    },
+                    {
+                      "aid": 116754625855806,
+                      "bvid": "BV12rjN6qEUy",
+                      "cover": "https://i2.hdslb.com/bfs/archive/61fb688ed38e66781afaedd9483f9c5f281398f8.jpg",
+                      "durationSeconds": 447,
+                      "publishedAt": "2026-06-15T14:38:51Z",
+                      "title": "【同唱一首歌】《巴拉莱卡》大对比，2026最强音综舞台来了？",
+                      "kind": "video",
+                      "id": "vid_3ee679f6"
+                    },
+                    {
+                      "aid": 116528905192078,
+                      "bvid": "BV1C9R8BFE2t",
+                      "cover": "https://i1.hdslb.com/bfs/archive/ba94bcf3d593ba6550df9edbb715c51f178e43ad.jpg",
+                      "durationSeconds": 558,
+                      "publishedAt": "2026-05-07T02:00:00Z",
+                      "title": "【五一太湖湾锐评】BLX慎入，演员歌手爱豆大乱炖，到底什么乐子我偏要尝尝看｜陈楚生二手玫瑰任嘉伦侯明昊曾舜晞穆祉丞黄子弘凡",
+                      "kind": "video",
+                      "id": "vid_b6ec598f"
+                    },
+                    {
+                      "aid": 116448609436315,
+                      "bvid": "BV1ZRo4BUERd",
+                      "cover": "https://i1.hdslb.com/bfs/archive/14c4eaebd72e320dc0b4acca4a064326161ce65c.jpg",
+                      "durationSeconds": 624,
+                      "publishedAt": "2026-04-22T13:35:36Z",
+                      "title": "【同唱一首歌】《如愿》大对比，谁是你心中的天籁？｜王菲李健周深汪苏泷单依纯+群星合唱",
+                      "kind": "video",
+                      "id": "vid_28c07527"
+                    },
+                    {
+                      "aid": 116420927029930,
+                      "bvid": "BV1b1dLBAEH6",
+                      "cover": "https://i0.hdslb.com/bfs/archive/c9b7d1d9596033e9d25d43a00b41a84a11804fe8.jpg",
+                      "durationSeconds": 1123,
+                      "publishedAt": "2026-04-17T16:16:40Z",
+                      "title": "【同唱一首歌】水星记大对比，究竟谁更能唱进你的心？｜林忆莲陈楚生周深刘宇宁王俊凯萧敬腾张碧晨刘端端尤长靖张函瑞",
+                      "kind": "video",
+                      "id": "vid_7c3eba78"
+                    },
+                    {
+                      "aid": 116405257112128,
+                      "bvid": "BV1LDQGBtEZT",
+                      "cover": "https://i1.hdslb.com/bfs/archive/364a26121591c2011fc6445ead2892af2b54183e.jpg",
+                      "durationSeconds": 1256,
+                      "publishedAt": "2026-04-14T23:00:00Z",
+                      "title": "【同唱一首歌】单依纯 and 真天后们｜邓丽君林忆莲那英孙燕姿蔡依林",
+                      "kind": "video",
+                      "id": "vid_c3fb8bdf"
+                    },
+                    {
+                      "aid": 116369538417685,
+                      "bvid": "BV1L3D7BiEqw",
+                      "cover": "https://i1.hdslb.com/bfs/archive/1951b707f3fcb128b63d1b5e681cb1b391d3aab9.jpg",
+                      "durationSeconds": 401,
+                      "publishedAt": "2026-04-08T14:24:34Z",
+                      "title": "【同唱一首歌之身骑白马】主歌大比拼，究竟什么才是语感好？｜徐佳莹陈楚生周深张杰单依纯吉克隽逸希林娜依高",
+                      "kind": "video",
+                      "id": "vid_c6fed5d7"
+                    },
+                    {
+                      "aid": 116365360891075,
+                      "bvid": "BV1BADBBaEhS",
+                      "cover": "https://i0.hdslb.com/bfs/archive/34cb7b9ccdb9cdb584e98d2952b79adc6b7640b3.jpg",
+                      "durationSeconds": 578,
+                      "publishedAt": "2026-04-07T23:00:00Z",
+                      "title": "【同唱一首歌之全员仇人】单依纯 vs 那些曾经得罪过的实力歌手们｜李荣浩陈楚生周深毛不易黄霄雲黄龄",
+                      "kind": "video",
+                      "id": "vid_c524a302"
+                    }
+                  ]
+                }
+              ],
+              "items": []
             },
             {
               "id": "alb_41cf4477",
