@@ -438,3 +438,4 @@
 | 我的播放库/华语歌曲 | cover-74098328.jpg |
 | 我的播放库/外国歌曲 | cover-07b5fe6e.jpg |
 | 我的播放库/纯音乐 | cover-8bbf29f0.jpg |
+| 阿鲁阿卓 | cover-61ce15f5.jpg |

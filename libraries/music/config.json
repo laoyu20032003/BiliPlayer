@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-11-27T18:50:36Z",
+    "updatedAt": "2026-12-01T18:10:15Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -5166,6 +5166,80 @@
               "description": "阿兰·达瓦卓玛（alan），中国地区称为：阿兰，是一位中国藏族女歌手，活跃于日本流行乐坛，生于中国四川省甘孜藏族自治州，日本唱片公司爱贝克思旗下艺人，中国公司为乐华娱乐，2007年11月21日在日本初次亮相，制作人是菊池一仁。2009年，阿兰的第九张单曲《久远の河》于日本Oricon周销量榜上获得季军，打破王菲于1999年凭《EYES ON ME》打入同榜第九位的纪录，成为最高打入Oricon榜的"
             },
             {
+              "id": "alb_8436a340",
+              "title": "阿鲁阿卓",
+              "albums": [],
+              "items": [
+                {
+                  "bvid": "BV1uedaB1EAD",
+                  "aid": 116414568531880,
+                  "cid": 37557831978,
+                  "title": "阿鲁阿卓最好听的8首歌曲",
+                  "cover": "https://i0.hdslb.com/bfs/archive/f9f5f95b2975809b4d215cc59d79235beef70371.jpg",
+                  "durationSeconds": 1926,
+                  "upName": "影视音乐坊",
+                  "upMid": 512636505,
+                  "publishedAt": "2026-04-16T13:21:17Z",
+                  "kind": "video",
+                  "id": "vid_8ff85038"
+                },
+                {
+                  "bvid": "BV1uh4y1g7cY",
+                  "aid": 615132085,
+                  "cid": 1175492566,
+                  "title": "阿鲁阿卓40首经典音乐合集，独特细腻的嗓音，非常的上头非常好听",
+                  "cover": "https://i2.hdslb.com/bfs/archive/4ce902278851926fd41322af0c856f84f2db1445.jpg",
+                  "durationSeconds": 9511,
+                  "upName": "伦宸音乐",
+                  "upMid": 3493257648539956,
+                  "publishedAt": "2023-06-27T00:00:00Z",
+                  "kind": "video",
+                  "id": "vid_f519b5bf"
+                },
+                {
+                  "bvid": "BV1fjGG6AE7L",
+                  "aid": 117020628616894,
+                  "cid": 40415200227,
+                  "title": "阿鲁阿卓歌曲集《映山红》《绒花》《天籁之爱》《我的祖国》",
+                  "cover": "https://i0.hdslb.com/bfs/archive/81cbd766fa82d7562fb6a1502788cca4c28083a5.jpg",
+                  "durationSeconds": 3728,
+                  "upName": "小曹66856",
+                  "upMid": 1976819900,
+                  "publishedAt": "2026-08-03T14:30:00Z",
+                  "kind": "video",
+                  "id": "vid_8998e5ab"
+                },
+                {
+                  "bvid": "BV1eP4y1U7A1",
+                  "aid": 901807021,
+                  "cid": 869338480,
+                  "title": "阿鲁阿卓一首草原情歌《画你》，天籁之音，婉转动听，醉人心扉。",
+                  "cover": "https://i0.hdslb.com/bfs/archive/5db3f7246080f41eb54a4ef139afa41373342a95.jpg",
+                  "durationSeconds": 267,
+                  "upName": "酷尚音乐",
+                  "upMid": 1639532952,
+                  "publishedAt": "2022-10-23T00:31:53Z",
+                  "kind": "video",
+                  "id": "vid_73d117b2"
+                },
+                {
+                  "bvid": "BV14qibB7EhP",
+                  "aid": 115843002340091,
+                  "cid": 35210330174,
+                  "title": "阿鲁阿卓《传说》",
+                  "cover": "https://i0.hdslb.com/bfs/archive/7a89b0eacc2da4a24c12b25df44ae5b2cb8280e4.jpg",
+                  "durationSeconds": 3205,
+                  "upName": "龍圖霸業",
+                  "upMid": 46384495,
+                  "publishedAt": "2026-01-05T14:48:36Z",
+                  "kind": "video",
+                  "id": "vid_1a017e37"
+                }
+              ],
+              "cover": "asset://assets/music/cover-61ce15f5.jpg",
+              "circularCover": true
+            },
+            {
               "id": "alb_6dfc9471",
               "title": "艾北",
               "albums": [
@@ -10108,7 +10182,47 @@
                   "x-total": 22
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1ywBFBvEY4",
+                  "aid": 115746701050189,
+                  "cid": 34846476306,
+                  "title": "龚玥专辑一，甜歌天后治愈天籁之歌",
+                  "cover": "https://i1.hdslb.com/bfs/archive/e77f127bda540b232c5a18c918fd81b61b43df99.jpg",
+                  "durationSeconds": 2137,
+                  "upName": "影视音乐坊",
+                  "upMid": 512636505,
+                  "publishedAt": "2025-12-19T14:37:58Z",
+                  "kind": "video",
+                  "id": "vid_17f2fa77"
+                },
+                {
+                  "bvid": "BV1Am411C7AP",
+                  "aid": 1902323797,
+                  "cid": 1486756123,
+                  "title": "【Hi-Res音质】 龚玥试音碟 精选合集（一）",
+                  "cover": "https://i2.hdslb.com/bfs/archive/dd5c678a833ca31bf486c5066207dbf300ad77e5.png",
+                  "durationSeconds": 2982,
+                  "upName": "安子音乐屋",
+                  "upMid": 441086518,
+                  "publishedAt": "2024-03-30T02:25:50Z",
+                  "kind": "video",
+                  "id": "vid_73612bda"
+                },
+                {
+                  "bvid": "BV1Wp4y1J7B3",
+                  "aid": 957400762,
+                  "cid": 1239329847,
+                  "title": "龚玥经典歌曲合集，音色甜美温柔，旋律优美醉人好听极了",
+                  "cover": "https://i0.hdslb.com/bfs/archive/bd3c7273f17228a9b38da5d4cac03440f2722a5b.jpg",
+                  "durationSeconds": 7863,
+                  "upName": "指尖音乐KF",
+                  "upMid": 3493146109413469,
+                  "publishedAt": "2023-08-19T03:47:02Z",
+                  "kind": "video",
+                  "id": "vid_d76b9b7e"
+                }
+              ],
               "cover": "asset://assets/music/cover-f6b92568.jpg",
               "circularCover": true,
               "description": "龚玥，中国著名女歌手，籍贯山东，生于泉州，厦门长大，出道专辑为《风信子》。龚玥就读于福建省最好的中学之一厦门第一中学，是个品学兼优的学生，理科成绩很不错。龚玥从小就有音乐天赋，喜欢作词作曲，这些奠定了她日后的歌唱基础。"
