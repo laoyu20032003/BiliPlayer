@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-12-01T18:10:15Z",
+    "updatedAt": "2026-12-02T07:20:12Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -51731,6 +51731,65 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/6483afdc71401fa9e1545ac5c2d0a0c4eeee4da2.jpg",
                   "x-total": 177
+                },
+                {
+                  "id": "alb_d176e2e8",
+                  "title": "阿图表妹",
+                  "albums": [],
+                  "items": [
+                    {
+                      "bvid": "BV1QB1LzhEdt",
+                      "aid": 117698965013860,
+                      "cid": 44021711652,
+                      "title": "阿图表妹14首金曲合集 走心伤感情歌，每一首都唱尽人间心事，夜深安静慢慢听。#抖音热门歌曲 #阿图表妹 #音乐合集",
+                      "cover": "https://i0.hdslb.com/bfs/archive/f5b02d9bc459e275ecf70bc0f724e8e13c682eaa.jpg",
+                      "durationSeconds": 3039,
+                      "upName": "琴心七",
+                      "upMid": 1926693213,
+                      "publishedAt": "2026-11-30T22:16:00Z",
+                      "kind": "video",
+                      "id": "vid_fdd7e62f"
+                    },
+                    {
+                      "bvid": "BV12hE36xEBX",
+                      "aid": 116715400731466,
+                      "cid": 38966526656,
+                      "title": "【𝐇𝐢-𝐑𝐞𝐬无损音质】｜《你有没有真的爱过我》- 阿图表妹 -‘为何问你你总是不说’",
+                      "cover": "https://i0.hdslb.com/bfs/archive/d620bd5b55de305bbf5ae5292f8335ee02bfa70f.jpg",
+                      "durationSeconds": 244,
+                      "upName": "VV音乐局",
+                      "upMid": 9666167,
+                      "publishedAt": "2026-06-09T11:00:00Z",
+                      "kind": "video",
+                      "id": "vid_df0bb5b2"
+                    },
+                    {
+                      "bvid": "BV1c7sf6AEQC",
+                      "aid": 117524045765521,
+                      "cid": 43153885468,
+                      "title": "阿图表妹 － 你有没有真的爱过我『你有没有真的爱过我 我可曾是你情感寄托。』『动态歌词MV』",
+                      "cover": "https://i1.hdslb.com/bfs/archive/cbf6a353b99bdc4f17e0f0bdc50a32f0e12b251f.jpg",
+                      "durationSeconds": 244,
+                      "upName": "哈基波比很HAPPY",
+                      "upMid": 1001326042,
+                      "publishedAt": "2026-10-29T11:54:36Z",
+                      "kind": "video",
+                      "id": "vid_6541ccc6"
+                    },
+                    {
+                      "bvid": "BV1tkez62EVQ",
+                      "aid": 117303073114835,
+                      "cid": 42055500615,
+                      "title": "《你有没有真的爱过我》英文版上线了，演唱：阿图表妹。一定不要让对你好的人，慢慢淡出你的生活，人海浮沉，愿意真心待你的人寥寥无几。去回应那份好，去抓紧那个人。",
+                      "cover": "https://i2.hdslb.com/bfs/archive/69b094ae2e5ed62acf0ff8ea812aea2fea4ebac2.jpg",
+                      "durationSeconds": 241,
+                      "upName": "康乐音画",
+                      "upMid": 3493131852974837,
+                      "publishedAt": "2026-09-20T11:18:12Z",
+                      "kind": "video",
+                      "id": "vid_b617c198"
+                    }
+                  ]
                 },
                 {
                   "id": "alb_ff7781e3",
