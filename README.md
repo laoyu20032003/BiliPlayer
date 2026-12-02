@@ -110,6 +110,22 @@ BiliPlayer/
 
 ---
 
+## 主题播放库（flavors）
+
+`libraries/` 下每个目录是一个独立的播放库（flavor），自带配置、封面、打包脚本和说明：
+
+| App | flavor | 内容 | 说明 |
+| --- | --- | --- | --- |
+| 小破站书架 · 评书 | `story` | 单田芳、刘兰芳、田连元等传统评书艺人 | [README](libraries/story/README.md) |
+| 小破站书架 · 音乐 | `music` | 传奇/内地/港台/古风等歌手 + 歌曲 | [README](libraries/music/README.md) |
+| 小破站书架 · 戏曲 | `drama` | 京剧、豫剧、吕剧等 8 个剧种 | [README](libraries/drama/README.md) |
+| 小破站书架 · 舞蹈 | `dance` | 街舞、民族舞、K-pop 等 10 个舞种 | [README](libraries/dance/README.md) |
+| 绳结知识库 | `knots` | 3D 绳结演示，含 246 个本地视频，离线可用 | [README](libraries/knots/README.md) |
+
+每个 flavor 目录自带 `build.ps1`：`cd libraries\<flavor>` 后 `.\build.ps1` 打包 + 安装；`BiliPlayer/build_apks.ps1` 一次打全部五个。
+
+---
+
 ## 快速开始
 
 ### 1. 校验共享契约
