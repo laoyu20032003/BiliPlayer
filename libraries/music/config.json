@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-12-03T07:39:32Z",
+    "updatedAt": "2026-12-03T07:47:53Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -55758,6 +55758,29 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/c73e4f9eafdec44ea8fe84658bda9090549416dd.jpg",
                   "x-total": 6
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_8bdb973d",
+              "title": "时代歌曲",
+              "albums": [
+                {
+                  "id": "alb_00fe869f",
+                  "title": "2026歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 418392289,
+                    "seasonId": 8398871,
+                    "title": "2026歌曲合集",
+                    "url": "https://space.bilibili.com/418392289/channel/collectiondetail?sid=8398871&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:46:59Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6b8b3ad26a302dbef117cea74ed1bc3ba85f1eb2.jpg",
+                  "x-total": 422
                 }
               ],
               "items": []
