@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-12-02T16:36:14Z",
+    "updatedAt": "2026-12-03T07:39:32Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -55853,6 +55853,22 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/21a7a88c48b76196c9ac798380de77020908e311.jpg",
                   "x-total": 270
+                },
+                {
+                  "id": "alb_5a3d446a",
+                  "title": "法语歌曲专区",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 402957962,
+                    "seasonId": 8425679,
+                    "title": "法语歌曲专区",
+                    "url": "https://space.bilibili.com/402957962/channel/collectiondetail?sid=8425679&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:14:01Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/7e967b3edc6e0ce6332310bf2e69c884cbbf2366.jpg",
+                  "x-total": 45
                 }
               ],
               "items": []
@@ -56355,6 +56371,443 @@
           "id": "alb_610afc7a",
           "title": "纯音乐",
           "albums": [
+            {
+              "id": "alb_f30eefad",
+              "title": "古典音乐",
+              "albums": [
+                {
+                  "id": "alb_fef75d3a",
+                  "title": "古典音乐赏析",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546828630919419,
+                    "seasonId": 8154570,
+                    "title": "古典音乐赏析",
+                    "url": "https://space.bilibili.com/3546828630919419/channel/collectiondetail?sid=8154570&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:17:06Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6dfd2e0edf0fa0e3e13ca482993a6908a82087b8.jpg",
+                  "x-total": 7
+                },
+                {
+                  "id": "alb_cc8efc9f",
+                  "title": "小提琴家 穆特 演奏合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 7878817,
+                    "title": "小提琴家 穆特 演奏合集",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=7878817&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:17:54Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ecd6548de9e511b9977d81ed66cb516f58a889bc.jpg",
+                  "x-total": 27
+                },
+                {
+                  "id": "alb_a48ab15a",
+                  "title": "钢琴家 基辛 演奏合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 7752652,
+                    "title": "钢琴家 基辛 演奏合集",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=7752652&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:18:11Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/54ebf1d724757084b04b100d84fd3cd85ecb2822.jpg",
+                  "x-total": 15
+                },
+                {
+                  "id": "alb_ff5c287d",
+                  "title": "钢琴家 席夫 演奏合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 7674661,
+                    "title": "钢琴家 席夫 演奏合集",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=7674661&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:18:30Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/d6909d6cf9f87160bc43bcc7b3e897415448702f.jpg",
+                  "x-total": 7
+                },
+                {
+                  "id": "alb_9f9383b0",
+                  "title": "贝多芬交响曲全集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 4524020,
+                    "title": "贝多芬交响曲全集",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=4524020&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:19:42Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/b02fb246b7833dac59827a94df79fcec3374aa8f.jpg",
+                  "x-total": 9
+                },
+                {
+                  "id": "alb_aca6125a",
+                  "title": "齐默尔曼",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 4211719,
+                    "title": "齐默尔曼",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=4211719&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:20:02Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/f104a2c0e2624771ba783bc2659949891b8ddee6.jpg",
+                  "x-total": 15
+                },
+                {
+                  "id": "alb_58e246c4",
+                  "title": "[中字]【海顿】创世记",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 4190729,
+                    "title": "[中字]【海顿】创世记",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=4190729&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:20:19Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/7380088e710190af5a487f74fbc89c79e2543faa.jpg",
+                  "x-total": 3
+                },
+                {
+                  "id": "alb_6c615d9b",
+                  "title": "德沃夏克第九交响曲 卡拉扬维也纳爱乐乐团",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 3917499,
+                    "title": "德沃夏克第九交响曲 卡拉扬维也纳爱乐乐团",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=3917499&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:20:30Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/898175decaffb3d53109232676c168a8f7a8b626.jpg",
+                  "x-total": 4
+                },
+                {
+                  "id": "alb_eb03f803",
+                  "title": "柏林森林音乐会",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 3764922,
+                    "title": "柏林森林音乐会",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=3764922&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:21:16Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/d08ef3b3cbc7698abf72aef77a6fcfa91f435c1a.jpg",
+                  "x-total": 26
+                },
+                {
+                  "id": "alb_26dc2d48",
+                  "title": "柴可夫斯基《叶甫盖尼·奥涅金》",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 3764881,
+                    "title": "柴可夫斯基《叶甫盖尼·奥涅金》",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=3764881&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:21:34Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/3effd6da87fdaed8859cf438b713546ba31a859c.jpg",
+                  "x-total": 3
+                },
+                {
+                  "id": "alb_83fae505",
+                  "title": "贝多芬交响曲和序曲",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 3397644,
+                    "title": "贝多芬交响曲和序曲",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=3397644&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:21:56Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ce900b89904c86022e24a37a1a2b885bdcc07d03.jpg",
+                  "x-total": 16
+                },
+                {
+                  "id": "alb_d9f38a9c",
+                  "title": "德沃夏克第九交响曲",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 3359859,
+                    "title": "德沃夏克第九交响曲",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=3359859&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:22:14Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/4e7d295d5341041a3415a09e9b835cc522257dfb.jpg",
+                  "x-total": 4
+                },
+                {
+                  "id": "alb_d80a1801",
+                  "title": "施特劳斯·拉德斯基进行曲",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 3253566,
+                    "title": "施特劳斯·拉德斯基进行曲",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=3253566&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:22:43Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/83c47482976c6f6b0de6b84cae1ed289e6c195b0.jpg",
+                  "x-total": 4
+                },
+                {
+                  "id": "alb_622a6227",
+                  "title": "贝多芬【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 431918,
+                    "title": "贝多芬【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=431918&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:23:01Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/f648e0edd405e564ac8a2327278eaed7839966e9.jpg",
+                  "x-total": 107
+                },
+                {
+                  "id": "alb_a6ef7a03",
+                  "title": "莫扎特【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 436932,
+                    "title": "莫扎特【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=436932&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:23:21Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/cb197d53d4d3ecce910e56e3b43bdf53024605d8.jpg",
+                  "x-total": 74
+                },
+                {
+                  "id": "alb_f210df2a",
+                  "title": "海顿【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 444191,
+                    "title": "海顿【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=444191&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:23:34Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/518aa226e90d7c3fb2c4021c92f367abc9343850.jpg",
+                  "x-total": 12
+                },
+                {
+                  "id": "alb_a385eb35",
+                  "title": "马勒【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 431910,
+                    "title": "马勒【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=431910&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:23:48Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/2ee2613c190d3c28a5636fe71fc3a316790494ec.jpg",
+                  "x-total": 17
+                },
+                {
+                  "id": "alb_294422b2",
+                  "title": "卡拉扬【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 431887,
+                    "title": "卡拉扬【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=431887&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:24:03Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/7084e632a55eb049ada79b14363ab0e175662feb.jpg",
+                  "x-total": 26
+                },
+                {
+                  "id": "alb_bcf48034",
+                  "title": "柴可夫斯基【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 436887,
+                    "title": "柴可夫斯基【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=436887&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:24:17Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/807c2301ce827b8497333a637516dd6bff50ba1d.jpg",
+                  "x-total": 78
+                },
+                {
+                  "id": "alb_530316cb",
+                  "title": "巴赫【古典音乐必听曲目】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 436915,
+                    "title": "巴赫【古典音乐必听曲目】",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=436915&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:24:33Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/4b93ff67b671c7bdb044458ee7084b2ea7de9fa9.jpg",
+                  "x-total": 71
+                },
+                {
+                  "id": "alb_40461c26",
+                  "title": "小提琴 | 大提琴 | 钢琴 | 美声 | 交响乐 | 古典音乐",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 424127064,
+                    "seasonId": 436989,
+                    "title": "小提琴 | 大提琴 | 钢琴 | 美声 | 交响乐 | 古典音乐",
+                    "url": "https://space.bilibili.com/424127064/channel/collectiondetail?sid=436989&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:25:25Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/2a0ff81a9211bd2326c7fef83dbe1120623618f0.jpg",
+                  "x-total": 33
+                },
+                {
+                  "id": "alb_524405f3",
+                  "title": "【古典音乐、交响乐100首】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/931a7f55ef3ba76d7abc94f0a7ee8f985e8dda17.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1dh411i7oB",
+                    "title": "【古典音乐、交响乐100首】",
+                    "pages": 100,
+                    "updatedAt": "2026-12-03T07:31:10Z"
+                  }
+                },
+                {
+                  "id": "alb_1de31030",
+                  "title": "Berliner Philharmoniker 柏林爱乐乐团",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 389195856,
+                    "seasonId": 6537432,
+                    "title": "Berliner Philharmoniker 柏林爱乐乐团",
+                    "url": "https://space.bilibili.com/389195856/channel/collectiondetail?sid=6537432&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:33:59Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/eff20421fcb51fe04f336f975e53ee2834ef5ef6.jpg",
+                  "x-total": 851
+                },
+                {
+                  "id": "alb_5ebcdc1f",
+                  "title": "Live At Montreux 蒙特勒爵士音乐节",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 389195856,
+                    "seasonId": 7602037,
+                    "title": "Live At Montreux 蒙特勒爵士音乐节",
+                    "url": "https://space.bilibili.com/389195856/channel/collectiondetail?sid=7602037&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:34:30Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/8c9e2eb5b8227ef8d39befe24e492f76f9af8e30.jpg",
+                  "x-total": 82
+                },
+                {
+                  "id": "alb_6eb2de84",
+                  "title": "Summer Night Concert 美泉宫音乐会",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 389195856,
+                    "seasonId": 2426218,
+                    "title": "Summer Night Concert 美泉宫音乐会",
+                    "url": "https://space.bilibili.com/389195856/channel/collectiondetail?sid=2426218&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:34:54Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/cd67966f157b43cfe94b147fff2e3b92d9fa3f23.jpg",
+                  "x-total": 14
+                },
+                {
+                  "id": "alb_ab556de3",
+                  "title": "柏林森林音乐会 1998-2022",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 389195856,
+                    "seasonId": 2107626,
+                    "title": "柏林森林音乐会 1998-2022",
+                    "url": "https://space.bilibili.com/389195856/channel/collectiondetail?sid=2107626&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:35:09Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/c999ffe4b2ae63329b3b9638239ac5ecaf686a69.jpg",
+                  "x-total": 24
+                },
+                {
+                  "id": "alb_184bdf41",
+                  "title": "维也纳新年音乐会",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 389195856,
+                    "seasonId": 3730164,
+                    "title": "维也纳新年音乐会",
+                    "url": "https://space.bilibili.com/389195856/channel/collectiondetail?sid=3730164&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-03T07:35:30Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/9a76d89b2afd47aca453adc80147cf55056240ce.jpg",
+                  "x-total": 32
+                }
+              ],
+              "items": []
+            },
             {
               "id": "alb_bb80ab13",
               "title": "纯音乐",
