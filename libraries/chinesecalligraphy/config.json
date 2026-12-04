@@ -5,7 +5,7 @@
     "name": "chinesecalligraphy",
     "version": "0.1.0",
     "createdAt": "2026-12-04T05:08:43Z",
-    "updatedAt": "2026-12-04T06:17:19Z",
+    "updatedAt": "2026-12-04T07:03:35Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -113,6 +113,22 @@
               },
               "cover": "https://i0.hdslb.com/bfs/archive/cb2db2f136b4e1a176d167e506d1e72ab8c16f15.jpg",
               "x-total": 309
+            },
+            {
+              "id": "alb_dc42f4f3",
+              "title": "北大书法公开课-2025春",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546388277233783,
+                "title": "北大书法公开课-2025春",
+                "url": "https://space.bilibili.com/3546388277233783/channel/collectiondetail?sid=4887105&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T06:34:02Z",
+                "seasonId": 4887105
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/dff300623017e98780f095a262a83d5b49bf7f17.jpg",
+              "x-total": 16
             }
           ],
           "items": []
@@ -162,9 +178,71 @@
                 "pages": 18,
                 "updatedAt": "2026-12-04T05:18:29Z"
               }
+            },
+            {
+              "id": "alb_bcd20e23",
+              "title": "一看就懂的中国艺术史",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 596342591,
+                "title": "一看就懂的中国艺术史",
+                "url": "https://space.bilibili.com/596342591/channel/collectiondetail?sid=377353&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T06:23:07Z",
+                "seasonId": 377353
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/8a49649c3d88a9187edc946cde251ab845faef1f.jpg",
+              "x-total": 224
+            },
+            {
+              "id": "alb_bd29f374",
+              "title": "中国书法史【陆续更新中】",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 288274181,
+                "title": "中国书法史【陆续更新中】",
+                "url": "https://space.bilibili.com/288274181/channel/collectiondetail?sid=9155048&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T06:23:57Z",
+                "seasonId": 9155048
+              },
+              "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 20
+            },
+            {
+              "id": "alb_47af6e86",
+              "title": "中华之光·传世书画系列",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1866549385,
+                "title": "中华之光·传世书画系列",
+                "url": "https://space.bilibili.com/1866549385/channel/collectiondetail?sid=842319&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T06:37:32Z",
+                "seasonId": 842319
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/3646593a3a60ed5fae4a68d0517314e45b6043d3.jpg",
+              "x-total": 7
             }
           ],
-          "items": []
+          "items": [
+            {
+              "bvid": "BV1YZWg62EUz",
+              "aid": 117592446475151,
+              "cid": 43493231339,
+              "title": "法史一千八百年，站在最顶上的，我只认五个人。其中一个，被骂了七百年。",
+              "cover": "https://i0.hdslb.com/bfs/archive/96e49ce9e87d03995204f7595e55cd2d19237d98.jpg",
+              "durationSeconds": 334,
+              "upName": "聿晋书法",
+              "upMid": 382513867,
+              "publishedAt": "2026-11-10T13:48:40Z",
+              "kind": "video",
+              "id": "vid_d5b406c7"
+            }
+          ]
         },
         {
           "id": "alb_751362e5",
@@ -271,6 +349,22 @@
                     "pages": 100,
                     "updatedAt": "2026-12-04T05:27:10Z"
                   }
+                },
+                {
+                  "id": "alb_d37582e0",
+                  "title": "瘦金体3000字【合集】",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 49968496,
+                    "title": "瘦金体3000字【合集】",
+                    "url": "https://space.bilibili.com/49968496/channel/collectiondetail?sid=2639495&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T06:59:59Z",
+                    "seasonId": 2639495
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/13fd126dceb5e77f3cc7d566078590235e1591b6.jpg",
+                  "x-total": 5
                 }
               ],
               "items": []
@@ -348,6 +442,24 @@
                     }
                   ],
                   "items": []
+                },
+                {
+                  "id": "alb_43ed5d7d",
+                  "title": "楷书",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "alb_ea537c20",
+                  "title": "草书",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "alb_1c5f2904",
+                  "title": "行书",
+                  "albums": [],
+                  "items": []
                 }
               ],
               "items": []
@@ -362,19 +474,332 @@
             {
               "id": "alb_a38e66be",
               "title": "李斯（前284-前208）",
-              "albums": [],
-              "items": []
+              "albums": [
+                {
+                  "id": "alb_4e2605f6",
+                  "title": "篆书-秦篆·李斯-峄山碑",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/6caddab5f25441426797171661d9ed90b449d9eb.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1Er4y1w7yy",
+                    "title": "篆书-秦篆·李斯-峄山碑",
+                    "pages": 40,
+                    "updatedAt": "2026-12-04T06:18:56Z"
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV18G41137X4",
+                  "aid": 430519023,
+                  "cid": 1246488563,
+                  "title": "李斯和小篆（完整版）",
+                  "cover": "https://i1.hdslb.com/bfs/archive/8a7f3062dfca85b77fe77d050d0daff62400d352.jpg",
+                  "durationSeconds": 1585,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2022-09-13T15:23:13Z",
+                  "kind": "video",
+                  "id": "vid_010239d1"
+                },
+                {
+                  "bvid": "BV14S4y1B7yA",
+                  "aid": 727159114,
+                  "cid": 738323387,
+                  "title": "中国书法史上第一位书法家是秦朝承相李斯，被鲁迅称为中国书法的鼻祖",
+                  "cover": "https://i1.hdslb.com/bfs/archive/acd18a65a8b27ff8ca911012109e209cc60597b8.jpg",
+                  "durationSeconds": 85,
+                  "upName": "书画漫笔",
+                  "upMid": 1550539902,
+                  "publishedAt": "2022-06-05T02:02:15Z",
+                  "kind": "video",
+                  "id": "vid_dc3ec08d"
+                },
+                {
+                  "bvid": "BV1gx421C7aK",
+                  "aid": 1751680751,
+                  "cid": 1467834544,
+                  "title": "李斯 泰山刻石#李斯#泰山刻石#李斯篆书 #篆书#书法作品欣赏",
+                  "cover": "https://i1.hdslb.com/bfs/archive/d5c0d73bd30e4f62c7c883841d5e996b7450894c.jpg",
+                  "durationSeconds": 76,
+                  "upName": "三良书法篆刻",
+                  "upMid": 26394503,
+                  "publishedAt": "2024-03-12T13:29:43Z",
+                  "kind": "video",
+                  "id": "vid_c5e32be0"
+                },
+                {
+                  "bvid": "BV1PPkVBjE3V",
+                  "aid": 115925244186976,
+                  "cid": 35496659103,
+                  "title": "中国书法大会：李斯《泰山刻石》",
+                  "cover": "https://i2.hdslb.com/bfs/archive/36249ce6dbd44df2cadd2cbaabb70c22235ef6d3.jpg",
+                  "durationSeconds": 1984,
+                  "upName": "赵良书法",
+                  "upMid": 2093572290,
+                  "publishedAt": "2026-01-28T09:30:00Z",
+                  "kind": "video",
+                  "id": "vid_4299630a"
+                },
+                {
+                  "bvid": "BV1JGNh6PELE",
+                  "aid": 116918925204191,
+                  "cid": 39950549866,
+                  "title": "李斯《峄山碑》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/1404a49b5c593194523ebd0c0a1824099249bc81.jpg",
+                  "durationSeconds": 108,
+                  "upName": "全景书法",
+                  "upMid": 331909397,
+                  "publishedAt": "2026-07-15T00:00:00Z",
+                  "kind": "video",
+                  "id": "vid_36a300be"
+                },
+                {
+                  "bvid": "BV1Kg4y1L7JN",
+                  "aid": 826010968,
+                  "cid": 1127814999,
+                  "title": "李斯《泰山刻石》全文朗读翻译 镇中张志新朗读",
+                  "cover": "https://i1.hdslb.com/bfs/archive/f19454c84d788dc88d03373f87ebd37feaf83274.jpg",
+                  "durationSeconds": 294,
+                  "upName": "镇中张志新",
+                  "upMid": 1454331253,
+                  "publishedAt": "2023-05-13T00:44:02Z",
+                  "kind": "video",
+                  "id": "vid_bcbde3ae"
+                },
+                {
+                  "bvid": "BV18o4y1V7AV",
+                  "aid": 398528380,
+                  "cid": 1128841288,
+                  "title": "秦李斯《峄山碑》全文朗读翻译 小篆学习入门最佳范本 镇中张志新朗读",
+                  "cover": "https://i1.hdslb.com/bfs/archive/451b3263ef7413369d0cb6070cb91e0403db3df9.jpg",
+                  "durationSeconds": 211,
+                  "upName": "镇中张志新",
+                  "upMid": 1454331253,
+                  "publishedAt": "2023-05-13T17:17:33Z",
+                  "kind": "video",
+                  "id": "vid_d0a1cbf9"
+                },
+                {
+                  "bvid": "BV1xKL2zfEgW",
+                  "aid": 114415697401052,
+                  "cid": 29662707931,
+                  "title": "书法的开山之作，大秦帝国\"书同文\"的第一书法，李斯《峄山刻石》文化瑰宝",
+                  "cover": "https://i2.hdslb.com/bfs/archive/2c06e3e62812a73bfb1841ae5bf9b129ef6bf85a.jpg",
+                  "durationSeconds": 186,
+                  "upName": "墨砚堂书画",
+                  "upMid": 3461567221860589,
+                  "publishedAt": "2025-05-08T23:30:00Z",
+                  "kind": "video",
+                  "id": "vid_5d2b0c43"
+                },
+                {
+                  "bvid": "BV1L54y1s7yb",
+                  "aid": 843698221,
+                  "cid": 282901620,
+                  "title": "慕课丨古典书法：李斯《峄山碑》之国字",
+                  "cover": "https://i0.hdslb.com/bfs/archive/80f3812c30c5c9b64442ae26905530ff150b5fc0.jpg",
+                  "durationSeconds": 116,
+                  "upName": "宁武",
+                  "upMid": 12497616,
+                  "publishedAt": "2021-01-15T15:07:08Z",
+                  "kind": "video",
+                  "id": "vid_1c5c2187"
+                }
+              ]
             },
             {
               "id": "alb_f3bfc0fa",
               "title": "钟繇（151-230）",
               "albums": [],
-              "items": []
+              "items": [
+                {
+                  "bvid": "BV1xHnHzgEP1",
+                  "aid": 115276033034563,
+                  "cid": 32674743797,
+                  "title": "26钟繇：楷书鼻祖 神韵典范",
+                  "cover": "https://i2.hdslb.com/bfs/archive/1779e4461fd6f5f5519e6f1ea2cf53f1b29a79d5.jpg",
+                  "durationSeconds": 1331,
+                  "upName": "陈忠建书法学堂",
+                  "upMid": 278761627,
+                  "publishedAt": "2025-09-27T11:35:33Z",
+                  "kind": "video",
+                  "id": "vid_2ed098a8"
+                },
+                {
+                  "bvid": "BV1AM411k7Sd",
+                  "aid": 520521905,
+                  "cid": 1249345200,
+                  "title": "钟繇（上）钟繇刨开别人的坟墓得到书法秘籍，是真的吗？",
+                  "cover": "https://i0.hdslb.com/bfs/archive/918fe41c4ea8a81bf09ce853dffc39db51d687e5.jpg",
+                  "durationSeconds": 1508,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2022-11-25T05:48:36Z",
+                  "kind": "video",
+                  "id": "vid_c9f67460"
+                },
+                {
+                  "bvid": "BV1oY411R7T9",
+                  "aid": 263001365,
+                  "cid": 1249376481,
+                  "title": "钟繇（下）《宣示表》是王羲之成为“书圣”的敲门砖，钟繇是如何创立楷书的？",
+                  "cover": "https://i0.hdslb.com/bfs/archive/81226ebbf0d6952d075697d26367f50042b6a1e8.jpg",
+                  "durationSeconds": 1102,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2022-11-27T04:33:01Z",
+                  "kind": "video",
+                  "id": "vid_c8bb4fdd"
+                },
+                {
+                  "bvid": "BV1uE411o7Fk",
+                  "aid": 71251454,
+                  "cid": 123454099,
+                  "title": "钟繇小楷 基本笔法（一）短横",
+                  "cover": "https://i0.hdslb.com/bfs/archive/7cef24910d8151352e59f6cb79b2bc05bb1e53ab.jpg",
+                  "durationSeconds": 10,
+                  "upName": "汩九侯",
+                  "upMid": 382750414,
+                  "publishedAt": "2019-10-14T15:29:43Z",
+                  "kind": "video",
+                  "id": "vid_ec2df43e"
+                },
+                {
+                  "bvid": "BV1zE411C7Dk",
+                  "aid": 71434640,
+                  "cid": 123777260,
+                  "title": "钟繇小楷基本笔法（二）长横",
+                  "cover": "https://i2.hdslb.com/bfs/archive/460bd2c791bb66ae8ff982eea2bb81076f3098dc.jpg",
+                  "durationSeconds": 10,
+                  "upName": "汩九侯",
+                  "upMid": 382750414,
+                  "publishedAt": "2019-10-16T11:26:13Z",
+                  "kind": "video",
+                  "id": "vid_4edb9157"
+                },
+                {
+                  "bvid": "BV1zE411h7TE",
+                  "aid": 73843979,
+                  "cid": 126314202,
+                  "title": "钟繇小楷基本笔法（三）短竖",
+                  "cover": "https://i2.hdslb.com/bfs/archive/4476119d9e2735f65baf02cb519808a79c26371e.jpg",
+                  "durationSeconds": 7,
+                  "upName": "汩九侯",
+                  "upMid": 382750414,
+                  "publishedAt": "2019-10-29T10:50:20Z",
+                  "kind": "video",
+                  "id": "vid_a236a3fb"
+                },
+                {
+                  "bvid": "BV1zE411h7j2",
+                  "aid": 73844526,
+                  "cid": 126315266,
+                  "title": "钟繇小楷基本笔法（四）长竖",
+                  "cover": "https://i2.hdslb.com/bfs/archive/27d50dd5a7ecbb940e335e7ebd7abf6918d672d2.jpg",
+                  "durationSeconds": 9,
+                  "upName": "汩九侯",
+                  "upMid": 382750414,
+                  "publishedAt": "2019-10-29T10:55:33Z",
+                  "kind": "video",
+                  "id": "vid_fcfb0e53"
+                },
+                {
+                  "bvid": "BV1v9Kv6yERT",
+                  "aid": 116944342617042,
+                  "cid": 40088503555,
+                  "title": "钟繇小楷《宣示表》：边讲解边示范，太适合初学者了！明白通透",
+                  "cover": "https://i2.hdslb.com/bfs/archive/cbe3332454cc898a121a08ca01e589bfbe92dad9.jpg",
+                  "durationSeconds": 210,
+                  "upName": "鸿雪书画",
+                  "upMid": 412695332,
+                  "publishedAt": "2026-07-29T00:51:00Z",
+                  "kind": "video",
+                  "id": "vid_41c37458"
+                }
+              ]
             },
             {
               "id": "alb_f485c79b",
               "title": "王羲之（303-361）",
-              "albums": [],
+              "albums": [
+                {
+                  "id": "alb_c8ff4ad1",
+                  "title": "王羲之-集字圣教序1-100行",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/9e5f625841c8dcbf22e9cebcd4f51becc7b54e7a.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1V4411R7TD",
+                    "title": "王羲之-集字圣教序1-100行",
+                    "pages": 100,
+                    "updatedAt": "2026-12-04T06:29:49Z"
+                  }
+                },
+                {
+                  "id": "alb_440b8da6",
+                  "title": "杨科云老师讲《怀仁集王羲之圣教序》全文逐字精讲课程",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1270158834,
+                    "title": "杨科云老师讲《怀仁集王羲之圣教序》全文逐字精讲课程",
+                    "url": "https://space.bilibili.com/1270158834/channel/collectiondetail?sid=8123928&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T06:30:34Z",
+                    "seasonId": 8123928
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ace934547358b947b06441bc2b192546d4a33a20.jpg",
+                  "x-total": 155
+                },
+                {
+                  "id": "alb_758adbc3",
+                  "title": "集王圣教序",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 296013532,
+                    "title": "集王圣教序",
+                    "url": "https://space.bilibili.com/296013532/channel/collectiondetail?sid=7387573&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T06:30:51Z",
+                    "seasonId": 7387573
+                  },
+                  "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 3
+                },
+                {
+                  "id": "alb_a3662694",
+                  "title": "【王羲之】兰亭序临摹示范（完整版）",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/458b1b4376e8dd1c69867414e6f9f09399b7151d.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1oE411b7mq",
+                    "title": "【王羲之】兰亭序临摹示范（完整版）",
+                    "pages": 66,
+                    "updatedAt": "2026-12-04T06:31:09Z"
+                  }
+                },
+                {
+                  "id": "alb_93ff78e1",
+                  "title": "【书画教学】王羲之书法《蘭亭序》陈忠建临摹教学28讲",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/dd55925cb6746553016f9abd13fd50eaaf6e3089.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV165411b7vv",
+                    "title": "【书画教学】王羲之书法《蘭亭序》陈忠建临摹教学28讲",
+                    "pages": 28,
+                    "updatedAt": "2026-12-04T06:31:50Z"
+                  }
+                }
+              ],
               "items": []
             },
             {
@@ -404,7 +829,22 @@
             {
               "id": "alb_d6f1fac1",
               "title": "颜真卿（709-784）",
-              "albums": [],
+              "albums": [
+                {
+                  "id": "alb_1ec8869c",
+                  "title": "颜真卿《多宝塔碑》基本笔法",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/3c2a1f44e779d4d191e970856af2dfae1868a9a6.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1ub411H7tr",
+                    "title": "颜真卿《多宝塔碑》基本笔法",
+                    "pages": 10,
+                    "updatedAt": "2026-12-04T06:32:43Z"
+                  }
+                }
+              ],
               "items": []
             },
             {
@@ -450,10 +890,207 @@
               "items": []
             },
             {
+              "id": "alb_d8330b4f",
+              "title": "赵佶（宋徽宗）（1082-1135）",
+              "albums": [
+                {
+                  "id": "alb_bd46bced",
+                  "title": "（12节全）宋徽宗*瘦金体教学课/书法自学教程/专业课系统课/零基础新手小白入门",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/62167d70a9f3571130369e3e1cc4c07a7bbe4d6f.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1enEQzvEae",
+                    "title": "（12节全）宋徽宗*瘦金体教学课/书法自学教程/专业课系统课/零基础新手小白入门/赵佶/练字笔画",
+                    "pages": 12,
+                    "updatedAt": "2026-12-04T06:55:26Z"
+                  }
+                },
+                {
+                  "id": "alb_9da91b01",
+                  "title": "【毛笔瘦金体-笔画教程】合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/4dd8a79a7e1530d9a9362022862eb61241d53627.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV15z4y1171n",
+                    "title": "【毛笔瘦金体-笔画教程】合集",
+                    "pages": 18,
+                    "updatedAt": "2026-12-04T06:56:34Z"
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV1EZmLYKEAr",
+                  "aid": 113306320766837,
+                  "cid": 26291667143,
+                  "title": "中国美术史-宋代书法家宋徽宗(蒋勋)",
+                  "cover": "https://i1.hdslb.com/bfs/archive/7fc9fdef88710563a40bb2d79992bbe42037c078.jpg",
+                  "durationSeconds": 1049,
+                  "upName": "乐在听书1",
+                  "upMid": 417064106,
+                  "publishedAt": "2024-10-14T14:57:07Z",
+                  "kind": "video",
+                  "id": "vid_b4445317"
+                },
+                {
+                  "bvid": "BV1B5411V76S",
+                  "aid": 457801721,
+                  "cid": 256979277,
+                  "title": "北宋 赵佶 楷书千字文 - 宋徽宗独创瘦金体",
+                  "cover": "https://i2.hdslb.com/bfs/archive/124fc46fd8a78cc06a67451defbac8acd999d06e.jpg",
+                  "durationSeconds": 470,
+                  "upName": "书画大观园",
+                  "upMid": 675880113,
+                  "publishedAt": "2020-11-18T00:17:01Z",
+                  "kind": "video",
+                  "id": "vid_77015786"
+                },
+                {
+                  "bvid": "BV1RisHzeEBx",
+                  "aid": 115428470819516,
+                  "cid": 33350814106,
+                  "title": "宋徽宗 赵佶 全作品欣赏 | 还原宋代美学表达呈现 | 大宋之世 | 书法、花鸟画、人物画",
+                  "cover": "https://i1.hdslb.com/bfs/archive/41f185d5a0aea8f32ed2a1aa3287b3d2608ce3f0.jpg",
+                  "durationSeconds": 9726,
+                  "upName": "Einsame-Hasser",
+                  "upMid": 103236200,
+                  "publishedAt": "2025-10-24T10:20:20Z",
+                  "kind": "video",
+                  "id": "vid_ee0d09a8"
+                },
+                {
+                  "bvid": "BV1mRRxYYEot",
+                  "aid": 114128521789666,
+                  "cid": 28765195031,
+                  "title": "宋徽宗（赵佶）| 北宋之世 | 中国美术 | 生平全作品赏析",
+                  "cover": "https://i2.hdslb.com/bfs/archive/c75630cc1b0ce9c6dc112cadce1a1bba951d20b5.jpg",
+                  "durationSeconds": 17209,
+                  "upName": "Einsame-Hasser",
+                  "upMid": 103236200,
+                  "publishedAt": "2025-03-08T21:33:16Z",
+                  "kind": "video",
+                  "id": "vid_d8c02874"
+                },
+                {
+                  "bvid": "BV1354y167ba",
+                  "aid": 842940800,
+                  "cid": 260379152,
+                  "title": "宋徽宗《瑞鹤图》古代名画分享",
+                  "cover": "https://i2.hdslb.com/bfs/archive/cfd229e9ecefa7a0ef7cd256e40bf13ba1fa5098.jpg",
+                  "durationSeconds": 2540,
+                  "upName": "闪光电锯",
+                  "upMid": 287467607,
+                  "publishedAt": "2020-11-27T15:18:36Z",
+                  "kind": "video",
+                  "id": "vid_32d8ed25"
+                },
+                {
+                  "bvid": "BV1rU4y1L7N4",
+                  "aid": 673328223,
+                  "cid": 344384883,
+                  "title": "宋徽宗《秾芳诗帖》传世仅见大字瘦金书五言律诗墨迹简介",
+                  "cover": "https://i0.hdslb.com/bfs/archive/f43ab4f2581f0d785399f98588861e789b961717.jpg",
+                  "durationSeconds": 1433,
+                  "upName": "闪光电锯",
+                  "upMid": 287467607,
+                  "publishedAt": "2021-05-26T09:46:21Z",
+                  "kind": "video",
+                  "id": "vid_204675a4"
+                },
+                {
+                  "bvid": "BV1Wrsr6XEFU",
+                  "aid": 117631772335544,
+                  "cid": 43685708292,
+                  "title": "宋徽宗 赵佶《草书千字文》「狂草」",
+                  "cover": "https://i0.hdslb.com/bfs/archive/2eeec483c6a2c282d97199555266e11279c28ad7.jpg",
+                  "durationSeconds": 39,
+                  "upName": "爱中国古体字",
+                  "upMid": 3546863898724897,
+                  "publishedAt": "2026-11-17T12:30:12Z",
+                  "kind": "video",
+                  "id": "vid_9ba23114"
+                },
+                {
+                  "bvid": "BV1Mz4y1u7nG",
+                  "aid": 574914567,
+                  "cid": 1240287498,
+                  "title": "宋徽宗（赵佶）.《蔡行敕卷》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/494ff3bb8da2ac0ed5b80195a302d2dd74047a9b.jpg",
+                  "durationSeconds": 182,
+                  "upName": "荒野星空下",
+                  "upMid": 400264781,
+                  "publishedAt": "2023-08-19T22:59:01Z",
+                  "kind": "video",
+                  "id": "vid_344337c9"
+                }
+              ]
+            },
+            {
               "id": "alb_34d083dd",
               "title": "赵孟頫（1254-1322）",
-              "albums": [],
-              "items": []
+              "albums": [
+                {
+                  "id": "alb_1af32357",
+                  "title": "赵孟頫《胆巴碑》1-100行",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/21c78f5780e69b36af0231b9cda00239488b0415.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1x4411H7SC",
+                    "title": "赵孟頫《胆巴碑》1-100行",
+                    "pages": 100,
+                    "updatedAt": "2026-12-04T06:33:07Z"
+                  }
+                },
+                {
+                  "id": "alb_132f7fab",
+                  "title": "【行书】赵孟頫体系课：由楷到行全88集（完整版私）",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/724d535d7300f54e2970177998ccf3f2f7e2390c.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1QhaV63EB5",
+                    "title": "【行书】赵孟頫体系课：由楷到行全88集（完整版私）",
+                    "pages": 24,
+                    "updatedAt": "2026-12-04T06:34:41Z"
+                  }
+                },
+                {
+                  "id": "alb_1fe27d77",
+                  "title": "行书【赵孟頫 · 洛神赋】| 共11集已完结",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/2715c57097375511622cc6f8350d6c364955867b.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1v3411a7Pc",
+                    "title": "行书【赵孟頫 · 洛神赋】| 共11集已完结",
+                    "pages": 11,
+                    "updatedAt": "2026-12-04T06:36:10Z"
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV12xMizSEHn",
+                  "aid": 114692756342465,
+                  "cid": 30529620785,
+                  "title": "赵孟頫行书《洛神赋》基础笔画慢速详细讲解",
+                  "cover": "https://i1.hdslb.com/bfs/archive/39f07a249c42f2cd642ea2fecef6ccf6902c0532.jpg",
+                  "durationSeconds": 192,
+                  "upName": "风吟执墨",
+                  "upMid": 3546882081033109,
+                  "publishedAt": "2025-06-16T11:22:05Z",
+                  "kind": "video",
+                  "id": "vid_bd185a2d"
+                }
+              ]
             },
             {
               "id": "alb_5205fdc2",
@@ -733,7 +1370,34 @@
                   "id": "alb_965e925e",
                   "title": "兰亭序",
                   "albums": [],
-                  "items": []
+                  "items": [
+                    {
+                      "bvid": "BV1vr4y1g77M",
+                      "aid": 770325185,
+                      "cid": 754623997,
+                      "title": "兰亭序，为什么天下第一？",
+                      "cover": "https://i1.hdslb.com/bfs/archive/c7fabf1388ec883ada863f87460a4ecf0da50c42.jpg",
+                      "durationSeconds": 374,
+                      "upName": "龙吟读画",
+                      "upMid": 1866549385,
+                      "publishedAt": "2022-06-24T08:36:00Z",
+                      "kind": "video",
+                      "id": "vid_9c59edfd"
+                    },
+                    {
+                      "bvid": "BV1g84y167EX",
+                      "aid": 605842732,
+                      "cid": 911881920,
+                      "title": "难得一见的《兰亭序》真迹，气息高古，笔法玄妙，神龙本不如它",
+                      "cover": "https://i0.hdslb.com/bfs/archive/cec882d24b0cf18ea3f5a1a871365611c93cde04.jpg",
+                      "durationSeconds": 45,
+                      "upName": "墨品书法网",
+                      "upMid": 3493075714313106,
+                      "publishedAt": "2022-12-04T06:26:55Z",
+                      "kind": "video",
+                      "id": "vid_e9938339"
+                    }
+                  ]
                 },
                 {
                   "id": "alb_de1da463",
