@@ -5,7 +5,7 @@
     "name": "chinesecalligraphy",
     "version": "0.1.0",
     "createdAt": "2026-12-04T05:08:43Z",
-    "updatedAt": "2026-12-04T07:03:35Z",
+    "updatedAt": "2026-12-04T09:48:43Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -115,20 +115,107 @@
               "x-total": 309
             },
             {
-              "id": "alb_dc42f4f3",
-              "title": "北大书法公开课-2025春",
+              "id": "alb_f4f8a4a1",
+              "title": "北大书法公开课",
+              "albums": [
+                {
+                  "id": "alb_2533cc3a",
+                  "title": "北大书法公开课-2023秋",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546388277233783,
+                    "title": "北大书法公开课-2023秋",
+                    "url": "https://space.bilibili.com/3546388277233783/channel/collectiondetail?sid=1827032&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T07:30:52Z",
+                    "seasonId": 1827032
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/830b0470014050b81d572753f00c46b62c2dc976.jpg",
+                  "x-total": 15
+                },
+                {
+                  "id": "alb_0e793c3e",
+                  "title": "北大书法公开课-2024春",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546388277233783,
+                    "title": "北大书法公开课-2024春",
+                    "url": "https://space.bilibili.com/3546388277233783/channel/collectiondetail?sid=2461664&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T07:31:07Z",
+                    "seasonId": 2461664
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/e0eea139f875b88c5a9bc0fc3f7350ec47b6919a.png",
+                  "x-total": 14
+                },
+                {
+                  "id": "alb_dc42f4f3",
+                  "title": "北大书法公开课-2025春",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546388277233783,
+                    "title": "北大书法公开课-2025春",
+                    "url": "https://space.bilibili.com/3546388277233783/channel/collectiondetail?sid=4887105&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T06:34:02Z",
+                    "seasonId": 4887105
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/dff300623017e98780f095a262a83d5b49bf7f17.jpg",
+                  "x-total": 16
+                },
+                {
+                  "id": "alb_632185f6",
+                  "title": "北大书法公开课-2025秋",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546388277233783,
+                    "title": "北大书法公开课-2025秋",
+                    "url": "https://space.bilibili.com/3546388277233783/channel/collectiondetail?sid=6329740&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T07:31:25Z",
+                    "seasonId": 6329740
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/8212d1a1b2b7b04cf9c331eda0991f2f72fe2e1e.jpg",
+                  "x-total": 15
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_8c155cc4",
+              "title": "孙过庭《书谱》的那些事儿",
               "albums": [],
               "items": [],
               "source": {
                 "kind": "collection",
-                "mid": 3546388277233783,
-                "title": "北大书法公开课-2025春",
-                "url": "https://space.bilibili.com/3546388277233783/channel/collectiondetail?sid=4887105&spm_id_from=333.788.0.0",
-                "updatedAt": "2026-12-04T06:34:02Z",
-                "seasonId": 4887105
+                "mid": 1152011729,
+                "title": "孙过庭《书谱》的那些事儿",
+                "url": "https://space.bilibili.com/1152011729/channel/collectiondetail?sid=191087&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T07:34:30Z",
+                "seasonId": 191087
               },
-              "cover": "https://archive.biliimg.com/bfs/archive/dff300623017e98780f095a262a83d5b49bf7f17.jpg",
-              "x-total": 16
+              "cover": "https://archive.biliimg.com/bfs/archive/4fc7c274430e907dfa41ad3364ff79a55d3e84ac.jpg",
+              "x-total": 27
+            },
+            {
+              "id": "alb_c7b3683a",
+              "title": "书法基础课",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 1117904126,
+                "title": "书法基础课",
+                "url": "https://space.bilibili.com/1117904126/channel/collectiondetail?sid=176053&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T07:46:10Z",
+                "seasonId": 176053
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/dd8b97d618550238f24d1d5108ecf799b92b8a73.jpg",
+              "x-total": 13
             }
           ],
           "items": []
@@ -189,7 +276,7 @@
                 "mid": 596342591,
                 "title": "一看就懂的中国艺术史",
                 "url": "https://space.bilibili.com/596342591/channel/collectiondetail?sid=377353&spm_id_from=333.788.0.0",
-                "updatedAt": "2026-12-04T06:23:07Z",
+                "updatedAt": "2026-12-04T07:45:17Z",
                 "seasonId": 377353
               },
               "cover": "https://archive.biliimg.com/bfs/archive/8a49649c3d88a9187edc946cde251ab845faef1f.jpg",
@@ -608,7 +695,9 @@
                   "kind": "video",
                   "id": "vid_1c5c2187"
                 }
-              ]
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-432883da.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_f3bfc0fa",
@@ -719,7 +808,9 @@
                   "kind": "video",
                   "id": "vid_41c37458"
                 }
-              ]
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-368cdbc1.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_f485c79b",
@@ -800,31 +891,513 @@
                   }
                 }
               ],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-d7a141b8.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_f1f65b4d",
               "title": "王献之（344-386）",
               "albums": [],
-              "items": []
+              "items": [
+                {
+                  "bvid": "BV1S9ZpBoEfV",
+                  "aid": 116071726060820,
+                  "cid": 36071083621,
+                  "title": "王献之书法赏析",
+                  "cover": "https://i0.hdslb.com/bfs/archive/f8c49d5a28a225c0464a62d70e303d430e42d5f1.jpg",
+                  "durationSeconds": 225,
+                  "upName": "近棠风书法",
+                  "upMid": 3546856749534152,
+                  "publishedAt": "2026-02-15T00:06:53Z",
+                  "kind": "video",
+                  "id": "vid_bd9a10bd"
+                },
+                {
+                  "bvid": "BV1WQimYgEfK",
+                  "aid": 113595006321031,
+                  "cid": 27180599621,
+                  "title": "王献之的《鸭头丸贴》被书法界称为一字千金",
+                  "cover": "https://i0.hdslb.com/bfs/archive/1cd65c793f953bc6517f85f87ecc22189ca204ff.jpg",
+                  "durationSeconds": 225,
+                  "upName": "文物考古匠",
+                  "upMid": 2106505827,
+                  "publishedAt": "2024-12-04T23:20:00Z",
+                  "kind": "video",
+                  "id": "vid_562c002e"
+                },
+                {
+                  "bvid": "BV1m841177pZ",
+                  "aid": 220462847,
+                  "cid": 900187558,
+                  "title": "大雨廔讲解王献之《中秋帖》",
+                  "cover": "https://i2.hdslb.com/bfs/archive/dacfe08d18030a3df4508a0fbb563954a4ba434e.jpg",
+                  "durationSeconds": 1922,
+                  "upName": "留心翰墨",
+                  "upMid": 267801816,
+                  "publishedAt": "2022-11-23T04:39:31Z",
+                  "kind": "video",
+                  "id": "vid_9b60fee5"
+                },
+                {
+                  "bvid": "BV1inksBPEEF",
+                  "aid": 115913818904443,
+                  "cid": 35456287159,
+                  "title": "王献之《草书九帖》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/2693dfb247b29e8e207f28a39d4a7d0dbc12ca4f.jpg",
+                  "durationSeconds": 223,
+                  "upName": "佘运章书法",
+                  "upMid": 1677488383,
+                  "publishedAt": "2026-01-18T02:52:18Z",
+                  "kind": "video",
+                  "id": "vid_d823b070"
+                },
+                {
+                  "bvid": "BV11h411F7RM",
+                  "aid": 228975553,
+                  "cid": 1138048966,
+                  "title": "王献之 敬祖帖",
+                  "cover": "https://i0.hdslb.com/bfs/archive/f2b2d6f4dc3e780462d60e4c7ef959435643fd6a.jpg",
+                  "durationSeconds": 647,
+                  "upName": "與羲書",
+                  "upMid": 353248414,
+                  "publishedAt": "2023-05-22T08:24:23Z",
+                  "kind": "video",
+                  "id": "vid_fb456f43"
+                },
+                {
+                  "bvid": "BV1LP411z7Us",
+                  "aid": 314831825,
+                  "cid": 1164509723,
+                  "title": "王献之 余杭帖",
+                  "cover": "https://i1.hdslb.com/bfs/archive/9afc07d07607977cbe8182abeed5fdd8aeb02bdf.jpg",
+                  "durationSeconds": 801,
+                  "upName": "與羲書",
+                  "upMid": 353248414,
+                  "publishedAt": "2023-06-15T10:45:09Z",
+                  "kind": "video",
+                  "id": "vid_48570774"
+                },
+                {
+                  "bvid": "BV15qrmBZEPX",
+                  "aid": 115909339453320,
+                  "cid": 35440300030,
+                  "title": "王献之的《洛神赋十三行》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/d28c8d668b3626f65a56d6622de1c4c3e0a544b3.jpg",
+                  "durationSeconds": 232,
+                  "upName": "佘运章书法",
+                  "upMid": 1677488383,
+                  "publishedAt": "2026-01-17T07:55:15Z",
+                  "kind": "video",
+                  "id": "vid_5b7da85b"
+                },
+                {
+                  "bvid": "BV12FxK6oEgC",
+                  "aid": 117511244748033,
+                  "cid": 43090837631,
+                  "title": "大观帖第九卷～王献之",
+                  "cover": "https://i1.hdslb.com/bfs/archive/84f26e4cb88d54a0353df4c9495d5f24d950fa50.jpg",
+                  "durationSeconds": 37,
+                  "upName": "脂梦斋",
+                  "upMid": 3493105258990153,
+                  "publishedAt": "2026-10-27T05:35:10Z",
+                  "kind": "video",
+                  "id": "vid_7bec6f9d"
+                },
+                {
+                  "bvid": "BV1zt4y177HQ",
+                  "aid": 985331167,
+                  "cid": 826048443,
+                  "title": "王献之《地黄汤帖》",
+                  "cover": "https://i0.hdslb.com/bfs/archive/48f9a1bb17c24f3aae37436ddde725b51350b3ea.jpg",
+                  "durationSeconds": 274,
+                  "upName": "白知雨",
+                  "upMid": 5470930,
+                  "publishedAt": "2022-09-07T03:23:01Z",
+                  "kind": "video",
+                  "id": "vid_25b4d866"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-72bcadd5.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_17fdb800",
               "title": "欧阳询（557-641）",
-              "albums": [],
-              "items": []
+              "albums": [
+                {
+                  "id": "alb_23840a7e",
+                  "title": "欧阳询《九成宫醴泉铭》碑文译文分享",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/072d0ff5aff968f7e293f128e91b1dbdbdb1cd15.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV16D4y1o7xy",
+                    "title": "欧阳询《九成宫醴泉铭》碑文译文分享",
+                    "pages": 2,
+                    "updatedAt": "2026-12-04T07:43:09Z"
+                  }
+                },
+                {
+                  "id": "alb_5263be18",
+                  "title": "欧阳询九成宫",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 441443264,
+                    "title": "欧阳询九成宫",
+                    "url": "https://space.bilibili.com/441443264/channel/collectiondetail?sid=8603189&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T07:43:53Z",
+                    "seasonId": 8603189
+                  },
+                  "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 4
+                },
+                {
+                  "id": "alb_095ce2bc",
+                  "title": "欧阳询｜ 楷书笔法",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/ac21b14c12d2ca195fa2c1f0125592c1a44b533b.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1F2rKYwEW1",
+                    "title": "欧阳询｜ 楷书笔法",
+                    "pages": 8,
+                    "updatedAt": "2026-12-04T07:47:08Z"
+                  }
+                },
+                {
+                  "id": "alb_03abe8cc",
+                  "title": "九成宫百字精讲课程【全210集】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/17310f7f684910a5581265d891d28f487efd0f2f.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1ViRHYcEM5",
+                    "title": "九成宫百字精讲课程【全210集】",
+                    "pages": 30,
+                    "updatedAt": "2026-12-04T07:48:09Z"
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV16EzFYMEZu",
+                  "aid": 113558801094094,
+                  "cid": 27069973946,
+                  "title": "崔老师唐楷欧阳询篇",
+                  "cover": "https://i1.hdslb.com/bfs/archive/5a59c18a0021601511169154feeb43775ebe5b4b.jpg",
+                  "durationSeconds": 8253,
+                  "upName": "慧_夜",
+                  "upMid": 43091976,
+                  "publishedAt": "2024-11-28T05:11:12Z",
+                  "kind": "video",
+                  "id": "vid_78b2e608"
+                },
+                {
+                  "bvid": "BV1dVbC6WEnA",
+                  "aid": 117098391017616,
+                  "cid": 40931295817,
+                  "title": "欧阳询《仲尼梦奠帖》解读及精讲临摹",
+                  "cover": "https://i0.hdslb.com/bfs/archive/d8de209ac7d4a36573979a33ac53e855e0023e68.jpg",
+                  "durationSeconds": 4269,
+                  "upName": "陈志亨",
+                  "upMid": 3546810389891873,
+                  "publishedAt": "2026-08-15T07:44:08Z",
+                  "kind": "video",
+                  "id": "vid_8fb2dde7"
+                },
+                {
+                  "bvid": "BV1BV411n7pZ",
+                  "aid": 417404291,
+                  "cid": 319880106,
+                  "title": "欧阳中石先生欧阳询楷书精讲",
+                  "cover": "https://i1.hdslb.com/bfs/archive/4d2324de0fab22eea093c5ec36617ac2135c24a5.png",
+                  "durationSeconds": 3038,
+                  "upName": "萧然楼主",
+                  "upMid": 422449809,
+                  "publishedAt": "2021-04-05T02:29:27Z",
+                  "kind": "video",
+                  "id": "vid_626bce9e"
+                },
+                {
+                  "bvid": "BV1FY411T74n",
+                  "aid": 257545419,
+                  "cid": 748516139,
+                  "title": "书法赏析-欧阳询.mp4《九成宫醴泉铭》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/91490fe2ddd414ee5d207981fd2f85162ce837a2.jpg",
+                  "durationSeconds": 3614,
+                  "upName": "审美导航",
+                  "upMid": 525352489,
+                  "publishedAt": "2022-06-16T14:22:58Z",
+                  "kind": "video",
+                  "id": "vid_8aea7e52"
+                },
+                {
+                  "bvid": "BV1Nu411g7hG",
+                  "aid": 534212727,
+                  "cid": 1285571711,
+                  "title": "唐.欧阳询《行书千字文》",
+                  "cover": "https://i2.hdslb.com/bfs/archive/846f365ae430baa87584c341ea329582254e1d29.jpg",
+                  "durationSeconds": 364,
+                  "upName": "荒野星空下",
+                  "upMid": 400264781,
+                  "publishedAt": "2023-10-01T10:01:35Z",
+                  "kind": "video",
+                  "id": "vid_29276f8f"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-024daf68.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_6ab6a572",
               "title": "褚遂良（596-658）",
-              "albums": [],
-              "items": []
+              "albums": [
+                {
+                  "id": "alb_8c231412",
+                  "title": "褚遂良〈雁塔圣教序〉1-100行",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/1b0c92d207b868fd44393e8426430122d94b1aa1.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1Tb411j7MM",
+                    "title": "褚遂良〈雁塔圣教序〉1-100行",
+                    "pages": 101,
+                    "updatedAt": "2026-12-04T07:50:14Z"
+                  }
+                },
+                {
+                  "id": "alb_1de38df5",
+                  "title": "褚遂良丨楷书笔法",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/7a7708b8976b9ad77290e4039bfa63dc7497962c.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1o94y1F74M",
+                    "title": "褚遂良丨楷书笔法",
+                    "pages": 8,
+                    "updatedAt": "2026-12-04T07:53:35Z"
+                  }
+                },
+                {
+                  "id": "alb_4a7d3e6f",
+                  "title": "褚遂良雁塔圣教序",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 441443264,
+                    "title": "褚遂良雁塔圣教序",
+                    "url": "https://space.bilibili.com/441443264/channel/collectiondetail?sid=8600382&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T07:56:18Z",
+                    "seasonId": 8600382
+                  },
+                  "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 1
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV1y193YJE6J",
+                  "aid": 114081059049046,
+                  "cid": 28620226762,
+                  "title": "褚遂良：以瘦为美  变化取胜（书法审美小百科 第20弹）",
+                  "cover": "https://i0.hdslb.com/bfs/archive/cc75e75640feace027deccccc7c0dd4f729acbb7.jpg",
+                  "durationSeconds": 1192,
+                  "upName": "陈忠建书法学堂",
+                  "upMid": 278761627,
+                  "publishedAt": "2025-03-01T09:00:00Z",
+                  "kind": "video",
+                  "id": "vid_62b9a24f"
+                },
+                {
+                  "bvid": "BV1Xx1XzNEFh",
+                  "aid": 117705273312857,
+                  "cid": 44051468083,
+                  "title": "学书法必看：褚遂良的神用笔（一）。褚遂良说的“如印印泥”什么意思？张旭说的“锥画沙”是什么意思？你在书写中领悟到了吗？",
+                  "cover": "https://i0.hdslb.com/bfs/archive/9a340746f0cd857cac87a2b10bf9c0998e4f5c98.jpg",
+                  "durationSeconds": 682,
+                  "upName": "承露Fiona",
+                  "upMid": 3546375690127637,
+                  "publishedAt": "2026-11-30T12:00:40Z",
+                  "kind": "video",
+                  "id": "vid_b4ed1d7e"
+                },
+                {
+                  "bvid": "BV1Zc1vztEJ5",
+                  "aid": 117710323190303,
+                  "cid": 44074009965,
+                  "title": "必知书法档案：褚遂良的神用笔（二）沈尹默先生对“锥画沙”的研究成果是怎样的？看完你有没有想去画沙试试？",
+                  "cover": "https://i0.hdslb.com/bfs/archive/e62c7f8ed86235096825a17950a0f55aefa1bad3.jpg",
+                  "durationSeconds": 510,
+                  "upName": "承露Fiona",
+                  "upMid": 3546375690127637,
+                  "publishedAt": "2026-12-01T11:00:00Z",
+                  "kind": "video",
+                  "id": "vid_b0bc7cb7"
+                },
+                {
+                  "bvid": "BV1y193YJE6J",
+                  "aid": 114081059049046,
+                  "cid": 28620226762,
+                  "title": "褚遂良：以瘦为美  变化取胜（书法审美小百科 第20弹）",
+                  "cover": "https://i0.hdslb.com/bfs/archive/cc75e75640feace027deccccc7c0dd4f729acbb7.jpg",
+                  "durationSeconds": 1192,
+                  "upName": "陈忠建书法学堂",
+                  "upMid": 278761627,
+                  "publishedAt": "2025-03-01T09:00:00Z",
+                  "kind": "video",
+                  "id": "vid_054e00fd"
+                },
+                {
+                  "bvid": "BV1sA4m1w7DP",
+                  "aid": 1102744293,
+                  "cid": 1493987167,
+                  "title": "北大书法公开课：褚遂良楷书《雁塔圣教序》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/af106ec8fc718f22141807adc2f9fb4fea199c40.png",
+                  "durationSeconds": 5072,
+                  "upName": "北大书法公开课",
+                  "upMid": 3546388277233783,
+                  "publishedAt": "2024-04-04T14:47:44Z",
+                  "kind": "video",
+                  "id": "vid_69940961"
+                },
+                {
+                  "bvid": "BV1ZSXHYYEmY",
+                  "aid": 114204858123671,
+                  "cid": 29005187895,
+                  "title": "擘公——褚遂良《雁塔圣教序》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/23fbf8354e3cdea87b4491b487b7fcd8ae9356aa.jpg",
+                  "durationSeconds": 3597,
+                  "upName": "走笔王",
+                  "upMid": 1754418544,
+                  "publishedAt": "2025-03-22T07:29:34Z",
+                  "kind": "video",
+                  "id": "vid_f88b381a"
+                },
+                {
+                  "bvid": "BV1NKDsYCEtK",
+                  "aid": 113424801468627,
+                  "cid": 26616008155,
+                  "title": "楷书四大家中为什么没有褚遂良",
+                  "cover": "https://i1.hdslb.com/bfs/archive/5cc1ef4e81bf007f06c4b579688852409ee41f02.jpg",
+                  "durationSeconds": 99,
+                  "upName": "聿晋书法",
+                  "upMid": 382513867,
+                  "publishedAt": "2024-11-04T13:04:08Z",
+                  "kind": "video",
+                  "id": "vid_ad195093"
+                },
+                {
+                  "bvid": "BV1tk4y1y7iP",
+                  "aid": 754534077,
+                  "cid": 234094093,
+                  "title": "褚遂良《阴符经》 墨迹全文简译分享",
+                  "cover": "https://i1.hdslb.com/bfs/archive/5b7d6f93619e53d79723817c505bbe5b1378f6a2.jpg",
+                  "durationSeconds": 2911,
+                  "upName": "闪光电锯",
+                  "upMid": 287467607,
+                  "publishedAt": "2020-09-10T15:15:58Z",
+                  "kind": "video",
+                  "id": "vid_2736e2d6"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-940c2a96.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_fbcb6848",
               "title": "张旭（约685-759）",
               "albums": [],
-              "items": []
+              "items": [
+                {
+                  "bvid": "BV1tz421B7aG",
+                  "aid": 1356323965,
+                  "cid": 1631260840,
+                  "title": "【中国书法史】｜《张旭与怀素书法》",
+                  "cover": "https://i2.hdslb.com/bfs/archive/c8412e8fd407027c3984f319ee93ad543bf06e9b.jpg",
+                  "durationSeconds": 1576,
+                  "upName": "一書一世界_zzZ",
+                  "upMid": 181837517,
+                  "publishedAt": "2024-07-29T08:20:00Z",
+                  "kind": "video",
+                  "id": "vid_18eebd65"
+                },
+                {
+                  "bvid": "BV1fj411c7bv",
+                  "aid": 439851901,
+                  "cid": 1089742102,
+                  "title": "草圣张旭狂草名作《草书古诗四帖》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/44025afb25364159f0cba4987ddf7797997f1244.jpg",
+                  "durationSeconds": 91,
+                  "upName": "落秋聊书画",
+                  "upMid": 3493270506178986,
+                  "publishedAt": "2023-04-10T09:30:00Z",
+                  "kind": "video",
+                  "id": "vid_f67389e5"
+                },
+                {
+                  "bvid": "BV19PNn6ZEEC",
+                  "aid": 116895504145173,
+                  "cid": 39824197010,
+                  "title": "草书的历史—震古烁今的狂草 张旭",
+                  "cover": "https://i2.hdslb.com/bfs/archive/7321a9a6f1b5ea18dfada1a6bbf19b120d878cf0.jpg",
+                  "durationSeconds": 722,
+                  "upName": "宇宙起源之地",
+                  "upMid": 301475534,
+                  "publishedAt": "2026-07-10T11:45:26Z",
+                  "kind": "video",
+                  "id": "vid_0494b516"
+                },
+                {
+                  "bvid": "BV1Mm4y1H7yu",
+                  "aid": 702396596,
+                  "cid": 1237524821,
+                  "title": "张旭（上）狂草大师借酒运笔似流星 楷书 《郎官石柱记序》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/aae8948f35633b1bf20e7afeed36dc48364bf17f.jpg",
+                  "durationSeconds": 1415,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2023-08-17T11:25:38Z",
+                  "kind": "video",
+                  "id": "vid_5022a591"
+                },
+                {
+                  "bvid": "BV1su411N7pf",
+                  "aid": 532749622,
+                  "cid": 1246313361,
+                  "title": "张旭（下）《古诗四帖》风流狂客“张颠”  看其挥毫落纸如云烟",
+                  "cover": "https://i2.hdslb.com/bfs/archive/3c8eeb4cdf5a9620b55015c67e197636402f24a8.jpg",
+                  "durationSeconds": 1377,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2023-08-25T06:58:38Z",
+                  "kind": "video",
+                  "id": "vid_811d3343"
+                },
+                {
+                  "bvid": "BV1121RzbEPN",
+                  "aid": 117706145732022,
+                  "cid": 44056645008,
+                  "title": "《草书古诗四帖》-唐-张旭-辽宁省博物馆",
+                  "cover": "https://i0.hdslb.com/bfs/archive/ff519e0b150de6c8ec751e3f1169d6b77237aba6.jpg",
+                  "durationSeconds": 592,
+                  "upName": "中华文化瑰宝",
+                  "upMid": 3546920647658280,
+                  "publishedAt": "2026-12-03T09:00:00Z",
+                  "kind": "video",
+                  "id": "vid_a577861a"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-b5114d38.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_d6f1fac1",
@@ -843,51 +1416,438 @@
                     "pages": 10,
                     "updatedAt": "2026-12-04T06:32:43Z"
                   }
+                },
+                {
+                  "id": "alb_97c58bfe",
+                  "title": "颜真卿《多宝塔碑》零基础入门到进阶系统课程全216集【完整版私】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/86231121596ff63d92aa04c1ff0dcd753461504f.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1Qw1bzYEJQ",
+                    "title": "颜真卿《多宝塔碑》零基础入门到进阶系统课程全216集【完整版私】",
+                    "pages": 29,
+                    "updatedAt": "2026-12-04T08:01:30Z"
+                  }
+                },
+                {
+                  "id": "alb_4d3971a5",
+                  "title": "颜真卿〈颜勤礼碑〉1-200行",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/9c0ecb4a2b9ba6fca50b2e37ee96dbe27c9a41a9.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1Cb411v7c6",
+                    "title": "颜真卿〈颜勤礼碑〉1-200行",
+                    "pages": 100,
+                    "updatedAt": "2026-12-04T08:04:36Z"
+                  }
+                },
+                {
+                  "id": "alb_e46cb858",
+                  "title": "自书告身帖",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 441443264,
+                    "title": "自书告身帖",
+                    "url": "https://space.bilibili.com/441443264/channel/collectiondetail?sid=9589015&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T08:04:11Z",
+                    "seasonId": 9589015
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/79d41ee904bd074d51142f7197ee37446eee0328.jpg",
+                  "x-total": 1
+                },
+                {
+                  "id": "alb_08bc2223",
+                  "title": "颜真卿纪录片",
+                  "albums": [],
+                  "items": [
+                    {
+                      "bvid": "BV1XbezzvEPE",
+                      "aid": 115078867191789,
+                      "cid": 31899126353,
+                      "title": "纪录片  颜真卿  第一集  雁塔题名",
+                      "cover": "https://i2.hdslb.com/bfs/archive/86ce97e12021882c1000bd4eb0f015b60fbba2c0.jpg",
+                      "durationSeconds": 1719,
+                      "upName": "dongliujushi",
+                      "upMid": 1182827437,
+                      "publishedAt": "2025-08-23T16:08:08Z",
+                      "kind": "video",
+                      "id": "vid_bb6f774a"
+                    },
+                    {
+                      "bvid": "BV1PPejzsEvS",
+                      "aid": 115080897298799,
+                      "cid": 31903123341,
+                      "title": "纪录片  颜真卿  第二集  乱世孤忠",
+                      "cover": "https://i2.hdslb.com/bfs/archive/07df29cfd35ef6be3b635cd81d98526ee893a863.jpg",
+                      "durationSeconds": 1728,
+                      "upName": "dongliujushi",
+                      "upMid": 1182827437,
+                      "publishedAt": "2025-08-24T00:34:53Z",
+                      "kind": "video",
+                      "id": "vid_414e4b08"
+                    },
+                    {
+                      "bvid": "BV1D1eozmENo",
+                      "aid": 115089269131030,
+                      "cid": 31935041004,
+                      "title": "纪录片 颜真卿  第三集  烟雨江湖",
+                      "cover": "https://i0.hdslb.com/bfs/archive/a0822a723f54a12e2f245a010b8bf5312404e2e0.jpg",
+                      "durationSeconds": 1726,
+                      "upName": "dongliujushi",
+                      "upMid": 1182827437,
+                      "publishedAt": "2025-08-25T12:00:03Z",
+                      "kind": "video",
+                      "id": "vid_ebb82e38"
+                    },
+                    {
+                      "bvid": "BV1hFvKzgEER",
+                      "aid": 115094537111434,
+                      "cid": 31953978930,
+                      "title": "纪录片 颜真卿  第四集  盛唐书魂",
+                      "cover": "https://i0.hdslb.com/bfs/archive/076648193ca4aaaaa0f6c0ae0ab4b029a8c2b649.jpg",
+                      "durationSeconds": 2055,
+                      "upName": "dongliujushi",
+                      "upMid": 1182827437,
+                      "publishedAt": "2025-08-26T10:21:27Z",
+                      "kind": "video",
+                      "id": "vid_e7415f95"
+                    }
+                  ]
                 }
               ],
-              "items": []
+              "items": [
+                {
+                  "bvid": "BV1SB4y1A7YW",
+                  "aid": 587210724,
+                  "cid": 313834789,
+                  "title": "颜真卿《祭侄文稿》天下第二行书分享",
+                  "cover": "https://i0.hdslb.com/bfs/archive/6152c7c5c90529c1f01d61653cf7219981cece97.jpg",
+                  "durationSeconds": 2791,
+                  "upName": "闪光电锯",
+                  "upMid": 287467607,
+                  "publishedAt": "2021-03-22T11:20:42Z",
+                  "kind": "video",
+                  "id": "vid_44090018"
+                },
+                {
+                  "bvid": "BV1B64y1Y7Hu",
+                  "aid": 762788884,
+                  "cid": 402978872,
+                  "title": "颜真卿一生的18种书风变化！",
+                  "cover": "https://i1.hdslb.com/bfs/archive/29bee193f086e26857f0af646a3ae41775879646.jpg",
+                  "durationSeconds": 75,
+                  "upName": "练文能手",
+                  "upMid": 1314724088,
+                  "publishedAt": "2021-09-04T23:50:38Z",
+                  "kind": "video",
+                  "id": "vid_9184ee3e"
+                },
+                {
+                  "bvid": "BV1GK4y1u7ns",
+                  "aid": 889131939,
+                  "cid": 370675567,
+                  "title": "唐 颜真卿 楷书自书告身帖 - 端庄朴厚 苍劲谨严 高古沉稳",
+                  "cover": "https://i0.hdslb.com/bfs/archive/36346a7a0987db7a2e5eecb10699ba9966ad1908.jpg",
+                  "durationSeconds": 220,
+                  "upName": "书画大观园",
+                  "upMid": 675880113,
+                  "publishedAt": "2021-07-15T23:04:39Z",
+                  "kind": "video",
+                  "id": "vid_9b03fca0"
+                },
+                {
+                  "bvid": "BV1TC4y1g7tG",
+                  "aid": 749871981,
+                  "cid": 1368166954,
+                  "title": "颜真卿（一）他的书法老师竟然是狂草张旭",
+                  "cover": "https://i1.hdslb.com/bfs/archive/2805cab77a7ecf876e895a6dee454ac984f8fb25.jpg",
+                  "durationSeconds": 1582,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2023-12-15T11:38:21Z",
+                  "kind": "video",
+                  "id": "vid_34ce5107"
+                },
+                {
+                  "bvid": "BV1wj411W79x",
+                  "aid": 452379930,
+                  "cid": 1372693153,
+                  "title": "颜真卿（二） “安史之乱”爆发 国已不国他如何面对？",
+                  "cover": "https://i1.hdslb.com/bfs/archive/bbf7300e7fab60758921973bddc64328b893202e.jpg",
+                  "durationSeconds": 1735,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2023-12-19T03:50:01Z",
+                  "kind": "video",
+                  "id": "vid_1c1a6885"
+                },
+                {
+                  "bvid": "BV16G41167Dw",
+                  "aid": 410325419,
+                  "cid": 1381745915,
+                  "title": "颜真卿（三）天下第二行书《祭侄文稿》背后的血泪史？",
+                  "cover": "https://i2.hdslb.com/bfs/archive/c45d2c6078335124deb971ff4e500e8e3539c36f.jpg",
+                  "durationSeconds": 1716,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2023-12-26T10:26:48Z",
+                  "kind": "video",
+                  "id": "vid_2a5c7806"
+                },
+                {
+                  "bvid": "BV1uw411G7dE",
+                  "aid": 325378889,
+                  "cid": 1385884153,
+                  "title": "颜真卿（四）《大唐中兴颂》《颜勤礼碑》 为什么遭到小人陷害？",
+                  "cover": "https://i1.hdslb.com/bfs/archive/9a26df92b15475d0c6ebce78281b72215efd37cb.jpg",
+                  "durationSeconds": 1612,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2023-12-29T09:47:56Z",
+                  "kind": "video",
+                  "id": "vid_c49c8c13"
+                },
+                {
+                  "bvid": "BV1ew41137Qo",
+                  "aid": 325762268,
+                  "cid": 1395255383,
+                  "title": "颜真卿（五）《裴将军诗》《奉命帖》忠臣界的天花板",
+                  "cover": "https://i0.hdslb.com/bfs/archive/a28c156a7b05fbc907d223a73f8f48e8d50970ee.jpg",
+                  "durationSeconds": 1588,
+                  "upName": "祝唯慵",
+                  "upMid": 596342591,
+                  "publishedAt": "2024-01-05T10:15:02Z",
+                  "kind": "video",
+                  "id": "vid_3eac18a8"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-6aa753d4.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_19840269",
               "title": "怀素（737-799）",
-              "albums": [],
-              "items": []
+              "albums": [
+                {
+                  "id": "alb_1d99e110",
+                  "title": "懷素 自敘帖",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 278761627,
+                    "title": "懷素 自敘帖",
+                    "url": "https://space.bilibili.com/278761627/channel/collectiondetail?sid=5537154&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T08:13:09Z",
+                    "seasonId": 5537154
+                  },
+                  "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+                  "x-total": 24
+                },
+                {
+                  "id": "alb_9113e615",
+                  "title": "怀素《自叙帖》逐字临摹示范解析",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/3e00b95677dc87397f48e2a294dc38b08c1b3144.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1dZ4y1n7iw",
+                    "title": "怀素《自叙帖》逐字临摹示范解析",
+                    "pages": 6,
+                    "updatedAt": "2026-12-04T08:13:43Z"
+                  }
+                },
+                {
+                  "id": "alb_b3d55b50",
+                  "title": "怀素自叙帖",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/5fbd78698300d521cc75d04bd8ce5230b794d44a.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1pHsh6dEh2",
+                    "title": "怀素自叙帖",
+                    "pages": 26,
+                    "updatedAt": "2026-12-04T08:14:33Z"
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV1664y1Q76q",
+                  "aid": 758999757,
+                  "cid": 364511383,
+                  "title": "怀素《自叙帖》大唐狂僧从零陵到长安的草圣之路",
+                  "cover": "https://i2.hdslb.com/bfs/archive/cf5005bcd5fbaee92535eb40a7e35c93571dfbef.jpg",
+                  "durationSeconds": 5326,
+                  "upName": "闪光电锯",
+                  "upMid": 287467607,
+                  "publishedAt": "2021-07-04T23:47:25Z",
+                  "kind": "video",
+                  "id": "vid_756bd0de"
+                },
+                {
+                  "bvid": "BV1scWtzfEew",
+                  "aid": 115394060752815,
+                  "cid": 33178652455,
+                  "title": "李双阳老师 怀素《自叙帖》临摹讲解",
+                  "cover": "https://i2.hdslb.com/bfs/archive/b82ad8033785a4067117f3fd43862ffa648a8b38.jpg",
+                  "durationSeconds": 2588,
+                  "upName": "枫林秋晓",
+                  "upMid": 414585996,
+                  "publishedAt": "2025-10-18T07:52:04Z",
+                  "kind": "video",
+                  "id": "vid_bc56cc95"
+                },
+                {
+                  "bvid": "BV1cEkJBcECM",
+                  "aid": 115927861428547,
+                  "cid": 35508847678,
+                  "title": "赵振讲怀素",
+                  "cover": "https://i2.hdslb.com/bfs/archive/192ec503973e340ab697f266f360be18d287f4c3.jpg",
+                  "durationSeconds": 4994,
+                  "upName": "bili_85325944498",
+                  "upMid": 626169508,
+                  "publishedAt": "2026-01-20T14:43:06Z",
+                  "kind": "video",
+                  "id": "vid_953e9d61"
+                },
+                {
+                  "bvid": "BV1rA4m1w7p5",
+                  "aid": 1102831281,
+                  "cid": 1499217691,
+                  "title": "怀素的书法",
+                  "cover": "https://i1.hdslb.com/bfs/archive/b0c358161b3d0c5125e05fcfbf48aeb9722f60c4.jpg",
+                  "durationSeconds": 616,
+                  "upName": "尚奕999",
+                  "upMid": 103298130,
+                  "publishedAt": "2024-04-09T08:19:34Z",
+                  "kind": "video",
+                  "id": "vid_e9c6ffa7"
+                },
+                {
+                  "bvid": "BV1gr4y1B7Eh",
+                  "aid": 767152537,
+                  "cid": 546906362,
+                  "title": "怀素《自叙帖》大字草书笔法细讲和创作思路",
+                  "cover": "https://i2.hdslb.com/bfs/archive/be269a7713ec99ddc7e217b513b2d4131479cf48.jpg",
+                  "durationSeconds": 3234,
+                  "upName": "大名鼎鼎的脩",
+                  "upMid": 382812399,
+                  "publishedAt": "2022-03-11T08:35:35Z",
+                  "kind": "video",
+                  "id": "vid_a4f361a2"
+                },
+                {
+                  "bvid": "BV1ZT4y167oo",
+                  "aid": 938994606,
+                  "cid": 718009920,
+                  "title": "怀素《食鱼帖》全文朗读翻译 镇中张志新朗读",
+                  "cover": "https://i1.hdslb.com/bfs/archive/e08795573ee70562ca4aa4d7c59e069838bb8834.jpg",
+                  "durationSeconds": 118,
+                  "upName": "镇中张志新",
+                  "upMid": 1454331253,
+                  "publishedAt": "2022-05-12T00:46:44Z",
+                  "kind": "video",
+                  "id": "vid_4d9f6e80"
+                },
+                {
+                  "bvid": "BV1Lp4y1b7VH",
+                  "aid": 972729240,
+                  "cid": 328396871,
+                  "title": "唐 怀素 小草《千字文》绢本",
+                  "cover": "https://i2.hdslb.com/bfs/archive/9591f4f4ea683a07efe0652f4a224cec59fab7b4.jpg",
+                  "durationSeconds": 297,
+                  "upName": "博士010",
+                  "upMid": 363126376,
+                  "publishedAt": "2021-04-24T04:21:41Z",
+                  "kind": "video",
+                  "id": "vid_080b1c5a"
+                },
+                {
+                  "bvid": "BV15u4y1J7wZ",
+                  "aid": 920325719,
+                  "cid": 1315174722,
+                  "title": "中国历代书法名家 十大名帖之 怀素 自叙帖 高清全幅及释义",
+                  "cover": "https://i2.hdslb.com/bfs/archive/6a9777656b9bfec1e98dee01d04be910be42674d.jpg",
+                  "durationSeconds": 167,
+                  "upName": "纸的另一面",
+                  "upMid": 1901850913,
+                  "publishedAt": "2023-10-29T13:28:11Z",
+                  "kind": "video",
+                  "id": "vid_837550ae"
+                },
+                {
+                  "bvid": "BV1GksJ6kE8H",
+                  "aid": 117619776554100,
+                  "cid": 43625874629,
+                  "title": "唐怀素《论书帖》，沉浸式享受，看怀素用笔飘逸结体严谨一面",
+                  "cover": "https://i0.hdslb.com/bfs/archive/4155d502cb82751e3b679ecfb21fcabff7a9c615.jpg",
+                  "durationSeconds": 91,
+                  "upName": "长安米贵洛阳纸贵",
+                  "upMid": 299315614,
+                  "publishedAt": "2026-11-15T09:38:13Z",
+                  "kind": "video",
+                  "id": "vid_1d368446"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-2e9a3c6a.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_20f2f7fe",
               "title": "柳公权（778-865）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-f12fe376.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_7d44c6f2",
               "title": "欧阳修（1007-1072）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-094b72b8.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_38376b28",
               "title": "蔡襄（1012-1067）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-16a0d61e.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_76b3fe91",
               "title": "苏轼（1037-1101）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-4aa8401e.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_af8c3f18",
               "title": "黄庭坚（1045-1105）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-309a57e8.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_64702b8a",
               "title": "米芾（1051-1107）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-133663d0.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_d8330b4f",
@@ -1027,7 +1987,9 @@
                   "kind": "video",
                   "id": "vid_344337c9"
                 }
-              ]
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-eceacf3e.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_34d083dd",
@@ -1090,145 +2052,300 @@
                   "kind": "video",
                   "id": "vid_bd185a2d"
                 }
-              ]
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-5c934fb6.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_5205fdc2",
               "title": "文徵明（1470-1559）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-498adf8c.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_9ac9fcc7",
               "title": "董其昌（1555-1636）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-d0483912.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_fa0ae763",
               "title": "吴昌硕（1844-1927）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-4b1f2eae.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_f2782ffc",
               "title": "康有为（1858-1927）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-a23400f6.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_a3a041d8",
               "title": "齐白石（1864-1957）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-fad815f0.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_7354a065",
               "title": "于右任（1879-1964）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-146d897d.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_e2bd9b97",
               "title": "李叔同（1880-1942）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-1d600ee1.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_623c5a8c",
               "title": "沈尹默（1883-1971）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-9f4c726d.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_c7b8b0dd",
               "title": "谢无量（1884-1964）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-7fe2817d.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_d1b8bd53",
               "title": "毛泽东（1893-1976）",
-              "albums": [],
-              "items": []
+              "albums": [
+                {
+                  "id": "alb_da19a9b6",
+                  "title": "《中國歷代書法家》系列-現代-毛澤東",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/1f1d23f3baef9d9bd6338b8e47fdf1cad36bc2c1.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1SH7N65ECd",
+                    "title": "《中國歷代書法家》系列-現代-毛澤東",
+                    "pages": 3,
+                    "updatedAt": "2026-12-04T09:04:08Z"
+                  }
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV1scviBwEaA",
+                  "aid": 115792855240562,
+                  "cid": 35023685604,
+                  "title": "毛泽东书法大字典",
+                  "cover": "https://i0.hdslb.com/bfs/archive/43a65fe387f524182a4dddfa8b055e2206a9da8b.jpg",
+                  "durationSeconds": 2235,
+                  "upName": "公版图书放映室",
+                  "upMid": 3546779672906519,
+                  "publishedAt": "2025-12-27T18:10:11Z",
+                  "kind": "video",
+                  "id": "vid_6e3072d4"
+                },
+                {
+                  "bvid": "BV1sfBaYTEdA",
+                  "aid": 113541520556604,
+                  "cid": 26996244845,
+                  "title": "毛泽东书法手迹欣赏",
+                  "cover": "https://i1.hdslb.com/bfs/archive/e90ff3d817680d05db08ba285db9c2a671421bf4.jpg",
+                  "durationSeconds": 343,
+                  "upName": "程元江山东",
+                  "upMid": 1957529313,
+                  "publishedAt": "2024-11-25T03:46:10Z",
+                  "kind": "video",
+                  "id": "vid_a03ba181"
+                },
+                {
+                  "bvid": "BV1LSt4eaEJm",
+                  "aid": 113147759297067,
+                  "cid": 25886918902,
+                  "title": "《毛泽东硬笔书法》——直击心灵的艺术，无法用语言表示",
+                  "cover": "https://i2.hdslb.com/bfs/archive/e7e53299bc941a90cab39b4555c71f0fdd7bb05e.jpg",
+                  "durationSeconds": 1724,
+                  "upName": "reki1314",
+                  "upMid": 13431935,
+                  "publishedAt": "2024-09-16T23:00:58Z",
+                  "kind": "video",
+                  "id": "vid_873bc398"
+                },
+                {
+                  "bvid": "BV1TN411U76R",
+                  "aid": 488276084,
+                  "cid": 1193337006,
+                  "title": "3.泌园春·雪 毛泽东书法《中国书法大会》第一集",
+                  "cover": "https://i2.hdslb.com/bfs/archive/61a57fcd0d475a73e9dfca9bb0d13f00a6d4027d.jpg",
+                  "durationSeconds": 1473,
+                  "upName": "账号已注销",
+                  "upMid": 513320971,
+                  "publishedAt": "2023-07-12T04:51:00Z",
+                  "kind": "video",
+                  "id": "vid_9f26a921"
+                },
+                {
+                  "bvid": "BV1MeJczmEtw",
+                  "aid": 114521779737147,
+                  "cid": 30048455622,
+                  "title": "【完整版】【王炸】毛泽东的书法为什么是天才般的存在：沉浸于深邃的历史反思和哲学思辨中,其书法艺术也随之迈入“从心所欲不逾矩”的至高境界",
+                  "cover": "https://i0.hdslb.com/bfs/archive/8847e0aa2876f3cb6ed2595e89041b77aac03ad1.jpg",
+                  "durationSeconds": 624,
+                  "upName": "墨砚堂书画",
+                  "upMid": 3461567221860589,
+                  "publishedAt": "2025-05-24T23:30:00Z",
+                  "kind": "video",
+                  "id": "vid_ae74610b"
+                },
+                {
+                  "bvid": "BV1Bxbh6oExF",
+                  "aid": 117108004362397,
+                  "cid": 40979468156,
+                  "title": "委员书法真迹《沁园春·雪》，一代伟人，原来也是书法高人！",
+                  "cover": "https://i2.hdslb.com/bfs/archive/03addd668cee86f389c2f9bf1f8a22fb165c6752.jpg",
+                  "durationSeconds": 48,
+                  "upName": "墨砚堂书画",
+                  "upMid": 3461567221860589,
+                  "publishedAt": "2026-08-17T10:30:00Z",
+                  "kind": "video",
+                  "id": "vid_8db22029"
+                },
+                {
+                  "bvid": "BV11n4y1R7Dn",
+                  "aid": 1055247517,
+                  "cid": 1562198567,
+                  "title": "毛体书法：伟人诗词《七律•人民解放军占领南京》书写过程",
+                  "cover": "https://i2.hdslb.com/bfs/archive/029eb4c1607f2a97c5a8643d5ffc4aedf6f1106e.jpg",
+                  "durationSeconds": 52,
+                  "upName": "大杨毛体书法",
+                  "upMid": 1864980321,
+                  "publishedAt": "2024-05-27T16:34:10Z",
+                  "kind": "video",
+                  "id": "vid_174c1be9"
+                }
+              ],
+              "cover": "asset://assets/chinesecalligraphy/cover-590a7556.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_acc23d67",
               "title": "林散之（1898-1989）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-12f2e9df.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_bf76cc08",
               "title": "沙孟海（1900-1992）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-c8767a20.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_c9b47bf4",
               "title": "启功（1912-2005）",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-3408d1f0.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_90a93123",
               "title": "欧阳中石 1928",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-4b2c628a.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_9607465a",
               "title": "沈鹏 1931",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-ada41a75.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_160b1634",
               "title": "孙伯翔 1934",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-c3379bef.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_8a879224",
               "title": "范曾 1938",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-70a86ab9.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_49be4440",
               "title": "张海 1941",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-6dd4db63.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_c85c2b8d",
               "title": "苏士澍 1949",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-bde2542d.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_591d6c94",
               "title": "胡抗美 1952",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-249b5e76.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_c8ebe0e4",
               "title": "孙晓云 1955",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-15ac3a5a.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_41a023ae",
               "title": "张旭光 1955",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-2051c418.jpg",
+              "circularCover": true
             },
             {
               "id": "alb_ddb39e18",
               "title": "段俊平 1968",
               "albums": [],
-              "items": []
+              "items": [],
+              "cover": "asset://assets/chinesecalligraphy/cover-823ac6a1.jpg",
+              "circularCover": true
             }
           ],
           "items": []
