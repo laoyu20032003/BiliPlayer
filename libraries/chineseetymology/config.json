@@ -5,7 +5,7 @@
     "name": "chineseetymology",
     "version": "0.1.0",
     "createdAt": "2026-12-04T03:57:35Z",
-    "updatedAt": "2026-12-04T04:35:49Z",
+    "updatedAt": "2026-12-04T05:07:13Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -26,6 +26,34 @@
           "id": "alb_41283cec",
           "title": "说文解字",
           "albums": [
+            {
+              "id": "alb_56e3dbd8",
+              "title": "CCTV纪录片《史说汉字》（共七集）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/abcfb684bb35169243fa5dd63be6e6ec9a620c38.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Us411U7Fn",
+                "title": "CCTV纪录片《史说汉字》（共七集）",
+                "pages": 7,
+                "updatedAt": "2026-12-04T04:48:37Z"
+              }
+            },
+            {
+              "id": "alb_8e6d2024",
+              "title": "【纪录片】汉字故事",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/03fe80c054014c26a08e2e0bc0db698f598c25df.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1UT4y1N7QW",
+                "title": "【纪录片】汉字故事",
+                "pages": 4,
+                "updatedAt": "2026-12-04T05:03:19Z"
+              }
+            },
             {
               "id": "alb_3b6c8c8f",
               "title": "万献初教授《说文解字》 全96讲",
@@ -53,6 +81,240 @@
                 "pages": 171,
                 "updatedAt": "2026-12-04T04:05:57Z"
               }
+            },
+            {
+              "id": "alb_01ce599d",
+              "title": "汪中文教授：文字学《说文解字》五百四十部首全集共48P",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/c6570e4dcae48ba54fe7249f7b0da08d83694dfe.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1X34y197rC",
+                "title": "汪中文教授：文字学《说文解字》五百四十部首全集共48P",
+                "pages": 48,
+                "updatedAt": "2026-12-04T04:41:20Z"
+              }
+            },
+            {
+              "id": "alb_57ee27cf",
+              "title": "解读《说文解字》",
+              "albums": [
+                {
+                  "id": "alb_1625448d",
+                  "title": "卷一、卷二（001-044）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷一、卷二（001-044）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=343506&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:08Z",
+                    "seasonId": 343506
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/81c1dd33913a37a5f730c27f232eeef8c2e9dee1.jpg",
+                  "x-total": 44
+                },
+                {
+                  "id": "alb_83a832b3",
+                  "title": "卷三（045-097）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷三（045-097）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=366970&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:18Z",
+                    "seasonId": 366970
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/c333052a1a3f69739601ef704b9f609833ad2017.jpg",
+                  "x-total": 53
+                },
+                {
+                  "id": "alb_f93173c4",
+                  "title": "卷四（098-142）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷四（098-142）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=367090&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:28Z",
+                    "seasonId": 367090
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/99661dcbe5b9f4ccc595f87d49a947624b0d7ffb.jpg",
+                  "x-total": 45
+                },
+                {
+                  "id": "alb_322525ca",
+                  "title": "卷五（143-205）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷五（143-205）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=469427&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:41Z",
+                    "seasonId": 469427
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/a16c873d15b70de2aca9fbf5d31ce956ce8952f9.jpg",
+                  "x-total": 63
+                },
+                {
+                  "id": "alb_03123290",
+                  "title": "卷六（206-230）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷六（206-230）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=745585&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:54Z",
+                    "seasonId": 745585
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/b9b0c738ec12fc4ddeb4196f199f3d0b3db2d7d9.jpg",
+                  "x-total": 25
+                },
+                {
+                  "id": "alb_c23b7c98",
+                  "title": "卷七（231-286）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷七（231-286）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=1022934&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:08Z",
+                    "seasonId": 1022934
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/fc414c36078fd5cc3b4604a6e6eb3127186e9fde.jpg",
+                  "x-total": 56
+                },
+                {
+                  "id": "alb_89b2101a",
+                  "title": "卷八（287-323）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷八（287-323）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=1545254&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:17Z",
+                    "seasonId": 1545254
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/24aadf5b0c2ccd3eda9d8d5c388a77741394107b.jpg",
+                  "x-total": 37
+                },
+                {
+                  "id": "alb_f2d886f8",
+                  "title": "卷九（324-369）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷九（324-369）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=8321950&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:24Z",
+                    "seasonId": 8321950
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/81c787ae709881900ba59c5b44591d03b1ba9e71.jpg",
+                  "x-total": 46
+                },
+                {
+                  "id": "alb_cec7d1de",
+                  "title": "卷十（370-409）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷十（370-409）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=8321977&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:34Z",
+                    "seasonId": 8321977
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6a871bc64c20cb6d6ebe9d1a72421b8cc4055342.jpg",
+                  "x-total": 4
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_5a715ced",
+              "title": "中华经典资源库 说文解字 王宁",
+              "albums": [],
+              "items": [],
+              "cover": "https://i0.hdslb.com/bfs/archive/18d699e867ea14170270b7bc7ec6b0eb617ba81d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1HJ411F742",
+                "title": "中华经典资源库 说文解字 王宁",
+                "pages": 12,
+                "updatedAt": "2026-12-04T04:47:29Z"
+              }
+            },
+            {
+              "id": "alb_e2b447ef",
+              "title": "说文解字",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 26885494,
+                "title": "说文解字",
+                "url": "https://space.bilibili.com/26885494/channel/collectiondetail?sid=7999069&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T04:47:48Z",
+                "seasonId": 7999069
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 19
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_3f80f491",
+          "title": "文学讲解",
+          "albums": [
+            {
+              "id": "alb_1b6e1ed3",
+              "title": "2026文字学讲解",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 397826297,
+                "title": "2026文字学讲解",
+                "url": "https://space.bilibili.com/397826297/channel/collectiondetail?sid=9436440&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T04:49:43Z",
+                "seasonId": 9436440
+              },
+              "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 3
+            },
+            {
+              "id": "alb_d4893bf6",
+              "title": "我的汉字故事",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 4468444,
+                "title": "我的汉字故事",
+                "url": "https://space.bilibili.com/4468444/channel/collectiondetail?sid=182336&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T05:06:05Z",
+                "seasonId": 182336
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/7ffbbf3590c000ce752d90bc3b4f67d0d217e739.jpg",
+              "x-total": 6
             }
           ],
           "items": []
@@ -90,6 +352,215 @@
               },
               "cover": "https://i2.hdslb.com/bfs/archive/90fd145a2b140af223539e9dbed105650f7e9ee8.jpg",
               "x-total": 20
+            },
+            {
+              "id": "alb_09167abd",
+              "title": "全220集【文字起源】看动画学汉字，汉字的起源从甲骨文到白话文来自5000年的汉",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/54449c315d79833d7560e2afaae747705b63b9ed.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1TE5xzTEQZ",
+                "title": "全220集【文字起源】看动画学汉字，汉字的起源从甲骨文到白话文来自5000年的汉字演化",
+                "pages": 50,
+                "updatedAt": "2026-12-04T04:46:24Z"
+              }
+            },
+            {
+              "id": "alb_86dc1e06",
+              "title": "【万献初汉字解密】共108集 典藏中字版（分集更新中）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/e4d51b68c35da9550c50a6067532515d09d62945.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1kW4y137KZ",
+                "title": "【万献初汉字解密】共108集 典藏中字版（分集更新中）",
+                "pages": 89,
+                "updatedAt": "2026-12-04T04:50:35Z"
+              }
+            },
+            {
+              "id": "alb_d667000a",
+              "title": "《汉字宫》",
+              "albums": [
+                {
+                  "id": "alb_7d58044a",
+                  "title": "《汉字宫》144集，被称为最好的识字教学视频！轻松认识3500+字，耗资1000",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/1bc52520d3188492d10639db99aee01ff92123f4.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1dS4y1m71r",
+                    "title": "《汉字宫》144集，被称为最好的识字教学视频！轻松认识3500+字，耗资1000多万",
+                    "pages": 100,
+                    "updatedAt": "2026-12-04T04:50:59Z"
+                  }
+                },
+                {
+                  "id": "alb_a615219d",
+                  "title": "汉字宫第二部（143-289集）147P全集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/d353a96a8618dcb5471eb54769384cfca4aaeffd.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1214y1e7MA",
+                    "title": "汉字宫第二部（143-289集）147P全集",
+                    "pages": 147,
+                    "updatedAt": "2026-12-04T04:52:06Z"
+                  }
+                },
+                {
+                  "id": "alb_75d220f0",
+                  "title": "汉字宫第三部（290-430集）",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/54102a0cdba9191954c074742e955f330ec6e04c.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1We411u7jv",
+                    "title": "汉字宫第三部（290-430集）",
+                    "pages": 141,
+                    "updatedAt": "2026-12-04T04:52:25Z"
+                  }
+                },
+                {
+                  "id": "alb_436a8f28",
+                  "title": "【430集全】《汉字宫》全套",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/05c7df7124a6e722920bb16131a84df40884e7b1.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1av4y1k7QK",
+                    "title": "【430集全】《汉字宫》全套",
+                    "pages": 51,
+                    "updatedAt": "2026-12-04T04:53:02Z"
+                  }
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_89f0ffb1",
+              "title": "【完结】来龙去脉究汉字（ 200节视频 ）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/4bdaa463249ca6dc46088d3fd0cd5371b33ac086.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1zbCEBtERp",
+                "title": "【完结】来龙去脉究汉字（ 200节视频 ）",
+                "pages": 199,
+                "updatedAt": "2026-12-04T04:54:12Z"
+              }
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_1bc2703f",
+          "title": "动画讲解",
+          "albums": [
+            {
+              "id": "alb_cb43f01c",
+              "title": "汉字水墨动画{全100集}",
+              "albums": [],
+              "items": [],
+              "cover": "https://i0.hdslb.com/bfs/archive/8fdbe59f46f7e45fa7c6dae6b8e856687a7f9f1d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1iaiqBXESe",
+                "title": "汉字水墨动画{全100集}",
+                "pages": 100,
+                "updatedAt": "2026-12-04T04:55:17Z"
+              }
+            },
+            {
+              "id": "alb_b72eedcc",
+              "title": "【全200集】孩子必看 ! 汉字说故事，生动有趣，让孩子无痛识字！",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/3fa4eeb877a214284595e00e7837f64745a9460b.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1fKm3YsEZ5",
+                "title": "【全200集】孩子必看 ! 汉字说故事，生动有趣，让孩子无痛识字！",
+                "pages": 99,
+                "updatedAt": "2026-12-04T04:54:48Z"
+              }
+            },
+            {
+              "id": "alb_33eed43d",
+              "title": "【全346集】趣味汉字动画《说文解字》通过动画展现汉字演变帮助孩子记忆与学以致用",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/79e3c0a2ed02fa1b7e8f3e5e4fc8f35f12b73e9b.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Lny5B3EF5",
+                "title": "【全346集】趣味汉字动画《说文解字》通过动画展现汉字演变帮助孩子记忆与学以致用",
+                "pages": 98,
+                "updatedAt": "2026-12-04T04:46:58Z"
+              }
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_b126502f",
+          "title": "汉字体系演变",
+          "albums": [
+            {
+              "id": "alb_6807e395",
+              "title": "甲骨文",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_c29a09eb",
+              "title": "金文",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_8cec49ec",
+              "title": "大篆",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_8de4d6e1",
+              "title": "小篆",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_e7f873c3",
+              "title": "隶书",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_fa2e4ffa",
+              "title": "草书",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_0e46629a",
+              "title": "行书",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_5727a565",
+              "title": "楷书",
+              "albums": [],
+              "items": []
             }
           ],
           "items": []

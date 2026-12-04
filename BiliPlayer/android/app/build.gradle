@@ -56,6 +56,10 @@ android {
             dimension "app"
             applicationIdSuffix ".chineseetymology"
         }
+        chinesecalligraphy {
+            dimension "app"
+            applicationIdSuffix ".chinesecalligraphy"
+        }
     }
 
     buildTypes {

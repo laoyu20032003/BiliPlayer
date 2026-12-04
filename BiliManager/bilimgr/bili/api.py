@@ -484,7 +484,7 @@ class BiliClient:
         while len(archives) < max_items:
             data = self._get(
                 url,
-                {"mid": mid, "series_id": series_id, "page_num": page, "page_size": 100},
+                {"mid": mid, "series_id": series_id, "pn": page, "ps": 100},
             )
             if not isinstance(data, dict):
                 break

@@ -1,0 +1,807 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "chinesecalligraphy",
+    "name": "chinesecalligraphy",
+    "version": "0.1.0",
+    "createdAt": "2026-12-04T05:08:43Z",
+    "updatedAt": "2026-12-04T06:17:19Z",
+    "locale": "zh-CN"
+  },
+  "branding": {
+    "appName": "chinesecalligraphy",
+    "accentColor": "#FB7299",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "中国书法",
+      "albums": [
+        {
+          "id": "alb_e1b528a5",
+          "title": "书法教程",
+          "albums": [
+            {
+              "id": "alb_02636ff5",
+              "title": "【B站第一】北京大学198小时讲完的书法教程！从小白到学神！全程干货无废话，允许",
+              "albums": [],
+              "items": [],
+              "cover": "https://i0.hdslb.com/bfs/archive/9733cb82395df3b5ecb700ba46c56b854c086c8f.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1XqHYzQENp",
+                "title": "【B站第一】北京大学198小时讲完的书法教程！从小白到学神！全程干货无废话，允许白嫖！！",
+                "pages": 18,
+                "updatedAt": "2026-12-04T05:15:45Z"
+              }
+            },
+            {
+              "id": "alb_d3768f72",
+              "title": "【北京人文大学】中国书法 任德山（全64讲）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/de1f5c52c6db8335cfe01b02d82f5029aca8c130.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1fF41157Fp",
+                "title": "【北京人文大学】中国书法 任德山（全64讲）",
+                "pages": 64,
+                "updatedAt": "2026-12-04T05:16:21Z"
+              }
+            },
+            {
+              "id": "alb_896d4dbf",
+              "title": "中国书法技法大全：隶书",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/64f40c1f88def7b55beb7dede599b094cd4c3626.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1cs411a7Ti",
+                "title": "中国书法技法大全：隶书",
+                "pages": 24,
+                "updatedAt": "2026-12-04T05:30:35Z"
+              }
+            },
+            {
+              "id": "alb_4c8adc09",
+              "title": "田蕴章书法讲座",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 13991439,
+                "title": "田蕴章书法讲座",
+                "url": "https://space.bilibili.com/13991439/channel/collectiondetail?sid=5983839&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T05:34:38Z",
+                "seasonId": 5983839
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/ba8bbfd5db3090a17f17b70aa02acc4e89799451.jpg",
+              "x-total": 255
+            },
+            {
+              "id": "alb_edac9c0b",
+              "title": "《启功给你讲书法》 1980年--1987年教学录像  合集",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/d29e515848deeb1642131d2e91fdac2b304ad874.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1xH4y1w7hj",
+                "title": "《启功给你讲书法》 1980年--1987年教学录像  合集",
+                "pages": 6,
+                "updatedAt": "2026-12-04T05:35:09Z"
+              }
+            },
+            {
+              "id": "alb_afbd80ae",
+              "title": "书法教学",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 13991439,
+                "title": "书法教学",
+                "url": "https://space.bilibili.com/13991439/lists/2709121?type=series",
+                "updatedAt": "2026-12-04T05:36:34Z",
+                "seriesId": 2709121
+              },
+              "cover": "https://i0.hdslb.com/bfs/archive/cb2db2f136b4e1a176d167e506d1e72ab8c16f15.jpg",
+              "x-total": 309
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_ec3c1542",
+          "title": "书法与艺术",
+          "albums": [
+            {
+              "id": "alb_2cc0ca40",
+              "title": "【南开大学】《中国书法史》朱彦民 （40集全）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/3a9d8338b26d65a345499b79dc6e539c238c8de1.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Su4y1q77j",
+                "title": "【南开大学】《中国书法史》朱彦民 （40集全）",
+                "pages": 40,
+                "updatedAt": "2026-12-04T05:17:18Z"
+              }
+            },
+            {
+              "id": "alb_841a591a",
+              "title": "《中国书法五千年》【8集全】",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/c7968afa2500f490d11d7ef47d53307c7299aa86.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1wA4y1S7Yn",
+                "title": "《中国书法五千年》【8集全】",
+                "pages": 8,
+                "updatedAt": "2026-12-04T05:18:06Z"
+              }
+            },
+            {
+              "id": "alb_1b56a322",
+              "title": "书法纪录片【翰墨中华】18集全",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/1bffa251b9c9c995ed96d8ba3f0cda60e8901821.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Ky4y1x7j8",
+                "title": "书法纪录片【翰墨中华】18集全",
+                "pages": 18,
+                "updatedAt": "2026-12-04T05:18:29Z"
+              }
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_751362e5",
+          "title": "书法练习",
+          "albums": [
+            {
+              "id": "alb_eea85d62",
+              "title": "硬笔书法",
+              "albums": [
+                {
+                  "id": "alb_2e17672d",
+                  "title": "【硬笔书法】笔画教程",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/ea787cf0f4e1e85fb8259c670743c250fbc565b7.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1Ji4y187tR",
+                    "title": "【硬笔书法】笔画教程",
+                    "pages": 38,
+                    "updatedAt": "2026-12-04T05:20:57Z"
+                  }
+                },
+                {
+                  "id": "alb_711876a1",
+                  "title": "硬笔楷书课程【30节】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/c836f31e91a487e800b0cca0e9211e6ac09bdb74.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV17E6VYzELy",
+                    "title": "硬笔楷书课程【30节】",
+                    "pages": 30,
+                    "updatedAt": "2026-12-04T05:21:39Z"
+                  }
+                },
+                {
+                  "id": "alb_c2526829",
+                  "title": "【宝藏练字教程】硬笔书法-楷书（共82集）（日常练字、高考练字、考研练字、考公练",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/9b031a62c81c9800b9ebab585eef6a4356eb024c.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1WL4y1q7rW",
+                    "title": "【宝藏练字教程】硬笔书法-楷书（共82集）（日常练字、高考练字、考研练字、考公练字等适用）",
+                    "pages": 82,
+                    "updatedAt": "2026-12-04T05:23:06Z"
+                  }
+                },
+                {
+                  "id": "alb_d14367a8",
+                  "title": "田英章硬笔楷书练字视频教程",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/6d6112e14b9ff871f95f9cd2d2fa059d729b4317.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV13s411Y7Ye",
+                    "title": "田英章硬笔楷书练字视频教程",
+                    "pages": 24,
+                    "updatedAt": "2026-12-04T05:23:28Z"
+                  }
+                },
+                {
+                  "id": "alb_987bb385",
+                  "title": "[2018较新]田英章线上硬笔书法课",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/3d12fd3f838a90de1a3062ba4209243bda274440.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1nq4y177b1",
+                    "title": "[2018较新]田英章线上硬笔书法课",
+                    "pages": 11,
+                    "updatedAt": "2026-12-04T05:23:56Z"
+                  }
+                },
+                {
+                  "id": "alb_361bfa78",
+                  "title": "【4k超清修复】田英章-硬笔书法（楷书）视频教程【硬笔】【书法】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/b71712165df937d0754ad74a66a27ec4d8c0e872.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1Hs41197SE",
+                    "title": "【4k超清修复】田英章-硬笔书法（楷书）视频教程【硬笔】【书法】",
+                    "pages": 25,
+                    "updatedAt": "2026-12-04T05:24:33Z"
+                  }
+                },
+                {
+                  "id": "alb_c4510924",
+                  "title": "硬笔楷书100集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/128378dd755da78e3c21e1ab07f2a428b9eae71a.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1ie411m75i",
+                    "title": "硬笔楷书100集",
+                    "pages": 100,
+                    "updatedAt": "2026-12-04T05:27:10Z"
+                  }
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_8d4e03b8",
+              "title": "中性笔",
+              "albums": [
+                {
+                  "id": "alb_61e3d943",
+                  "title": "硬笔楷书0基础--基本笔画篇",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/fc812da729be622cb99b54efea8dc527546f04e9.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV17B4y1T7a7",
+                    "title": "硬笔楷书0基础--基本笔画篇",
+                    "pages": 11,
+                    "updatedAt": "2026-12-04T05:26:20Z"
+                  }
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_0e6846e3",
+              "title": "毛笔",
+              "albums": [
+                {
+                  "id": "alb_a58439b3",
+                  "title": "隶书",
+                  "albums": [
+                    {
+                      "id": "alb_821200a2",
+                      "title": "毛笔「隶书」基础教程·「曹全碑」（升级版）",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/ac06af4cd1f7adc9210cd6ce9feb243033cd98be.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1ENywYWEsX",
+                        "title": "毛笔「隶书」基础教程·「曹全碑」（升级版）",
+                        "pages": 84,
+                        "updatedAt": "2026-12-04T05:29:41Z"
+                      }
+                    },
+                    {
+                      "id": "alb_2aa800ec",
+                      "title": "《曹全碑》 临习示范教学（全60集）1——30",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/0d7a0fab1b22bb97f92732a948d4a2c3d2844adf.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1hH4y1m7BL",
+                        "title": "《曹全碑》 临习示范教学（全60集）1——30",
+                        "pages": 30,
+                        "updatedAt": "2026-12-04T05:29:55Z"
+                      }
+                    },
+                    {
+                      "id": "alb_9ec1d460",
+                      "title": "毛笔书法：隶书入门，《曹全碑》全文，849字单字临摹讲解一（1-200字）",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/110afc04d3eacd2024a759e7c00d31579d4c80e3.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1rs4y1V7hd",
+                        "title": "毛笔书法：隶书入门，《曹全碑》全文，849字单字临摹讲解一（1-200字）",
+                        "pages": 200,
+                        "updatedAt": "2026-12-04T05:32:46Z"
+                      }
+                    }
+                  ],
+                  "items": []
+                }
+              ],
+              "items": []
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_5746fb1f",
+          "title": "书法家",
+          "albums": [
+            {
+              "id": "alb_a38e66be",
+              "title": "李斯（前284-前208）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_f3bfc0fa",
+              "title": "钟繇（151-230）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_f485c79b",
+              "title": "王羲之（303-361）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_f1f65b4d",
+              "title": "王献之（344-386）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_17fdb800",
+              "title": "欧阳询（557-641）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_6ab6a572",
+              "title": "褚遂良（596-658）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_fbcb6848",
+              "title": "张旭（约685-759）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_d6f1fac1",
+              "title": "颜真卿（709-784）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_19840269",
+              "title": "怀素（737-799）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_20f2f7fe",
+              "title": "柳公权（778-865）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_7d44c6f2",
+              "title": "欧阳修（1007-1072）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_38376b28",
+              "title": "蔡襄（1012-1067）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_76b3fe91",
+              "title": "苏轼（1037-1101）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_af8c3f18",
+              "title": "黄庭坚（1045-1105）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_64702b8a",
+              "title": "米芾（1051-1107）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_34d083dd",
+              "title": "赵孟頫（1254-1322）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_5205fdc2",
+              "title": "文徵明（1470-1559）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_9ac9fcc7",
+              "title": "董其昌（1555-1636）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_fa0ae763",
+              "title": "吴昌硕（1844-1927）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_f2782ffc",
+              "title": "康有为（1858-1927）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_a3a041d8",
+              "title": "齐白石（1864-1957）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_7354a065",
+              "title": "于右任（1879-1964）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_e2bd9b97",
+              "title": "李叔同（1880-1942）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_623c5a8c",
+              "title": "沈尹默（1883-1971）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_c7b8b0dd",
+              "title": "谢无量（1884-1964）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_d1b8bd53",
+              "title": "毛泽东（1893-1976）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_acc23d67",
+              "title": "林散之（1898-1989）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_bf76cc08",
+              "title": "沙孟海（1900-1992）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_c9b47bf4",
+              "title": "启功（1912-2005）",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_90a93123",
+              "title": "欧阳中石 1928",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_9607465a",
+              "title": "沈鹏 1931",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_160b1634",
+              "title": "孙伯翔 1934",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_8a879224",
+              "title": "范曾 1938",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_49be4440",
+              "title": "张海 1941",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_c85c2b8d",
+              "title": "苏士澍 1949",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_591d6c94",
+              "title": "胡抗美 1952",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_c8ebe0e4",
+              "title": "孙晓云 1955",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_41a023ae",
+              "title": "张旭光 1955",
+              "albums": [],
+              "items": []
+            },
+            {
+              "id": "alb_ddb39e18",
+              "title": "段俊平 1968",
+              "albums": [],
+              "items": []
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_4bec68b7",
+          "title": "法帖",
+          "albums": [
+            {
+              "id": "alb_2701b055",
+              "title": "名碑",
+              "albums": [
+                {
+                  "id": "alb_899485cd",
+                  "title": "先秦",
+                  "albums": [
+                    {
+                      "id": "alb_cf94481f",
+                      "title": "散氏盘",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_019551d5",
+                      "title": "石鼓文",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_50e307ab",
+                      "title": "峄山刻石",
+                      "albums": [],
+                      "items": []
+                    }
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "alb_bc0b2107",
+                  "title": "汉",
+                  "albums": [
+                    {
+                      "id": "alb_374a1944",
+                      "title": "石门颂",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_76395490",
+                      "title": "礼器碑",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_ead0949a",
+                      "title": "乙瑛碑",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_41a0e05b",
+                      "title": "史晨碑",
+                      "albums": [],
+                      "items": []
+                    }
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "alb_145b53d6",
+                  "title": "魏晋",
+                  "albums": [
+                    {
+                      "id": "alb_b0247bae",
+                      "title": "张猛龙碑",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_5ea62990",
+                      "title": "张黑女碑",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_668849b7",
+                      "title": "石门铭",
+                      "albums": [],
+                      "items": []
+                    }
+                  ],
+                  "items": []
+                },
+                {
+                  "id": "alb_f6b05705",
+                  "title": "隋唐",
+                  "albums": [
+                    {
+                      "id": "alb_2cd85277",
+                      "title": "关中本智永真草千字文",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_f895d6cf",
+                      "title": "九成宫醴泉铭",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_0b5ef5ca",
+                      "title": "勤礼碑",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_cdbd8023",
+                      "title": "玄秘塔碑",
+                      "albums": [],
+                      "items": []
+                    },
+                    {
+                      "id": "alb_048e6159",
+                      "title": "集王羲之圣教序",
+                      "albums": [],
+                      "items": []
+                    }
+                  ],
+                  "items": []
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_741e39ef",
+              "title": "名帖",
+              "albums": [
+                {
+                  "id": "alb_965e925e",
+                  "title": "兰亭序",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "alb_de1da463",
+                  "title": "黄州寒食诗帖",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "alb_aa6aa415",
+                  "title": "苕溪诗卷",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "alb_df994dc3",
+                  "title": "智永真草千字文册",
+                  "albums": [],
+                  "items": []
+                },
+                {
+                  "id": "alb_0c4e7724",
+                  "title": "淳化阁帖",
+                  "albums": [],
+                  "items": []
+                }
+              ],
+              "items": []
+            }
+          ],
+          "items": []
+        }
+      ],
+      "items": []
+    }
+  },
+  "playback": {
+    "order": "depthFirst",
+    "repeat": "off",
+    "shuffle": false,
+    "autoPlayNext": true,
+    "resume": true
+  },
+  "player": {
+    "qualityPreference": "highest",
+    "defaultQuality": 80,
+    "autoplay": true,
+    "seekStepSeconds": 10,
+    "longPressSpeed": 2.0,
+    "screenOrientation": "auto",
+    "danmaku": {
+      "enabled": true,
+      "opacity": 0.85,
+      "fontScale": 1.0,
+      "speed": 1.0,
+      "displayArea": 0.5,
+      "types": [
+        "scroll",
+        "top",
+        "bottom"
+      ],
+      "blockKeywords": []
+    }
+  },
+  "features": {
+    "librarySearch": true,
+    "history": true,
+    "breadcrumb": true,
+    "showUpName": true,
+    "showDuration": true
+  }
+}

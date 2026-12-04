@@ -346,14 +346,16 @@ class BiliApi {
     while (entries.length < maxItems) {
       final query = <String, dynamic>{
         'mid': mid,
-        'page_num': page,
-        'page_size': 100,
       };
       if (isSeries) {
         query['series_id'] = seriesId;
+        query['pn'] = page;
+        query['ps'] = 100;
       } else {
         query['season_id'] = seasonId;
         query['sort_reverse'] = 'false';
+        query['page_num'] = page;
+        query['page_size'] = 100;
       }
       final data = await _get(url, query: query, cookies: cookies);
       final map = _asMap(data);
