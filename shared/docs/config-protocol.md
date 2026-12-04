@@ -195,9 +195,9 @@ my-library.bilicfg
 
 ### 4.2 来源（source）
 
-带 `source` 的目录表示「内容懒加载」的节点，`kind` 有两种：`collection`（频道合集）与 `videoGroup`（多 P 视频组）。
+带 `source` 的目录表示「内容懒加载」的节点，`kind` 有两种：`collection`（频道合集 / 视频列表）与 `videoGroup`（多 P 视频组）。
 
-#### collection（频道合集）
+#### collection（频道合集 / 视频列表）
 
 ```json
 {
@@ -219,7 +219,8 @@ my-library.bilicfg
 | --- | --- | --- |
 | `kind` | 是 | `collection` |
 | `mid` | 是 | UP 主 ID |
-| `seasonId` | 是 | 合集 ID |
+| `seasonId` | 二选一 | 合集 ID（频道合集，`type=season`） |
+| `seriesId` | 二选一 | 系列 ID（视频列表，`type=series`） |
 | `title` | 否 | 合集标题快照 |
 | `url` | 否 | 来源链接（https） |
 | `updatedAt` | 否 | 最近一次刷新时间 |

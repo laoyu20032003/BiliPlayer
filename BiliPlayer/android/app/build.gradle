@@ -52,6 +52,10 @@ android {
             dimension "app"
             applicationIdSuffix ".knots"
         }
+        chineseetymology {
+            dimension "app"
+            applicationIdSuffix ".chineseetymology"
+        }
     }
 
     buildTypes {

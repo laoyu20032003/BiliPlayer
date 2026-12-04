@@ -325,34 +325,41 @@ class BiliApi {
     );
   }
 
-  /// 取频道合集当前的分集列表（不含分 P 详情）。
+  /// 取频道合集 / 视频列表（系列）当前的分集列表（不含分 P 详情）。
+  /// [seasonId] 非空走合集接口，[seriesId] 非空走系列接口。
   Future<List<CollectionEntry>> fetchCollectionEntries({
     required int mid,
-    required int seasonId,
+    int? seasonId,
+    int? seriesId,
     Map<String, String>? cookies,
     int maxItems = 500,
   }) async {
-    const url = 'https://api.bilibili.com/x/polymer/web-space/seasons_archives_list';
+    final isSeries = seriesId != null;
+    final url = isSeries
+        ? 'https://api.bilibili.com/x/series/archives'
+        : 'https://api.bilibili.com/x/polymer/web-space/seasons_archives_list';
     final entries = <CollectionEntry>[];
     final seen = <String>{};
     var page = 1;
     var total = 0;
 
     while (entries.length < maxItems) {
-      final data = await _get(
-        url,
-        query: {
-          'mid': mid,
-          'season_id': seasonId,
-          'sort_reverse': 'false',
-          'page_num': page,
-          'page_size': 100,
-        },
-        cookies: cookies,
-      );
+      final query = <String, dynamic>{
+        'mid': mid,
+        'page_num': page,
+        'page_size': 100,
+      };
+      if (isSeries) {
+        query['series_id'] = seriesId;
+      } else {
+        query['season_id'] = seasonId;
+        query['sort_reverse'] = 'false';
+      }
+      final data = await _get(url, query: query, cookies: cookies);
       final map = _asMap(data);
       final meta = _asMap(map['meta'] ?? const <String, dynamic>{});
-      total = _asInt(meta['total']) ?? total;
+      final pageInfo = _asMap(map['page'] ?? const <String, dynamic>{});
+      total = _asInt(pageInfo['total']) ?? _asInt(meta['total']) ?? total;
       final archives = map['archives'];
       if (archives is! List) break;
 
@@ -372,8 +379,8 @@ class BiliApi {
                 ? 'https://${cover.substring(7)}'
                 : cover,
             durationSeconds: _asInt(archive['duration']),
-            upName: meta['name']?.toString(),
-            upMid: _asInt(meta['mid']),
+            upName: isSeries ? null : meta['name']?.toString(),
+            upMid: _asInt(archive['upMid']) ?? (isSeries ? null : _asInt(meta['mid'])),
             publishedAt: pubdate == null
                 ? null
                 : DateTime.fromMillisecondsSinceEpoch(pubdate * 1000, isUtc: true)

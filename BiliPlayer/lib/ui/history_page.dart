@@ -100,7 +100,8 @@ class HistoryPage extends ConsumerWidget {
       } else {
         entries = await api.fetchCollectionEntries(
           mid: album.source!.mid!,
-          seasonId: album.source!.seasonId!,
+          seasonId: album.source!.seasonId,
+          seriesId: album.source!.seriesId,
           cookies: cookies,
         );
       }

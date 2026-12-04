@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "id": "chineseetymology",
+    "name": "chineseetymology",
+    "version": "0.1.0",
+    "createdAt": "2026-12-04T03:57:35Z",
+    "updatedAt": "2026-12-04T04:35:49Z",
+    "locale": "zh-CN"
+  },
+  "branding": {
+    "appName": "chineseetymology",
+    "accentColor": "#FB7299",
+    "backgroundColor": "#121212",
+    "themeMode": "dark",
+    "cornerRadius": 12,
+    "fontScale": 1.0,
+    "showBilibiliBranding": true
+  },
+  "library": {
+    "root": {
+      "id": "root",
+      "title": "汉字字源",
+      "albums": [
+        {
+          "id": "alb_41283cec",
+          "title": "说文解字",
+          "albums": [
+            {
+              "id": "alb_3b6c8c8f",
+              "title": "万献初教授《说文解字》 全96讲",
+              "albums": [],
+              "items": [],
+              "cover": "https://i0.hdslb.com/bfs/archive/f6a4fba901676d1bd5e307d10c2d83f3b8f09b5d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1SPLU6ZEgf",
+                "title": "万献初教授《说文解字》 全96讲",
+                "pages": 97,
+                "updatedAt": "2026-12-04T04:01:47Z"
+              }
+            },
+            {
+              "id": "alb_3acf1148",
+              "title": "【武汉大学】说文解字（全77讲）万献初〈附音韵学〉",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/6aed47abeb2594102f6db018454244e5f077de1d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Kb4y127uR",
+                "title": "【武汉大学】说文解字（全77讲）万献初〈附音韵学〉",
+                "pages": 171,
+                "updatedAt": "2026-12-04T04:05:57Z"
+              }
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_e16f48e3",
+          "title": "汉字讲解",
+          "albums": [
+            {
+              "id": "alb_fbef5d50",
+              "title": "【3000汉字讲解视频 700讲 奠定孩子语文阅读基础 700+讲】",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/44d7e94111084bcc74689937e2a87335261d05cc.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1mcfHYZENU",
+                "title": "【3000汉字讲解视频 700讲 奠定孩子语文阅读基础 700+讲】",
+                "pages": 49,
+                "updatedAt": "2026-12-04T04:07:34Z"
+              }
+            },
+            {
+              "id": "alb_eae88339",
+              "title": "中华文字课",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 615734072,
+                "title": "中华文字课",
+                "url": "https://space.bilibili.com/615734072/lists/715099?type=series",
+                "updatedAt": "2026-12-04T04:32:40Z",
+                "seriesId": 715099
+              },
+              "cover": "https://i2.hdslb.com/bfs/archive/90fd145a2b140af223539e9dbed105650f7e9ee8.jpg",
+              "x-total": 20
+            }
+          ],
+          "items": []
+        }
+      ],
+      "items": []
+    }
+  },
+  "playback": {
+    "order": "depthFirst",
+    "repeat": "off",
+    "shuffle": false,
+    "autoPlayNext": true,
+    "resume": true
+  },
+  "player": {
+    "qualityPreference": "highest",
+    "defaultQuality": 80,
+    "autoplay": true,
+    "seekStepSeconds": 10,
+    "longPressSpeed": 2.0,
+    "screenOrientation": "auto",
+    "danmaku": {
+      "enabled": true,
+      "opacity": 0.85,
+      "fontScale": 1.0,
+      "speed": 1.0,
+      "displayArea": 0.5,
+      "types": [
+        "scroll",
+        "top",
+        "bottom"
+      ],
+      "blockKeywords": []
+    }
+  },
+  "features": {
+    "librarySearch": true,
+    "history": true,
+    "breadcrumb": true,
+    "showUpName": true,
+    "showDuration": true
+  }
+}

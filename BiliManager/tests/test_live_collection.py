@@ -52,6 +52,7 @@ def test_live_collection_creates_refreshable_album(app) -> None:
             "root",
             385339128,
             1315379,
+            None,
             "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1315379",
         )
         assert len(window.doc.root["albums"]) == before + 1
@@ -96,10 +97,10 @@ def test_live_collection_creates_refreshable_album(app) -> None:
 def test_adding_same_collection_refreshes_instead_of_duplicate(app) -> None:
     window = MainWindow(load_sample=True, restore_session=False)
     try:
-        window._on_collection_info_loaded(_info_result(), "root", 385339128, 1315379, "")
+        window._on_collection_info_loaded(_info_result(), "root", 385339128, 1315379, None, "")
         before = len(window.doc.root["albums"])
         window._on_collection_info_loaded(
-            _info_result(title="测试合集（新）"), "root", 385339128, 1315379, ""
+            _info_result(title="测试合集（新）"), "root", 385339128, 1315379, None, ""
         )
         assert len(window.doc.root["albums"]) == before
         album = window.doc.root["albums"][-1]
@@ -113,7 +114,7 @@ def test_adding_same_collection_refreshes_instead_of_duplicate(app) -> None:
 def test_refresh_updates_meta_and_is_undoable(app) -> None:
     window = MainWindow(load_sample=True, restore_session=False)
     try:
-        window._on_collection_info_loaded(_info_result(), "root", 385339128, 1315379, "")
+        window._on_collection_info_loaded(_info_result(), "root", 385339128, 1315379, None, "")
         album = window.doc.root["albums"][-1]
         album_id = album["id"]
 

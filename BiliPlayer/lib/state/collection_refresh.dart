@@ -9,7 +9,7 @@ import '../bili/bili_api.dart';
 import '../models/config.dart';
 
 String collectionKey(Album album) =>
-    '${album.id}:${album.source?.seasonId ?? 0}:${album.source?.updatedAt ?? ''}';
+    '${album.id}:${album.source?.seasonId ?? 0}:${album.source?.seriesId ?? 0}:${album.source?.updatedAt ?? ''}';
 
 /// 把接口返回的分集合并到现有快照：保留原 id / displayName / cid。
 /// 视频组按 bvid:cid 区分分 P；合集按 bvid 区分（cid 是元数据，不参与身份）。

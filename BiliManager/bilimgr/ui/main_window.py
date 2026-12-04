@@ -280,10 +280,12 @@ class AvailabilityWorker(_SlowCrawlThread):
                         client.video_info(bvid)
                     else:
                         source = payload.get("source") or {}
-                        client.collection_info(
-                            int(source.get("mid") or 0),
-                            int(source.get("seasonId") or 0),
-                        )
+                        mid = int(source.get("mid") or 0)
+                        series_id = int(source.get("seriesId") or 0)
+                        if series_id:
+                            client.series_info(mid, series_id)
+                        else:
+                            client.collection_info(mid, int(source.get("seasonId") or 0))
                     self.progress.emit(node_id, "ok", "")
                     ok += 1
                 except BiliError as exc:
@@ -337,10 +339,12 @@ class CollectionRefreshWorker(_SlowCrawlThread):
                 restricted = False
                 try:
                     if kind == "collection":
-                        info = client.collection_info(
-                            int(source.get("mid") or 0),
-                            int(source.get("seasonId") or 0),
-                        )
+                        mid = int(source.get("mid") or 0)
+                        series_id = int(source.get("seriesId") or 0)
+                        if series_id:
+                            info = client.series_info(mid, series_id)
+                        else:
+                            info = client.collection_info(mid, int(source.get("seasonId") or 0))
                     else:  # videoGroup
                         info = client.video_info(str(source.get("bvid") or ""))
                     self.result.emit(album_id, kind, info)
@@ -1750,10 +1754,15 @@ class MainWindow(QMainWindow):
         source = album.get("source") or {}
         mid = int(source.get("mid") or 0)
         season_id = int(source.get("seasonId") or 0)
-        if not mid or not season_id:
+        series_id = int(source.get("seriesId") or 0)
+        if not mid or (not season_id and not series_id):
             return
+        if series_id:
+            fetch = lambda: self.client.fetch_series(mid, series_id)  # noqa: E731
+        else:
+            fetch = lambda: self.client.fetch_collection(mid, season_id)  # noqa: E731
         self._run_task(
-            lambda: self.client.fetch_collection(mid, season_id),
+            fetch,
             lambda result: self._on_collection_content_loaded(node_id, album, result),
             self._on_collection_content_error,
         )
@@ -2018,17 +2027,20 @@ class MainWindow(QMainWindow):
                 if kind == "collection":
                     mid = int(source.get("mid") or 0)
                     season_id = int(source.get("seasonId") or 0)
-                    if mid and season_id and (
+                    series_id = int(source.get("seriesId") or 0)
+                    if mid and (season_id or series_id) and (
                         force or not isinstance(child.get("x-total"), int)
                     ):
-                        result.append(
-                            {
-                                "id": str(child.get("id")),
-                                "kind": "collection",
-                                "mid": mid,
-                                "season_id": season_id,
-                            }
-                        )
+                        node: dict[str, Any] = {
+                            "id": str(child.get("id")),
+                            "kind": "collection",
+                            "mid": mid,
+                        }
+                        if series_id:
+                            node["series_id"] = series_id
+                        else:
+                            node["season_id"] = season_id
+                        result.append(node)
                 elif kind == "videoGroup":
                     bvid = str(source.get("bvid") or "")
                     pages = source.get("pages")
@@ -2046,7 +2058,12 @@ class MainWindow(QMainWindow):
         for node in nodes:
             try:
                 if node["kind"] == "collection":
-                    info = self.client.collection_info(node["mid"], node["season_id"])
+                    mid = int(node["mid"])
+                    series_id = int(node.get("series_id") or 0)
+                    if series_id:
+                        info = self.client.series_info(mid, series_id)
+                    else:
+                        info = self.client.collection_info(mid, int(node["season_id"]))
                     total = info.get("total")
                     if isinstance(total, int) and total > 0:
                         counts[str(node["id"])] = total
@@ -2311,6 +2328,9 @@ class MainWindow(QMainWindow):
             return str(source["url"])
         mid = source.get("mid")
         season_id = source.get("seasonId")
+        series_id = source.get("seriesId")
+        if mid and series_id:
+            return f"https://space.bilibili.com/{mid}/lists/{series_id}?type=series"
         if mid and season_id:
             return f"https://space.bilibili.com/{mid}/channel/collectiondetail?sid={season_id}"
         return None
@@ -3076,19 +3096,30 @@ class MainWindow(QMainWindow):
             )
             return
         raw_url = raw if raw.lower().startswith("http") else ""
+        mid = target.mid
+        season_id = target.season_id
+        series_id = target.series_id
         if live:
             self.statusBar().showMessage("正在获取合集信息…")
+            if series_id:
+                fetch = lambda: self.client.series_info(mid, series_id)  # noqa: E731
+            else:
+                fetch = lambda: self.client.collection_info(mid, season_id)  # noqa: E731
             self._run_task(
-                lambda: self.client.collection_info(target.mid, target.season_id),
+                fetch,
                 lambda result: self._on_collection_info_loaded(
-                    result, parent_id, target.mid, target.season_id, raw_url
+                    result, parent_id, mid, season_id, series_id, raw_url
                 ),
                 self._on_video_error,
             )
         else:
             self.statusBar().showMessage("正在下载合集视频列表…")
+            if series_id:
+                fetch = lambda: self.client.fetch_series(mid, series_id)  # noqa: E731
+            else:
+                fetch = lambda: self.client.fetch_collection(mid, season_id)  # noqa: E731
             self._run_task(
-                lambda: self.client.fetch_collection(target.mid, target.season_id),
+                fetch,
                 lambda result: self._on_collection_loaded(result, parent_id),
                 self._on_video_error,
             )
@@ -3397,11 +3428,15 @@ class MainWindow(QMainWindow):
         if target.kind == "collection":
             raw_url = url if url.lower().startswith("http") else ""
             self.statusBar().showMessage("正在获取拖入合集信息…")
-            self._log(f"拖入合集到目录：{target.mid}/{target.season_id} → {target_id}")
+            self._log(f"拖入合集到目录：{target.mid}/{target.series_id or target.season_id} → {target_id}")
+            if target.series_id:
+                fetch = lambda: self.client.series_info(target.mid, target.series_id)  # noqa: E731
+            else:
+                fetch = lambda: self.client.collection_info(target.mid, target.season_id)  # noqa: E731
             self._run_task(
-                lambda: self.client.collection_info(target.mid, target.season_id),
+                fetch,
                 lambda result: self._on_collection_info_loaded(
-                    result, target_id, target.mid, target.season_id, raw_url
+                    result, target_id, target.mid, target.season_id, target.series_id, raw_url
                 ),
                 self._on_video_error,
             )
@@ -3569,7 +3604,8 @@ class MainWindow(QMainWindow):
         result: dict[str, Any],
         parent_id: str,
         mid: int,
-        season_id: int,
+        season_id: int | None,
+        series_id: int | None,
         source_url: str,
     ) -> None:
         self.statusBar().clearMessage()
@@ -3577,7 +3613,7 @@ class MainWindow(QMainWindow):
             return
         raw_title = str(result.get("title") or "合集").strip() or "合集"
         title = raw_title[:40]
-        existing = self._find_source_album(parent_id, mid, season_id)
+        existing = self._find_source_album(parent_id, mid, season_id, series_id)
         if existing is not None:
             self._apply_collection_meta(str(existing["id"]), result, source_url)
             self._log(f"合集已存在，已刷新信息：{raw_title}")
@@ -3587,11 +3623,14 @@ class MainWindow(QMainWindow):
         album["source"] = {
             "kind": "collection",
             "mid": mid,
-            "seasonId": season_id,
             "title": raw_title[:80],
             "url": source_url or None,
             "updatedAt": utc_now(),
         }
+        if series_id:
+            album["source"]["seriesId"] = series_id
+        else:
+            album["source"]["seasonId"] = season_id
         album["source"] = {key: value for key, value in album["source"].items() if value is not None}
         if result.get("cover"):
             album["cover"] = result["cover"]
@@ -3611,7 +3650,11 @@ class MainWindow(QMainWindow):
         self._log(f"已创建合集目录「{title}」（内容运行时动态加载）")
 
     def _find_source_album(
-        self, parent_id: str, mid: int, season_id: int
+        self,
+        parent_id: str,
+        mid: int,
+        season_id: int | None,
+        series_id: int | None = None,
     ) -> dict[str, Any] | None:
         if self.doc is None:
             return None
@@ -3620,11 +3663,13 @@ class MainWindow(QMainWindow):
             return None
         for child in parent.get("albums", []):
             source = child.get("source") or {}
-            if (
-                source.get("kind") == "collection"
-                and int(source.get("mid") or 0) == mid
-                and int(source.get("seasonId") or 0) == season_id
-            ):
+            if source.get("kind") != "collection":
+                continue
+            if int(source.get("mid") or 0) != mid:
+                continue
+            if series_id and int(source.get("seriesId") or 0) == series_id:
+                return child
+            if not series_id and int(source.get("seasonId") or 0) == season_id:
                 return child
         return None
 
@@ -3813,12 +3858,17 @@ class MainWindow(QMainWindow):
             return
         mid = int(source.get("mid") or 0)
         season_id = int(source.get("seasonId") or 0)
-        if not mid or not season_id:
-            QMessageBox.warning(self, "合集信息缺失", "该目录没有有效的 mid/seasonId。")
+        series_id = int(source.get("seriesId") or 0)
+        if not mid or (not season_id and not series_id):
+            QMessageBox.warning(self, "合集信息缺失", "该目录没有有效的 mid/seasonId/seriesId。")
             return
         self.statusBar().showMessage("正在刷新合集…")
+        if series_id:
+            fetch = lambda: self.client.series_info(mid, series_id)  # noqa: E731
+        else:
+            fetch = lambda: self.client.collection_info(mid, season_id)  # noqa: E731
         self._run_task(
-            lambda: self.client.collection_info(mid, season_id),
+            fetch,
             lambda result: self._apply_collection_meta(
                 album_id, result, str(source.get("url") or "")
             ),

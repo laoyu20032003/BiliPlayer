@@ -328,12 +328,14 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
       } else {
         final mid = source.mid;
         final seasonId = source.seasonId;
-        if (mid == null || seasonId == null) {
-          throw Exception('合集缺少 mid/seasonId');
+        final seriesId = source.seriesId;
+        if (mid == null || (seasonId == null && seriesId == null)) {
+          throw Exception('合集缺少 mid/seasonId/seriesId');
         }
         entries = await ref.read(biliApiProvider).fetchCollectionEntries(
               mid: mid,
               seasonId: seasonId,
+              seriesId: seriesId,
               cookies: ref.read(authControllerProvider).cookies,
             );
       }

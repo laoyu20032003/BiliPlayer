@@ -15,15 +15,23 @@
 | 频道合集（collection） | `https://space.bilibili.com/385339128/channel/collectiondetail?sid=1315379` | 取合集全部视频，按顺序追加 |
 | 合集（list 形式） | `https://www.bilibili.com/list/385339128?sid=1315379` | 同上 |
 | 合集（lists 形式） | `https://space.bilibili.com/385339128/lists/1315379?type=season` | 同上 |
+| 视频列表/系列（series） | `https://space.bilibili.com/385339128/lists/1315379?type=series` | 取系列全部视频，按顺序追加（接口与合集不同） |
 
-合集的取数接口：
+合集的取数接口（`seasonId`）：
 
 ```text
 GET https://api.bilibili.com/x/polymer/web-space/seasons_archives_list
     ?mid=<up_mid>&season_id=<sid>&sort_reverse=false&page_num=<n>&page_size=100
 ```
 
-未登录可用；返回 `meta.total`、`meta.name/title` 与 `archives[]`。客户端按 100 条分页，最多 500 条，按 `bvid` 去重。
+视频列表/系列的取数接口（`seriesId`）：
+
+```text
+GET https://api.bilibili.com/x/series/archives
+    ?mid=<up_mid>&series_id=<sid>&page_num=<n>&page_size=100
+```
+
+未登录可用；合集返回 `meta.total`、`meta.name/title` 与 `archives[]`，系列返回 `page.total` 与 `archives[]`。客户端按 100 条分页，最多 500 条，按 `bvid` 去重。
 
 ## 多 P 视频
 
@@ -79,7 +87,7 @@ https://www.bilibili.com/video/BV1ZY4y1L7Qy/?p=2
 | 形式 | 现状 |
 | --- | --- |
 | `b23.tv` 短链 | 明确提示“请粘贴跳转后的完整链接” |
-| 系列（`/channel/seriesdetail`） | 明确提示暂不支持；接口与合集不同 |
+| 系列（`/channel/seriesdetail`） | `seriesdetail` 旧链接仍不支持；`lists/<id>?type=series` 已支持 |
 | 收藏夹、番剧、直播 | 未接入；对话框提示“后续扩展” |
 | 多 P 整体导入 | 已支持：检测到多 P 后可选全部或当前 P |
 

@@ -448,6 +448,96 @@ class BiliClient:
             "cover": normalize_cover_url(str(meta.get("cover") or "")),
         }
 
+    def series_info(self, mid: int, series_id: int) -> dict[str, Any]:
+        """只检查系列（series）链接/元数据是否存在，不遍历分集。"""
+        data = self._get(
+            "https://api.bilibili.com/x/series/series",
+            {"series_id": series_id},
+        )
+        if not isinstance(data, dict):
+            raise BiliError("系列信息响应异常")
+        meta = data.get("meta") or {}
+        if not meta:
+            raise BiliError("系列不存在或无法访问")
+        cover = None
+        try:
+            arch = self._get(
+                "https://api.bilibili.com/x/series/archives",
+                {"mid": mid, "series_id": series_id, "page_num": 1, "page_size": 1},
+            )
+            first = (arch.get("archives") or [])[:1]
+            if first:
+                cover = normalize_cover_url(str(first[0].get("pic") or ""))
+        except BiliError:
+            pass
+        return {
+            "title": str(meta.get("name") or ""),
+            "total": int(meta.get("total") or 0),
+            "cover": cover,
+        }
+
+    def fetch_series(self, mid: int, series_id: int, max_items: int = 500) -> dict[str, Any]:
+        """取视频系列（series）的全部视频，按系列顺序返回。"""
+        url = "https://api.bilibili.com/x/series/archives"
+        archives: list[dict[str, Any]] = []
+        page = 1
+        while len(archives) < max_items:
+            data = self._get(
+                url,
+                {"mid": mid, "series_id": series_id, "page_num": page, "page_size": 100},
+            )
+            if not isinstance(data, dict):
+                break
+            batch = data.get("archives") or []
+            page_info = data.get("page") or {}
+            for archive in batch:
+                if len(archives) >= max_items:
+                    break
+                archives.append(archive)
+            total = int(page_info.get("total") or 0)
+            if not batch or (total and len(archives) >= total) or len(batch) < 100:
+                break
+            page += 1
+
+        meta: dict[str, Any] = {}
+        try:
+            meta = (self._get("https://api.bilibili.com/x/series/series", {"series_id": series_id}) or {}).get("meta") or {}
+        except BiliError:
+            pass
+
+        items: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for archive in archives:
+            bvid = str(archive.get("bvid") or "")
+            if not bvid or bvid in seen:
+                continue
+            seen.add(bvid)
+            items.append(
+                {
+                    "bvid": bvid,
+                    "aid": int(archive.get("aid") or 0) or None,
+                    "title": str(archive.get("title") or ""),
+                    "cover": normalize_cover_url(str(archive.get("pic") or "")),
+                    "durationSeconds": int(archive.get("duration") or 0),
+                    "publishedAt": _iso_from_timestamp(archive.get("pubdate")),
+                    "upName": None,
+                    "upMid": int(archive.get("upMid") or 0) or mid,
+                }
+            )
+        title = str(meta.get("name") or f"系列 {series_id}")
+        cover = items[0]["cover"] if items else None
+        return {
+            "kind": "series",
+            "title": title,
+            "description": str(meta.get("description") or "") or None,
+            "cover": cover,
+            "mid": mid,
+            "seriesId": series_id,
+            "total": int(meta.get("total") or len(items)),
+            "items": items,
+            "truncated": len(archives) >= max_items,
+        }
+
     # ------------------------------------------------------------------ 用户视频
     def _combined_cookies(self) -> dict[str, str]:
         combined = dict(self._finger_cookies())

@@ -377,6 +377,7 @@ class AlbumSource {
     required this.kind,
     this.mid,
     this.seasonId,
+    this.seriesId,
     this.bvid,
     this.pages,
     this.title,
@@ -387,6 +388,7 @@ class AlbumSource {
   final String kind;
   final int? mid;
   final int? seasonId;
+  final int? seriesId;
   final String? bvid;
   final int? pages;
   final String? title;
@@ -396,7 +398,7 @@ class AlbumSource {
   factory AlbumSource.fromJson(Map<String, dynamic> json, String pointer, {bool strict = true}) {
     _checkKeys(
       json,
-      {'kind', 'mid', 'seasonId', 'bvid', 'pages', 'title', 'url', 'updatedAt'},
+      {'kind', 'mid', 'seasonId', 'seriesId', 'bvid', 'pages', 'title', 'url', 'updatedAt'},
       pointer,
       strict,
     );
@@ -420,13 +422,15 @@ class AlbumSource {
     }
     final mid = _optionalInt(json, 'mid', '$pointer/mid');
     final seasonId = _optionalInt(json, 'seasonId', '$pointer/seasonId');
-    if (mid == null || seasonId == null) {
-      throw ConfigFormatException('E_SCHEMA', pointer, 'source 必须提供 mid 和 seasonId');
+    final seriesId = _optionalInt(json, 'seriesId', '$pointer/seriesId');
+    if (mid == null || (seasonId == null && seriesId == null)) {
+      throw ConfigFormatException('E_SCHEMA', pointer, 'source 必须提供 mid 和 seasonId/seriesId');
     }
     return AlbumSource(
       kind: kind,
       mid: mid,
       seasonId: seasonId,
+      seriesId: seriesId,
       title: _optionalString(json, 'title', '$pointer/title'),
       url: _optionalString(json, 'url', '$pointer/url'),
       updatedAt: _optionalString(json, 'updatedAt', '$pointer/updatedAt'),

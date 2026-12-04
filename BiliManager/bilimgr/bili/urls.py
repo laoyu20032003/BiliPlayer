@@ -34,6 +34,7 @@ class ParsedTarget:
     page: int | None = None
     mid: int | None = None
     season_id: int | None = None
+    series_id: int | None = None
 
     @property
     def video_id(self) -> str:
@@ -47,6 +48,8 @@ class ParsedTarget:
     def label(self) -> str:
         if self.kind == "video":
             return "单个视频"
+        if self.series_id:
+            return f"系列（series_id={self.series_id}）"
         return f"合集（season_id={self.season_id}）"
 
 
@@ -98,8 +101,11 @@ def parse_bilibili_url(text: str) -> ParsedTarget:
     lists_match = MID_LISTS_RE.match(path)
     if lists_match:
         mid = int(lists_match.group(1))
-        season_id = int(lists_match.group(2))
-        return _collection(mid, season_id)
+        list_id = int(lists_match.group(2))
+        list_type = (query.get("type", [None])[0] or "").lower()
+        if list_type == "series":
+            return _series(mid, list_id)
+        return _collection(mid, list_id)
 
     if "seriesdetail" in path:
         raise BiliUrlError("暂不支持系列（series），目前支持单个视频与视频合集（collection）")
@@ -113,6 +119,14 @@ def _collection(mid: int | None, season_id: int | None) -> ParsedTarget:
     if not season_id:
         raise BiliUrlError("合集链接缺少 sid（合集 ID）")
     return ParsedTarget(kind="collection", mid=mid, season_id=season_id)
+
+
+def _series(mid: int | None, series_id: int | None) -> ParsedTarget:
+    if not mid:
+        raise BiliUrlError("系列链接缺少 mid（UP 主 ID）")
+    if not series_id:
+        raise BiliUrlError("系列链接缺少 id（系列 ID）")
+    return ParsedTarget(kind="collection", mid=mid, series_id=series_id)
 
 
 def _positive_int(value: str | None) -> int | None:
