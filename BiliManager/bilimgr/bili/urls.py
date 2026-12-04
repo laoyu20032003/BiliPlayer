@@ -1,4 +1,4 @@
-"""B 站链接解析：单个视频 / 视频合集（collection）。
+"""B 站链接解析：单个视频 / 视频合集（collection）/ 用户全部视频（user）。
 
 支持：
 - https://www.bilibili.com/video/BV…（可带 ?p=2）
@@ -7,6 +7,8 @@
 - https://space.bilibili.com/<mid>/channel/collectiondetail?sid=<season_id>
 - https://www.bilibili.com/list/<mid>?sid=<season_id>
 - https://space.bilibili.com/<mid>/lists/<season_id>?type=season
+- https://www.bilibili.com/list/<mid>（无 sid，或带 oid/bvid 等参数）→ 用户全部视频
+- https://space.bilibili.com/<mid>（或 /upload/video）→ 用户全部视频
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ AV_RE = re.compile(r"av(\d+)", re.IGNORECASE)
 VIDEO_PATH_RE = re.compile(r"/video/(BV[0-9A-Za-z]{10}|av\d+)", re.IGNORECASE)
 MID_LISTS_RE = re.compile(r"^/(\d+)/lists/(\d+)/?$")
 LIST_MID_RE = re.compile(r"^/list/(\d+)/?$")
+SPACE_MID_RE = re.compile(r"^/(\d+)/?(upload/video)?/?$")
 
 
 class BiliUrlError(ValueError):
@@ -28,7 +31,7 @@ class BiliUrlError(ValueError):
 
 @dataclass(frozen=True)
 class ParsedTarget:
-    kind: str  # video | collection
+    kind: str  # video | collection | user
     bvid: str | None = None
     aid: int | None = None
     page: int | None = None
@@ -48,6 +51,8 @@ class ParsedTarget:
     def label(self) -> str:
         if self.kind == "video":
             return "单个视频"
+        if self.kind == "user":
+            return f"用户视频（mid={self.mid}）"
         if self.series_id:
             return f"系列（series_id={self.series_id}）"
         return f"合集（season_id={self.season_id}）"
@@ -96,7 +101,10 @@ def parse_bilibili_url(text: str) -> ParsedTarget:
     if list_match:
         mid = int(list_match.group(1))
         season_id = _positive_int(query.get("sid", [None])[0])
-        return _collection(mid, season_id)
+        if season_id:
+            return _collection(mid, season_id)
+        # 无 sid：list/<mid> 是「用户全部视频」页（oid/bvid 等参数忽略）
+        return _user(mid)
 
     lists_match = MID_LISTS_RE.match(path)
     if lists_match:
@@ -106,6 +114,10 @@ def parse_bilibili_url(text: str) -> ParsedTarget:
         if list_type == "series":
             return _series(mid, list_id)
         return _collection(mid, list_id)
+
+    space_match = SPACE_MID_RE.match(path)
+    if space_match:
+        return _user(int(space_match.group(1)))
 
     if "seriesdetail" in path:
         raise BiliUrlError("暂不支持系列（series），目前支持单个视频与视频合集（collection）")
@@ -127,6 +139,12 @@ def _series(mid: int | None, series_id: int | None) -> ParsedTarget:
     if not series_id:
         raise BiliUrlError("系列链接缺少 id（系列 ID）")
     return ParsedTarget(kind="collection", mid=mid, series_id=series_id)
+
+
+def _user(mid: int | None) -> ParsedTarget:
+    if not mid:
+        raise BiliUrlError("用户视频链接缺少 mid（用户 ID）")
+    return ParsedTarget(kind="user", mid=mid)
 
 
 def _positive_int(value: str | None) -> int | None:

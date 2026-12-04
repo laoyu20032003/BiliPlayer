@@ -147,6 +147,22 @@ class VideoPart {
   final int? durationSeconds;
 }
 
+class UserVideosPage {
+  const UserVideosPage({
+    required this.items,
+    required this.total,
+    required this.page,
+    required this.pageSize,
+  });
+
+  final List<CollectionEntry> items;
+  final int total;
+  final int page;
+  final int pageSize;
+
+  int get totalPages => pageSize > 0 ? (total + pageSize - 1) ~/ pageSize : 0;
+}
+
 class BiliApi {
   BiliApi({Dio? dio})
       : _dio = dio ??
@@ -332,7 +348,7 @@ class BiliApi {
     int? seasonId,
     int? seriesId,
     Map<String, String>? cookies,
-    int maxItems = 500,
+    int maxItems = 5000,
   }) async {
     final isSeries = seriesId != null;
     final url = isSeries
@@ -390,7 +406,7 @@ class BiliApi {
           ),
         );
       }
-      if (archives.length < 100 || (total > 0 && entries.length >= total)) break;
+      if (archives.isEmpty || (total > 0 && entries.length >= total)) break;
       page += 1;
     }
 
@@ -566,6 +582,69 @@ class BiliApi {
       throw BiliException('WBI key 为空');
     }
     return WbiKeys(imgKey: img, subKey: sub);
+  }
+
+  /// 取用户全部投稿视频（分页）。
+  Future<UserVideosPage> fetchUserVideos({
+    required int mid,
+    int page = 1,
+    int pageSize = 40,
+    Map<String, String>? cookies,
+  }) async {
+    final keys = await fetchWbiKeys(cookies: cookies);
+    final params = <String, dynamic>{
+      'mid': mid,
+      'ps': pageSize,
+      'pn': page,
+      'order': 'pubdate',
+    };
+    final signed = WbiSigner.sign(params, imgKey: keys.imgKey, subKey: keys.subKey);
+
+    // arc/search 需要空间 Referer + 风控 Cookie（buvid3/buvid4），否则 -412。
+    final finger = await _fingerprintCookies();
+    final merged = <String, String>{...finger, ...?cookies};
+    final response = await _dio.get<dynamic>(
+      'https://api.bilibili.com/x/space/wbi/arc/search?${signed.fullQuery}',
+      options: Options(
+        headers: {
+          ...kBrowserHeaders,
+          'Referer': 'https://space.bilibili.com/',
+          if (merged.isNotEmpty) 'Cookie': encodeCookieHeader(merged),
+        },
+      ),
+    );
+    final body = response.data;
+    if (body is! Map) throw BiliException('响应格式异常');
+    final code = _asInt(body['code']) ?? -1;
+    if (code != 0) {
+      throw BiliException(body['message']?.toString() ?? '请求失败', code: code);
+    }
+    final root = _asMap(body['data']);
+    final list = _asMap(root['list'] ?? const <String, dynamic>{});
+    final vlist = (list['vlist'] as List?) ?? const [];
+    final items = <CollectionEntry>[];
+    final seen = <String>{};
+    for (final raw in vlist.whereType<Map>()) {
+      final bvid = raw['bvid']?.toString() ?? '';
+      if (bvid.isEmpty || !seen.add(bvid)) continue;
+      final cover = raw['pic']?.toString();
+      items.add(
+        CollectionEntry(
+          bvid: bvid,
+          aid: _asInt(raw['aid']) ?? 0,
+          title: raw['title']?.toString() ?? '',
+          cover: cover != null && cover.startsWith('http://')
+              ? 'https://${cover.substring(7)}'
+              : cover,
+          durationSeconds: _asInt(raw['duration']) ?? _asInt(raw['length']),
+          upName: raw['author']?.toString(),
+          upMid: mid,
+        ),
+      );
+    }
+    final pageInfo = _asMap(root['page'] ?? const <String, dynamic>{});
+    final total = _asInt(pageInfo['count']) ?? 0;
+    return UserVideosPage(items: items, total: total, page: page, pageSize: pageSize);
   }
 
   /// 取 DASH 播放地址：优先 AVC，清晰度不超过 qn。

@@ -278,6 +278,12 @@ class AvailabilityWorker(_SlowCrawlThread):
                         if not bvid:
                             raise BiliError("缺少 bvid")
                         client.video_info(bvid)
+                    elif kind == "user":
+                        source = payload.get("source") or {}
+                        mid = int(source.get("mid") or 0)
+                        if not mid:
+                            raise BiliError("缺少 mid")
+                        client.user_video_info(mid)
                     else:
                         source = payload.get("source") or {}
                         mid = int(source.get("mid") or 0)
@@ -345,6 +351,8 @@ class CollectionRefreshWorker(_SlowCrawlThread):
                             info = client.series_info(mid, series_id)
                         else:
                             info = client.collection_info(mid, int(source.get("seasonId") or 0))
+                    elif kind == "user":
+                        info = client.user_video_info(int(source.get("mid") or 0))
                     else:  # videoGroup
                         info = client.video_info(str(source.get("bvid") or ""))
                     self.result.emit(album_id, kind, info)
@@ -1262,7 +1270,7 @@ class MainWindow(QMainWindow):
                 colors.get(state, "#6A1B9A"),
             )
         source_kind = (node.get("source") or {}).get("kind")
-        is_remote = kind == "item" or source_kind in ("collection", "videoGroup")
+        is_remote = kind == "item" or source_kind in ("collection", "videoGroup", "user")
         if is_remote:
             return "未检查", "尚未检查可用性", "#9E9E9E"
         return "—", "", ""
@@ -1276,6 +1284,9 @@ class MainWindow(QMainWindow):
             source = album.get("source") or {}
             if source.get("kind") == "collection":
                 targets.append((str(album.get("id")), "collection", album))
+                return
+            if source.get("kind") == "user":
+                targets.append((str(album.get("id")), "user", album))
                 return
             if source.get("kind") == "videoGroup":
                 targets.append((str(album.get("id")), "videoGroup", album))
@@ -1752,15 +1763,21 @@ class MainWindow(QMainWindow):
 
     def _fetch_collection_content(self, node_id: str, album: dict[str, Any]) -> None:
         source = album.get("source") or {}
+        kind = source.get("kind")
         mid = int(source.get("mid") or 0)
-        season_id = int(source.get("seasonId") or 0)
-        series_id = int(source.get("seriesId") or 0)
-        if not mid or (not season_id and not series_id):
-            return
-        if series_id:
-            fetch = lambda: self.client.fetch_series(mid, series_id)  # noqa: E731
+        if kind == "user":
+            if not mid:
+                return
+            fetch = lambda: self.client.fetch_user_videos_all(mid)  # noqa: E731
         else:
-            fetch = lambda: self.client.fetch_collection(mid, season_id)  # noqa: E731
+            season_id = int(source.get("seasonId") or 0)
+            series_id = int(source.get("seriesId") or 0)
+            if not mid or (not season_id and not series_id):
+                return
+            if series_id:
+                fetch = lambda: self.client.fetch_series(mid, series_id)  # noqa: E731
+            else:
+                fetch = lambda: self.client.fetch_collection(mid, season_id)  # noqa: E731
         self._run_task(
             fetch,
             lambda result: self._on_collection_content_loaded(node_id, album, result),
@@ -1778,12 +1795,12 @@ class MainWindow(QMainWindow):
         if source_kind == "videoGroup":
             self._load_video_group_now(node_id, album)
             return
-        if source_kind != "collection":
+        if source_kind not in ("collection", "user"):
             return
         self._collection_cache.pop(node_id, None)
         self._load_collection_content(album, None)
         self.preview.show_collection(album, None)
-        self.statusBar().showMessage("正在加载合集内容…")
+        self.statusBar().showMessage("正在加载内容…")
         self._fetch_collection_content(node_id, album)
 
     def _load_video_group_now(self, node_id: str, album: dict[str, Any]) -> None:
@@ -1884,11 +1901,14 @@ class MainWindow(QMainWindow):
             "添加本地视频…",
             "选择用户视频…",
             "增加单个合集…",
+            "增加用户视频…",
             "从合集中添加多个子项…",
         ]
         source_kind = (node.get("source") or {}).get("kind")
         if source_kind == "collection":
             labels.append("刷新合集")
+        elif source_kind == "user":
+            labels.append("刷新用户视频")
         elif source_kind == "videoGroup":
             labels.append("刷新视频组")
         labels.append("检查可用性")
@@ -1953,9 +1973,13 @@ class MainWindow(QMainWindow):
             self._prompt_add_user_videos(node_id)
         elif label == "增加单个合集…":
             self._prompt_add_collection(node_id, live=True)
+        elif label == "增加用户视频…":
+            self._prompt_add_user_videos_node(node_id)
         elif label == "从合集中添加多个子项…":
             self._prompt_add_collection(node_id, live=False)
         elif label == "刷新合集":
+            self._refresh_collection(node_id)
+        elif label == "刷新用户视频":
             self._refresh_collection(node_id)
         elif label == "刷新视频组":
             self._refresh_video_group(node_id)
@@ -2041,6 +2065,12 @@ class MainWindow(QMainWindow):
                         else:
                             node["season_id"] = season_id
                         result.append(node)
+                elif kind == "user":
+                    mid = int(source.get("mid") or 0)
+                    if mid and (force or not isinstance(child.get("x-total"), int)):
+                        result.append(
+                            {"id": str(child.get("id")), "kind": "user", "mid": mid}
+                        )
                 elif kind == "videoGroup":
                     bvid = str(source.get("bvid") or "")
                     pages = source.get("pages")
@@ -2064,6 +2094,11 @@ class MainWindow(QMainWindow):
                         info = self.client.series_info(mid, series_id)
                     else:
                         info = self.client.collection_info(mid, int(node["season_id"]))
+                    total = info.get("total")
+                    if isinstance(total, int) and total > 0:
+                        counts[str(node["id"])] = total
+                elif node["kind"] == "user":
+                    info = self.client.user_video_info(int(node["mid"]))
                     total = info.get("total")
                     if isinstance(total, int) and total > 0:
                         counts[str(node["id"])] = total
@@ -2322,6 +2357,9 @@ class MainWindow(QMainWindow):
         if kind == "videoGroup":
             bvid = source.get("bvid")
             return f"https://www.bilibili.com/video/{bvid}" if bvid else None
+        if kind == "user":
+            mid = source.get("mid")
+            return f"https://space.bilibili.com/{mid}" if mid else None
         if kind != "collection":
             return None
         if source.get("url"):
@@ -3124,6 +3162,111 @@ class MainWindow(QMainWindow):
                 self._on_video_error,
             )
 
+    def _prompt_add_user_videos_node(self, parent_id: str) -> None:
+        dialog = AddContentDialog(self, mode="user")
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        raw = dialog.value()
+        if not raw:
+            return
+        try:
+            target = parse_bilibili_url(raw)
+        except BiliUrlError as exc:
+            QMessageBox.warning(self, "无法识别链接", str(exc))
+            return
+        if target.kind != "user":
+            QMessageBox.warning(
+                self, "需要用户视频链接",
+                "这里只接受用户视频链接（list/<mid> 或 space.bilibili.com/<mid>）。",
+            )
+            return
+        raw_url = raw if raw.lower().startswith("http") else ""
+        self.statusBar().showMessage("正在获取用户信息…")
+        self._run_task(
+            lambda: self.client.user_video_info(target.mid),
+            lambda result: self._on_user_info_loaded(result, parent_id, target.mid, raw_url),
+            self._on_video_error,
+        )
+
+    def _on_user_info_loaded(
+        self, result: dict[str, Any], parent_id: str, mid: int, source_url: str
+    ) -> None:
+        self.statusBar().clearMessage()
+        if self.doc is None:
+            return
+        raw_title = str(result.get("title") or f"用户 {mid}").strip() or f"用户 {mid}"
+        title = raw_title[:40]
+        existing = self._find_user_album(parent_id, mid)
+        if existing is not None:
+            self._apply_user_meta(str(existing["id"]), result, source_url)
+            self._log(f"用户视频节点已存在，已刷新：{raw_title}")
+            return
+        album = self.doc.make_album(title)
+        album["source"] = {
+            "kind": "user",
+            "mid": mid,
+            "title": raw_title[:80],
+            "url": source_url or None,
+            "updatedAt": utc_now(),
+        }
+        album["source"] = {k: v for k, v in album["source"].items() if v is not None}
+        album["items"] = []
+        total = result.get("total")
+        if isinstance(total, int) and total > 0:
+            album["x-total"] = total
+        self.undo_stack.push(
+            AddAlbumWithContentCommand(self, parent_id, album, f"增加用户视频「{title}」")
+        )
+        self._log(f"已创建用户视频目录「{title}」（内容运行时动态加载）")
+
+    def _find_user_album(self, parent_id: str, mid: int) -> dict[str, Any] | None:
+        if self.doc is None:
+            return None
+        parent = self.doc.album_of(parent_id)
+        if parent is None:
+            return None
+        for child in parent.get("albums", []):
+            source = child.get("source") or {}
+            if source.get("kind") == "user" and int(source.get("mid") or 0) == mid:
+                return child
+        return None
+
+    def _user_meta_after(
+        self, album: dict[str, Any], result: dict[str, Any], source_url: str | None = None
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """计算用户视频节点刷新后的（before, after），不写回、不 push。"""
+        before = copy.deepcopy(album)
+        after = copy.deepcopy(album)
+        source = after.setdefault("source", {})
+        source.update({"kind": "user", "updatedAt": utc_now()})
+        if result.get("title"):
+            source["title"] = str(result["title"])[:80]
+            after["title"] = str(result["title"])[:40]
+        if source_url:
+            source["url"] = source_url
+        after["items"] = []
+        total = result.get("total")
+        if isinstance(total, int) and total > 0:
+            after["x-total"] = total
+        return before, after
+
+    def _apply_user_meta(
+        self, album_id: str, result: dict[str, Any], source_url: str | None = None
+    ) -> None:
+        if self.doc is None:
+            return
+        found = self.doc.find(album_id)
+        if found is None or found[2] != "album":
+            return
+        before, after = self._user_meta_after(found[0], result, source_url)
+        if after == before:
+            self._log("用户视频信息没有变化")
+            return
+        self.undo_stack.push(
+            EditNodeCommand(self, album_id, before, after, f"刷新用户视频「{after.get('title', '')}」")
+        )
+        self._log(f"已刷新用户视频信息「{after.get('title', '')}」")
+
     def _on_collection_sections_loaded(
         self,
         result: dict[str, Any],
@@ -3769,6 +3912,8 @@ class MainWindow(QMainWindow):
             kind = source.get("kind")
             if kind == "collection":
                 targets.append((str(album.get("id")), "collection", source))
+            elif kind == "user":
+                targets.append((str(album.get("id")), "user", source))
             elif kind == "videoGroup":
                 targets.append((str(album.get("id")), "videoGroup", source))
             for child in album.get("albums") or []:
@@ -3788,6 +3933,10 @@ class MainWindow(QMainWindow):
         album = found[0]
         if kind == "collection":
             before, after = self._collection_meta_after(
+                album, info, str((album.get("source") or {}).get("url") or "")
+            )
+        elif kind == "user":
+            before, after = self._user_meta_after(
                 album, info, str((album.get("source") or {}).get("url") or "")
             )
         else:
@@ -3854,9 +4003,23 @@ class MainWindow(QMainWindow):
             return
         album = found[0]
         source = album.get("source") or {}
-        if source.get("kind") != "collection":
+        kind = source.get("kind")
+        if kind not in ("collection", "user"):
             return
         mid = int(source.get("mid") or 0)
+        if kind == "user":
+            if not mid:
+                QMessageBox.warning(self, "用户视频信息缺失", "该目录没有有效的 mid。")
+                return
+            self.statusBar().showMessage("正在刷新用户视频…")
+            self._run_task(
+                lambda: self.client.user_video_info(mid),
+                lambda result: self._apply_user_meta(
+                    album_id, result, str(source.get("url") or "")
+                ),
+                self._on_video_error,
+            )
+            return
         season_id = int(source.get("seasonId") or 0)
         series_id = int(source.get("seriesId") or 0)
         if not mid or (not season_id and not series_id):

@@ -31,6 +31,11 @@ _MODE_TEXT = {
         "这是快照：合集以后新增的内容不会自动出现。",
         "placeholder": "https://space.bilibili.com/…/channel/collectiondetail?sid=…",
     },
+    "user": {
+        "title": "增加用户视频",
+        "hint": "输入用户视频列表链接（list/<mid> 或 space.bilibili.com/<mid>），创建一个「用户全部视频」节点，双击展开全部视频。",
+        "placeholder": "https://www.bilibili.com/list/<mid>   或 https://space.bilibili.com/<mid>",
+    },
 }
 
 
@@ -107,6 +112,17 @@ class AddContentDialog(QDialog):
                 return
             ok_button.setEnabled(True)
             self.type_label.setText(f"识别为：{target.label}")
+            self.type_label.setStyleSheet("color: #2E7D32;")
+            return
+
+        if self.mode == "user":
+            if target.kind != "user":
+                ok_button.setEnabled(False)
+                self.type_label.setText("这里需要用户视频链接（list/<mid> 或 space.bilibili.com/<mid>）")
+                self.type_label.setStyleSheet("color: #C04040;")
+                return
+            ok_button.setEnabled(True)
+            self.type_label.setText(f"识别为：{target.label}（将创建可刷新节点）")
             self.type_label.setStyleSheet("color: #2E7D32;")
             return
 

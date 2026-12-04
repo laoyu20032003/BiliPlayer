@@ -297,7 +297,7 @@ class BiliClient:
         self,
         mid: int,
         season_id: int,
-        max_items: int = 500,
+        max_items: int = 5000,
     ) -> dict[str, Any]:
         """取频道合集（collection）的全部视频，按合集顺序返回。"""
         url = "https://api.bilibili.com/x/polymer/web-space/seasons_archives_list"
@@ -319,12 +319,15 @@ class BiliClient:
                 break
             batch = data.get("archives") or []
             meta = data.get("meta") or meta
+            page_info = data.get("page") or {}
             for archive in batch:
                 if len(archives) >= max_items:
                     break
                 archives.append(archive)
-            total = int(meta.get("total") or 0)
-            if not batch or (total and len(archives) >= total) or len(batch) < 100:
+            total = int(page_info.get("total") or meta.get("total") or 0)
+            # 注意：合集接口某些页会返回 99 条（去重），不能按「不足 100 条」判断最后一页；
+            # 只按累计 >= total 或空页停止。
+            if not batch or (total and len(archives) >= total):
                 break
             page += 1
 
@@ -476,7 +479,7 @@ class BiliClient:
             "cover": cover,
         }
 
-    def fetch_series(self, mid: int, series_id: int, max_items: int = 500) -> dict[str, Any]:
+    def fetch_series(self, mid: int, series_id: int, max_items: int = 5000) -> dict[str, Any]:
         """取视频系列（series）的全部视频，按系列顺序返回。"""
         url = "https://api.bilibili.com/x/series/archives"
         archives: list[dict[str, Any]] = []
@@ -495,7 +498,7 @@ class BiliClient:
                     break
                 archives.append(archive)
             total = int(page_info.get("total") or 0)
-            if not batch or (total and len(archives) >= total) or len(batch) < 100:
+            if not batch or (total and len(archives) >= total):
                 break
             page += 1
 
@@ -617,6 +620,7 @@ class BiliClient:
                     "cover": normalize_cover_url(str(video.get("pic") or "")),
                     "durationSeconds": _duration_seconds(video.get("length")),
                     "publishedAt": _iso_from_timestamp(video.get("created")),
+                    "upName": str(video.get("author") or "") or None,
                 }
             )
         total = int((data.get("page") or {}).get("count") or 0)
@@ -626,6 +630,28 @@ class BiliClient:
             "page": page,
             "pageSize": page_size,
         }
+
+    def user_video_info(self, mid: int) -> dict[str, Any]:
+        """用户视频列表元数据（用户名 + 视频总数）。"""
+        result = self.fetch_user_videos(mid, page=1, page_size=1)
+        items = result.get("items") or []
+        name = (items[0].get("upName") if items else None) or f"用户 {mid}"
+        return {"title": name, "total": int(result.get("total") or 0)}
+
+    def fetch_user_videos_all(self, mid: int, page_size: int = 40) -> dict[str, Any]:
+        """取用户全部投稿视频（自动翻页，无上限）。"""
+        items: list[dict[str, Any]] = []
+        total = 0
+        page = 1
+        while True:
+            result = self.fetch_user_videos(mid, page=page, page_size=page_size)
+            batch = result.get("items") or []
+            total = int(result.get("total") or 0)
+            items.extend(batch)
+            if not batch or (total and len(items) >= total):
+                break
+            page += 1
+        return {"kind": "user", "mid": mid, "total": total, "items": items}
 
     # ------------------------------------------------------------------ 稿件
     def search_suggest(self, keyword: str) -> list[str]:

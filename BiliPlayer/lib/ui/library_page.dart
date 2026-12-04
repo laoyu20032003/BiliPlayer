@@ -143,12 +143,63 @@ class AlbumPage extends ConsumerStatefulWidget {
 class _AlbumPageState extends ConsumerState<AlbumPage> {
   bool _refreshing = false;
   String? _loadError;
+  int _userPage = 1;
+  int _userTotal = 0;
+  List<CollectionEntry> _userItems = const [];
+  bool _userLoading = false;
+  bool _needLogin = false;
+  static const int _userPageSize = 40;
 
   @override
   void initState() {
     super.initState();
     if (widget.album.source != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _loadCollectionIfNeeded());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (widget.album.source!.kind == 'user') {
+          _loadUserPage(1);
+        } else {
+          _loadCollectionIfNeeded();
+        }
+      });
+    }
+  }
+
+  Future<void> _loadUserPage(int page) async {
+    final source = widget.album.source;
+    final mid = source?.mid;
+    if (mid == null || !mounted) return;
+    final cookies = ref.read(authControllerProvider).cookies;
+    if (cookies.isEmpty) {
+      setState(() {
+        _needLogin = true;
+        _loadError = null;
+        _userLoading = false;
+      });
+      return;
+    }
+    setState(() {
+      _needLogin = false;
+      _userLoading = true;
+      _loadError = null;
+    });
+    try {
+      final pageData = await ref.read(biliApiProvider).fetchUserVideos(
+            mid: mid,
+            page: page,
+            pageSize: _userPageSize,
+            cookies: cookies,
+          );
+      if (!mounted) return;
+      setState(() {
+        _userPage = page;
+        _userTotal = pageData.total;
+        _userItems = pageData.items;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loadError = e.toString());
+    } finally {
+      if (mounted) setState(() => _userLoading = false);
     }
   }
 
@@ -166,9 +217,135 @@ class _AlbumPageState extends ConsumerState<AlbumPage> {
     }
   }
 
+  Widget _buildUserPage() {
+    final theme = Theme.of(context);
+    final album = widget.album;
+    final totalPages = _userTotal <= 0
+        ? 0
+        : (_userTotal + _userPageSize - 1) ~/ _userPageSize;
+    final hasPrev = _userPage > 1;
+    final hasNext = _userTotal <= 0 || _userPage < totalPages;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(album.displayTitle),
+        actions: [
+          IconButton(
+            tooltip: '刷新本页',
+            onPressed: () => _loadUserPage(_userPage),
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Text(
+              '共 $_userTotal 个视频 · 第 $_userPage / ${totalPages == 0 ? 1 : totalPages} 页',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Expanded(
+            child: _needLogin
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('用户视频需要登录后才能查看'),
+                        const SizedBox(height: 12),
+                        FilledButton(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const LoginPage(),
+                              ),
+                            );
+                          },
+                          child: const Text('去登录'),
+                        ),
+                      ],
+                    ),
+                  )
+                : _loadError != null
+                    ? Center(
+                        child: Text(_loadError!, style: const TextStyle(color: Colors.red)),
+                      )
+                    : _userLoading && _userItems.isEmpty
+                        ? const Center(child: CircularProgressIndicator())
+                        : ListView.builder(
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                            itemCount: _userItems.length,
+                            itemBuilder: (context, index) {
+                              final e = _userItems[index];
+                              return ContentRow(
+                                cover: e.cover,
+                                title: e.title,
+                                badge: widget.config.features.showDuration
+                                    ? formatDuration(e.durationSeconds)
+                                    : null,
+                                onTap: () => _openUserItem(index),
+                              );
+                            },
+                          ),
+          ),
+          SafeArea(
+            top: false,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                IconButton(
+                  tooltip: '上一页',
+                  onPressed: hasPrev ? () => _loadUserPage(_userPage - 1) : null,
+                  icon: const Icon(Icons.chevron_left),
+                ),
+                Text('$_userPage / ${totalPages == 0 ? 1 : totalPages}'),
+                IconButton(
+                  tooltip: '下一页',
+                  onPressed: hasNext ? () => _loadUserPage(_userPage + 1) : null,
+                  icon: const Icon(Icons.chevron_right),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openUserItem(int index) {
+    final queue = <PlayItem>[
+      for (final e in _userItems)
+        PlayItem(
+          id: 'vid_${e.bvid}',
+          kind: 'video',
+          title: e.title,
+          cover: e.cover,
+          durationSeconds: e.durationSeconds,
+          bvid: e.bvid,
+          aid: e.aid > 0 ? e.aid : null,
+        ),
+    ];
+    if (queue.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => PlayerPage(
+          config: widget.config,
+          queue: queue,
+          initialIndex: index,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final source = widget.album.source;
+    if (source?.kind == 'user') {
+      return _buildUserPage();
+    }
     final overrides = source == null
         ? const <String, List<PlayItem>>{}
         : ref.watch(collectionOverridesProvider);

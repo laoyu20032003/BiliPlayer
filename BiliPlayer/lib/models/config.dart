@@ -417,6 +417,19 @@ class AlbumSource {
         updatedAt: _optionalString(json, 'updatedAt', '$pointer/updatedAt'),
       );
     }
+    if (kind == 'user') {
+      final mid = _optionalInt(json, 'mid', '$pointer/mid');
+      if (mid == null) {
+        throw ConfigFormatException('E_SCHEMA', pointer, 'user source 必须提供 mid');
+      }
+      return AlbumSource(
+        kind: kind,
+        mid: mid,
+        title: _optionalString(json, 'title', '$pointer/title'),
+        url: _optionalString(json, 'url', '$pointer/url'),
+        updatedAt: _optionalString(json, 'updatedAt', '$pointer/updatedAt'),
+      );
+    }
     if (kind != 'collection') {
       throw ConfigFormatException('E_SCHEMA', '$pointer/kind', '未知来源类型：$kind');
     }

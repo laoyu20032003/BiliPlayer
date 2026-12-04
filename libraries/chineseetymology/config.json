@@ -5,7 +5,7 @@
     "name": "chineseetymology",
     "version": "0.1.0",
     "createdAt": "2026-12-04T03:57:35Z",
-    "updatedAt": "2026-12-04T05:07:13Z",
+    "updatedAt": "2026-12-04T10:52:42Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -20,7 +20,7 @@
   "library": {
     "root": {
       "id": "root",
-      "title": "汉字字源",
+      "title": "字源",
       "albums": [
         {
           "id": "alb_41283cec",

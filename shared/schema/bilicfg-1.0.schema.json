@@ -161,7 +161,7 @@
       "additionalProperties": false,
       "patternProperties": { "^x-": {} },
       "properties": {
-        "kind": { "enum": ["collection", "videoGroup"] },
+        "kind": { "enum": ["collection", "videoGroup", "user"] },
         "mid": { "type": "integer", "minimum": 1 },
         "seasonId": { "type": "integer", "minimum": 1 },
         "seriesId": { "type": "integer", "minimum": 1 },
@@ -182,9 +182,13 @@
         {
           "if": { "properties": { "kind": { "const": "videoGroup" } }, "required": ["kind"] },
           "then": { "required": ["bvid"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "user" } }, "required": ["kind"] },
+          "then": { "required": ["mid"] }
         }
       ],
-      "description": "目录的来源。kind=collection 为可刷新的频道合集/视频列表（seasonId=合集、seriesId=系列）；kind=videoGroup 为多 P 视频组（懒加载分 P）。"
+      "description": "目录的来源。kind=collection 为可刷新的频道合集/视频列表（seasonId=合集、seriesId=系列）；kind=videoGroup 为多 P 视频组（懒加载分 P）；kind=user 为用户的全部投稿视频（懒加载分页）。"
     },
 
     "playItem": {
