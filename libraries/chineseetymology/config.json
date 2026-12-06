@@ -5,7 +5,7 @@
     "name": "chineseetymology",
     "version": "0.1.0",
     "createdAt": "2026-12-04T03:57:35Z",
-    "updatedAt": "2026-12-06T08:18:24Z",
+    "updatedAt": "2026-12-06T09:43:52Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -23,427 +23,427 @@
       "title": "字源",
       "albums": [
         {
+          "id": "alb_d731d557",
+          "title": "纪录片",
+          "description": "央视与机构拍的汉字通史纪录片。",
+          "albums": [
+            {
+              "id": "alb_56e3dbd8",
+              "title": "史说汉字（7 集）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/abcfb684bb35169243fa5dd63be6e6ec9a620c38.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Us411U7Fn",
+                "title": "CCTV纪录片《史说汉字》（共七集）",
+                "pages": 7,
+                "updatedAt": "2026-12-04T04:48:37Z"
+              }
+            },
+            {
+              "id": "alb_8e6d2024",
+              "title": "汉字故事（4 集）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/03fe80c054014c26a08e2e0bc0db698f598c25df.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1UT4y1N7QW",
+                "title": "【纪录片】汉字故事",
+                "pages": 4,
+                "updatedAt": "2026-12-04T05:03:19Z"
+              }
+            },
+            {
+              "id": "alb_0c0d82a6",
+              "title": "【央视纪录片】甲骨王朝（全6集）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/8723a406d14208373fb39e07a33049001cffaa4d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1P24Uz8EPy",
+                "title": "【央视纪录片】甲骨王朝（全6集）",
+                "pages": 6,
+                "updatedAt": "2026-12-06T07:45:43Z"
+              }
+            },
+            {
+              "id": "alb_46fae08d",
+              "title": "【纪录片】【汉字的起源与发展】",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/28587e7fbc4dd23ff9b93df6bf163ec5599eac23.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1ZV411h7ZB",
+                "title": "【纪录片】【汉字的起源与发展】",
+                "pages": 8,
+                "updatedAt": "2026-12-06T07:52:34Z"
+              }
+            }
+          ],
+          "items": [
+            {
+              "bvid": "BV1Fo4y147Tr",
+              "aid": 398341957,
+              "cid": 1120754975,
+              "title": "纪录片《中国的宝藏》第二集：汉字的艺术",
+              "cover": "https://i0.hdslb.com/bfs/archive/453788c6a1fb8bf727890da2f24bb71d2d5a2b0f.jpg",
+              "durationSeconds": 1389,
+              "upName": "大魔头Channel",
+              "upMid": 451411115,
+              "publishedAt": "2023-05-06T15:14:34Z",
+              "kind": "video",
+              "id": "vid_c333f6f4"
+            }
+          ]
+        },
+        {
+          "id": "alb_3afe99c2",
+          "title": "大学公开课",
+          "description": "学院派系统课：万献初、王宁、武大 77 讲、北语通识课。",
+          "albums": [
+            {
+              "id": "alb_3b6c8c8f",
+              "title": "万献初·说文解字（96 讲）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i0.hdslb.com/bfs/archive/f6a4fba901676d1bd5e307d10c2d83f3b8f09b5d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1SPLU6ZEgf",
+                "title": "万献初教授《说文解字》 全96讲",
+                "pages": 97,
+                "updatedAt": "2026-12-04T04:01:47Z"
+              }
+            },
+            {
+              "id": "alb_3acf1148",
+              "title": "武汉大学·说文解字（77 讲）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/6aed47abeb2594102f6db018454244e5f077de1d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1Kb4y127uR",
+                "title": "【武汉大学】说文解字（全77讲）万献初〈附音韵学〉",
+                "pages": 171,
+                "updatedAt": "2026-12-04T04:05:57Z"
+              }
+            },
+            {
+              "id": "alb_5a715ced",
+              "title": "王宁·说文解字（12 集）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i0.hdslb.com/bfs/archive/18d699e867ea14170270b7bc7ec6b0eb617ba81d.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1HJ411F742",
+                "title": "中华经典资源库 说文解字 王宁",
+                "pages": 12,
+                "updatedAt": "2026-12-04T04:47:29Z"
+              }
+            },
+            {
+              "id": "alb_86dc1e06",
+              "title": "万献初·汉字解密（108 集）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/e4d51b68c35da9550c50a6067532515d09d62945.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1kW4y137KZ",
+                "title": "【万献初汉字解密】共108集 典藏中字版（分集更新中）",
+                "pages": 89,
+                "updatedAt": "2026-12-04T04:50:35Z"
+              }
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_c8f5bd23",
+          "title": "汉字发展史",
+          "description": "讲汉字构造原理的课，以及六书辨析的短片。",
+          "albums": [
+            {
+              "id": "alb_1b6e1ed3",
+              "title": "2026 文字学讲解（3 讲）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 397826297,
+                "title": "2026文字学讲解",
+                "url": "https://space.bilibili.com/397826297/channel/collectiondetail?sid=9436440&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T04:49:43Z",
+                "seasonId": 9436440
+              },
+              "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 3
+            },
+            {
+              "id": "alb_eae88339",
+              "title": "中华文字课（20 讲）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 615734072,
+                "title": "中华文字课",
+                "url": "https://space.bilibili.com/615734072/lists/715099?type=series",
+                "updatedAt": "2026-12-04T04:32:40Z",
+                "seriesId": 715099
+              },
+              "cover": "https://i2.hdslb.com/bfs/archive/90fd145a2b140af223539e9dbed105650f7e9ee8.jpg",
+              "x-total": 20
+            },
+            {
+              "id": "alb_89f0ffb1",
+              "title": "来龙去脉究汉字（200 节）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i2.hdslb.com/bfs/archive/4bdaa463249ca6dc46088d3fd0cd5371b33ac086.jpg",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1zbCEBtERp",
+                "title": "【完结】来龙去脉究汉字（ 200节视频 ）",
+                "pages": 199,
+                "updatedAt": "2026-12-04T04:54:12Z"
+              }
+            },
+            {
+              "id": "alb_efb16ddb",
+              "title": "甲骨文字破译",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 3546813760014584,
+                "title": "甲骨文字破译",
+                "url": "https://space.bilibili.com/3546813760014584/channel/collectiondetail?sid=6785530&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-06T07:59:48Z",
+                "seasonId": 6785530
+              },
+              "cover": "https://archive.biliimg.com/bfs/archive/bed233a83471423e9d57b7e86069d1063252f62e.jpg",
+              "x-total": 64
+            },
+            {
+              "id": "alb_471ec2aa",
+              "title": "中国文字发展史",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 322658228,
+                "title": "中国文字发展史",
+                "url": "https://space.bilibili.com/322658228/lists/1544493?type=series",
+                "updatedAt": "2026-12-06T08:02:32Z",
+                "seriesId": 1544493
+              },
+              "cover": "https://i1.hdslb.com/bfs/archive/ffffe787658d9d41842321183ec830ec46c8897c.jpg",
+              "x-total": 21
+            }
+          ],
+          "items": []
+        },
+        {
+          "id": "alb_579e6297",
+          "title": "说文解字",
+          "description": "原典与注本：540 部体系、段注、十卷解读。",
+          "albums": [
+            {
+              "id": "alb_01ce599d",
+              "title": "汪中文·540 部首（48 讲）",
+              "albums": [],
+              "items": [],
+              "cover": "https://i1.hdslb.com/bfs/archive/c6570e4dcae48ba54fe7249f7b0da08d83694dfe.png",
+              "source": {
+                "kind": "videoGroup",
+                "bvid": "BV1X34y197rC",
+                "title": "汪中文教授：文字学《说文解字》五百四十部首全集共48P",
+                "pages": 48,
+                "updatedAt": "2026-12-04T04:41:20Z"
+              }
+            },
+            {
+              "id": "alb_57ee27cf",
+              "title": "解读《说文解字》（十卷）",
+              "albums": [
+                {
+                  "id": "alb_1625448d",
+                  "title": "卷一、卷二（001-044）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷一、卷二（001-044）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=343506&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:08Z",
+                    "seasonId": 343506
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/81c1dd33913a37a5f730c27f232eeef8c2e9dee1.jpg",
+                  "x-total": 44
+                },
+                {
+                  "id": "alb_83a832b3",
+                  "title": "卷三（045-097）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷三（045-097）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=366970&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:18Z",
+                    "seasonId": 366970
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/c333052a1a3f69739601ef704b9f609833ad2017.jpg",
+                  "x-total": 53
+                },
+                {
+                  "id": "alb_f93173c4",
+                  "title": "卷四（098-142）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷四（098-142）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=367090&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:28Z",
+                    "seasonId": 367090
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/99661dcbe5b9f4ccc595f87d49a947624b0d7ffb.jpg",
+                  "x-total": 45
+                },
+                {
+                  "id": "alb_322525ca",
+                  "title": "卷五（143-205）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷五（143-205）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=469427&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:41Z",
+                    "seasonId": 469427
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/a16c873d15b70de2aca9fbf5d31ce956ce8952f9.jpg",
+                  "x-total": 63
+                },
+                {
+                  "id": "alb_03123290",
+                  "title": "卷六（206-230）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷六（206-230）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=745585&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:44:54Z",
+                    "seasonId": 745585
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/b9b0c738ec12fc4ddeb4196f199f3d0b3db2d7d9.jpg",
+                  "x-total": 25
+                },
+                {
+                  "id": "alb_c23b7c98",
+                  "title": "卷七（231-286）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷七（231-286）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=1022934&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:08Z",
+                    "seasonId": 1022934
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/fc414c36078fd5cc3b4604a6e6eb3127186e9fde.jpg",
+                  "x-total": 56
+                },
+                {
+                  "id": "alb_89b2101a",
+                  "title": "卷八（287-323）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷八（287-323）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=1545254&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:17Z",
+                    "seasonId": 1545254
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/24aadf5b0c2ccd3eda9d8d5c388a77741394107b.jpg",
+                  "x-total": 37
+                },
+                {
+                  "id": "alb_f2d886f8",
+                  "title": "卷九（324-369）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷九（324-369）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=8321950&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:24Z",
+                    "seasonId": 8321950
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/81c787ae709881900ba59c5b44591d03b1ba9e71.jpg",
+                  "x-total": 46
+                },
+                {
+                  "id": "alb_cec7d1de",
+                  "title": "卷十（370-409）",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 7785670,
+                    "title": "卷十（370-409）",
+                    "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=8321977&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-04T04:45:34Z",
+                    "seasonId": 8321977
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6a871bc64c20cb6d6ebe9d1a72421b8cc4055342.jpg",
+                  "x-total": 4
+                }
+              ],
+              "items": []
+            },
+            {
+              "id": "alb_e2b447ef",
+              "title": "说文解字（合集 19 集）",
+              "albums": [],
+              "items": [],
+              "source": {
+                "kind": "collection",
+                "mid": 26885494,
+                "title": "说文解字",
+                "url": "https://space.bilibili.com/26885494/channel/collectiondetail?sid=7999069&spm_id_from=333.788.0.0",
+                "updatedAt": "2026-12-04T04:47:48Z",
+                "seasonId": 7999069
+              },
+              "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
+              "x-total": 19
+            }
+          ],
+          "items": []
+        },
+        {
           "id": "alb_18ed15cb",
           "title": "汉字研究",
           "description": "纪录片、大学公开课、文字学导论。想弄明白汉字是怎么来的，从这里按顺序看。",
           "albums": [
-            {
-              "id": "alb_d731d557",
-              "title": "纪录片",
-              "description": "央视与机构拍的汉字通史纪录片。",
-              "albums": [
-                {
-                  "id": "alb_56e3dbd8",
-                  "title": "史说汉字（7 集）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/abcfb684bb35169243fa5dd63be6e6ec9a620c38.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1Us411U7Fn",
-                    "title": "CCTV纪录片《史说汉字》（共七集）",
-                    "pages": 7,
-                    "updatedAt": "2026-12-04T04:48:37Z"
-                  }
-                },
-                {
-                  "id": "alb_8e6d2024",
-                  "title": "汉字故事（4 集）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/03fe80c054014c26a08e2e0bc0db698f598c25df.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1UT4y1N7QW",
-                    "title": "【纪录片】汉字故事",
-                    "pages": 4,
-                    "updatedAt": "2026-12-04T05:03:19Z"
-                  }
-                },
-                {
-                  "id": "alb_0c0d82a6",
-                  "title": "【央视纪录片】甲骨王朝（全6集）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/8723a406d14208373fb39e07a33049001cffaa4d.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1P24Uz8EPy",
-                    "title": "【央视纪录片】甲骨王朝（全6集）",
-                    "pages": 6,
-                    "updatedAt": "2026-12-06T07:45:43Z"
-                  }
-                },
-                {
-                  "id": "alb_46fae08d",
-                  "title": "【纪录片】【汉字的起源与发展】",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/28587e7fbc4dd23ff9b93df6bf163ec5599eac23.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1ZV411h7ZB",
-                    "title": "【纪录片】【汉字的起源与发展】",
-                    "pages": 8,
-                    "updatedAt": "2026-12-06T07:52:34Z"
-                  }
-                }
-              ],
-              "items": [
-                {
-                  "bvid": "BV1Fo4y147Tr",
-                  "aid": 398341957,
-                  "cid": 1120754975,
-                  "title": "纪录片《中国的宝藏》第二集：汉字的艺术",
-                  "cover": "https://i0.hdslb.com/bfs/archive/453788c6a1fb8bf727890da2f24bb71d2d5a2b0f.jpg",
-                  "durationSeconds": 1389,
-                  "upName": "大魔头Channel",
-                  "upMid": 451411115,
-                  "publishedAt": "2023-05-06T15:14:34Z",
-                  "kind": "video",
-                  "id": "vid_c333f6f4"
-                }
-              ]
-            },
-            {
-              "id": "alb_3afe99c2",
-              "title": "大学公开课",
-              "description": "学院派系统课：万献初、王宁、武大 77 讲、北语通识课。",
-              "albums": [
-                {
-                  "id": "alb_3b6c8c8f",
-                  "title": "万献初·说文解字（96 讲）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/f6a4fba901676d1bd5e307d10c2d83f3b8f09b5d.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1SPLU6ZEgf",
-                    "title": "万献初教授《说文解字》 全96讲",
-                    "pages": 97,
-                    "updatedAt": "2026-12-04T04:01:47Z"
-                  }
-                },
-                {
-                  "id": "alb_3acf1148",
-                  "title": "武汉大学·说文解字（77 讲）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/6aed47abeb2594102f6db018454244e5f077de1d.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1Kb4y127uR",
-                    "title": "【武汉大学】说文解字（全77讲）万献初〈附音韵学〉",
-                    "pages": 171,
-                    "updatedAt": "2026-12-04T04:05:57Z"
-                  }
-                },
-                {
-                  "id": "alb_5a715ced",
-                  "title": "王宁·说文解字（12 集）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/18d699e867ea14170270b7bc7ec6b0eb617ba81d.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1HJ411F742",
-                    "title": "中华经典资源库 说文解字 王宁",
-                    "pages": 12,
-                    "updatedAt": "2026-12-04T04:47:29Z"
-                  }
-                },
-                {
-                  "id": "alb_86dc1e06",
-                  "title": "万献初·汉字解密（108 集）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/e4d51b68c35da9550c50a6067532515d09d62945.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1kW4y137KZ",
-                    "title": "【万献初汉字解密】共108集 典藏中字版（分集更新中）",
-                    "pages": 89,
-                    "updatedAt": "2026-12-04T04:50:35Z"
-                  }
-                }
-              ],
-              "items": []
-            },
-            {
-              "id": "alb_c8f5bd23",
-              "title": "汉字发展史",
-              "description": "讲汉字构造原理的课，以及六书辨析的短片。",
-              "albums": [
-                {
-                  "id": "alb_1b6e1ed3",
-                  "title": "2026 文字学讲解（3 讲）",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 397826297,
-                    "title": "2026文字学讲解",
-                    "url": "https://space.bilibili.com/397826297/channel/collectiondetail?sid=9436440&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-12-04T04:49:43Z",
-                    "seasonId": 9436440
-                  },
-                  "cover": "https://i0.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
-                  "x-total": 3
-                },
-                {
-                  "id": "alb_eae88339",
-                  "title": "中华文字课（20 讲）",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 615734072,
-                    "title": "中华文字课",
-                    "url": "https://space.bilibili.com/615734072/lists/715099?type=series",
-                    "updatedAt": "2026-12-04T04:32:40Z",
-                    "seriesId": 715099
-                  },
-                  "cover": "https://i2.hdslb.com/bfs/archive/90fd145a2b140af223539e9dbed105650f7e9ee8.jpg",
-                  "x-total": 20
-                },
-                {
-                  "id": "alb_89f0ffb1",
-                  "title": "来龙去脉究汉字（200 节）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/4bdaa463249ca6dc46088d3fd0cd5371b33ac086.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1zbCEBtERp",
-                    "title": "【完结】来龙去脉究汉字（ 200节视频 ）",
-                    "pages": 199,
-                    "updatedAt": "2026-12-04T04:54:12Z"
-                  }
-                },
-                {
-                  "id": "alb_efb16ddb",
-                  "title": "甲骨文字破译",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 3546813760014584,
-                    "title": "甲骨文字破译",
-                    "url": "https://space.bilibili.com/3546813760014584/channel/collectiondetail?sid=6785530&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-12-06T07:59:48Z",
-                    "seasonId": 6785530
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/bed233a83471423e9d57b7e86069d1063252f62e.jpg",
-                  "x-total": 64
-                },
-                {
-                  "id": "alb_471ec2aa",
-                  "title": "中国文字发展史",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 322658228,
-                    "title": "中国文字发展史",
-                    "url": "https://space.bilibili.com/322658228/lists/1544493?type=series",
-                    "updatedAt": "2026-12-06T08:02:32Z",
-                    "seriesId": 1544493
-                  },
-                  "cover": "https://i1.hdslb.com/bfs/archive/ffffe787658d9d41842321183ec830ec46c8897c.jpg",
-                  "x-total": 21
-                }
-              ],
-              "items": []
-            },
-            {
-              "id": "alb_579e6297",
-              "title": "说文解字",
-              "description": "原典与注本：540 部体系、段注、十卷解读。",
-              "albums": [
-                {
-                  "id": "alb_01ce599d",
-                  "title": "汪中文·540 部首（48 讲）",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/c6570e4dcae48ba54fe7249f7b0da08d83694dfe.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1X34y197rC",
-                    "title": "汪中文教授：文字学《说文解字》五百四十部首全集共48P",
-                    "pages": 48,
-                    "updatedAt": "2026-12-04T04:41:20Z"
-                  }
-                },
-                {
-                  "id": "alb_57ee27cf",
-                  "title": "解读《说文解字》（十卷）",
-                  "albums": [
-                    {
-                      "id": "alb_1625448d",
-                      "title": "卷一、卷二（001-044）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷一、卷二（001-044）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=343506&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:44:08Z",
-                        "seasonId": 343506
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/81c1dd33913a37a5f730c27f232eeef8c2e9dee1.jpg",
-                      "x-total": 44
-                    },
-                    {
-                      "id": "alb_83a832b3",
-                      "title": "卷三（045-097）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷三（045-097）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=366970&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:44:18Z",
-                        "seasonId": 366970
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/c333052a1a3f69739601ef704b9f609833ad2017.jpg",
-                      "x-total": 53
-                    },
-                    {
-                      "id": "alb_f93173c4",
-                      "title": "卷四（098-142）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷四（098-142）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=367090&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:44:28Z",
-                        "seasonId": 367090
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/99661dcbe5b9f4ccc595f87d49a947624b0d7ffb.jpg",
-                      "x-total": 45
-                    },
-                    {
-                      "id": "alb_322525ca",
-                      "title": "卷五（143-205）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷五（143-205）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=469427&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:44:41Z",
-                        "seasonId": 469427
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/a16c873d15b70de2aca9fbf5d31ce956ce8952f9.jpg",
-                      "x-total": 63
-                    },
-                    {
-                      "id": "alb_03123290",
-                      "title": "卷六（206-230）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷六（206-230）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=745585&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:44:54Z",
-                        "seasonId": 745585
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/b9b0c738ec12fc4ddeb4196f199f3d0b3db2d7d9.jpg",
-                      "x-total": 25
-                    },
-                    {
-                      "id": "alb_c23b7c98",
-                      "title": "卷七（231-286）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷七（231-286）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=1022934&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:45:08Z",
-                        "seasonId": 1022934
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/fc414c36078fd5cc3b4604a6e6eb3127186e9fde.jpg",
-                      "x-total": 56
-                    },
-                    {
-                      "id": "alb_89b2101a",
-                      "title": "卷八（287-323）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷八（287-323）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=1545254&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:45:17Z",
-                        "seasonId": 1545254
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/24aadf5b0c2ccd3eda9d8d5c388a77741394107b.jpg",
-                      "x-total": 37
-                    },
-                    {
-                      "id": "alb_f2d886f8",
-                      "title": "卷九（324-369）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷九（324-369）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=8321950&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:45:24Z",
-                        "seasonId": 8321950
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/81c787ae709881900ba59c5b44591d03b1ba9e71.jpg",
-                      "x-total": 46
-                    },
-                    {
-                      "id": "alb_cec7d1de",
-                      "title": "卷十（370-409）",
-                      "albums": [],
-                      "items": [],
-                      "source": {
-                        "kind": "collection",
-                        "mid": 7785670,
-                        "title": "卷十（370-409）",
-                        "url": "https://space.bilibili.com/7785670/channel/collectiondetail?sid=8321977&spm_id_from=333.788.0.0",
-                        "updatedAt": "2026-12-04T04:45:34Z",
-                        "seasonId": 8321977
-                      },
-                      "cover": "https://archive.biliimg.com/bfs/archive/6a871bc64c20cb6d6ebe9d1a72421b8cc4055342.jpg",
-                      "x-total": 4
-                    }
-                  ],
-                  "items": []
-                },
-                {
-                  "id": "alb_e2b447ef",
-                  "title": "说文解字（合集 19 集）",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 26885494,
-                    "title": "说文解字",
-                    "url": "https://space.bilibili.com/26885494/channel/collectiondetail?sid=7999069&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-12-04T04:47:48Z",
-                    "seasonId": 7999069
-                  },
-                  "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
-                  "x-total": 19
-                }
-              ],
-              "items": []
-            },
             {
               "id": "alb_2160d14e",
               "title": "常用字表",
@@ -479,262 +479,6 @@
                 }
               ],
               "items": []
-            }
-          ],
-          "items": []
-        },
-        {
-          "id": "alb_39a538a0",
-          "title": "汉字专题",
-          "description": "部首、易错字、简化字、六书。对某个点好奇时来。",
-          "albums": [
-            {
-              "id": "alb_2c5e894c",
-              "title": "部首的本义",
-              "description": "偏旁不是装饰，每个部首都有自己的来历。",
-              "albums": [],
-              "items": [
-                {
-                  "id": "vid_799c4bd3",
-                  "kind": "video",
-                  "title": "在研究了15000个汉字之后，我找到了最常用的偏旁部首......",
-                  "bvid": "BV1J5oXYYE7v",
-                  "cover": "https://i0.hdslb.com/bfs/archive/0bd935236563be06f202c3abb150d475ddd92665.jpg",
-                  "aid": 114239435968243,
-                  "durationSeconds": 196,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2025-03-28T10:03:58Z"
-                },
-                {
-                  "id": "vid_9333641e",
-                  "kind": "video",
-                  "title": "中国汉字中最常见的偏旁部首之一！绞丝旁里的故事。",
-                  "bvid": "BV1Kp1LYVEeZ",
-                  "cover": "https://i0.hdslb.com/bfs/archive/a45603315b54126ab03904a01f42cf311d1be5fa.jpg",
-                  "aid": 113384922091401,
-                  "durationSeconds": 273,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2024-10-28T12:00:45Z"
-                },
-                {
-                  "id": "vid_8b806ae8",
-                  "kind": "video",
-                  "title": "中国汉字里的三只耳朵~",
-                  "bvid": "BV1LaiBYAEmu",
-                  "cover": "https://i2.hdslb.com/bfs/archive/2bbc86bc6c57363e1b01b6c75db5ca650861a594.jpg",
-                  "aid": 113605425038082,
-                  "durationSeconds": 236,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2024-12-06T10:34:41Z"
-                },
-                {
-                  "id": "vid_5e3acc55",
-                  "kind": "video",
-                  "title": "老外惊呼！中国人，从小都叫错这个偏旁！",
-                  "bvid": "BV17zdYBcEWR",
-                  "cover": "https://i1.hdslb.com/bfs/archive/30eebb12645fae33bbf588613582270dfab7ace0.jpg",
-                  "aid": 116414199367564,
-                  "durationSeconds": 98,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2026-04-16T11:54:53Z"
-                }
-              ]
-            },
-            {
-              "id": "alb_f984487c",
-              "title": "形近字与易错字",
-              "description": "长得像、写错率最高的那批字。",
-              "albums": [],
-              "items": [
-                {
-                  "id": "vid_df5b4419",
-                  "kind": "video",
-                  "title": "尴尬! 中国人最容易写错的汉字，这下整明白了。",
-                  "bvid": "BV1jjp3e3EPD",
-                  "cover": "https://i2.hdslb.com/bfs/archive/a5128c7adbeca3165860765d299cc7fb73b78c04.jpg",
-                  "aid": 113084509195050,
-                  "durationSeconds": 268,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2024-09-05T10:38:52Z"
-                },
-                {
-                  "id": "vid_53d0142a",
-                  "kind": "video",
-                  "title": "戈戊戌戍戉戎戒......",
-                  "bvid": "BV1pSUWYqE93",
-                  "cover": "https://i0.hdslb.com/bfs/archive/24af3b630d4afc15a85638d8b04b0aec30c36fd6.jpg",
-                  "aid": 113503604050544,
-                  "durationSeconds": 269,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2024-11-18T11:02:09Z"
-                },
-                {
-                  "id": "vid_34893252",
-                  "kind": "video",
-                  "title": "好小众的汉字知识！老师学生们都沉默了......",
-                  "bvid": "BV1t1x4e7Edb",
-                  "cover": "https://i1.hdslb.com/bfs/archive/768500a6e96d4c46524c7ae901f347a84edcd7c9.jpg",
-                  "aid": 113226092120407,
-                  "durationSeconds": 208,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2024-09-30T10:46:00Z"
-                },
-                {
-                  "id": "vid_ba827f93",
-                  "kind": "video",
-                  "title": "据说90%的中国人都会写错？？？",
-                  "bvid": "BV1zWdPBUENh",
-                  "cover": "https://i1.hdslb.com/bfs/archive/9031346447b11810d9c914a01fc4830422bcf1f8.jpg",
-                  "aid": 116533602943035,
-                  "durationSeconds": 117,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2026-05-07T13:52:17Z"
-                },
-                {
-                  "id": "vid_eec2c6f0",
-                  "kind": "video",
-                  "title": "女人+扫帚=妇？ 古人这样造字合理吗？",
-                  "bvid": "BV1FjbkzCEqL",
-                  "cover": "https://i1.hdslb.com/bfs/archive/4934fc30ead2a9dc663c6be85f32c0f3980161ef.jpg",
-                  "aid": 115026857821884,
-                  "durationSeconds": 353,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2025-08-14T11:31:11Z"
-                }
-              ]
-            },
-            {
-              "id": "alb_83553234",
-              "title": "简化字的来历",
-              "description": "简体不是拍脑袋定的：草书楷化、俗字、1956 年方案。",
-              "albums": [],
-              "items": [
-                {
-                  "id": "vid_96b76e78",
-                  "kind": "video",
-                  "title": "繁体字的简化｜开篇Intro001｜The simplification of traditional characters",
-                  "bvid": "BV16X4y1Q78r",
-                  "cover": "https://i1.hdslb.com/bfs/archive/b311455a02a86c3b62a62c364b5980ed4d58689f.jpg",
-                  "aid": 352652365,
-                  "durationSeconds": 1863,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2023-02-27T07:20:06Z"
-                },
-                {
-                  "id": "vid_35f151fb",
-                  "kind": "video",
-                  "title": "1.4汉字是什么：汉字简化的七个步骤｜海外学生通识课｜北京语言大学",
-                  "bvid": "BV1hL4y1A7ha",
-                  "cover": "https://i0.hdslb.com/bfs/archive/931ae0317fabc2911b5be3259cb7da23aa9d996a.jpg",
-                  "aid": 855165488,
-                  "durationSeconds": 857,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2022-06-22T13:04:55Z"
-                },
-                {
-                  "id": "vid_b1682e49",
-                  "kind": "video",
-                  "title": "简化字的背后，从来不简单",
-                  "bvid": "BV1G99FBREjc",
-                  "cover": "https://i1.hdslb.com/bfs/archive/5c62fc17843a6d150e8ad1635bee7cb79f4ea2be.jpg",
-                  "aid": 116335078081154,
-                  "durationSeconds": 168,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2026-04-02T12:37:19Z"
-                },
-                {
-                  "id": "vid_135aab1e",
-                  "kind": "video",
-                  "title": "【美国大叔讲汉字】假期结束了，你是否有“旦”“诞”的忧伤？？",
-                  "bvid": "BV11U4y1x7cs",
-                  "cover": "https://i1.hdslb.com/bfs/archive/85357d078a73abc2404690a886b8852769c77115.jpg",
-                  "aid": 671094113,
-                  "durationSeconds": 219,
-                  "upName": "汉字叔叔教识字",
-                  "upMid": 697174669,
-                  "publishedAt": "2021-01-05T13:12:37Z"
-                }
-              ]
-            },
-            {
-              "id": "alb_8821fc20",
-              "title": "汉字议题",
-              "description": "象形、指事、会意、形声到底怎么分。",
-              "albums": [],
-              "items": [
-                {
-                  "id": "vid_9807b2e8",
-                  "kind": "video",
-                  "title": "古人竟然把声音写进了汉字里",
-                  "bvid": "BV12woQBwEKz",
-                  "cover": "https://i0.hdslb.com/bfs/archive/78a74a6b0acb51313f6cf7454686941e037b7a5c.jpg",
-                  "aid": 116465386654237,
-                  "durationSeconds": 140,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2026-04-25T12:43:23Z"
-                },
-                {
-                  "id": "vid_9874dab4",
-                  "kind": "video",
-                  "title": "老祖宗：最抽象的汉字就用最简单的笔画",
-                  "bvid": "BV1X5Pez1Ezu",
-                  "cover": "https://i0.hdslb.com/bfs/archive/63051d5371e93ffea36cd0017ef3cbeb06ebf594.jpg",
-                  "aid": 116186566233322,
-                  "durationSeconds": 178,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2026-03-07T10:00:00Z"
-                },
-                {
-                  "id": "vid_f77b27f7",
-                  "kind": "video",
-                  "title": "人人人人人入匕比从北化......",
-                  "bvid": "BV1Zx4y187Bu",
-                  "cover": "https://i0.hdslb.com/bfs/archive/4cbfa56f3928c3c88c1729372615b802f7db19a7.png",
-                  "aid": 1003373592,
-                  "durationSeconds": 345,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2024-04-17T02:49:38Z"
-                },
-                {
-                  "id": "vid_b0036a4e",
-                  "kind": "video",
-                  "title": "别笑，这些真的是甲骨文",
-                  "bvid": "BV1bS6uBGEui",
-                  "cover": "https://i1.hdslb.com/bfs/archive/ede56f6d8fa6b76c690a852fa142b20a17323f64.jpg",
-                  "aid": 115967204132614,
-                  "durationSeconds": 137,
-                  "upName": "汉字叔叔的字源课",
-                  "upMid": 32469741,
-                  "publishedAt": "2026-01-27T13:08:28Z"
-                },
-                {
-                  "id": "vid_fb422baf",
-                  "kind": "video",
-                  "title": "中国文字五千年演变史：甲骨文→金文→篆书→隶书→楷书（10分钟讲透）",
-                  "bvid": "BV1yBsE6xEWb",
-                  "cover": "https://i1.hdslb.com/bfs/archive/e4a8a22dc6b61a1dc8f58f09b09919407cab2903.jpg",
-                  "aid": 117618400829069,
-                  "durationSeconds": 622,
-                  "upName": "陈朝辉说文解字课-DX",
-                  "upMid": 1806057354,
-                  "publishedAt": "2026-11-15T03:49:00Z"
-                }
-              ]
             },
             {
               "id": "alb_12ae51c7",
@@ -815,6 +559,74 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/7ffbbf3590c000ce752d90bc3b4f67d0d217e739.jpg",
                   "x-total": 6
+                },
+                {
+                  "id": "alb_f984487c",
+                  "title": "形近字与易错字",
+                  "description": "长得像、写错率最高的那批字。",
+                  "albums": [],
+                  "items": [
+                    {
+                      "id": "vid_df5b4419",
+                      "kind": "video",
+                      "title": "尴尬! 中国人最容易写错的汉字，这下整明白了。",
+                      "bvid": "BV1jjp3e3EPD",
+                      "cover": "https://i2.hdslb.com/bfs/archive/a5128c7adbeca3165860765d299cc7fb73b78c04.jpg",
+                      "aid": 113084509195050,
+                      "durationSeconds": 268,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2024-09-05T10:38:52Z"
+                    },
+                    {
+                      "id": "vid_53d0142a",
+                      "kind": "video",
+                      "title": "戈戊戌戍戉戎戒......",
+                      "bvid": "BV1pSUWYqE93",
+                      "cover": "https://i0.hdslb.com/bfs/archive/24af3b630d4afc15a85638d8b04b0aec30c36fd6.jpg",
+                      "aid": 113503604050544,
+                      "durationSeconds": 269,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2024-11-18T11:02:09Z"
+                    },
+                    {
+                      "id": "vid_34893252",
+                      "kind": "video",
+                      "title": "好小众的汉字知识！老师学生们都沉默了......",
+                      "bvid": "BV1t1x4e7Edb",
+                      "cover": "https://i1.hdslb.com/bfs/archive/768500a6e96d4c46524c7ae901f347a84edcd7c9.jpg",
+                      "aid": 113226092120407,
+                      "durationSeconds": 208,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2024-09-30T10:46:00Z"
+                    },
+                    {
+                      "id": "vid_ba827f93",
+                      "kind": "video",
+                      "title": "据说90%的中国人都会写错？？？",
+                      "bvid": "BV1zWdPBUENh",
+                      "cover": "https://i1.hdslb.com/bfs/archive/9031346447b11810d9c914a01fc4830422bcf1f8.jpg",
+                      "aid": 116533602943035,
+                      "durationSeconds": 117,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2026-05-07T13:52:17Z"
+                    },
+                    {
+                      "id": "vid_eec2c6f0",
+                      "kind": "video",
+                      "title": "女人+扫帚=妇？ 古人这样造字合理吗？",
+                      "bvid": "BV1FjbkzCEqL",
+                      "cover": "https://i1.hdslb.com/bfs/archive/4934fc30ead2a9dc663c6be85f32c0f3980161ef.jpg",
+                      "aid": 115026857821884,
+                      "durationSeconds": 353,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2025-08-14T11:31:11Z"
+                    }
+                  ]
                 },
                 {
                   "id": "alb_d6665707",
@@ -1639,6 +1451,118 @@
                       "publishedAt": "2026-09-12T07:57:15Z"
                     }
                   ]
+                },
+                {
+                  "id": "alb_2c5e894c",
+                  "title": "部首的本义",
+                  "description": "偏旁不是装饰，每个部首都有自己的来历。",
+                  "albums": [],
+                  "items": [
+                    {
+                      "id": "vid_799c4bd3",
+                      "kind": "video",
+                      "title": "在研究了15000个汉字之后，我找到了最常用的偏旁部首......",
+                      "bvid": "BV1J5oXYYE7v",
+                      "cover": "https://i0.hdslb.com/bfs/archive/0bd935236563be06f202c3abb150d475ddd92665.jpg",
+                      "aid": 114239435968243,
+                      "durationSeconds": 196,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2025-03-28T10:03:58Z"
+                    },
+                    {
+                      "id": "vid_9333641e",
+                      "kind": "video",
+                      "title": "中国汉字中最常见的偏旁部首之一！绞丝旁里的故事。",
+                      "bvid": "BV1Kp1LYVEeZ",
+                      "cover": "https://i0.hdslb.com/bfs/archive/a45603315b54126ab03904a01f42cf311d1be5fa.jpg",
+                      "aid": 113384922091401,
+                      "durationSeconds": 273,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2024-10-28T12:00:45Z"
+                    },
+                    {
+                      "id": "vid_8b806ae8",
+                      "kind": "video",
+                      "title": "中国汉字里的三只耳朵~",
+                      "bvid": "BV1LaiBYAEmu",
+                      "cover": "https://i2.hdslb.com/bfs/archive/2bbc86bc6c57363e1b01b6c75db5ca650861a594.jpg",
+                      "aid": 113605425038082,
+                      "durationSeconds": 236,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2024-12-06T10:34:41Z"
+                    },
+                    {
+                      "id": "vid_5e3acc55",
+                      "kind": "video",
+                      "title": "老外惊呼！中国人，从小都叫错这个偏旁！",
+                      "bvid": "BV17zdYBcEWR",
+                      "cover": "https://i1.hdslb.com/bfs/archive/30eebb12645fae33bbf588613582270dfab7ace0.jpg",
+                      "aid": 116414199367564,
+                      "durationSeconds": 98,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2026-04-16T11:54:53Z"
+                    }
+                  ]
+                },
+                {
+                  "id": "alb_83553234",
+                  "title": "简化字的来历",
+                  "description": "简体不是拍脑袋定的：草书楷化、俗字、1956 年方案。",
+                  "albums": [],
+                  "items": [
+                    {
+                      "id": "vid_96b76e78",
+                      "kind": "video",
+                      "title": "繁体字的简化｜开篇Intro001｜The simplification of traditional characters",
+                      "bvid": "BV16X4y1Q78r",
+                      "cover": "https://i1.hdslb.com/bfs/archive/b311455a02a86c3b62a62c364b5980ed4d58689f.jpg",
+                      "aid": 352652365,
+                      "durationSeconds": 1863,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2023-02-27T07:20:06Z"
+                    },
+                    {
+                      "id": "vid_35f151fb",
+                      "kind": "video",
+                      "title": "1.4汉字是什么：汉字简化的七个步骤｜海外学生通识课｜北京语言大学",
+                      "bvid": "BV1hL4y1A7ha",
+                      "cover": "https://i0.hdslb.com/bfs/archive/931ae0317fabc2911b5be3259cb7da23aa9d996a.jpg",
+                      "aid": 855165488,
+                      "durationSeconds": 857,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2022-06-22T13:04:55Z"
+                    },
+                    {
+                      "id": "vid_b1682e49",
+                      "kind": "video",
+                      "title": "简化字的背后，从来不简单",
+                      "bvid": "BV1G99FBREjc",
+                      "cover": "https://i1.hdslb.com/bfs/archive/5c62fc17843a6d150e8ad1635bee7cb79f4ea2be.jpg",
+                      "aid": 116335078081154,
+                      "durationSeconds": 168,
+                      "upName": "汉字叔叔的字源课",
+                      "upMid": 32469741,
+                      "publishedAt": "2026-04-02T12:37:19Z"
+                    },
+                    {
+                      "id": "vid_135aab1e",
+                      "kind": "video",
+                      "title": "【美国大叔讲汉字】假期结束了，你是否有“旦”“诞”的忧伤？？",
+                      "bvid": "BV11U4y1x7cs",
+                      "cover": "https://i1.hdslb.com/bfs/archive/85357d078a73abc2404690a886b8852769c77115.jpg",
+                      "aid": 671094113,
+                      "durationSeconds": 219,
+                      "upName": "汉字叔叔教识字",
+                      "upMid": 697174669,
+                      "publishedAt": "2021-01-05T13:12:37Z"
+                    }
+                  ]
                 }
               ],
               "items": [
@@ -1703,7 +1627,31 @@
                   "publishedAt": "2026-01-27T13:08:28Z"
                 },
                 {
+                  "id": "vid_b0036a4e",
+                  "kind": "video",
+                  "title": "别笑，这些真的是甲骨文",
+                  "bvid": "BV1bS6uBGEui",
+                  "cover": "https://i1.hdslb.com/bfs/archive/ede56f6d8fa6b76c690a852fa142b20a17323f64.jpg",
+                  "aid": 115967204132614,
+                  "durationSeconds": 137,
+                  "upName": "汉字叔叔的字源课",
+                  "upMid": 32469741,
+                  "publishedAt": "2026-01-27T13:08:28Z"
+                },
+                {
                   "id": "vid_665545cd",
+                  "kind": "video",
+                  "title": "古人竟然把声音写进了汉字里",
+                  "bvid": "BV12woQBwEKz",
+                  "cover": "https://i0.hdslb.com/bfs/archive/78a74a6b0acb51313f6cf7454686941e037b7a5c.jpg",
+                  "aid": 116465386654237,
+                  "durationSeconds": 140,
+                  "upName": "汉字叔叔的字源课",
+                  "upMid": 32469741,
+                  "publishedAt": "2026-04-25T12:43:23Z"
+                },
+                {
+                  "id": "vid_9807b2e8",
                   "kind": "video",
                   "title": "古人竟然把声音写进了汉字里",
                   "bvid": "BV12woQBwEKz",
@@ -1775,7 +1723,31 @@
                   "publishedAt": "2026-03-07T10:00:00Z"
                 },
                 {
+                  "id": "vid_9874dab4",
+                  "kind": "video",
+                  "title": "老祖宗：最抽象的汉字就用最简单的笔画",
+                  "bvid": "BV1X5Pez1Ezu",
+                  "cover": "https://i0.hdslb.com/bfs/archive/63051d5371e93ffea36cd0017ef3cbeb06ebf594.jpg",
+                  "aid": 116186566233322,
+                  "durationSeconds": 178,
+                  "upName": "汉字叔叔的字源课",
+                  "upMid": 32469741,
+                  "publishedAt": "2026-03-07T10:00:00Z"
+                },
+                {
                   "id": "vid_90045fcf",
+                  "kind": "video",
+                  "title": "人人人人人入匕比从北化......",
+                  "bvid": "BV1Zx4y187Bu",
+                  "cover": "https://i0.hdslb.com/bfs/archive/4cbfa56f3928c3c88c1729372615b802f7db19a7.png",
+                  "aid": 1003373592,
+                  "durationSeconds": 345,
+                  "upName": "汉字叔叔的字源课",
+                  "upMid": 32469741,
+                  "publishedAt": "2024-04-17T02:49:38Z"
+                },
+                {
+                  "id": "vid_f77b27f7",
                   "kind": "video",
                   "title": "人人人人人入匕比从北化......",
                   "bvid": "BV1Zx4y187Bu",
@@ -2064,18 +2036,6 @@
                   "upName": "账号已注销",
                   "upMid": 3546899311233330,
                   "publishedAt": "2026-04-01T13:30:34Z"
-                },
-                {
-                  "id": "vid_6cf9fa91",
-                  "kind": "video",
-                  "title": "字统网汉字IDS学",
-                  "bvid": "BV1sK421C7Wd",
-                  "cover": "https://i1.hdslb.com/bfs/archive/27fcde10546496dc60a1d103c5425b557cb30fd4.jpg",
-                  "aid": 1700324487,
-                  "durationSeconds": 266,
-                  "upName": "Losketch",
-                  "upMid": 441355247,
-                  "publishedAt": "2024-02-09T09:49:31Z"
                 },
                 {
                   "id": "vid_6c10d782",
