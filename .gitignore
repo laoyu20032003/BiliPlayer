@@ -39,3 +39,7 @@ BiliManager/published/MusicLibrary.json
 # 旧版个人数据目录（已迁移到 libraries/，不提交）
 BiliManager/BiliPlayerData/
 BiliManager/assets/
+
+
+# 结构重排前的本地备份
+libraries/*/config.json.bak-*
