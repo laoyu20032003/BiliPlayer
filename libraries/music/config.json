@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-12-03T07:47:53Z",
+    "updatedAt": "2026-12-08T07:35:58Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -4759,6 +4759,29 @@
           "id": "alb_f0e0363f",
           "title": "内地歌手",
           "albums": [
+            {
+              "id": "alb_32615f9f",
+              "title": "SING女团",
+              "albums": [
+                {
+                  "id": "alb_da5fc57c",
+                  "title": "SING女团MV合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/425055c913e542411029756d3124839301694fad.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV14f4y117va",
+                    "title": "SING女团MV合集",
+                    "pages": 120,
+                    "updatedAt": "2026-12-08T06:11:44Z"
+                  }
+                }
+              ],
+              "items": [],
+              "cover": "asset://assets/music/cover-4bf9cca5.jpg",
+              "circularCover": true
+            },
             {
               "id": "alb_9bbe3331",
               "title": "TFBOYS",
@@ -12997,6 +13020,19 @@
                   "publishedAt": "2026-06-10T22:15:00Z",
                   "kind": "video",
                   "id": "vid_f64d802e"
+                },
+                {
+                  "bvid": "BV1agkvzrEz2",
+                  "aid": 117717050922334,
+                  "cid": 44111170493,
+                  "title": "江珊《梦里水乡》笛子版｜一曲梦回江南，经典永不过时（4k超清MV）",
+                  "cover": "https://i1.hdslb.com/bfs/archive/073cf07feed134a5a9c7259108bcc082a8c32fe8.jpg",
+                  "durationSeconds": 298,
+                  "upName": "荷东-东方好莱坞",
+                  "upMid": 384279692,
+                  "publishedAt": "2026-12-02T14:10:28Z",
+                  "kind": "video",
+                  "id": "vid_d1f12f1b"
                 }
               ],
               "circularCover": true,
@@ -15031,7 +15067,24 @@
               "id": "alb_f3c2a70e",
               "title": "梁博",
               "circularCover": true,
-              "albums": [],
+              "albums": [
+                {
+                  "id": "alb_a6594ddd",
+                  "title": "梁博",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1442545050,
+                    "title": "梁博",
+                    "url": "https://space.bilibili.com/1442545050/channel/collectiondetail?sid=4484545&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T06:38:48Z",
+                    "seasonId": 4484545
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/15f8df84dd843505c9231d212e99dba80cf2f21e.jpg",
+                  "x-total": 7
+                }
+              ],
               "items": [
                 {
                   "id": "vid_d7f849ea",
@@ -15670,22 +15723,6 @@
               "title": "毛不易",
               "albums": [
                 {
-                  "id": "alb_e18d38dc",
-                  "title": "毛不易原版4K修复合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 3546377378334805,
-                    "seasonId": 6656965,
-                    "title": "毛不易原版4K修复合集",
-                    "url": "https://space.bilibili.com/3546377378334805/channel/collectiondetail?sid=6656965&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:45:46Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/ad7549d4b970753de493189a67dc43a68e3f6edc.jpg",
-                  "x-total": 11
-                },
-                {
                   "id": "alb_ff32bbb0",
                   "title": "【Hi-Res无损音质】毛不易歌曲音乐合集",
                   "albums": [],
@@ -15712,6 +15749,38 @@
                     "pages": 10,
                     "updatedAt": "2026-11-25T18:45:47Z"
                   }
+                },
+                {
+                  "id": "alb_0d5c2ad2",
+                  "title": "毛不易Buyi Mao",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1442545050,
+                    "title": "毛不易Buyi Mao",
+                    "url": "https://space.bilibili.com/1442545050/channel/collectiondetail?sid=4195177&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T06:35:59Z",
+                    "seasonId": 4195177
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/616c40ec33fd35f98d598a5e208204d630353952.jpg",
+                  "x-total": 8
+                },
+                {
+                  "id": "alb_e18d38dc",
+                  "title": "毛不易原版4K修复合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546377378334805,
+                    "seasonId": 6656965,
+                    "title": "毛不易原版4K修复合集",
+                    "url": "https://space.bilibili.com/3546377378334805/channel/collectiondetail?sid=6656965&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-25T18:45:46Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ad7549d4b970753de493189a67dc43a68e3f6edc.jpg",
+                  "x-total": 11
                 }
               ],
               "items": [],
@@ -19140,32 +19209,25 @@
               "id": "alb_57ab3614",
               "title": "汪苏泷",
               "circularCover": true,
-              "albums": [],
+              "albums": [
+                {
+                  "id": "alb_77494a66",
+                  "title": "汪苏泷Silence",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1442545050,
+                    "title": "汪苏泷Silence",
+                    "url": "https://space.bilibili.com/1442545050/channel/collectiondetail?sid=3956346&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T06:38:15Z",
+                    "seasonId": 3956346
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/aeee208cc917178c8b710859bf25ca5c6b2866c1.jpg",
+                  "x-total": 14
+                }
+              ],
               "items": [
-                {
-                  "id": "vid_ba3e088a",
-                  "kind": "video",
-                  "title": "【Hi-Res无损音质】汪苏泷100首精选歌曲合集（只选播放量最高的）值得单曲循环的歌单！",
-                  "bvid": "BV1LNKFewEGo",
-                  "cover": "https://i0.hdslb.com/bfs/archive/936aefabbdccca7a2ab5f7f1fadfcbfc3a5d8378.png",
-                  "durationSeconds": 24407,
-                  "upName": "皓晨音乐",
-                  "publishedAt": "2025-02-16T11:00:47Z",
-                  "aid": 113997240075120,
-                  "upMid": 690261349
-                },
-                {
-                  "id": "vid_23d249e8",
-                  "kind": "video",
-                  "title": "【汪苏泷】精选歌单合集《不分手的恋爱》《一笑倾城》《像晴天像雨天》《如果爱忘了 (live)》《有点甜》《我想念》《年轮》《万有引力》《小星星》《如果可以 (L",
-                  "bvid": "BV1ERWq6eEWi",
-                  "cover": "https://i1.hdslb.com/bfs/archive/94ad78c9d3a223bebe1c0a7db7502f4b2b285a94.jpg",
-                  "durationSeconds": 2365,
-                  "upName": "DLY音乐分享",
-                  "publishedAt": "2026-11-24T06:00:00Z",
-                  "aid": 117610045835202,
-                  "upMid": 18377543
-                },
                 {
                   "id": "vid_5425a5c7",
                   "kind": "video",
@@ -19177,30 +19239,6 @@
                   "publishedAt": "2023-12-21T11:36:15Z",
                   "aid": 835084359,
                   "upMid": 3546580254722351
-                },
-                {
-                  "id": "vid_931d6f74",
-                  "kind": "video",
-                  "title": "【汪苏泷】精选歌单合集《我想念》《不分手的恋爱》《一笑倾城》《如果爱忘了 (live)》《像晴天像雨天》《小星星》《如果可以 (Live版)》《有点甜》《年轮》",
-                  "bvid": "BV1paW76mE6o",
-                  "cover": "https://i1.hdslb.com/bfs/archive/90d5c41389defaa5b6c1f7b5cf2456a49f3666ae.jpg",
-                  "durationSeconds": 2365,
-                  "upName": "星期_天2022",
-                  "publishedAt": "2026-11-17T09:00:00Z",
-                  "aid": 117579611902462,
-                  "upMid": 383080156
-                },
-                {
-                  "id": "vid_5bfe5f4b",
-                  "kind": "video",
-                  "title": "【Hi-Res无损音质】汪苏泷歌曲音乐合集",
-                  "bvid": "BV1mQ8nzAEUE",
-                  "cover": "https://i0.hdslb.com/bfs/archive/dfef4c68deee43ce919488cf3e0cdaabff5a4988.jpg",
-                  "durationSeconds": 14184,
-                  "upName": "断了弦的音乐",
-                  "publishedAt": "2025-08-02T13:00:00Z",
-                  "aid": 114931261244755,
-                  "upMid": 3546882173307004
                 },
                 {
                   "id": "vid_5c68f7ab",
@@ -19215,6 +19253,30 @@
                   "upMid": 35321646
                 },
                 {
+                  "id": "vid_ba3e088a",
+                  "kind": "video",
+                  "title": "【Hi-Res无损音质】汪苏泷100首精选歌曲合集（只选播放量最高的）值得单曲循环的歌单！",
+                  "bvid": "BV1LNKFewEGo",
+                  "cover": "https://i0.hdslb.com/bfs/archive/936aefabbdccca7a2ab5f7f1fadfcbfc3a5d8378.png",
+                  "durationSeconds": 24407,
+                  "upName": "皓晨音乐",
+                  "publishedAt": "2025-02-16T11:00:47Z",
+                  "aid": 113997240075120,
+                  "upMid": 690261349
+                },
+                {
+                  "id": "vid_5bfe5f4b",
+                  "kind": "video",
+                  "title": "【Hi-Res无损音质】汪苏泷歌曲音乐合集",
+                  "bvid": "BV1mQ8nzAEUE",
+                  "cover": "https://i0.hdslb.com/bfs/archive/dfef4c68deee43ce919488cf3e0cdaabff5a4988.jpg",
+                  "durationSeconds": 14184,
+                  "upName": "断了弦的音乐",
+                  "publishedAt": "2025-08-02T13:00:00Z",
+                  "aid": 114931261244755,
+                  "upMid": 3546882173307004
+                },
+                {
                   "id": "vid_989fa07f",
                   "kind": "video",
                   "title": "【分 P 完整版】汪苏泷明日世界演唱会 4 大类自助餐歌单全整理｜前菜 / 主菜 / 炖品 / 甜点",
@@ -19225,6 +19287,42 @@
                   "publishedAt": "2026-05-05T12:07:05Z",
                   "aid": 116521842052021,
                   "upMid": 17627825
+                },
+                {
+                  "id": "vid_4731b7d5",
+                  "kind": "video",
+                  "title": "【高端局】汪苏泷歌曲合集～",
+                  "bvid": "BV1dnkLBGESQ",
+                  "cover": "https://i0.hdslb.com/bfs/archive/9802e89831f23ff3906734401d38ae6eb058e639.jpg",
+                  "durationSeconds": 2078,
+                  "upName": "陈陈朵儿",
+                  "publishedAt": "2026-01-20T07:10:16Z",
+                  "aid": 115926166930993,
+                  "upMid": 1832807524
+                },
+                {
+                  "id": "vid_23d249e8",
+                  "kind": "video",
+                  "title": "【汪苏泷】精选歌单合集《不分手的恋爱》《一笑倾城》《像晴天像雨天》《如果爱忘了 (live)》《有点甜》《我想念》《年轮》《万有引力》《小星星》《如果可以 (L",
+                  "bvid": "BV1ERWq6eEWi",
+                  "cover": "https://i1.hdslb.com/bfs/archive/94ad78c9d3a223bebe1c0a7db7502f4b2b285a94.jpg",
+                  "durationSeconds": 2365,
+                  "upName": "DLY音乐分享",
+                  "publishedAt": "2026-11-24T06:00:00Z",
+                  "aid": 117610045835202,
+                  "upMid": 18377543
+                },
+                {
+                  "id": "vid_931d6f74",
+                  "kind": "video",
+                  "title": "【汪苏泷】精选歌单合集《我想念》《不分手的恋爱》《一笑倾城》《如果爱忘了 (live)》《像晴天像雨天》《小星星》《如果可以 (Live版)》《有点甜》《年轮》",
+                  "bvid": "BV1paW76mE6o",
+                  "cover": "https://i1.hdslb.com/bfs/archive/90d5c41389defaa5b6c1f7b5cf2456a49f3666ae.jpg",
+                  "durationSeconds": 2365,
+                  "upName": "星期_天2022",
+                  "publishedAt": "2026-11-17T09:00:00Z",
+                  "aid": 117579611902462,
+                  "upMid": 383080156
                 },
                 {
                   "id": "vid_78afd137",
@@ -19249,18 +19347,6 @@
                   "publishedAt": "2026-08-21T12:05:05Z",
                   "aid": 117133388291039,
                   "upMid": 3690969400609078
-                },
-                {
-                  "id": "vid_4731b7d5",
-                  "kind": "video",
-                  "title": "【高端局】汪苏泷歌曲合集～",
-                  "bvid": "BV1dnkLBGESQ",
-                  "cover": "https://i0.hdslb.com/bfs/archive/9802e89831f23ff3906734401d38ae6eb058e639.jpg",
-                  "durationSeconds": 2078,
-                  "upName": "陈陈朵儿",
-                  "publishedAt": "2026-01-20T07:10:16Z",
-                  "aid": 115926166930993,
-                  "upMid": 1832807524
                 }
               ],
               "cover": "asset://assets/music/cover-46e5dae2.jpg"
@@ -24029,6 +24115,22 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/523a4ff63d4054269396f50e1f80044845e7f392.jpg",
                   "x-total": 7
+                },
+                {
+                  "id": "alb_b269978b",
+                  "title": "张杰Jason",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1442545050,
+                    "title": "张杰Jason",
+                    "url": "https://space.bilibili.com/1442545050/channel/collectiondetail?sid=3956420&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T06:39:35Z",
+                    "seasonId": 3956420
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/d78edfe9f53fb0f663d61fcfb668cd3efc3ee06e.jpg",
+                  "x-total": 21
                 }
               ],
               "items": [
@@ -29260,6 +29362,22 @@
                     "pages": 2,
                     "updatedAt": "2026-11-25T18:49:18Z"
                   }
+                },
+                {
+                  "id": "alb_12b8a58a",
+                  "title": "G.E.M.邓紫棋",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1442545050,
+                    "title": "G.E.M.邓紫棋",
+                    "url": "https://space.bilibili.com/1442545050/channel/collectiondetail?sid=3956109&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T06:35:01Z",
+                    "seasonId": 3956109
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/6a235d4496896ff154187abe47bb9c0ce31a371f.jpg",
+                  "x-total": 30
                 }
               ],
               "items": [
@@ -29621,6 +29739,22 @@
                     "pages": 10,
                     "updatedAt": "2026-11-25T18:43:41Z"
                   }
+                },
+                {
+                  "id": "alb_152e29f6",
+                  "title": "方大同Khalil Fong",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 1442545050,
+                    "title": "方大同Khalil Fong",
+                    "url": "https://space.bilibili.com/1442545050/channel/collectiondetail?sid=4893325&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T06:37:10Z",
+                    "seasonId": 4893325
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/2748c3e812aae36e829b6ca6bf904b43ac4714fd.jpg",
+                  "x-total": 13
                 }
               ],
               "items": [],
@@ -45896,9 +46030,76 @@
                     "pages": 7,
                     "updatedAt": "2026-11-25T18:56:51Z"
                   }
+                },
+                {
+                  "id": "alb_b112be7f",
+                  "title": "蒋雪儿歌曲合集：《莫问归期》《燕无歇》《爱河》《谁在意我留下的泪》《落了白》《梦",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/512436b8e5831e684d59352743d5d9666931725e.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1X8ht65Eeq",
+                    "title": "蒋雪儿歌曲合集：《莫问归期》《燕无歇》《爱河》《谁在意我留下的泪》《落了白》《梦的翅膀受了伤》《从前的我快乐过》《半生雪》《因为你爱上他》《爱像冬夜》",
+                    "pages": 10,
+                    "updatedAt": "2026-12-08T06:25:43Z"
+                  }
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1Lf4y197Yk",
+                  "aid": 286671950,
+                  "cid": 223786365,
+                  "title": "《莫问归期》MV正式上线！",
+                  "cover": "https://i2.hdslb.com/bfs/archive/d0649dfede5da84c298550cd60c75d7665aea1ce.jpg",
+                  "durationSeconds": 218,
+                  "upName": "歌手蒋雪儿",
+                  "upMid": 388493101,
+                  "publishedAt": "2020-08-13T03:13:41Z",
+                  "kind": "video",
+                  "id": "vid_07c87cf5"
+                },
+                {
+                  "bvid": "BV1Eb4y1677o",
+                  "aid": 632262922,
+                  "cid": 387038410,
+                  "title": "【无损音质】蒋雪儿《燕无歇》4K画质「你爱着谁 心徒留几道伤 我锁着眉 最是相思断人肠」动态歌词版",
+                  "cover": "https://i1.hdslb.com/bfs/archive/dbe3b378e674890fab99176fe83f2f1f441cd5d5.jpg",
+                  "durationSeconds": 202,
+                  "upName": "索性自挂东南枝",
+                  "upMid": 350680303,
+                  "publishedAt": "2021-08-11T11:09:06Z",
+                  "kind": "video",
+                  "id": "vid_c533d371"
+                },
+                {
+                  "bvid": "BV11i4y1B7V7",
+                  "aid": 538686800,
+                  "cid": 1402912044,
+                  "title": "【音乐MV】蒋雪儿《燕无歇》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/bf60122c8def3f1fecfd1bca7cefd3680ae8fb06.jpg",
+                  "durationSeconds": 199,
+                  "upName": "盛颜之境",
+                  "upMid": 3546575617919763,
+                  "publishedAt": "2024-01-11T11:57:12Z",
+                  "kind": "video",
+                  "id": "vid_f24aea8c"
+                },
+                {
+                  "bvid": "BV1zxB6B3ECs",
+                  "aid": 115789835272327,
+                  "cid": 35009269072,
+                  "title": "【1080P】蒋雪儿《落了白》官方MV",
+                  "cover": "https://i0.hdslb.com/bfs/archive/369bc91f22a55e01a1f9a213980294e865ab168c.jpg",
+                  "durationSeconds": 178,
+                  "upName": "华语新歌MV",
+                  "upMid": 2447113,
+                  "publishedAt": "2025-12-27T05:20:34Z",
+                  "kind": "video",
+                  "id": "vid_c7647e8e"
+                }
+              ],
               "circularCover": true,
               "cover": "asset://assets/music/cover-9b1ef0df.jpg",
               "description": "蒋雪儿（Snow.J），中国内地流行古风女歌手，青风音乐CEO，代表作《莫问归期》《燕无歇》《落了白》"
@@ -46785,6 +46986,20 @@
               "title": "许嵩",
               "albums": [
                 {
+                  "id": "alb_dee78353",
+                  "title": "【Hi-Res无损音质】盘点2025年许嵩播放量最高的100首歌曲，确实！许嵩没",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/b295cacfbe3e5c835f741dc9770d967401db8ea7.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1rybszhE5K",
+                    "title": "【Hi-Res无损音质】盘点2025年许嵩播放量最高的100首歌曲，确实！许嵩没有骗我！",
+                    "pages": 100,
+                    "updatedAt": "2026-11-25T18:57:08Z"
+                  }
+                },
+                {
                   "id": "alb_5bbe73fd",
                   "title": "【Hi-Res无损音质】许嵩歌曲音乐合集",
                   "albums": [],
@@ -46814,17 +47029,17 @@
                   "displayName": "【收藏 - 许嵩】许嵩宝藏曲目合集"
                 },
                 {
-                  "id": "alb_91fc53fe",
-                  "title": "许嵩歌曲151首精选【分集+歌词+高音质】",
+                  "id": "alb_2cd7ddf1",
+                  "title": "【许嵩】经典歌曲MV合集（收藏）",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/ae7cffd15b8f7f8376a3f330326916311129c5a3.png",
+                  "cover": "https://i0.hdslb.com/bfs/archive/6e65919bbc92401948bc64643e1e72ab900598f7.png",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV1k3411f7mX",
-                    "title": "许嵩歌曲151首精选【分集+歌词+高音质】",
-                    "pages": 151,
-                    "updatedAt": "2026-11-25T18:57:07Z"
+                    "bvid": "BV1bb411N77n",
+                    "title": "【许嵩】经典歌曲MV合集（收藏）",
+                    "pages": 48,
+                    "updatedAt": "2026-11-25T18:57:08Z"
                   }
                 },
                 {
@@ -46856,31 +47071,49 @@
                   }
                 },
                 {
-                  "id": "alb_dee78353",
-                  "title": "【Hi-Res无损音质】盘点2025年许嵩播放量最高的100首歌曲，确实！许嵩没",
+                  "id": "alb_04f114b8",
+                  "title": "许嵩",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/b295cacfbe3e5c835f741dc9770d967401db8ea7.jpg",
                   "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1rybszhE5K",
-                    "title": "【Hi-Res无损音质】盘点2025年许嵩播放量最高的100首歌曲，确实！许嵩没有骗我！",
-                    "pages": 100,
-                    "updatedAt": "2026-11-25T18:57:08Z"
-                  }
+                    "kind": "collection",
+                    "mid": 229733301,
+                    "title": "许嵩",
+                    "url": "https://space.bilibili.com/229733301/channel/collectiondetail?sid=1406328&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T05:49:42Z",
+                    "seasonId": 1406328
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/0a44f6c4fadb4aceede29cb02f0314747f64eda1.jpg",
+                  "x-total": 37
                 },
                 {
-                  "id": "alb_2cd7ddf1",
-                  "title": "【许嵩】经典歌曲MV合集（收藏）",
+                  "id": "alb_9aa57d0a",
+                  "title": "许嵩",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/6e65919bbc92401948bc64643e1e72ab900598f7.png",
+                  "source": {
+                    "kind": "collection",
+                    "mid": 332991642,
+                    "title": "许嵩",
+                    "url": "https://space.bilibili.com/332991642/channel/collectiondetail?sid=1135995&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-08T05:50:44Z",
+                    "seasonId": 1135995
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/3f662d4fc206ade48ab1c8701819ea63a4bbd681.jpg",
+                  "x-total": 19
+                },
+                {
+                  "id": "alb_91fc53fe",
+                  "title": "许嵩歌曲151首精选【分集+歌词+高音质】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/ae7cffd15b8f7f8376a3f330326916311129c5a3.png",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV1bb411N77n",
-                    "title": "【许嵩】经典歌曲MV合集（收藏）",
-                    "pages": 48,
-                    "updatedAt": "2026-11-25T18:57:08Z"
+                    "bvid": "BV1k3411f7mX",
+                    "title": "许嵩歌曲151首精选【分集+歌词+高音质】",
+                    "pages": 151,
+                    "updatedAt": "2026-11-25T18:57:07Z"
                   }
                 }
               ],
@@ -51818,10 +52051,10 @@
                     "seasonId": 8125593,
                     "title": "国语歌翻唱合集",
                     "url": "https://space.bilibili.com/3706939393444398/channel/collectiondetail?sid=8125593&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:59:34Z"
+                    "updatedAt": "2026-12-08T06:40:49Z"
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/de25570129b3ed97bc23c1f24fa4c8c5434b11d5.jpg",
-                  "x-total": 187
+                  "x-total": 197
                 },
                 {
                   "id": "alb_375dbc1f",
@@ -53842,7 +54075,21 @@
                   "x-total": 100
                 }
               ],
-              "items": []
+              "items": [
+                {
+                  "bvid": "BV1LT1cz4E3U",
+                  "aid": 117671718885426,
+                  "cid": 43890248076,
+                  "title": "如果国风戏腔有天花板，哪首是你心中的第一名？ #戏腔 #音乐分享 #赤伶 #牵丝戏",
+                  "cover": "https://i2.hdslb.com/bfs/archive/88360e53507d51dbb56c8c883443eb9c385b77a1.jpg",
+                  "durationSeconds": 437,
+                  "upName": "樂坛回忆录",
+                  "upMid": 3493140218513483,
+                  "publishedAt": "2026-11-26T15:55:00Z",
+                  "kind": "video",
+                  "id": "vid_f0b9031b"
+                }
+              ]
             },
             {
               "id": "alb_a8f902ab",
