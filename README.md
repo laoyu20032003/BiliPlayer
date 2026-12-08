@@ -81,7 +81,9 @@ BiliPlayer/
 │  ├─ music/config.json + covers/ + build.ps1
 │  ├─ drama/config.json + covers/ + build.ps1
 │  ├─ dance/config.json + covers/ + build.ps1 + tools/   # 舞蹈库专属工具
-│  └─ knots/config.json + covers/ + build.ps1 + tools/   # 绳结库专属工具
+│  ├─ knots/config.json + covers/ + build.ps1 + tools/   # 绳结库专属工具
+│  ├─ chinesecalligraphy/config.json + covers/ + tools/  # 书法库
+│  └─ chineseetymology/config.json + covers/ + tools/    # 字源库
 ├─ BiliPlayer/                        # Flutter 工程
 │  ├─ lib/models/config.dart          # 树模型 + 严格解析 + 语义校验
 │  ├─ lib/bili/                       # 登录、WBI、内容接口
@@ -112,17 +114,57 @@ BiliPlayer/
 
 ## 主题播放库（flavors）
 
-`libraries/` 下每个目录是一个独立的播放库（flavor），自带配置、封面、打包脚本和说明：
+`libraries/` 下每个目录是一个独立的播放库（flavor），自带配置、封面、打包脚本和说明，共 7 个：
 
-| App | flavor | 内容 | 说明 |
-| --- | --- | --- | --- |
-| 小破站书架 · 评书 | `story` | 单田芳、刘兰芳、田连元等传统评书艺人 | [README](libraries/story/README.md) |
-| 小破站书架 · 音乐 | `music` | 传奇/内地/港台/古风等歌手 + 歌曲 | [README](libraries/music/README.md) |
-| 小破站书架 · 戏曲 | `drama` | 京剧、豫剧、吕剧等 8 个剧种 | [README](libraries/drama/README.md) |
-| 小破站书架 · 舞蹈 | `dance` | 街舞、民族舞、K-pop 等 10 个舞种 | [README](libraries/dance/README.md) |
-| 绳结知识库 | `knots` | 3D 绳结演示，按任务场景 / 速查手册 / 结型组织 | [README](libraries/knots/README.md) |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="libraries/story/README.md"><img src="libraries/story/images/story.jpg" width="240" alt="评书"></a><br>
+      <b>评书 · <code>story</code></b><br>
+      <sub>单田芳、刘兰芳、田连元等传统评书艺人</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="libraries/music/README.md"><img src="libraries/music/images/music-main.jpg" width="240" alt="音乐"></a><br>
+      <b>音乐 · <code>music</code></b><br>
+      <sub>传奇 / 内地 / 港台 / 古风等歌手与歌曲</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="libraries/drama/README.md"><img src="libraries/drama/images/drama.jpg" width="240" alt="戏曲"></a><br>
+      <b>戏曲 · <code>drama</code></b><br>
+      <sub>京剧、豫剧、吕剧等 8 个剧种</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="libraries/dance/README.md"><img src="libraries/dance/images/dance.jpg" width="240" alt="舞蹈"></a><br>
+      <b>舞蹈 · <code>dance</code></b><br>
+      <sub>街舞、民族舞、K-pop 等 10 个舞种</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="libraries/knots/README.md"><img src="libraries/knots/images/knots.jpg" width="240" alt="绳结"></a><br>
+      <b>绳结 · <code>knots</code></b><br>
+      <sub>3D 绳结演示，按任务场景 / 速查手册 / 结型组织</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="libraries/chinesecalligraphy/README.md"><img src="libraries/chinesecalligraphy/images/calligraphy-1.jpg" width="240" alt="书法"></a><br>
+      <b>书法 · <code>chinesecalligraphy</code></b><br>
+      <sub>教程 / 历史 / 书体 / 硬笔 / 70 位书法家 / 法帖</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="libraries/chineseetymology/README.md"><img src="libraries/chineseetymology/images/etymology-main.jpg" width="240" alt="字源"></a><br>
+      <b>字源 · <code>chineseetymology</code></b><br>
+      <sub>汉字通史纪录片、说文解字、字表长课、识字动画</sub>
+    </td>
+    <td align="center" width="33%"></td>
+    <td align="center" width="33%"></td>
+  </tr>
+</table>
 
-每个 flavor 目录自带 `build.ps1`：`cd libraries\<flavor>` 后 `.\build.ps1` 打包 + 安装；`BiliPlayer/build_apks.ps1` 一次打全部五个。
+> 上图为各 flavor 的 App 主界面截图（存放在各 `libraries/<flavor>/images/` 下）。
+
+每个 flavor 目录自带 `build.ps1`：`cd libraries\<flavor>` 后 `.\build.ps1` 打包 + 安装（`BiliPlayer/build_apks.ps1` 可一次打部分老 flavor）。
 
 ---
 
@@ -219,7 +261,7 @@ py -3.12 -m pytest -q   # 106 个测试
 | --- | --- | --- |
 | M0 设计与契约 | ✅ | 文档、Schema、fixtures、校验器、WBI 向量 |
 | M1 骨架 | 🟡 | 树编辑/三列预览/导出、登录、配置包、播放链路、撤销重做、flavor 维护 |
-| M2 真实数据 | 🟡 | 视频/合集/分P/用户视频/本地视频导入已通；5 个主题库（评书/音乐/戏曲/舞蹈/绳结）已建；搜索、收藏夹、番剧、直播选材待补 |
+| M2 真实数据 | 🟡 | 视频/合集/分P/用户视频/本地视频导入已通；7 个主题库（评书/音乐/戏曲/舞蹈/绳结/书法/字源）已建；搜索、收藏夹、番剧、直播选材待补 |
 | M3 播放 | 🟡 | 播放器 DASH + 登录 1080P；管理器预览 360P MP4；清晰度切换、弹幕待补 |
 | M4 分发与适配 | 🟡 | 多 flavor 打包、外置 config.json、.bilicfg 导入已通；远端更新、pad/TV、release 签名待补 |
 

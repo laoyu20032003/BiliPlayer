@@ -5,7 +5,7 @@
     "name": "绳结知识库",
     "version": "0.1.0",
     "createdAt": "2026-11-25T01:45:00+08:00",
-    "updatedAt": "2026-11-26T18:05:08Z",
+    "updatedAt": "2026-12-07T16:25:45Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -22,6 +22,105 @@
       "id": "root",
       "title": "绳结知识库",
       "albums": [
+        {
+          "id": "alb_79d8aebe",
+          "title": "传统绳结",
+          "albums": [
+            {
+              "id": "alb_2a58820f",
+              "title": "我要捆柴",
+              "albums": [],
+              "items": [
+                {
+                  "bvid": "BV1BZ42187LN",
+                  "aid": 1151608476,
+                  "cid": 1465342909,
+                  "title": "这个捆柴结，简单实用！城里乡下都需要。",
+                  "cover": "https://i0.hdslb.com/bfs/archive/569c3dcea0c7a54e4432d77e27845d6b75a9eb68.jpg",
+                  "durationSeconds": 68,
+                  "upName": "绳结之王-",
+                  "upMid": 3546590293788925,
+                  "publishedAt": "2024-03-10T09:36:16Z",
+                  "kind": "video",
+                  "id": "vid_27966f4f"
+                },
+                {
+                  "bvid": "BV11stdzDEKc",
+                  "aid": 115015499650286,
+                  "cid": 31647467785,
+                  "title": "绳结之 捆柴结",
+                  "cover": "https://i1.hdslb.com/bfs/archive/87590f185ab221f2e9a3485c120e212d7d1b8d05.jpg",
+                  "durationSeconds": 61,
+                  "upName": "yiyi168753",
+                  "upMid": 1314173386,
+                  "publishedAt": "2025-08-12T11:19:18Z",
+                  "kind": "video",
+                  "id": "vid_26071f10"
+                },
+                {
+                  "bvid": "BV1g54y1h7rQ",
+                  "aid": 844856129,
+                  "cid": 314490360,
+                  "title": "捆柴结，一种上山砍柴捆柴火的绳结，结实不掉柴",
+                  "cover": "https://i0.hdslb.com/bfs/archive/2235a694bfbc0b1407736029f20071f9d4cfbc61.jpg",
+                  "durationSeconds": 139,
+                  "upName": "绳艺守望者",
+                  "upMid": 480211508,
+                  "publishedAt": "2021-03-26T17:15:09Z",
+                  "kind": "video",
+                  "id": "vid_31f8a506"
+                }
+              ]
+            },
+            {
+              "id": "alb_d084e746",
+              "title": "给吊坠打结",
+              "albums": [],
+              "items": [
+                {
+                  "bvid": "BV18yCxBhE5v",
+                  "aid": 115541700382905,
+                  "cid": 33972816092,
+                  "title": "分享10种饰品吊坠绳结方法，一学就会",
+                  "cover": "https://i0.hdslb.com/bfs/archive/ac6a992bfeab82165cecb3a1c9978ed417277480.jpg",
+                  "durationSeconds": 76,
+                  "upName": "大科普_",
+                  "upMid": 3493133536987579,
+                  "publishedAt": "2025-11-13T09:37:37Z",
+                  "kind": "video",
+                  "id": "vid_b77f57d9"
+                },
+                {
+                  "bvid": "BV13Hk8zfEe4",
+                  "aid": 117731210960227,
+                  "cid": 44181359627,
+                  "title": "分享9种简单实用的吊坠结绑法,你会几种？",
+                  "cover": "https://i2.hdslb.com/bfs/archive/eda56353d3be40ae28e2ea74d0d70858e81ab5c2.jpg",
+                  "durationSeconds": 116,
+                  "upName": "小梅科普",
+                  "upMid": 3546665373927499,
+                  "publishedAt": "2026-12-05T01:57:06Z",
+                  "kind": "video",
+                  "id": "vid_3318bc68"
+                },
+                {
+                  "bvid": "BV1RZWy6yEtn",
+                  "aid": 117596556957477,
+                  "cid": 26033395658,
+                  "title": "吊坠结绑法",
+                  "cover": "https://i0.hdslb.com/bfs/archive/ae53d60c2faa262eb28d4dd52617be6dceac4de4.jpg",
+                  "durationSeconds": 170,
+                  "upName": "朱丽爱生活",
+                  "upMid": 3546664748976680,
+                  "publishedAt": "2026-11-11T07:12:40Z",
+                  "kind": "video",
+                  "id": "vid_3a3b9e4d"
+                }
+              ]
+            }
+          ],
+          "items": []
+        },
         {
           "id": "task",
           "title": "任务",
