@@ -5,7 +5,7 @@
     "name": "我的播放库",
     "version": "0.1.0",
     "createdAt": "2026-11-11T12:10:11Z",
-    "updatedAt": "2026-12-08T07:35:58Z",
+    "updatedAt": "2026-12-09T10:15:39Z",
     "locale": "zh-CN"
   },
   "branding": {
@@ -5710,19 +5710,6 @@
               ],
               "items": [
                 {
-                  "bvid": "BV1GJ411Q7Ck",
-                  "aid": 77412486,
-                  "cid": 132664648,
-                  "title": "宝石Gem本尊发布！《野狼Disco》MV来了！老舅+Giao哥，这谁顶得住！",
-                  "cover": "https://i1.hdslb.com/bfs/archive/c3b93266455c0725a083751f20289f8060ca8a82.jpg",
-                  "durationSeconds": 291,
-                  "upName": "宝石Gem_",
-                  "upMid": 31816818,
-                  "publishedAt": "2019-11-30T02:00:23Z",
-                  "kind": "video",
-                  "id": "vid_ac71535e"
-                },
-                {
                   "bvid": "BV1G9BxBdENb",
                   "aid": 115764350683173,
                   "cid": 34914895707,
@@ -5734,19 +5721,6 @@
                   "publishedAt": "2025-12-23T02:00:00Z",
                   "kind": "video",
                   "id": "vid_98682300"
-                },
-                {
-                  "bvid": "BV1uJa56BErb",
-                  "aid": 117350116366259,
-                  "cid": 42287563461,
-                  "title": "又上大舞台！宝石老舅《枪火》“那就针锋相对”",
-                  "cover": "https://i2.hdslb.com/bfs/archive/d31d8ef00698e7e6b0c0b35d6009c8a2b46f690a.jpg",
-                  "durationSeconds": 201,
-                  "upName": "嘻笑堂",
-                  "upMid": 298668059,
-                  "publishedAt": "2026-09-28T18:41:55Z",
-                  "kind": "video",
-                  "id": "vid_725bedc4"
                 },
                 {
                   "bvid": "BV1DV4y167Wu",
@@ -5762,30 +5736,17 @@
                   "id": "vid_47f7ae55"
                 },
                 {
-                  "bvid": "BV1XFHH6MEEP",
-                  "aid": 117385046525119,
-                  "cid": 42469952816,
-                  "title": "宝石老舅《‌宝石GEM经典回溯》合辑【Hi-Res无损音质】纯享版 附网盘",
-                  "cover": "https://i0.hdslb.com/bfs/archive/94f49fbb5fc51b61a4c0f352469d7e3295af9472.jpg",
-                  "durationSeconds": 2240,
-                  "upName": "无损来啦",
-                  "upMid": 5095336,
-                  "publishedAt": "2026-10-04T22:48:01Z",
+                  "bvid": "BV1GJ411Q7Ck",
+                  "aid": 77412486,
+                  "cid": 132664648,
+                  "title": "宝石Gem本尊发布！《野狼Disco》MV来了！老舅+Giao哥，这谁顶得住！",
+                  "cover": "https://i1.hdslb.com/bfs/archive/c3b93266455c0725a083751f20289f8060ca8a82.jpg",
+                  "durationSeconds": 291,
+                  "upName": "宝石Gem_",
+                  "upMid": 31816818,
+                  "publishedAt": "2019-11-30T02:00:23Z",
                   "kind": "video",
-                  "id": "vid_b3a1c82c"
-                },
-                {
-                  "bvid": "BV1UREx6KEAL",
-                  "aid": 116708102641890,
-                  "cid": 38931203584,
-                  "title": "盘点九首宝石Gem金曲  原唱翻唱各有味道",
-                  "cover": "https://i0.hdslb.com/bfs/archive/485082c8a660e29a2b69b2e008a6b7f15e65c4af.jpg",
-                  "durationSeconds": 2040,
-                  "upName": "小程音乐馆",
-                  "upMid": 3546976159271559,
-                  "publishedAt": "2026-06-07T09:32:29Z",
-                  "kind": "video",
-                  "id": "vid_7e6d2b0d"
+                  "id": "vid_ac71535e"
                 },
                 {
                   "bvid": "BV1HfGt6SEuf",
@@ -5801,6 +5762,19 @@
                   "id": "vid_c51b2489"
                 },
                 {
+                  "bvid": "BV1XFHH6MEEP",
+                  "aid": 117385046525119,
+                  "cid": 42469952816,
+                  "title": "宝石老舅《‌宝石GEM经典回溯》合辑【Hi-Res无损音质】纯享版 附网盘",
+                  "cover": "https://i0.hdslb.com/bfs/archive/94f49fbb5fc51b61a4c0f352469d7e3295af9472.jpg",
+                  "durationSeconds": 2240,
+                  "upName": "无损来啦",
+                  "upMid": 5095336,
+                  "publishedAt": "2026-10-04T22:48:01Z",
+                  "kind": "video",
+                  "id": "vid_b3a1c82c"
+                },
+                {
                   "bvid": "BV1ZcMn6rEcL",
                   "aid": 116890588487074,
                   "cid": 39797985230,
@@ -5812,6 +5786,32 @@
                   "publishedAt": "2026-07-09T15:01:02Z",
                   "kind": "video",
                   "id": "vid_310acc77"
+                },
+                {
+                  "bvid": "BV1UREx6KEAL",
+                  "aid": 116708102641890,
+                  "cid": 38931203584,
+                  "title": "盘点九首宝石Gem金曲  原唱翻唱各有味道",
+                  "cover": "https://i0.hdslb.com/bfs/archive/485082c8a660e29a2b69b2e008a6b7f15e65c4af.jpg",
+                  "durationSeconds": 2040,
+                  "upName": "小程音乐馆",
+                  "upMid": 3546976159271559,
+                  "publishedAt": "2026-06-07T09:32:29Z",
+                  "kind": "video",
+                  "id": "vid_7e6d2b0d"
+                },
+                {
+                  "bvid": "BV1uJa56BErb",
+                  "aid": 117350116366259,
+                  "cid": 42287563461,
+                  "title": "又上大舞台！宝石老舅《枪火》“那就针锋相对”",
+                  "cover": "https://i2.hdslb.com/bfs/archive/d31d8ef00698e7e6b0c0b35d6009c8a2b46f690a.jpg",
+                  "durationSeconds": 201,
+                  "upName": "嘻笑堂",
+                  "upMid": 298668059,
+                  "publishedAt": "2026-09-28T18:41:55Z",
+                  "kind": "video",
+                  "id": "vid_725bedc4"
                 }
               ],
               "circularCover": true,
@@ -6019,40 +6019,16 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_5321f0df",
+                  "id": "vid_f83f7a7e",
                   "kind": "video",
-                  "title": "精选【曾轶可】经典歌曲合集！无损音质，带歌词，循环播放，推荐收藏！",
-                  "bvid": "BV1k64y1p7GP",
-                  "cover": "https://i1.hdslb.com/bfs/archive/f98946fb56d10468bc5d5a4ff120b1d3c878da4b.png",
-                  "durationSeconds": 6266,
-                  "upName": "爱笑木子呀",
-                  "publishedAt": "2023-12-19T09:56:17Z",
-                  "aid": 579965211,
-                  "upMid": 1276426421
-                },
-                {
-                  "id": "vid_e6630019",
-                  "kind": "video",
-                  "title": "精选【曾轶可】经典歌曲合集！无损音质，带歌词，循环播放，推荐收藏！",
-                  "bvid": "BV1HM6VYjEmc",
-                  "cover": "https://i2.hdslb.com/bfs/archive/c7687e8520807b0623c3af26d137c157b2518ec0.png",
-                  "durationSeconds": 6060,
-                  "upName": "爱笑木子呀",
-                  "publishedAt": "2024-12-30T12:52:43Z",
-                  "aid": 113741823743130,
-                  "upMid": 1276426421
-                },
-                {
-                  "id": "vid_60c6f179",
-                  "kind": "video",
-                  "title": "【无损音质＋歌词MV】《我是唱作人》曾轶可歌曲合集",
-                  "bvid": "BV1Rq4y1W7NR",
-                  "cover": "https://i1.hdslb.com/bfs/archive/93a5c90a0098adee4aeebd91d02d793f280af7b0.png",
-                  "durationSeconds": 1670,
-                  "upName": "海来A木",
-                  "publishedAt": "2021-07-24T13:13:28Z",
-                  "aid": 546775512,
-                  "upMid": 406788257
+                  "title": "【4K|高音质】曾轶可《多余的流星》MV 《一起来看流星雨》片尾曲 Hi-Res无损音频超清修复",
+                  "bvid": "BV1kSy2zhEji",
+                  "cover": "https://i2.hdslb.com/bfs/archive/796fe61f9f41e68c7b6aa83c3f4107bc6983f015.jpg",
+                  "durationSeconds": 209,
+                  "upName": "时光唱片行",
+                  "publishedAt": "2026-11-26T04:00:34Z",
+                  "aid": 117680711471564,
+                  "upMid": 1158387559
                 },
                 {
                   "id": "vid_0837bc7d",
@@ -6067,18 +6043,6 @@
                   "upMid": 351896666
                 },
                 {
-                  "id": "vid_f83f7a7e",
-                  "kind": "video",
-                  "title": "【4K|高音质】曾轶可《多余的流星》MV 《一起来看流星雨》片尾曲 Hi-Res无损音频超清修复",
-                  "bvid": "BV1kSy2zhEji",
-                  "cover": "https://i2.hdslb.com/bfs/archive/796fe61f9f41e68c7b6aa83c3f4107bc6983f015.jpg",
-                  "durationSeconds": 209,
-                  "upName": "时光唱片行",
-                  "publishedAt": "2026-11-26T04:00:34Z",
-                  "aid": 117680711471564,
-                  "upMid": 1158387559
-                },
-                {
                   "id": "vid_38471c38",
                   "kind": "video",
                   "title": "【豆瓣评分8.6】曾轶可《炙热》音乐专辑.2021【Hi-Res无损】",
@@ -6089,30 +6053,6 @@
                   "publishedAt": "2026-09-02T09:00:00Z",
                   "aid": 117121191316429,
                   "upMid": 517732043
-                },
-                {
-                  "id": "vid_9ff9e856",
-                  "kind": "video",
-                  "title": "在百万豪装录音棚听【曾轶可】经典金曲合集",
-                  "bvid": "BV1tTho6XEDz",
-                  "cover": "https://i0.hdslb.com/bfs/archive/486b69da552cbe45392d0eab3dc5b06b90caf002.jpg",
-                  "durationSeconds": 8594,
-                  "upName": "乐听乐说",
-                  "publishedAt": "2026-10-07T09:25:00Z",
-                  "aid": 117337785108239,
-                  "upMid": 1908706330
-                },
-                {
-                  "id": "vid_05b6bafd",
-                  "kind": "video",
-                  "title": "【音乐】曾轶可歌曲合集",
-                  "bvid": "BV1Lf4y1Q7jw",
-                  "cover": "https://i0.hdslb.com/bfs/archive/1db7a9e86ab789dcf4b452a819e5300b8c030e33.jpg",
-                  "durationSeconds": 20248,
-                  "upName": "DReamAimee",
-                  "publishedAt": "2020-08-21T23:24:58Z",
-                  "aid": 286809253,
-                  "upMid": 286074964
                 },
                 {
                   "id": "vid_479d2d1f",
@@ -6127,6 +6067,30 @@
                   "upMid": 1158387559
                 },
                 {
+                  "id": "vid_60c6f179",
+                  "kind": "video",
+                  "title": "【无损音质＋歌词MV】《我是唱作人》曾轶可歌曲合集",
+                  "bvid": "BV1Rq4y1W7NR",
+                  "cover": "https://i1.hdslb.com/bfs/archive/93a5c90a0098adee4aeebd91d02d793f280af7b0.png",
+                  "durationSeconds": 1670,
+                  "upName": "海来A木",
+                  "publishedAt": "2021-07-24T13:13:28Z",
+                  "aid": 546775512,
+                  "upMid": 406788257
+                },
+                {
+                  "id": "vid_05b6bafd",
+                  "kind": "video",
+                  "title": "【音乐】曾轶可歌曲合集",
+                  "bvid": "BV1Lf4y1Q7jw",
+                  "cover": "https://i0.hdslb.com/bfs/archive/1db7a9e86ab789dcf4b452a819e5300b8c030e33.jpg",
+                  "durationSeconds": 20248,
+                  "upName": "DReamAimee",
+                  "publishedAt": "2020-08-21T23:24:58Z",
+                  "aid": 286809253,
+                  "upMid": 286074964
+                },
+                {
                   "id": "vid_cd31ef3e",
                   "kind": "video",
                   "title": "曾轶可《‌Yico Tseng经典回溯》合辑【Hi-Res无损音质】纯享版 附网盘",
@@ -6137,6 +6101,30 @@
                   "publishedAt": "2026-10-04T13:08:06Z",
                   "aid": 117382714492059,
                   "upMid": 5095336
+                },
+                {
+                  "id": "vid_e6630019",
+                  "kind": "video",
+                  "title": "精选【曾轶可】经典歌曲合集！无损音质，带歌词，循环播放，推荐收藏！",
+                  "bvid": "BV1HM6VYjEmc",
+                  "cover": "https://i2.hdslb.com/bfs/archive/c7687e8520807b0623c3af26d137c157b2518ec0.png",
+                  "durationSeconds": 6060,
+                  "upName": "爱笑木子呀",
+                  "publishedAt": "2024-12-30T12:52:43Z",
+                  "aid": 113741823743130,
+                  "upMid": 1276426421
+                },
+                {
+                  "id": "vid_9ff9e856",
+                  "kind": "video",
+                  "title": "在百万豪装录音棚听【曾轶可】经典金曲合集",
+                  "bvid": "BV1tTho6XEDz",
+                  "cover": "https://i0.hdslb.com/bfs/archive/486b69da552cbe45392d0eab3dc5b06b90caf002.jpg",
+                  "durationSeconds": 8594,
+                  "upName": "乐听乐说",
+                  "publishedAt": "2026-10-07T09:25:00Z",
+                  "aid": 117337785108239,
+                  "upMid": 1908706330
                 }
               ],
               "cover": "asset://assets/music/cover-950bb852.jpg"
@@ -6291,6 +6279,18 @@
               "albums": [],
               "items": [
                 {
+                  "id": "vid_19e3db13",
+                  "kind": "video",
+                  "title": "【LIVE】つぐない/偿还（日中双语）陈佳佛山·顺德演艺中心“七夕”演唱会现场",
+                  "bvid": "BV1Pc1eBSE2D",
+                  "cover": "https://i1.hdslb.com/bfs/archive/06c99c17407e961e73c4532c500dcfc1ecb7c83c.jpg",
+                  "durationSeconds": 172,
+                  "upName": "陈佳Kei",
+                  "publishedAt": "2025-11-03T07:54:08Z",
+                  "aid": 115484674493048,
+                  "upMid": 22753219
+                },
+                {
                   "id": "vid_ddce5642",
                   "kind": "video",
                   "title": "【LIVE】粤语经典《上海滩》陈佳2025巡回演唱会现场",
@@ -6300,6 +6300,18 @@
                   "upName": "陈佳Kei",
                   "publishedAt": "2026-11-06T12:15:12Z",
                   "aid": 117569428130376,
+                  "upMid": 22753219
+                },
+                {
+                  "id": "vid_7d5f7c75",
+                  "kind": "video",
+                  "title": "【LIVE版】《沉默是金》陈佳个人巡回演唱会",
+                  "bvid": "BV1pch56oEbT",
+                  "cover": "https://i0.hdslb.com/bfs/archive/3922547f96b97d39b282533a9b192c4f659f4721.jpg",
+                  "durationSeconds": 109,
+                  "upName": "陈佳Kei",
+                  "publishedAt": "2026-08-25T14:56:24Z",
+                  "aid": 117156725392388,
                   "upMid": 22753219
                 },
                 {
@@ -6315,28 +6327,16 @@
                   "upMid": 22753219
                 },
                 {
-                  "id": "vid_19e3db13",
+                  "id": "vid_b65ed5ee",
                   "kind": "video",
-                  "title": "【LIVE】つぐない/偿还（日中双语）陈佳佛山·顺德演艺中心“七夕”演唱会现场",
-                  "bvid": "BV1Pc1eBSE2D",
-                  "cover": "https://i1.hdslb.com/bfs/archive/06c99c17407e961e73c4532c500dcfc1ecb7c83c.jpg",
-                  "durationSeconds": 172,
-                  "upName": "陈佳Kei",
-                  "publishedAt": "2025-11-03T07:54:08Z",
-                  "aid": 115484674493048,
-                  "upMid": 22753219
-                },
-                {
-                  "id": "vid_1245e949",
-                  "kind": "video",
-                  "title": "陈佳《全景声精选集》母带级音质/华语金曲奖最佳HIFI人声/交响实录+多语种经典全收录/发烧友必存/分p播放",
-                  "bvid": "BV1FkJ66vEh4",
-                  "cover": "https://i1.hdslb.com/bfs/archive/a1042dc5111d8680b173409a6514d88ebb87dc96.jpg",
-                  "durationSeconds": 19355,
-                  "upName": "音乐可滴答",
-                  "publishedAt": "2026-10-15T01:57:24Z",
-                  "aid": 117442391050685,
-                  "upMid": 211515019
+                  "title": "陈佳 - 《 醉佳靓声》 24K金碟 [WAV+CUE]",
+                  "bvid": "BV1JL41197YT",
+                  "cover": "https://i0.hdslb.com/bfs/archive/c2ef927cd8e49b32517a8c1ca74ab3106aa9f4fd.jpg",
+                  "durationSeconds": 3309,
+                  "upName": "来自南通州春雨",
+                  "publishedAt": "2023-03-22T02:52:43Z",
+                  "aid": 438911704,
+                  "upMid": 385339128
                 },
                 {
                   "id": "vid_00730ea2",
@@ -6351,18 +6351,6 @@
                   "upMid": 646472496
                 },
                 {
-                  "id": "vid_b69e708a",
-                  "kind": "video",
-                  "title": "歌手2026第三期《给阿嬷的情书》OST陈佳现场演唱双语「南海姑娘」+清唱「月下煮茶」【直播完整版】",
-                  "bvid": "BV1YJEs63Ehp",
-                  "cover": "https://i0.hdslb.com/bfs/archive/137c824961949c8e69314e7975ca44c97e465ccc.jpg",
-                  "durationSeconds": 353,
-                  "upName": "陈佳Kei",
-                  "publishedAt": "2026-06-07T05:03:28Z",
-                  "aid": 116707062450833,
-                  "upMid": 22753219
-                },
-                {
                   "id": "vid_4edec900",
                   "kind": "video",
                   "title": "陈佳/邓丽君「我只在乎你」经典金曲专场演唱会 2026.1.16武汉场（自存）",
@@ -6375,16 +6363,16 @@
                   "upMid": 483588363
                 },
                 {
-                  "id": "vid_7d5f7c75",
+                  "id": "vid_1245e949",
                   "kind": "video",
-                  "title": "【LIVE版】《沉默是金》陈佳个人巡回演唱会",
-                  "bvid": "BV1pch56oEbT",
-                  "cover": "https://i0.hdslb.com/bfs/archive/3922547f96b97d39b282533a9b192c4f659f4721.jpg",
-                  "durationSeconds": 109,
-                  "upName": "陈佳Kei",
-                  "publishedAt": "2026-08-25T14:56:24Z",
-                  "aid": 117156725392388,
-                  "upMid": 22753219
+                  "title": "陈佳《全景声精选集》母带级音质/华语金曲奖最佳HIFI人声/交响实录+多语种经典全收录/发烧友必存/分p播放",
+                  "bvid": "BV1FkJ66vEh4",
+                  "cover": "https://i1.hdslb.com/bfs/archive/a1042dc5111d8680b173409a6514d88ebb87dc96.jpg",
+                  "durationSeconds": 19355,
+                  "upName": "音乐可滴答",
+                  "publishedAt": "2026-10-15T01:57:24Z",
+                  "aid": 117442391050685,
+                  "upMid": 211515019
                 },
                 {
                   "id": "vid_2b09700c",
@@ -6399,16 +6387,16 @@
                   "upMid": 46384495
                 },
                 {
-                  "id": "vid_b65ed5ee",
+                  "id": "vid_b69e708a",
                   "kind": "video",
-                  "title": "陈佳 - 《 醉佳靓声》 24K金碟 [WAV+CUE]",
-                  "bvid": "BV1JL41197YT",
-                  "cover": "https://i0.hdslb.com/bfs/archive/c2ef927cd8e49b32517a8c1ca74ab3106aa9f4fd.jpg",
-                  "durationSeconds": 3309,
-                  "upName": "来自南通州春雨",
-                  "publishedAt": "2023-03-22T02:52:43Z",
-                  "aid": 438911704,
-                  "upMid": 385339128
+                  "title": "歌手2026第三期《给阿嬷的情书》OST陈佳现场演唱双语「南海姑娘」+清唱「月下煮茶」【直播完整版】",
+                  "bvid": "BV1YJEs63Ehp",
+                  "cover": "https://i0.hdslb.com/bfs/archive/137c824961949c8e69314e7975ca44c97e465ccc.jpg",
+                  "durationSeconds": 353,
+                  "upName": "陈佳Kei",
+                  "publishedAt": "2026-06-07T05:03:28Z",
+                  "aid": 116707062450833,
+                  "upMid": 22753219
                 }
               ],
               "cover": "asset://assets/music/cover-ad66a85a.jpg"
@@ -6432,30 +6420,6 @@
                   "upMid": 22331212
                 },
                 {
-                  "id": "vid_2cc456f5",
-                  "kind": "video",
-                  "title": "精选十二首脍炙人口的粤语老歌 - 陳潔麗 《可改变HQ2》【Hi-Res无损】- 2024",
-                  "bvid": "BV1aHM7z6Ecw",
-                  "cover": "https://i0.hdslb.com/bfs/archive/7cbfeead231fd9c8041d064189740cebb1c098a8.jpg",
-                  "durationSeconds": 2813,
-                  "upName": "随想音乐电台SMR",
-                  "publishedAt": "2025-06-17T09:00:00Z",
-                  "aid": 114663547208827,
-                  "upMid": 517732043
-                },
-                {
-                  "id": "vid_911d5b71",
-                  "kind": "video",
-                  "title": "陈洁丽「Hi-Res无损精选」浪漫女声",
-                  "bvid": "BV1DTAYzqERY",
-                  "cover": "https://i2.hdslb.com/bfs/archive/4d83fb0e85223c51f48c9a51413b19cd30b8dc67.jpg",
-                  "durationSeconds": 4695,
-                  "upName": "音乐可滴答",
-                  "publishedAt": "2026-03-01T00:30:00Z",
-                  "aid": 116147726846989,
-                  "upMid": 211515019
-                },
-                {
                   "id": "vid_12bb952f",
                   "kind": "video",
                   "title": "【4K·Hi-Res】陈洁丽 2026「你Happy 我也Happy」演唱会北京站记录 | 20260411",
@@ -6466,54 +6430,6 @@
                   "publishedAt": "2026-04-18T16:07:58Z",
                   "aid": 116426497328812,
                   "upMid": 4743331
-                },
-                {
-                  "id": "vid_1e21856a",
-                  "kind": "video",
-                  "title": "【蓝光原盘4K演唱会】陈洁丽 2013 香港演唱会 Lily Chen Purely For You Concert In Hong Kong",
-                  "bvid": "BV1xL411k7w4",
-                  "cover": "https://i1.hdslb.com/bfs/archive/7a384aec6fc67eae944de933ad4ef763f7262b0d.jpg",
-                  "durationSeconds": 8064,
-                  "upName": "晶莹羽jyy",
-                  "publishedAt": "2023-03-14T09:15:23Z",
-                  "aid": 440982193,
-                  "upMid": 71569558
-                },
-                {
-                  "id": "vid_0cdd6301",
-                  "kind": "video",
-                  "title": "4k陈洁丽巡回演唱会-长沙站",
-                  "bvid": "BV1Aj14zjEnj",
-                  "cover": "https://i1.hdslb.com/bfs/archive/b1b784c9cbcecf1715edc36269ed753733a2b3e5.jpg",
-                  "durationSeconds": 2898,
-                  "upName": "培伦爷爷",
-                  "publishedAt": "2026-11-27T09:33:12Z",
-                  "aid": 117687690791199,
-                  "upMid": 172366232
-                },
-                {
-                  "id": "vid_63e89051",
-                  "kind": "video",
-                  "title": "流行HIFI发烧女声陈洁丽 - 1-2 24金碟 (ARM 24KGOLD)【Hi-Res无损音质】",
-                  "bvid": "BV16K411b74j",
-                  "cover": "https://i0.hdslb.com/bfs/archive/e51459d8fdaa34add72178e06c92f44600b364d9.jpg",
-                  "durationSeconds": 2580,
-                  "upName": "音乐分享官流浪羽",
-                  "publishedAt": "2023-12-19T01:56:47Z",
-                  "aid": 494978795,
-                  "upMid": 646472496
-                },
-                {
-                  "id": "vid_be6146a3",
-                  "kind": "video",
-                  "title": "陈洁丽演唱会第一排4k全程，送给所有的饭团朋友们",
-                  "bvid": "BV1AGX7BXEsm",
-                  "cover": "https://i2.hdslb.com/bfs/archive/ae76c43805dcafeca8fc34a55b70c8de0510b9a1.jpg",
-                  "durationSeconds": 5843,
-                  "upName": "一只嵩鼠小北帝",
-                  "publishedAt": "2026-03-26T04:00:00Z",
-                  "aid": 116291574696057,
-                  "upMid": 432315412
                 },
                 {
                   "id": "vid_d9892d67",
@@ -6528,6 +6444,18 @@
                   "upMid": 646472496
                 },
                 {
+                  "id": "vid_1e21856a",
+                  "kind": "video",
+                  "title": "【蓝光原盘4K演唱会】陈洁丽 2013 香港演唱会 Lily Chen Purely For You Concert In Hong Kong",
+                  "bvid": "BV1xL411k7w4",
+                  "cover": "https://i1.hdslb.com/bfs/archive/7a384aec6fc67eae944de933ad4ef763f7262b0d.jpg",
+                  "durationSeconds": 8064,
+                  "upName": "晶莹羽jyy",
+                  "publishedAt": "2023-03-14T09:15:23Z",
+                  "aid": 440982193,
+                  "upMid": 71569558
+                },
+                {
                   "id": "vid_7d489aba",
                   "kind": "video",
                   "title": "HIFI 发烧女声试音碟陈洁丽《粤语精华集》【Hi-Res无损音质】",
@@ -6538,6 +6466,66 @@
                   "publishedAt": "2024-01-25T03:33:31Z",
                   "aid": 241626409,
                   "upMid": 646472496
+                },
+                {
+                  "id": "vid_911d5b71",
+                  "kind": "video",
+                  "title": "陈洁丽「Hi-Res无损精选」浪漫女声",
+                  "bvid": "BV1DTAYzqERY",
+                  "cover": "https://i2.hdslb.com/bfs/archive/4d83fb0e85223c51f48c9a51413b19cd30b8dc67.jpg",
+                  "durationSeconds": 4695,
+                  "upName": "音乐可滴答",
+                  "publishedAt": "2026-03-01T00:30:00Z",
+                  "aid": 116147726846989,
+                  "upMid": 211515019
+                },
+                {
+                  "id": "vid_be6146a3",
+                  "kind": "video",
+                  "title": "陈洁丽演唱会第一排4k全程，送给所有的饭团朋友们",
+                  "bvid": "BV1AGX7BXEsm",
+                  "cover": "https://i2.hdslb.com/bfs/archive/ae76c43805dcafeca8fc34a55b70c8de0510b9a1.jpg",
+                  "durationSeconds": 5843,
+                  "upName": "一只嵩鼠小北帝",
+                  "publishedAt": "2026-03-26T04:00:00Z",
+                  "aid": 116291574696057,
+                  "upMid": 432315412
+                },
+                {
+                  "id": "vid_2cc456f5",
+                  "kind": "video",
+                  "title": "精选十二首脍炙人口的粤语老歌 - 陳潔麗 《可改变HQ2》【Hi-Res无损】- 2024",
+                  "bvid": "BV1aHM7z6Ecw",
+                  "cover": "https://i0.hdslb.com/bfs/archive/7cbfeead231fd9c8041d064189740cebb1c098a8.jpg",
+                  "durationSeconds": 2813,
+                  "upName": "随想音乐电台SMR",
+                  "publishedAt": "2025-06-17T09:00:00Z",
+                  "aid": 114663547208827,
+                  "upMid": 517732043
+                },
+                {
+                  "id": "vid_63e89051",
+                  "kind": "video",
+                  "title": "流行HIFI发烧女声陈洁丽 - 1-2 24金碟 (ARM 24KGOLD)【Hi-Res无损音质】",
+                  "bvid": "BV16K411b74j",
+                  "cover": "https://i0.hdslb.com/bfs/archive/e51459d8fdaa34add72178e06c92f44600b364d9.jpg",
+                  "durationSeconds": 2580,
+                  "upName": "音乐分享官流浪羽",
+                  "publishedAt": "2023-12-19T01:56:47Z",
+                  "aid": 494978795,
+                  "upMid": 646472496
+                },
+                {
+                  "id": "vid_0cdd6301",
+                  "kind": "video",
+                  "title": "4k陈洁丽巡回演唱会-长沙站",
+                  "bvid": "BV1Aj14zjEnj",
+                  "cover": "https://i1.hdslb.com/bfs/archive/b1b784c9cbcecf1715edc36269ed753733a2b3e5.jpg",
+                  "durationSeconds": 2898,
+                  "upName": "培伦爷爷",
+                  "publishedAt": "2026-11-27T09:33:12Z",
+                  "aid": 117687690791199,
+                  "upMid": 172366232
                 }
               ],
               "cover": "asset://assets/music/cover-18076917.jpg"
@@ -6774,19 +6762,6 @@
               "albums": [],
               "items": [
                 {
-                  "bvid": "BV1viTh6eEEF",
-                  "aid": 116842186147823,
-                  "cid": 39547636846,
-                  "title": "歌坛辉煌系列 程琳-《隽永留声》[WAV+CUE]",
-                  "cover": "https://i1.hdslb.com/bfs/archive/d839aa02178a1962ce876bb174dfdc4e9b4ffbaf.jpg",
-                  "durationSeconds": 3014,
-                  "upName": "来自南通州春雨",
-                  "upMid": 385339128,
-                  "publishedAt": "2026-07-01T01:48:55Z",
-                  "kind": "video",
-                  "id": "vid_48bf9955"
-                },
-                {
                   "bvid": "BV1G47wzsEYF",
                   "aid": 114601370914315,
                   "cid": 30245258851,
@@ -6813,6 +6788,58 @@
                   "id": "vid_7a65a332"
                 },
                 {
+                  "bvid": "BV1ny4y1Y79a",
+                  "aid": 799080476,
+                  "cid": 293475281,
+                  "title": "程琳成名曲～风雨兼程",
+                  "cover": "https://i0.hdslb.com/bfs/archive/773655c5564123c59855231e7c72c249ed3905fd.jpg",
+                  "durationSeconds": 234,
+                  "upName": "zbj大闹天宫",
+                  "upMid": 2093158836,
+                  "publishedAt": "2021-02-05T18:05:23Z",
+                  "kind": "video",
+                  "id": "vid_0f20c7c9"
+                },
+                {
+                  "bvid": "BV1viTh6eEEF",
+                  "aid": 116842186147823,
+                  "cid": 39547636846,
+                  "title": "歌坛辉煌系列 程琳-《隽永留声》[WAV+CUE]",
+                  "cover": "https://i1.hdslb.com/bfs/archive/d839aa02178a1962ce876bb174dfdc4e9b4ffbaf.jpg",
+                  "durationSeconds": 3014,
+                  "upName": "来自南通州春雨",
+                  "upMid": 385339128,
+                  "publishedAt": "2026-07-01T01:48:55Z",
+                  "kind": "video",
+                  "id": "vid_48bf9955"
+                },
+                {
+                  "bvid": "BV1qv411F7iA",
+                  "aid": 236436218,
+                  "cid": 1345201333,
+                  "title": "经典老歌，HIFI，无损音质，试音碟，【程琳--珍藏版】",
+                  "cover": "https://i2.hdslb.com/bfs/archive/c4862fdba1293c6f9f914c4d9fa8da9511e1b7bf.jpg",
+                  "durationSeconds": 3643,
+                  "upName": "cnszboy",
+                  "upMid": 3493114861849292,
+                  "publishedAt": "2023-11-26T15:36:13Z",
+                  "kind": "video",
+                  "id": "vid_d25689e6"
+                },
+                {
+                  "bvid": "BV12H4y117Ty",
+                  "aid": 964110718,
+                  "cid": 1348379131,
+                  "title": "068-20世纪中华歌坛名人百集珍藏版：程琳",
+                  "cover": "https://i1.hdslb.com/bfs/archive/65c38697c8649f2f6ddea9be8c0699658eabf33f.jpg",
+                  "durationSeconds": 3643,
+                  "upName": "666-工作室",
+                  "upMid": 517608300,
+                  "publishedAt": "2023-11-29T15:07:22Z",
+                  "kind": "video",
+                  "id": "vid_b289adfb"
+                },
+                {
                   "bvid": "BV1Hd4y1o7Fz",
                   "aid": 387021737,
                   "cid": 804562912,
@@ -6837,45 +6864,6 @@
                   "publishedAt": "2022-10-09T14:52:33Z",
                   "kind": "video",
                   "id": "vid_7cb39145"
-                },
-                {
-                  "bvid": "BV12H4y117Ty",
-                  "aid": 964110718,
-                  "cid": 1348379131,
-                  "title": "068-20世纪中华歌坛名人百集珍藏版：程琳",
-                  "cover": "https://i1.hdslb.com/bfs/archive/65c38697c8649f2f6ddea9be8c0699658eabf33f.jpg",
-                  "durationSeconds": 3643,
-                  "upName": "666-工作室",
-                  "upMid": 517608300,
-                  "publishedAt": "2023-11-29T15:07:22Z",
-                  "kind": "video",
-                  "id": "vid_b289adfb"
-                },
-                {
-                  "bvid": "BV1ny4y1Y79a",
-                  "aid": 799080476,
-                  "cid": 293475281,
-                  "title": "程琳成名曲～风雨兼程",
-                  "cover": "https://i0.hdslb.com/bfs/archive/773655c5564123c59855231e7c72c249ed3905fd.jpg",
-                  "durationSeconds": 234,
-                  "upName": "zbj大闹天宫",
-                  "upMid": 2093158836,
-                  "publishedAt": "2021-02-05T18:05:23Z",
-                  "kind": "video",
-                  "id": "vid_0f20c7c9"
-                },
-                {
-                  "bvid": "BV1qv411F7iA",
-                  "aid": 236436218,
-                  "cid": 1345201333,
-                  "title": "经典老歌，HIFI，无损音质，试音碟，【程琳--珍藏版】",
-                  "cover": "https://i2.hdslb.com/bfs/archive/c4862fdba1293c6f9f914c4d9fa8da9511e1b7bf.jpg",
-                  "durationSeconds": 3643,
-                  "upName": "cnszboy",
-                  "upMid": 3493114861849292,
-                  "publishedAt": "2023-11-26T15:36:13Z",
-                  "kind": "video",
-                  "id": "vid_d25689e6"
                 }
               ],
               "circularCover": true,
@@ -6886,22 +6874,6 @@
               "id": "alb_c880f3ce",
               "title": "程响",
               "albums": [
-                {
-                  "id": "alb_e35623d8",
-                  "title": "程响歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 2685268,
-                    "title": "程响歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=2685268&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:43:26Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/a31c083e36f74b7a457647a177d6249f8e54d34a.jpg",
-                  "x-total": 4
-                },
                 {
                   "id": "alb_4d64eecf",
                   "title": "【Hi-Res无损音质】程响歌曲音乐合集",
@@ -6917,17 +6889,17 @@
                   }
                 },
                 {
-                  "id": "alb_cfad9322",
-                  "title": "程响 【无损母带】精选合集",
+                  "id": "alb_bbd41163",
+                  "title": "【程响】 音乐歌曲视频MV合集",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/e48b13b6379203ce6f19fe788494761bc4c4d560.jpg",
+                  "cover": "https://i0.hdslb.com/bfs/archive/969e88e41142d7fd1e5a0d903054f3d5fb5ab11b.png",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV1Ne8K6uE5R",
-                    "title": "程响 【无损母带】精选合集",
-                    "pages": 13,
-                    "updatedAt": "2026-11-25T18:43:27Z"
+                    "bvid": "BV1E34y1z7tJ",
+                    "title": "【程响】 音乐歌曲视频MV合集",
+                    "pages": 36,
+                    "updatedAt": "2026-11-25T18:43:28Z"
                   }
                 },
                 {
@@ -6945,34 +6917,37 @@
                   }
                 },
                 {
-                  "id": "alb_bbd41163",
-                  "title": "【程响】 音乐歌曲视频MV合集",
+                  "id": "alb_cfad9322",
+                  "title": "程响 【无损母带】精选合集",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/969e88e41142d7fd1e5a0d903054f3d5fb5ab11b.png",
+                  "cover": "https://i2.hdslb.com/bfs/archive/e48b13b6379203ce6f19fe788494761bc4c4d560.jpg",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV1E34y1z7tJ",
-                    "title": "【程响】 音乐歌曲视频MV合集",
-                    "pages": 36,
-                    "updatedAt": "2026-11-25T18:43:28Z"
+                    "bvid": "BV1Ne8K6uE5R",
+                    "title": "程响 【无损母带】精选合集",
+                    "pages": 13,
+                    "updatedAt": "2026-11-25T18:43:27Z"
                   }
+                },
+                {
+                  "id": "alb_e35623d8",
+                  "title": "程响歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 385339128,
+                    "seasonId": 2685268,
+                    "title": "程响歌曲合集",
+                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=2685268&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-25T18:43:26Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/a31c083e36f74b7a457647a177d6249f8e54d34a.jpg",
+                  "x-total": 4
                 }
               ],
               "items": [
-                {
-                  "bvid": "BV1Z9xS6zEia",
-                  "aid": 117556174129670,
-                  "cid": 43312351579,
-                  "title": "程响十首原唱歌曲",
-                  "cover": "https://i2.hdslb.com/bfs/archive/07fd1d25cf9f3c00db333bc1a8bc4732d50acdc4.jpg",
-                  "durationSeconds": 2296,
-                  "upName": "腹肌控人",
-                  "upMid": 1782639218,
-                  "publishedAt": "2026-11-17T11:55:00Z",
-                  "kind": "video",
-                  "id": "vid_5176ae51"
-                },
                 {
                   "bvid": "BV1mh4y1c7rx",
                   "aid": 616679378,
@@ -6987,17 +6962,17 @@
                   "id": "vid_0e6c486c"
                 },
                 {
-                  "bvid": "BV1DY4y197jz",
-                  "aid": 653431281,
-                  "cid": 1053653490,
-                  "title": "程响原唱《可能》完整版，可能拥有过梦想，才能叫做青春，太好听",
-                  "cover": "https://i2.hdslb.com/bfs/archive/d7bc438c2edbf3f3e199feb0d134917fffcba015.jpg",
-                  "durationSeconds": 213,
-                  "upName": "冬雪4186",
-                  "upMid": 3493080640522749,
-                  "publishedAt": "2023-03-15T01:47:28Z",
+                  "bvid": "BV1bop5e6Ej9",
+                  "aid": 113105715597271,
+                  "cid": 25796346245,
+                  "title": "程响 等你归来 4K无损音质现场官方版",
+                  "cover": "https://i1.hdslb.com/bfs/archive/8d08883ee209e8a2c9d1c360d456ce7745d32c8e.jpg",
+                  "durationSeconds": 231,
+                  "upName": "大娱文化",
+                  "upMid": 3546754836334819,
+                  "publishedAt": "2024-09-09T04:35:41Z",
                   "kind": "video",
-                  "id": "vid_9c3e6c4d"
+                  "id": "vid_5d2fa178"
                 },
                 {
                   "bvid": "BV1fT4y1B7cR",
@@ -7013,17 +6988,30 @@
                   "id": "vid_4968e8de"
                 },
                 {
-                  "bvid": "BV1bop5e6Ej9",
-                  "aid": 113105715597271,
-                  "cid": 25796346245,
-                  "title": "程响 等你归来 4K无损音质现场官方版",
-                  "cover": "https://i1.hdslb.com/bfs/archive/8d08883ee209e8a2c9d1c360d456ce7745d32c8e.jpg",
-                  "durationSeconds": 231,
-                  "upName": "大娱文化",
-                  "upMid": 3546754836334819,
-                  "publishedAt": "2024-09-09T04:35:41Z",
+                  "bvid": "BV1Z9xS6zEia",
+                  "aid": 117556174129670,
+                  "cid": 43312351579,
+                  "title": "程响十首原唱歌曲",
+                  "cover": "https://i2.hdslb.com/bfs/archive/07fd1d25cf9f3c00db333bc1a8bc4732d50acdc4.jpg",
+                  "durationSeconds": 2296,
+                  "upName": "腹肌控人",
+                  "upMid": 1782639218,
+                  "publishedAt": "2026-11-17T11:55:00Z",
                   "kind": "video",
-                  "id": "vid_5d2fa178"
+                  "id": "vid_5176ae51"
+                },
+                {
+                  "bvid": "BV1DY4y197jz",
+                  "aid": 653431281,
+                  "cid": 1053653490,
+                  "title": "程响原唱《可能》完整版，可能拥有过梦想，才能叫做青春，太好听",
+                  "cover": "https://i2.hdslb.com/bfs/archive/d7bc438c2edbf3f3e199feb0d134917fffcba015.jpg",
+                  "durationSeconds": 213,
+                  "upName": "冬雪4186",
+                  "upMid": 3493080640522749,
+                  "publishedAt": "2023-03-15T01:47:28Z",
+                  "kind": "video",
+                  "id": "vid_9c3e6c4d"
                 },
                 {
                   "bvid": "BV1pt7AzkE9H",
@@ -7217,22 +7205,6 @@
               "title": "崔健",
               "albums": [
                 {
-                  "id": "alb_23a1a9a3",
-                  "title": "崔健歌曲合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 2012932,
-                    "title": "崔健歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=2012932&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:43:29Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/a3802398cd41d96a709dbe2b94209a503131d263.jpg",
-                  "x-total": 13
-                },
-                {
                   "id": "alb_cce8f40f",
                   "title": "【崔健】1992 北展演唱会（DVD）",
                   "albums": [],
@@ -7259,22 +7231,25 @@
                     "pages": 9,
                     "updatedAt": "2026-11-25T18:43:30Z"
                   }
+                },
+                {
+                  "id": "alb_23a1a9a3",
+                  "title": "崔健歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 385339128,
+                    "seasonId": 2012932,
+                    "title": "崔健歌曲合集",
+                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=2012932&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-25T18:43:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/a3802398cd41d96a709dbe2b94209a503131d263.jpg",
+                  "x-total": 13
                 }
               ],
               "items": [
-                {
-                  "bvid": "BV1j7DYBmESm",
-                  "aid": 116362106177429,
-                  "cid": 37307879382,
-                  "title": "崔健《Choe Geon经典回溯》合辑【Hi-Res无损音质】纯享版 附网盘",
-                  "cover": "https://i0.hdslb.com/bfs/archive/5aad6daeba5ebb2edbc493a278ff864c98324028.jpg",
-                  "durationSeconds": 3394,
-                  "upName": "无损来啦",
-                  "upMid": 5095336,
-                  "publishedAt": "2026-04-07T07:00:50Z",
-                  "kind": "video",
-                  "id": "vid_b31e73cf"
-                },
                 {
                   "bvid": "BV1WH4y1B7sx",
                   "aid": 963198438,
@@ -7287,97 +7262,6 @@
                   "publishedAt": "2023-11-10T01:04:02Z",
                   "kind": "video",
                   "id": "vid_a6491141"
-                },
-                {
-                  "bvid": "BV16q4y1S7rG",
-                  "aid": 589915747,
-                  "cid": 392165529,
-                  "title": "【4k重现】崔健《假行僧》1992年北展演唱会 4k60FPS 经典摇滚演唱会 经典音乐重现",
-                  "cover": "https://i2.hdslb.com/bfs/archive/1dd8eeb487736b7ea73b6782e5cb40af259f6a36.jpg",
-                  "durationSeconds": 394,
-                  "upName": "经典音乐重现",
-                  "upMid": 1431890308,
-                  "publishedAt": "2021-08-19T09:00:07Z",
-                  "kind": "video",
-                  "id": "vid_829a02c6"
-                },
-                {
-                  "bvid": "BV1SG7HzvEw6",
-                  "aid": 114595431715344,
-                  "cid": 30225599600,
-                  "title": "崔健《一无所有》，唱到最后燃爆全场成为中国摇滚经典时刻",
-                  "cover": "https://i1.hdslb.com/bfs/archive/08dd84f9cbf404d7601596b7e7cc947045b7881a.jpg",
-                  "durationSeconds": 428,
-                  "upName": "Music音乐世界",
-                  "upMid": 424127064,
-                  "publishedAt": "2025-05-30T06:50:16Z",
-                  "kind": "video",
-                  "id": "vid_2308e8db"
-                },
-                {
-                  "bvid": "BV1BZ421g7ap",
-                  "aid": 1155764699,
-                  "cid": 1599769560,
-                  "title": "崔健《不是我不明白》 Live版",
-                  "cover": "https://i1.hdslb.com/bfs/archive/52ed7145c2557ce993f3931c574ee438584f1acd.jpg",
-                  "durationSeconds": 361,
-                  "upName": "风中的老鹿鹿",
-                  "upMid": 2003825339,
-                  "publishedAt": "2024-06-29T10:46:15Z",
-                  "kind": "video",
-                  "id": "vid_cfdc01a2"
-                },
-                {
-                  "bvid": "BV174JuzsE5v",
-                  "aid": 114527349770409,
-                  "cid": 30020273604,
-                  "title": "【𝟰𝗞𝟲𝟬𝗙𝗣𝗦】崔健 《一块红布》完整版 （Music Video）",
-                  "cover": "https://i2.hdslb.com/bfs/archive/e1f6f527e951cc86233286c4f50eca06b5471f50.jpg",
-                  "durationSeconds": 278,
-                  "upName": "Paclovdon",
-                  "upMid": 3546841241094784,
-                  "publishedAt": "2025-05-18T06:22:32Z",
-                  "kind": "video",
-                  "id": "vid_b607fa26"
-                },
-                {
-                  "bvid": "BV1rDxK6XERY",
-                  "aid": 117510758274449,
-                  "cid": 43088284803,
-                  "title": "【极品高清4K】崔健《飞了》MV Hi-Res无损音频超清修复",
-                  "cover": "https://i0.hdslb.com/bfs/archive/589af6c16e96009e9cffcc2ef8a5092a387c4106.jpg",
-                  "durationSeconds": 337,
-                  "upName": "时光唱片行",
-                  "upMid": 1158387559,
-                  "publishedAt": "2026-10-27T03:40:08Z",
-                  "kind": "video",
-                  "id": "vid_dee52df3"
-                },
-                {
-                  "bvid": "BV1JF411g71S",
-                  "aid": 298167999,
-                  "cid": 577103156,
-                  "title": "中国摇滚之父 崔健经典歌曲22首",
-                  "cover": "https://i1.hdslb.com/bfs/archive/ad508c5fc3efb8117f3d10496a59aabea746866c.jpg",
-                  "durationSeconds": 5402,
-                  "upName": "来自南通州春雨",
-                  "upMid": 385339128,
-                  "publishedAt": "2022-04-16T03:22:11Z",
-                  "kind": "video",
-                  "id": "vid_a63b0f3d"
-                },
-                {
-                  "bvid": "BV15bs7z9EjF",
-                  "aid": 115426944158915,
-                  "cid": 33344651647,
-                  "title": "崔健 - 混子 现场4K修复版",
-                  "cover": "https://i2.hdslb.com/bfs/archive/a123680fe0b2f40e49b6c54ac98d83bc79a37bdb.jpg",
-                  "durationSeconds": 403,
-                  "upName": "4K修复老鹰",
-                  "upMid": 3546377378334805,
-                  "publishedAt": "2025-10-24T11:40:00Z",
-                  "kind": "video",
-                  "id": "vid_db54409f"
                 },
                 {
                   "bvid": "BV15U4y137T1",
@@ -7393,6 +7277,32 @@
                   "id": "vid_bb3c37a5"
                 },
                 {
+                  "bvid": "BV16q4y1S7rG",
+                  "aid": 589915747,
+                  "cid": 392165529,
+                  "title": "【4k重现】崔健《假行僧》1992年北展演唱会 4k60FPS 经典摇滚演唱会 经典音乐重现",
+                  "cover": "https://i2.hdslb.com/bfs/archive/1dd8eeb487736b7ea73b6782e5cb40af259f6a36.jpg",
+                  "durationSeconds": 394,
+                  "upName": "经典音乐重现",
+                  "upMid": 1431890308,
+                  "publishedAt": "2021-08-19T09:00:07Z",
+                  "kind": "video",
+                  "id": "vid_829a02c6"
+                },
+                {
+                  "bvid": "BV174JuzsE5v",
+                  "aid": 114527349770409,
+                  "cid": 30020273604,
+                  "title": "【𝟰𝗞𝟲𝟬𝗙𝗣𝗦】崔健 《一块红布》完整版 （Music Video）",
+                  "cover": "https://i2.hdslb.com/bfs/archive/e1f6f527e951cc86233286c4f50eca06b5471f50.jpg",
+                  "durationSeconds": 278,
+                  "upName": "Paclovdon",
+                  "upMid": 3546841241094784,
+                  "publishedAt": "2025-05-18T06:22:32Z",
+                  "kind": "video",
+                  "id": "vid_b607fa26"
+                },
+                {
                   "bvid": "BV1D1421X7iQ",
                   "aid": 1553867655,
                   "cid": 1524828587,
@@ -7404,6 +7314,84 @@
                   "publishedAt": "2024-04-29T19:24:02Z",
                   "kind": "video",
                   "id": "vid_00045eb8"
+                },
+                {
+                  "bvid": "BV1rDxK6XERY",
+                  "aid": 117510758274449,
+                  "cid": 43088284803,
+                  "title": "【极品高清4K】崔健《飞了》MV Hi-Res无损音频超清修复",
+                  "cover": "https://i0.hdslb.com/bfs/archive/589af6c16e96009e9cffcc2ef8a5092a387c4106.jpg",
+                  "durationSeconds": 337,
+                  "upName": "时光唱片行",
+                  "upMid": 1158387559,
+                  "publishedAt": "2026-10-27T03:40:08Z",
+                  "kind": "video",
+                  "id": "vid_dee52df3"
+                },
+                {
+                  "bvid": "BV15bs7z9EjF",
+                  "aid": 115426944158915,
+                  "cid": 33344651647,
+                  "title": "崔健 - 混子 现场4K修复版",
+                  "cover": "https://i2.hdslb.com/bfs/archive/a123680fe0b2f40e49b6c54ac98d83bc79a37bdb.jpg",
+                  "durationSeconds": 403,
+                  "upName": "4K修复老鹰",
+                  "upMid": 3546377378334805,
+                  "publishedAt": "2025-10-24T11:40:00Z",
+                  "kind": "video",
+                  "id": "vid_db54409f"
+                },
+                {
+                  "bvid": "BV1j7DYBmESm",
+                  "aid": 116362106177429,
+                  "cid": 37307879382,
+                  "title": "崔健《Choe Geon经典回溯》合辑【Hi-Res无损音质】纯享版 附网盘",
+                  "cover": "https://i0.hdslb.com/bfs/archive/5aad6daeba5ebb2edbc493a278ff864c98324028.jpg",
+                  "durationSeconds": 3394,
+                  "upName": "无损来啦",
+                  "upMid": 5095336,
+                  "publishedAt": "2026-04-07T07:00:50Z",
+                  "kind": "video",
+                  "id": "vid_b31e73cf"
+                },
+                {
+                  "bvid": "BV1BZ421g7ap",
+                  "aid": 1155764699,
+                  "cid": 1599769560,
+                  "title": "崔健《不是我不明白》 Live版",
+                  "cover": "https://i1.hdslb.com/bfs/archive/52ed7145c2557ce993f3931c574ee438584f1acd.jpg",
+                  "durationSeconds": 361,
+                  "upName": "风中的老鹿鹿",
+                  "upMid": 2003825339,
+                  "publishedAt": "2024-06-29T10:46:15Z",
+                  "kind": "video",
+                  "id": "vid_cfdc01a2"
+                },
+                {
+                  "bvid": "BV1SG7HzvEw6",
+                  "aid": 114595431715344,
+                  "cid": 30225599600,
+                  "title": "崔健《一无所有》，唱到最后燃爆全场成为中国摇滚经典时刻",
+                  "cover": "https://i1.hdslb.com/bfs/archive/08dd84f9cbf404d7601596b7e7cc947045b7881a.jpg",
+                  "durationSeconds": 428,
+                  "upName": "Music音乐世界",
+                  "upMid": 424127064,
+                  "publishedAt": "2025-05-30T06:50:16Z",
+                  "kind": "video",
+                  "id": "vid_2308e8db"
+                },
+                {
+                  "bvid": "BV1JF411g71S",
+                  "aid": 298167999,
+                  "cid": 577103156,
+                  "title": "中国摇滚之父 崔健经典歌曲22首",
+                  "cover": "https://i1.hdslb.com/bfs/archive/ad508c5fc3efb8117f3d10496a59aabea746866c.jpg",
+                  "durationSeconds": 5402,
+                  "upName": "来自南通州春雨",
+                  "upMid": 385339128,
+                  "publishedAt": "2022-04-16T03:22:11Z",
+                  "kind": "video",
+                  "id": "vid_a63b0f3d"
                 }
               ],
               "cover": "asset://assets/music/cover-1ecb7523.jpg",
@@ -8047,42 +8035,6 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_63dcc110",
-                  "kind": "video",
-                  "title": "【HiRes 24bit/48khz】花儿乐队2001《草莓声明》专辑无损音频4K60帧歌词版",
-                  "bvid": "BV1714y1i7fJ",
-                  "cover": "https://i1.hdslb.com/bfs/archive/7368fbdd74be314a46763ab15ebaf394c2bdb58e.jpg",
-                  "durationSeconds": 2595,
-                  "upName": "HiRes无损体验馆",
-                  "publishedAt": "2023-08-18T11:00:00Z",
-                  "aid": 787385634,
-                  "upMid": 3493093722556825
-                },
-                {
-                  "id": "vid_d14bb663",
-                  "kind": "video",
-                  "title": "【大张伟200首无损音质大合集】2023年播放量最高的单曲合集（带歌词 支持后台播放 持续更新）",
-                  "bvid": "BV1xz4y1w7Tp",
-                  "cover": "https://i0.hdslb.com/bfs/archive/d1c54409cb40540ea1b9ccc1a74d4527fb79b562.png",
-                  "durationSeconds": 24652,
-                  "upName": "皓晨音乐",
-                  "publishedAt": "2023-11-14T11:00:20Z",
-                  "aid": 578330267,
-                  "upMid": 690261349
-                },
-                {
-                  "id": "vid_095d2c67",
-                  "kind": "video",
-                  "title": "【极品高清4K】花儿乐队《穷开心》MV Hi-Res无损音频超清修复",
-                  "bvid": "BV1KC4A6REiR",
-                  "cover": "https://i2.hdslb.com/bfs/archive/de3d575c24f4e4b4182a899413adbcad583df1d4.jpg",
-                  "durationSeconds": 195,
-                  "upName": "时光唱片行",
-                  "publishedAt": "2026-11-02T14:58:52Z",
-                  "aid": 117547416492056,
-                  "upMid": 1158387559
-                },
-                {
                   "id": "vid_0dad92b3",
                   "kind": "video",
                   "title": "[大张伟]花儿乐队歌曲MV合集",
@@ -8093,54 +8045,6 @@
                   "publishedAt": "2020-02-24T08:11:14Z",
                   "aid": 91316334,
                   "upMid": 22704080
-                },
-                {
-                  "id": "vid_6110fab8",
-                  "kind": "video",
-                  "title": "大张伟音乐合集，一小时纯享",
-                  "bvid": "BV1wccBzcErM",
-                  "cover": "https://i1.hdslb.com/bfs/archive/a77a9f93f96e6a795af20dd0ded4ed263e65872d.jpg",
-                  "durationSeconds": 3349,
-                  "upName": "_人间理想__",
-                  "publishedAt": "2026-02-12T13:03:11Z",
-                  "aid": 116057784261923,
-                  "upMid": 522204389
-                },
-                {
-                  "id": "vid_a92b97b2",
-                  "kind": "video",
-                  "title": "大张伟【歌曲音乐大全】",
-                  "bvid": "BV1Fy4y1m7EE",
-                  "cover": "https://i2.hdslb.com/bfs/archive/35f6b00daa92aed08004bd1098af17cb6ad2a528.jpg",
-                  "durationSeconds": 5736,
-                  "upName": "马到成功12345",
-                  "publishedAt": "2021-01-08T14:24:41Z",
-                  "aid": 798597309,
-                  "upMid": 516315514
-                },
-                {
-                  "id": "vid_47a4c985",
-                  "kind": "video",
-                  "title": "【大张伟】20261121只为爱与自由Rock Show演唱会广州站全程4K60帧记录",
-                  "bvid": "BV1RmySzbEu4",
-                  "cover": "https://i2.hdslb.com/bfs/archive/47549f874762ced43eff59d091fa40341b4c80e9.jpg",
-                  "durationSeconds": 7064,
-                  "upName": "郑人维_",
-                  "publishedAt": "2026-11-23T13:14:15Z",
-                  "aid": 117665880344387,
-                  "upMid": 20803742
-                },
-                {
-                  "id": "vid_73dc164c",
-                  "kind": "video",
-                  "title": "【Hi-Res无损音质】花儿乐队《静止》无损音质经典歌曲完整版",
-                  "bvid": "BV1Cw411a7kJ",
-                  "cover": "https://i2.hdslb.com/bfs/archive/5489419c075a5d198e001974d8d624d3a82b9ab2.jpg",
-                  "durationSeconds": 187,
-                  "upName": "ONE电台",
-                  "publishedAt": "2023-10-04T02:21:41Z",
-                  "aid": 321823718,
-                  "upMid": 387946479
                 },
                 {
                   "id": "vid_96b146a0",
@@ -8155,6 +8059,78 @@
                   "upMid": 15157043
                 },
                 {
+                  "id": "vid_63dcc110",
+                  "kind": "video",
+                  "title": "【HiRes 24bit/48khz】花儿乐队2001《草莓声明》专辑无损音频4K60帧歌词版",
+                  "bvid": "BV1714y1i7fJ",
+                  "cover": "https://i1.hdslb.com/bfs/archive/7368fbdd74be314a46763ab15ebaf394c2bdb58e.jpg",
+                  "durationSeconds": 2595,
+                  "upName": "HiRes无损体验馆",
+                  "publishedAt": "2023-08-18T11:00:00Z",
+                  "aid": 787385634,
+                  "upMid": 3493093722556825
+                },
+                {
+                  "id": "vid_73dc164c",
+                  "kind": "video",
+                  "title": "【Hi-Res无损音质】花儿乐队《静止》无损音质经典歌曲完整版",
+                  "bvid": "BV1Cw411a7kJ",
+                  "cover": "https://i2.hdslb.com/bfs/archive/5489419c075a5d198e001974d8d624d3a82b9ab2.jpg",
+                  "durationSeconds": 187,
+                  "upName": "ONE电台",
+                  "publishedAt": "2023-10-04T02:21:41Z",
+                  "aid": 321823718,
+                  "upMid": 387946479
+                },
+                {
+                  "id": "vid_d14bb663",
+                  "kind": "video",
+                  "title": "【大张伟200首无损音质大合集】2023年播放量最高的单曲合集（带歌词 支持后台播放 持续更新）",
+                  "bvid": "BV1xz4y1w7Tp",
+                  "cover": "https://i0.hdslb.com/bfs/archive/d1c54409cb40540ea1b9ccc1a74d4527fb79b562.png",
+                  "durationSeconds": 24652,
+                  "upName": "皓晨音乐",
+                  "publishedAt": "2023-11-14T11:00:20Z",
+                  "aid": 578330267,
+                  "upMid": 690261349
+                },
+                {
+                  "id": "vid_47a4c985",
+                  "kind": "video",
+                  "title": "【大张伟】20261121只为爱与自由Rock Show演唱会广州站全程4K60帧记录",
+                  "bvid": "BV1RmySzbEu4",
+                  "cover": "https://i2.hdslb.com/bfs/archive/47549f874762ced43eff59d091fa40341b4c80e9.jpg",
+                  "durationSeconds": 7064,
+                  "upName": "郑人维_",
+                  "publishedAt": "2026-11-23T13:14:15Z",
+                  "aid": 117665880344387,
+                  "upMid": 20803742
+                },
+                {
+                  "id": "vid_095d2c67",
+                  "kind": "video",
+                  "title": "【极品高清4K】花儿乐队《穷开心》MV Hi-Res无损音频超清修复",
+                  "bvid": "BV1KC4A6REiR",
+                  "cover": "https://i2.hdslb.com/bfs/archive/de3d575c24f4e4b4182a899413adbcad583df1d4.jpg",
+                  "durationSeconds": 195,
+                  "upName": "时光唱片行",
+                  "publishedAt": "2026-11-02T14:58:52Z",
+                  "aid": 117547416492056,
+                  "upMid": 1158387559
+                },
+                {
+                  "id": "vid_a92b97b2",
+                  "kind": "video",
+                  "title": "大张伟【歌曲音乐大全】",
+                  "bvid": "BV1Fy4y1m7EE",
+                  "cover": "https://i2.hdslb.com/bfs/archive/35f6b00daa92aed08004bd1098af17cb6ad2a528.jpg",
+                  "durationSeconds": 5736,
+                  "upName": "马到成功12345",
+                  "publishedAt": "2021-01-08T14:24:41Z",
+                  "aid": 798597309,
+                  "upMid": 516315514
+                },
+                {
                   "id": "vid_1c747514",
                   "kind": "video",
                   "title": "大张伟经典歌曲10首完整版",
@@ -8165,6 +8141,18 @@
                   "publishedAt": "2025-10-04T09:30:00Z",
                   "aid": 115287441540332,
                   "upMid": 3546786144717536
+                },
+                {
+                  "id": "vid_6110fab8",
+                  "kind": "video",
+                  "title": "大张伟音乐合集，一小时纯享",
+                  "bvid": "BV1wccBzcErM",
+                  "cover": "https://i1.hdslb.com/bfs/archive/a77a9f93f96e6a795af20dd0ded4ed263e65872d.jpg",
+                  "durationSeconds": 3349,
+                  "upName": "_人间理想__",
+                  "publishedAt": "2026-02-12T13:03:11Z",
+                  "aid": 116057784261923,
+                  "upMid": 522204389
                 }
               ],
               "cover": "asset://assets/music/cover-8c065c43.jpg"
@@ -8395,6 +8383,20 @@
               "title": "单依纯",
               "albums": [
                 {
+                  "id": "alb_1a97775a",
+                  "title": "【Hi-Res无损音质】2025年单依纯100首精选歌曲合集（只选播放量最高的）",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/883b29b227063605d583a0b777f73a4ec958882e.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV16nYjzUERU",
+                    "title": "【Hi-Res无损音质】2025年单依纯100首精选歌曲合集（只选播放量最高的）每一首都超好听的！",
+                    "pages": 135,
+                    "updatedAt": "2026-12-09T09:57:16Z"
+                  }
+                },
+                {
                   "id": "alb_bcad542b",
                   "title": "【Hi-Res无损音质】单依纯歌曲音乐合集",
                   "albums": [],
@@ -8406,6 +8408,62 @@
                     "title": "【Hi-Res无损音质】单依纯歌曲音乐合集",
                     "pages": 44,
                     "updatedAt": "2026-11-25T18:43:36Z"
+                  }
+                },
+                {
+                  "id": "alb_476e8678",
+                  "title": "【Hi-Res无损音质】单依纯精选TOP100首歌曲合集，00后实力派歌手+音色",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/2005233cc974cc0cf70b35b37d1ee927c98c3311.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1nXT4z7EZA",
+                    "title": "【Hi-Res无损音质】单依纯精选TOP100首歌曲合集，00后实力派歌手+音色流氓！",
+                    "pages": 93,
+                    "updatedAt": "2026-12-09T09:56:08Z"
+                  }
+                },
+                {
+                  "id": "alb_b521d44f",
+                  "title": "【单依纯50首歌曲合集】带滚动歌词（分P）",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/8612ffac9ed07896e563d59e2abe395f1286c370.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1QMQ8Y6E8s",
+                    "title": "【单依纯50首歌曲合集】带滚动歌词（分P）",
+                    "pages": 57,
+                    "updatedAt": "2026-12-09T09:56:35Z"
+                  }
+                },
+                {
+                  "id": "alb_42f96636",
+                  "title": "【听歌向 第291期】盘点单依纯精选歌曲集，空灵悦耳的嗓音，听着能触动心灵的一刻",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/530e102a97b407c6f92878304bf44e4a0d3f3e30.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV11bPFzMEBC",
+                    "title": "【听歌向 第291期】盘点单依纯精选歌曲集，空灵悦耳的嗓音，听着能触动心灵的一刻！",
+                    "pages": 100,
+                    "updatedAt": "2026-12-09T09:56:54Z"
+                  }
+                },
+                {
+                  "id": "alb_d55d1744",
+                  "title": "【听歌向 第450期】整理了好久的单依纯歌曲合集，112首热门华语歌曲精选，每一",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/1a440b207372857dfa4aa3b2d5c06103860fa717.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV17Jge69E6K",
+                    "title": "【听歌向 第450期】整理了好久的单依纯歌曲合集，112首热门华语歌曲精选，每一首都超好听的！",
+                    "pages": 112,
+                    "updatedAt": "2026-12-09T09:57:05Z"
                   }
                 },
                 {
@@ -8425,7 +8483,47 @@
                   "x-total": 16
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1wW421d7xk",
+                  "aid": 1856172864,
+                  "cid": 1603665849,
+                  "title": "单依纯 - 精选16首歌曲【无损音质】",
+                  "cover": "https://i2.hdslb.com/bfs/archive/38d186ff7ba59ab76363d35dc6ae463d75965cf3.jpg",
+                  "durationSeconds": 4041,
+                  "upName": "午后小憩时光",
+                  "upMid": 481720057,
+                  "publishedAt": "2024-07-03T10:57:45Z",
+                  "kind": "video",
+                  "id": "vid_8ff8ab1b"
+                },
+                {
+                  "bvid": "BV1r5hX6aExe",
+                  "aid": 117336308778968,
+                  "cid": 42215868919,
+                  "title": "单依纯 歌曲精选合集 [FLAC/分轨]",
+                  "cover": "https://i2.hdslb.com/bfs/archive/048a2a4329ebf127db7db1267fdd558b9a6c89f2.jpg",
+                  "durationSeconds": 22160,
+                  "upName": "来自南通州春雨",
+                  "upMid": 385339128,
+                  "publishedAt": "2026-09-26T08:21:15Z",
+                  "kind": "video",
+                  "id": "vid_9cb33fca"
+                },
+                {
+                  "bvid": "BV1Hhsd6dESw",
+                  "aid": 117521831170237,
+                  "cid": 43140452241,
+                  "title": "整理了好久的单依纯100首精选歌曲新生代小天后",
+                  "cover": "https://i2.hdslb.com/bfs/archive/794ee46478be6d45ca0e7d8df7c076e91fa440aa.jpg",
+                  "durationSeconds": 24614,
+                  "upName": "歌舞青春集",
+                  "upMid": 3546892635998782,
+                  "publishedAt": "2026-11-05T10:25:00Z",
+                  "kind": "video",
+                  "id": "vid_69123b9c"
+                }
+              ],
               "circularCover": true,
               "cover": "asset://assets/music/cover-5ee36d58.jpg",
               "description": "单依纯，2001年12月23日出生于浙江省金华市，中国内地流行乐女歌手，就读于浙江音乐学院。 2018年，参与录制互动音乐综艺节目《我想和你唱第三季》。2020年，单依纯获得了《中国好声音2020》年度总冠军，她也由此正式进入演艺圈。她在初舞台上演唱《永不失联的爱》，获得了原唱周兴哲的高度认可，并加入李健战队。整个比赛期间，单依纯演唱的每一首歌曲都刷新各大音乐榜单，总收听量超过10亿。 同年，"
@@ -8435,20 +8533,18 @@
               "title": "刀郎",
               "albums": [
                 {
-                  "id": "alb_8a4a4f9c",
-                  "title": "刀郎歌曲合集",
+                  "id": "alb_33d4cc76",
+                  "title": "刀郎4K修复经典MV合集【Hi-Res音质】【持续更新中】",
                   "albums": [],
                   "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/20f590fff1336d4f5c07336793e793ab7d551fe3.jpg",
                   "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 1124394,
-                    "title": "刀郎歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1124394&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:43:37Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/babf42e8c9ccfe7f396460e23e9689969fb717c6.jpg",
-                  "x-total": 20
+                    "kind": "videoGroup",
+                    "bvid": "BV1ujBiYpExo",
+                    "title": "刀郎4K修复经典MV合集【Hi-Res音质】【持续更新中】",
+                    "pages": 11,
+                    "updatedAt": "2026-11-25T18:43:38Z"
+                  }
                 },
                 {
                   "id": "alb_73e37708",
@@ -8465,18 +8561,36 @@
                   }
                 },
                 {
-                  "id": "alb_33d4cc76",
-                  "title": "刀郎4K修复经典MV合集【Hi-Res音质】【持续更新中】",
+                  "id": "alb_0f9b9fe3",
+                  "title": "刀郎MV LIVE合集 &4K修复 不断更中~~~",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/20f590fff1336d4f5c07336793e793ab7d551fe3.jpg",
                   "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1ujBiYpExo",
-                    "title": "刀郎4K修复经典MV合集【Hi-Res音质】【持续更新中】",
-                    "pages": 11,
-                    "updatedAt": "2026-11-25T18:43:38Z"
-                  }
+                    "kind": "collection",
+                    "mid": 329725181,
+                    "title": "刀郎MV LIVE合集 &4K修复 不断更中~~~",
+                    "url": "https://space.bilibili.com/329725181/channel/collectiondetail?sid=1673564&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:13:32Z",
+                    "seasonId": 1673564
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/13a734fd-18a401164f4.jpeg",
+                  "x-total": 8
+                },
+                {
+                  "id": "alb_8a4a4f9c",
+                  "title": "刀郎歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 385339128,
+                    "seasonId": 1124394,
+                    "title": "刀郎歌曲合集",
+                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=1124394&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-25T18:43:37Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/babf42e8c9ccfe7f396460e23e9689969fb717c6.jpg",
+                  "x-total": 20
                 },
                 {
                   "id": "alb_878ee2fa",
@@ -8888,16 +9002,16 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_a5d47351",
+                  "id": "vid_e595647e",
                   "kind": "video",
-                  "title": "【窦唯100首精选歌曲无损合集】曾经的摇滚巅峰，不可超越的存在，现在还有人记得吗？",
-                  "bvid": "BV18142197yh",
-                  "cover": "https://i1.hdslb.com/bfs/archive/2ad318bf2ac78166f216310f3b5787610623e0b2.png",
-                  "durationSeconds": 29060,
-                  "upName": "皓晨音乐",
-                  "publishedAt": "2024-04-23T11:00:09Z",
-                  "aid": 1553475755,
-                  "upMid": 690261349
+                  "title": "【4K修复 目测全站最清】窦唯 1994中国摇滚乐势力 部分 60FPS",
+                  "bvid": "BV1GQ4y187oY",
+                  "cover": "https://i2.hdslb.com/bfs/archive/5f5d03bb3b1691fbd066a5f0966472581ba70c9b.jpg",
+                  "durationSeconds": 1286,
+                  "upName": "我哋聽BEYOND",
+                  "publishedAt": "2023-11-11T06:56:30Z",
+                  "aid": 705756565,
+                  "upMid": 518987082
                 },
                 {
                   "id": "vid_2996d9f9",
@@ -8912,28 +9026,16 @@
                   "upMid": 21248507
                 },
                 {
-                  "id": "vid_55aefe5b",
+                  "id": "vid_a5d47351",
                   "kind": "video",
-                  "title": "1994年12月17日“摇滚中国乐势力”红磡演唱会完整版。中国摇滚的高光时刻，窦唯/张楚/何勇。",
-                  "bvid": "BV1P8rYBTEkJ",
-                  "cover": "https://i1.hdslb.com/bfs/archive/b9381051c91e07867e92f93b4f5f6f0a990b3f43.jpg",
-                  "durationSeconds": 4756,
-                  "upName": "窦了个唯",
-                  "publishedAt": "2026-01-12T11:02:49Z",
-                  "aid": 115881774487694,
-                  "upMid": 3546919641025285
-                },
-                {
-                  "id": "vid_a94fe6ba",
-                  "kind": "video",
-                  "title": "王菲 窦唯Don't Break My Heart窦仙儿打鼓.王菲唱歌 俩人面带微笑~多么美好.再也回不去了！年轻时的天后 演唱会合集现场版",
-                  "bvid": "BV1Ms411c7yz",
-                  "cover": "https://i0.hdslb.com/bfs/archive/avsas_i181104ws35bfmx5qbu2ok2z9s8yfyk6_0024.jpg",
-                  "durationSeconds": 330,
-                  "upName": "管管丶",
-                  "publishedAt": "2018-08-29T05:55:10Z",
-                  "aid": 30602103,
-                  "upMid": 49688838
+                  "title": "【窦唯100首精选歌曲无损合集】曾经的摇滚巅峰，不可超越的存在，现在还有人记得吗？",
+                  "bvid": "BV18142197yh",
+                  "cover": "https://i1.hdslb.com/bfs/archive/2ad318bf2ac78166f216310f3b5787610623e0b2.png",
+                  "durationSeconds": 29060,
+                  "upName": "皓晨音乐",
+                  "publishedAt": "2024-04-23T11:00:09Z",
+                  "aid": 1553475755,
+                  "upMid": 690261349
                 },
                 {
                   "id": "vid_53bbfc69",
@@ -8948,28 +9050,16 @@
                   "upMid": 164944691
                 },
                 {
-                  "id": "vid_e2c1fb3f",
+                  "id": "vid_955f4a3b",
                   "kind": "video",
-                  "title": "窦唯十首经典歌曲合集",
-                  "bvid": "BV132596rEuo",
-                  "cover": "https://i1.hdslb.com/bfs/archive/446df192229f3050e554d389045fd5f7733407e4.jpg",
-                  "durationSeconds": 2936,
-                  "upName": "安和冬",
-                  "publishedAt": "2026-05-14T08:23:59Z",
-                  "aid": 116571955531910,
-                  "upMid": 40680455
-                },
-                {
-                  "id": "vid_80e87293",
-                  "kind": "video",
-                  "title": "窦唯歌曲合集",
-                  "bvid": "BV1GF4m1M7RT",
-                  "cover": "https://i2.hdslb.com/bfs/archive/c4663d10c1324396feecc3fa83234c8485affd0e.png",
-                  "durationSeconds": 18291,
-                  "upName": "自洽音梦",
-                  "publishedAt": "2024-02-10T07:48:00Z",
-                  "aid": 1200468962,
-                  "upMid": 3493084893547010
+                  "title": "【音质修复增强】窦唯/译乐队《幻听》专辑1999年发行，采用极简配器构建迷幻声场，摒弃传统歌词，以人声吟唱、器乐即兴传递抽象意象",
+                  "bvid": "BV1BV4y1e7UU",
+                  "cover": "https://i0.hdslb.com/bfs/archive/6ee49fb89c964ffa0716a8d297c7f35e6c902cda.jpg",
+                  "durationSeconds": 2538,
+                  "upName": "HiRes无损体验馆",
+                  "publishedAt": "2023-08-07T00:30:00Z",
+                  "aid": 871928250,
+                  "upMid": 3493093722556825
                 },
                 {
                   "id": "vid_469a8c54",
@@ -8984,28 +9074,52 @@
                   "upMid": 470114925
                 },
                 {
-                  "id": "vid_955f4a3b",
+                  "id": "vid_80e87293",
                   "kind": "video",
-                  "title": "【音质修复增强】窦唯/译乐队《幻听》专辑1999年发行，采用极简配器构建迷幻声场，摒弃传统歌词，以人声吟唱、器乐即兴传递抽象意象",
-                  "bvid": "BV1BV4y1e7UU",
-                  "cover": "https://i0.hdslb.com/bfs/archive/6ee49fb89c964ffa0716a8d297c7f35e6c902cda.jpg",
-                  "durationSeconds": 2538,
-                  "upName": "HiRes无损体验馆",
-                  "publishedAt": "2023-08-07T00:30:00Z",
-                  "aid": 871928250,
-                  "upMid": 3493093722556825
+                  "title": "窦唯歌曲合集",
+                  "bvid": "BV1GF4m1M7RT",
+                  "cover": "https://i2.hdslb.com/bfs/archive/c4663d10c1324396feecc3fa83234c8485affd0e.png",
+                  "durationSeconds": 18291,
+                  "upName": "自洽音梦",
+                  "publishedAt": "2024-02-10T07:48:00Z",
+                  "aid": 1200468962,
+                  "upMid": 3493084893547010
                 },
                 {
-                  "id": "vid_e595647e",
+                  "id": "vid_e2c1fb3f",
                   "kind": "video",
-                  "title": "【4K修复 目测全站最清】窦唯 1994中国摇滚乐势力 部分 60FPS",
-                  "bvid": "BV1GQ4y187oY",
-                  "cover": "https://i2.hdslb.com/bfs/archive/5f5d03bb3b1691fbd066a5f0966472581ba70c9b.jpg",
-                  "durationSeconds": 1286,
-                  "upName": "我哋聽BEYOND",
-                  "publishedAt": "2023-11-11T06:56:30Z",
-                  "aid": 705756565,
-                  "upMid": 518987082
+                  "title": "窦唯十首经典歌曲合集",
+                  "bvid": "BV132596rEuo",
+                  "cover": "https://i1.hdslb.com/bfs/archive/446df192229f3050e554d389045fd5f7733407e4.jpg",
+                  "durationSeconds": 2936,
+                  "upName": "安和冬",
+                  "publishedAt": "2026-05-14T08:23:59Z",
+                  "aid": 116571955531910,
+                  "upMid": 40680455
+                },
+                {
+                  "id": "vid_a94fe6ba",
+                  "kind": "video",
+                  "title": "王菲 窦唯Don't Break My Heart窦仙儿打鼓.王菲唱歌 俩人面带微笑~多么美好.再也回不去了！年轻时的天后 演唱会合集现场版",
+                  "bvid": "BV1Ms411c7yz",
+                  "cover": "https://i0.hdslb.com/bfs/archive/avsas_i181104ws35bfmx5qbu2ok2z9s8yfyk6_0024.jpg",
+                  "durationSeconds": 330,
+                  "upName": "管管丶",
+                  "publishedAt": "2018-08-29T05:55:10Z",
+                  "aid": 30602103,
+                  "upMid": 49688838
+                },
+                {
+                  "id": "vid_55aefe5b",
+                  "kind": "video",
+                  "title": "1994年12月17日“摇滚中国乐势力”红磡演唱会完整版。中国摇滚的高光时刻，窦唯/张楚/何勇。",
+                  "bvid": "BV1P8rYBTEkJ",
+                  "cover": "https://i1.hdslb.com/bfs/archive/b9381051c91e07867e92f93b4f5f6f0a990b3f43.jpg",
+                  "durationSeconds": 4756,
+                  "upName": "窦了个唯",
+                  "publishedAt": "2026-01-12T11:02:49Z",
+                  "aid": 115881774487694,
+                  "upMid": 3546919641025285
                 }
               ],
               "cover": "asset://assets/music/cover-c1baf633.jpg"
@@ -9017,52 +9131,16 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_97169767",
+                  "id": "vid_c9523d47",
                   "kind": "video",
-                  "title": "范琳琳歌曲精选MV合集 | 经典 | 国语",
-                  "bvid": "BV1TRZCBmEqU",
-                  "cover": "https://i0.hdslb.com/bfs/archive/3a59cb183f81b63c1f980fc3284f03933d2da7b0.jpg",
-                  "durationSeconds": 962,
-                  "upName": "stadiomax",
-                  "publishedAt": "2026-03-03T03:55:00Z",
-                  "aid": 116086506782792,
-                  "upMid": 1334996435
-                },
-                {
-                  "id": "vid_2cd6631b",
-                  "kind": "video",
-                  "title": "李娜•韦唯•杭天琪•范琳琳-好听歌曲经典精选合集",
-                  "bvid": "BV13G411h7GY",
-                  "cover": "https://i2.hdslb.com/bfs/archive/99b114c2a7333bfc8ec8c81b797cbf2e541fc927.jpg",
-                  "durationSeconds": 4374,
-                  "upName": "沧海月明照东川",
-                  "publishedAt": "2022-07-28T23:09:55Z",
-                  "aid": 428954895,
-                  "upMid": 1799113381
-                },
-                {
-                  "id": "vid_d6812d38",
-                  "kind": "video",
-                  "title": "范琳琳1992年专辑《范琳琳金曲精选》",
-                  "bvid": "BV1aN4y1j7wv",
-                  "cover": "https://i1.hdslb.com/bfs/archive/95c531a2e914954c289dbeea2e93810efd76c73b.jpg",
-                  "durationSeconds": 3046,
-                  "upName": "音乐迷醉指南",
-                  "publishedAt": "2022-07-29T23:06:00Z",
-                  "aid": 898642937,
-                  "upMid": 367922378
-                },
-                {
-                  "id": "vid_18cb11b9",
-                  "kind": "video",
-                  "title": "高亢入心 爆燃当年 横扫大街小巷  西北风女王 荡气回肠 豪情满满 范琳琳精选专辑《信天游》《我热恋的故乡》《黄土高坡》《思念》...",
-                  "bvid": "BV1gQbZ6REys",
-                  "cover": "https://i1.hdslb.com/bfs/archive/775620fd27f582a77018b10c77a2efa0b59d9b4b.jpg",
-                  "durationSeconds": 3259,
-                  "upName": "雨中画中",
-                  "publishedAt": "2026-08-20T02:05:10Z",
-                  "aid": 117125352068861,
-                  "upMid": 3546945517783454
+                  "title": "【4K高清修复】范琳琳演唱，经典歌曲《我热恋的故乡》。",
+                  "bvid": "BV1SQ1JzMEsZ",
+                  "cover": "https://i0.hdslb.com/bfs/archive/5f183d3388fd28c5346b2f827255846bd2a6bb4f.jpg",
+                  "durationSeconds": 204,
+                  "upName": "停看听1988",
+                  "publishedAt": "2026-11-26T14:56:02Z",
+                  "aid": 117683311871347,
+                  "upMid": 428144708
                 },
                 {
                   "id": "vid_62cf7717",
@@ -9089,16 +9167,16 @@
                   "upMid": 98070463
                 },
                 {
-                  "id": "vid_c9523d47",
+                  "id": "vid_d6812d38",
                   "kind": "video",
-                  "title": "【4K高清修复】范琳琳演唱，经典歌曲《我热恋的故乡》。",
-                  "bvid": "BV1SQ1JzMEsZ",
-                  "cover": "https://i0.hdslb.com/bfs/archive/5f183d3388fd28c5346b2f827255846bd2a6bb4f.jpg",
-                  "durationSeconds": 204,
-                  "upName": "停看听1988",
-                  "publishedAt": "2026-11-26T14:56:02Z",
-                  "aid": 117683311871347,
-                  "upMid": 428144708
+                  "title": "范琳琳1992年专辑《范琳琳金曲精选》",
+                  "bvid": "BV1aN4y1j7wv",
+                  "cover": "https://i1.hdslb.com/bfs/archive/95c531a2e914954c289dbeea2e93810efd76c73b.jpg",
+                  "durationSeconds": 3046,
+                  "upName": "音乐迷醉指南",
+                  "publishedAt": "2022-07-29T23:06:00Z",
+                  "aid": 898642937,
+                  "upMid": 367922378
                 },
                 {
                   "id": "vid_63423201",
@@ -9113,16 +9191,40 @@
                   "upMid": 3546377378334805
                 },
                 {
-                  "id": "vid_a1577dd1",
+                  "id": "vid_97169767",
                   "kind": "video",
-                  "title": "1988年女歌唱家范琳琳晚会演出现场",
-                  "bvid": "BV1c43Nz8Ek1",
-                  "cover": "https://i1.hdslb.com/bfs/archive/443fe018d84d735044dd2ba528d37bf8552be99e.jpg",
-                  "durationSeconds": 335,
-                  "upName": "绝版影视收藏馆",
-                  "publishedAt": "2025-06-30T03:12:44Z",
-                  "aid": 114770099314297,
-                  "upMid": 3546568430979862
+                  "title": "范琳琳歌曲精选MV合集 | 经典 | 国语",
+                  "bvid": "BV1TRZCBmEqU",
+                  "cover": "https://i0.hdslb.com/bfs/archive/3a59cb183f81b63c1f980fc3284f03933d2da7b0.jpg",
+                  "durationSeconds": 962,
+                  "upName": "stadiomax",
+                  "publishedAt": "2026-03-03T03:55:00Z",
+                  "aid": 116086506782792,
+                  "upMid": 1334996435
+                },
+                {
+                  "id": "vid_18cb11b9",
+                  "kind": "video",
+                  "title": "高亢入心 爆燃当年 横扫大街小巷  西北风女王 荡气回肠 豪情满满 范琳琳精选专辑《信天游》《我热恋的故乡》《黄土高坡》《思念》...",
+                  "bvid": "BV1gQbZ6REys",
+                  "cover": "https://i1.hdslb.com/bfs/archive/775620fd27f582a77018b10c77a2efa0b59d9b4b.jpg",
+                  "durationSeconds": 3259,
+                  "upName": "雨中画中",
+                  "publishedAt": "2026-08-20T02:05:10Z",
+                  "aid": 117125352068861,
+                  "upMid": 3546945517783454
+                },
+                {
+                  "id": "vid_2cd6631b",
+                  "kind": "video",
+                  "title": "李娜•韦唯•杭天琪•范琳琳-好听歌曲经典精选合集",
+                  "bvid": "BV13G411h7GY",
+                  "cover": "https://i2.hdslb.com/bfs/archive/99b114c2a7333bfc8ec8c81b797cbf2e541fc927.jpg",
+                  "durationSeconds": 4374,
+                  "upName": "沧海月明照东川",
+                  "publishedAt": "2022-07-28T23:09:55Z",
+                  "aid": 428954895,
+                  "upMid": 1799113381
                 },
                 {
                   "id": "vid_593a1d6b",
@@ -9135,6 +9237,18 @@
                   "publishedAt": "2024-11-26T10:21:45Z",
                   "aid": 113548701536702,
                   "upMid": 516526186
+                },
+                {
+                  "id": "vid_a1577dd1",
+                  "kind": "video",
+                  "title": "1988年女歌唱家范琳琳晚会演出现场",
+                  "bvid": "BV1c43Nz8Ek1",
+                  "cover": "https://i1.hdslb.com/bfs/archive/443fe018d84d735044dd2ba528d37bf8552be99e.jpg",
+                  "durationSeconds": 335,
+                  "upName": "绝版影视收藏馆",
+                  "publishedAt": "2025-06-30T03:12:44Z",
+                  "aid": 114770099314297,
+                  "upMid": 3546568430979862
                 }
               ],
               "cover": "asset://assets/music/cover-c1c5b796.jpg"
@@ -9146,66 +9260,6 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_2e1a665b",
-                  "kind": "video",
-                  "title": "精选【冯提莫】经典歌曲合集！分集播放，带歌词，无损音质，推荐收藏！！！",
-                  "bvid": "BV1j3X9YSEuA",
-                  "cover": "https://i0.hdslb.com/bfs/archive/8b158f5c2a5d2e10e09fdbc0eb40ded0b9213b1d.png",
-                  "durationSeconds": 4556,
-                  "upName": "爱笑木子呀",
-                  "publishedAt": "2025-03-09T10:00:12Z",
-                  "aid": 114086142549094,
-                  "upMid": 1276426421
-                },
-                {
-                  "id": "vid_66018861",
-                  "kind": "video",
-                  "title": "【冯提莫】让你耳朵怀孕,冯提莫热门合集30分钟无损畅听~听到冯提莫癌症晚期还是很很痛心的！愿提莫扛过难关，早日康复~继续陪伴我们",
-                  "bvid": "BV1CqmgB9EbT",
-                  "cover": "https://i1.hdslb.com/bfs/archive/62755868725154a493ae578f79e21b64c7d802b0.jpg",
-                  "durationSeconds": 2038,
-                  "upName": "晚安音乐_无损版",
-                  "publishedAt": "2025-12-11T09:25:20Z",
-                  "aid": 115700194610748,
-                  "upMid": 1309165625
-                },
-                {
-                  "id": "vid_b864a947",
-                  "kind": "video",
-                  "title": "【冯提莫】最全单曲合集（MV+Live混剪，配录音室版音频）",
-                  "bvid": "BV16f4y1A7Z2",
-                  "cover": "https://i0.hdslb.com/bfs/archive/cb23ac9d5d7f22d166cc1851bda084ffb7370da7.png",
-                  "durationSeconds": 15159,
-                  "upName": "1219丶小七",
-                  "publishedAt": "2021-09-05T08:09:11Z",
-                  "aid": 377826074,
-                  "upMid": 1347301946
-                },
-                {
-                  "id": "vid_e6ec89b5",
-                  "kind": "video",
-                  "title": "冯提莫歌曲合集 网络主播",
-                  "bvid": "BV1Q6421g793",
-                  "cover": "https://i1.hdslb.com/bfs/archive/681f9705f3163f8e4e040986cafc9d3f4c5f24c3.png",
-                  "durationSeconds": 18929,
-                  "upName": "自洽音梦",
-                  "publishedAt": "2024-02-01T06:55:03Z",
-                  "aid": 1400193696,
-                  "upMid": 3493084893547010
-                },
-                {
-                  "id": "vid_8cb94356",
-                  "kind": "video",
-                  "title": "冯提莫【歌曲音乐大全】",
-                  "bvid": "BV1Rt4y1v7FG",
-                  "cover": "https://i0.hdslb.com/bfs/archive/db0b422c7c6959f1bc0792858dfecb263ffb8d91.jpg",
-                  "durationSeconds": 41580,
-                  "upName": "马到成功12345",
-                  "publishedAt": "2020-10-15T12:44:46Z",
-                  "aid": 627464507,
-                  "upMid": 516315514
-                },
-                {
                   "id": "vid_de678935",
                   "kind": "video",
                   "title": "【Hi-Res无损】冯提莫《茶汤》独家混音修复版",
@@ -9216,18 +9270,6 @@
                   "publishedAt": "2026-10-01T17:11:15Z",
                   "aid": 117366742651373,
                   "upMid": 413998281
-                },
-                {
-                  "id": "vid_d4deeaaa",
-                  "kind": "video",
-                  "title": "冯提莫精选最佳歌曲  不仅仅是喜欢   爱的就是你",
-                  "bvid": "BV1US411c7kL",
-                  "cover": "https://i1.hdslb.com/bfs/archive/18eaf31b250c0909ef7704abbfa4451226f5fc0d.jpg",
-                  "durationSeconds": 3355,
-                  "upName": "碧海静流",
-                  "publishedAt": "2024-07-08T00:42:18Z",
-                  "aid": 1906095558,
-                  "upMid": 34871143
                 },
                 {
                   "id": "vid_023ce0e3",
@@ -9264,6 +9306,78 @@
                   "publishedAt": "2025-02-28T13:49:02Z",
                   "aid": 114081797250699,
                   "upMid": 2178578
+                },
+                {
+                  "id": "vid_66018861",
+                  "kind": "video",
+                  "title": "【冯提莫】让你耳朵怀孕,冯提莫热门合集30分钟无损畅听~听到冯提莫癌症晚期还是很很痛心的！愿提莫扛过难关，早日康复~继续陪伴我们",
+                  "bvid": "BV1CqmgB9EbT",
+                  "cover": "https://i1.hdslb.com/bfs/archive/62755868725154a493ae578f79e21b64c7d802b0.jpg",
+                  "durationSeconds": 2038,
+                  "upName": "晚安音乐_无损版",
+                  "publishedAt": "2025-12-11T09:25:20Z",
+                  "aid": 115700194610748,
+                  "upMid": 1309165625
+                },
+                {
+                  "id": "vid_b864a947",
+                  "kind": "video",
+                  "title": "【冯提莫】最全单曲合集（MV+Live混剪，配录音室版音频）",
+                  "bvid": "BV16f4y1A7Z2",
+                  "cover": "https://i0.hdslb.com/bfs/archive/cb23ac9d5d7f22d166cc1851bda084ffb7370da7.png",
+                  "durationSeconds": 15159,
+                  "upName": "1219丶小七",
+                  "publishedAt": "2021-09-05T08:09:11Z",
+                  "aid": 377826074,
+                  "upMid": 1347301946
+                },
+                {
+                  "id": "vid_8cb94356",
+                  "kind": "video",
+                  "title": "冯提莫【歌曲音乐大全】",
+                  "bvid": "BV1Rt4y1v7FG",
+                  "cover": "https://i0.hdslb.com/bfs/archive/db0b422c7c6959f1bc0792858dfecb263ffb8d91.jpg",
+                  "durationSeconds": 41580,
+                  "upName": "马到成功12345",
+                  "publishedAt": "2020-10-15T12:44:46Z",
+                  "aid": 627464507,
+                  "upMid": 516315514
+                },
+                {
+                  "id": "vid_e6ec89b5",
+                  "kind": "video",
+                  "title": "冯提莫歌曲合集 网络主播",
+                  "bvid": "BV1Q6421g793",
+                  "cover": "https://i1.hdslb.com/bfs/archive/681f9705f3163f8e4e040986cafc9d3f4c5f24c3.png",
+                  "durationSeconds": 18929,
+                  "upName": "自洽音梦",
+                  "publishedAt": "2024-02-01T06:55:03Z",
+                  "aid": 1400193696,
+                  "upMid": 3493084893547010
+                },
+                {
+                  "id": "vid_d4deeaaa",
+                  "kind": "video",
+                  "title": "冯提莫精选最佳歌曲  不仅仅是喜欢   爱的就是你",
+                  "bvid": "BV1US411c7kL",
+                  "cover": "https://i1.hdslb.com/bfs/archive/18eaf31b250c0909ef7704abbfa4451226f5fc0d.jpg",
+                  "durationSeconds": 3355,
+                  "upName": "碧海静流",
+                  "publishedAt": "2024-07-08T00:42:18Z",
+                  "aid": 1906095558,
+                  "upMid": 34871143
+                },
+                {
+                  "id": "vid_2e1a665b",
+                  "kind": "video",
+                  "title": "精选【冯提莫】经典歌曲合集！分集播放，带歌词，无损音质，推荐收藏！！！",
+                  "bvid": "BV1j3X9YSEuA",
+                  "cover": "https://i0.hdslb.com/bfs/archive/8b158f5c2a5d2e10e09fdbc0eb40ded0b9213b1d.png",
+                  "durationSeconds": 4556,
+                  "upName": "爱笑木子呀",
+                  "publishedAt": "2025-03-09T10:00:12Z",
+                  "aid": 114086142549094,
+                  "upMid": 1276426421
                 }
               ],
               "cover": "asset://assets/music/cover-e0603255.jpg"
@@ -9656,40 +9770,40 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_bf1227b8",
+                  "id": "vid_40a4fbff",
                   "kind": "video",
-                  "title": "付笛声歌曲精选MV合集 | 经典 | 国语",
-                  "bvid": "BV11qFpzxEzf",
-                  "cover": "https://i2.hdslb.com/bfs/archive/6261ae3fda2c6e7bce2dde5e10248bb7211a8a18.jpg",
-                  "durationSeconds": 3264,
-                  "upName": "stadiomax",
-                  "publishedAt": "2026-02-15T04:00:00Z",
-                  "aid": 116027987855158,
-                  "upMid": 1334996435
+                  "title": "[AI修复] 付笛生、任静《知心爱人》 (MV版)",
+                  "bvid": "BV1RG4y1T7HP",
+                  "cover": "https://i1.hdslb.com/bfs/archive/5929cde7b2f27f9c7033d2e528dbea8d36174c44.jpg",
+                  "durationSeconds": 322,
+                  "upName": "曾庆波家庭版KTV",
+                  "publishedAt": "2023-02-08T08:36:15Z",
+                  "aid": 821549225,
+                  "upMid": 351790575
                 },
                 {
-                  "id": "vid_d277c15a",
+                  "id": "vid_90392b2e",
                   "kind": "video",
-                  "title": "任静、付笛声《知心爱人》（歌声飘过30年百首金曲演唱会第四场现场版）（完整版）",
-                  "bvid": "BV1nh4y147kf",
-                  "cover": "https://i0.hdslb.com/bfs/archive/46de2fc64e5c72f8d766ac0206e274cc993fceba.jpg",
-                  "durationSeconds": 267,
-                  "upName": "特心灵手巧傲蕾",
-                  "publishedAt": "2023-05-30T09:41:01Z",
-                  "aid": 614133624,
-                  "upMid": 426333710
+                  "title": "【4K高清修复】九十年代内地歌坛原创歌曲：任静、付笛声《知心爱人》。",
+                  "bvid": "BV1DEpi6LEbW",
+                  "cover": "https://i2.hdslb.com/bfs/archive/10b4a18ed65508d21b8da921497649e28db81cac.jpg",
+                  "durationSeconds": 319,
+                  "upName": "停看听1988",
+                  "publishedAt": "2026-10-10T04:58:34Z",
+                  "aid": 117414826085232,
+                  "upMid": 428144708
                 },
                 {
-                  "id": "vid_b8915369",
+                  "id": "vid_ad5ca627",
                   "kind": "video",
-                  "title": "付笛声、任静，经典对唱合集",
-                  "bvid": "BV135411e7WB",
-                  "cover": "https://i2.hdslb.com/bfs/archive/60a3069ff65ce8d2607cc244b7ae8ea8375d6eb9.jpg",
-                  "durationSeconds": 3065,
-                  "upName": "马到成功12345",
-                  "publishedAt": "2020-07-15T00:14:10Z",
-                  "aid": 456337460,
-                  "upMid": 516315514
+                  "title": "【4K高清修复】任静、付笛声演唱，经典对唱歌曲《你是幸福的，我是快乐的》。",
+                  "bvid": "BV1fd4A61EDX",
+                  "cover": "https://i1.hdslb.com/bfs/archive/6a0115cc2907e89cf63f969ceedc4ae560a30d58.jpg",
+                  "durationSeconds": 289,
+                  "upName": "停看听1988",
+                  "publishedAt": "2026-11-02T15:39:59Z",
+                  "aid": 117547550706602,
+                  "upMid": 428144708
                 },
                 {
                   "id": "vid_e766159a",
@@ -9728,40 +9842,40 @@
                   "upMid": 1823824128
                 },
                 {
-                  "id": "vid_40a4fbff",
+                  "id": "vid_b8915369",
                   "kind": "video",
-                  "title": "[AI修复] 付笛生、任静《知心爱人》 (MV版)",
-                  "bvid": "BV1RG4y1T7HP",
-                  "cover": "https://i1.hdslb.com/bfs/archive/5929cde7b2f27f9c7033d2e528dbea8d36174c44.jpg",
-                  "durationSeconds": 322,
-                  "upName": "曾庆波家庭版KTV",
-                  "publishedAt": "2023-02-08T08:36:15Z",
-                  "aid": 821549225,
-                  "upMid": 351790575
+                  "title": "付笛声、任静，经典对唱合集",
+                  "bvid": "BV135411e7WB",
+                  "cover": "https://i2.hdslb.com/bfs/archive/60a3069ff65ce8d2607cc244b7ae8ea8375d6eb9.jpg",
+                  "durationSeconds": 3065,
+                  "upName": "马到成功12345",
+                  "publishedAt": "2020-07-15T00:14:10Z",
+                  "aid": 456337460,
+                  "upMid": 516315514
                 },
                 {
-                  "id": "vid_90392b2e",
+                  "id": "vid_bf1227b8",
                   "kind": "video",
-                  "title": "【4K高清修复】九十年代内地歌坛原创歌曲：任静、付笛声《知心爱人》。",
-                  "bvid": "BV1DEpi6LEbW",
-                  "cover": "https://i2.hdslb.com/bfs/archive/10b4a18ed65508d21b8da921497649e28db81cac.jpg",
-                  "durationSeconds": 319,
-                  "upName": "停看听1988",
-                  "publishedAt": "2026-10-10T04:58:34Z",
-                  "aid": 117414826085232,
-                  "upMid": 428144708
+                  "title": "付笛声歌曲精选MV合集 | 经典 | 国语",
+                  "bvid": "BV11qFpzxEzf",
+                  "cover": "https://i2.hdslb.com/bfs/archive/6261ae3fda2c6e7bce2dde5e10248bb7211a8a18.jpg",
+                  "durationSeconds": 3264,
+                  "upName": "stadiomax",
+                  "publishedAt": "2026-02-15T04:00:00Z",
+                  "aid": 116027987855158,
+                  "upMid": 1334996435
                 },
                 {
-                  "id": "vid_ad5ca627",
+                  "id": "vid_d277c15a",
                   "kind": "video",
-                  "title": "【4K高清修复】任静、付笛声演唱，经典对唱歌曲《你是幸福的，我是快乐的》。",
-                  "bvid": "BV1fd4A61EDX",
-                  "cover": "https://i1.hdslb.com/bfs/archive/6a0115cc2907e89cf63f969ceedc4ae560a30d58.jpg",
-                  "durationSeconds": 289,
-                  "upName": "停看听1988",
-                  "publishedAt": "2026-11-02T15:39:59Z",
-                  "aid": 117547550706602,
-                  "upMid": 428144708
+                  "title": "任静、付笛声《知心爱人》（歌声飘过30年百首金曲演唱会第四场现场版）（完整版）",
+                  "bvid": "BV1nh4y147kf",
+                  "cover": "https://i0.hdslb.com/bfs/archive/46de2fc64e5c72f8d766ac0206e274cc993fceba.jpg",
+                  "durationSeconds": 267,
+                  "upName": "特心灵手巧傲蕾",
+                  "publishedAt": "2023-05-30T09:41:01Z",
+                  "aid": 614133624,
+                  "upMid": 426333710
                 },
                 {
                   "id": "vid_7c7d6429",
@@ -9933,52 +10047,16 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_3c823d26",
+                  "id": "vid_5948dc37",
                   "kind": "video",
-                  "title": "【格格】MV合集",
-                  "bvid": "BV12x411W73N",
-                  "cover": "https://i2.hdslb.com/bfs/archive/4f78f95ffce9b9a37734cb91fed68b6b9f78f0bf.jpg",
-                  "durationSeconds": 5180,
-                  "upName": "乌里雅苏台将军",
-                  "publishedAt": "2017-07-30T07:38:17Z",
-                  "aid": 12748324,
-                  "upMid": 19580666
-                },
-                {
-                  "id": "vid_4affd561",
-                  "kind": "video",
-                  "title": "94-11精选抖音中文dj热歌，格格《 万树繁花》听一遍就会爱上-720P 准高清-AVC",
-                  "bvid": "BV1J2SeBXEQc",
-                  "cover": "https://i0.hdslb.com/bfs/archive/6159d8d449c39cdccd3ffa9b2b556d6df0a088c0.jpg",
-                  "durationSeconds": 1720,
-                  "upName": "我愿健身",
-                  "publishedAt": "2025-12-03T05:23:22Z",
-                  "aid": 115653956607538,
-                  "upMid": 315136261
-                },
-                {
-                  "id": "vid_76205012",
-                  "kind": "video",
-                  "title": "【草原佳音】格格金曲专场｜火苗·万树繁花 央视舞台合集",
-                  "bvid": "BV11EyozaEot",
-                  "cover": "https://i1.hdslb.com/bfs/archive/d3bdd088a34caa03f46dec1f972e31f0bb0803de.jpg",
-                  "durationSeconds": 1073,
-                  "upName": "LIUHAN2009",
-                  "publishedAt": "2026-11-24T07:35:18Z",
-                  "aid": 117670259202818,
-                  "upMid": 3493132853316388
-                },
-                {
-                  "id": "vid_b43f2337",
-                  "kind": "video",
-                  "title": "车载U盘DJ歌曲精选《雪莲》《游牧情歌》《万树繁花》《火苗》等十首",
-                  "bvid": "BV1pe411C7Np",
-                  "cover": "https://i1.hdslb.com/bfs/archive/62e7d69eae3031d7f4c011dcf97811381d79ab5b.jpg",
-                  "durationSeconds": 3032,
-                  "upName": "小鹿音影-车载音乐",
-                  "publishedAt": "2023-12-19T23:30:00Z",
-                  "aid": 237492267,
-                  "upMid": 587241840
+                  "title": "《火苗》MV",
+                  "bvid": "BV1Bp1szYE9g",
+                  "cover": "https://i1.hdslb.com/bfs/archive/d40007132678a11ee6e01932001c85d38bed83ee.jpg",
+                  "durationSeconds": 68,
+                  "upName": "沐逍芸雪",
+                  "publishedAt": "2026-11-27T05:57:31Z",
+                  "aid": 117686851870141,
+                  "upMid": 3707031177398864
                 },
                 {
                   "id": "vid_e0cc266f",
@@ -9993,40 +10071,28 @@
                   "upMid": 39134717
                 },
                 {
-                  "id": "vid_217ef81f",
+                  "id": "vid_d5ae7fee",
                   "kind": "video",
-                  "title": "格格《火苗》完整版",
-                  "bvid": "BV1Pe411i7NE",
-                  "cover": "https://i2.hdslb.com/bfs/archive/9c662c666f1a2687bd07865d888e028cfb4e1484.jpg",
-                  "durationSeconds": 209,
-                  "upName": "螳螂优悦",
-                  "publishedAt": "2024-01-04T20:17:17Z",
-                  "aid": 240754071,
-                  "upMid": 1411003878
+                  "title": "《万树繁花》| 完整版+教学 |健身操舞",
+                  "bvid": "BV1F8TY67Eeq",
+                  "cover": "https://i1.hdslb.com/bfs/archive/eb7dba46a0092dd8c1efd93fea2fbad29f7b20b0.jpg",
+                  "durationSeconds": 629,
+                  "upName": "挣几两碎银归去",
+                  "publishedAt": "2026-07-01T09:50:00Z",
+                  "aid": 116843427726989,
+                  "upMid": 518031911
                 },
                 {
-                  "id": "vid_5948dc37",
+                  "id": "vid_76205012",
                   "kind": "video",
-                  "title": "《火苗》MV",
-                  "bvid": "BV1Bp1szYE9g",
-                  "cover": "https://i1.hdslb.com/bfs/archive/d40007132678a11ee6e01932001c85d38bed83ee.jpg",
-                  "durationSeconds": 68,
-                  "upName": "沐逍芸雪",
-                  "publishedAt": "2026-11-27T05:57:31Z",
-                  "aid": 117686851870141,
-                  "upMid": 3707031177398864
-                },
-                {
-                  "id": "vid_1802ec74",
-                  "kind": "video",
-                  "title": "格格的一首《火苗》完整版，欢快歌声醉人心扉，百听不厌",
-                  "bvid": "BV1jUUmYxEQG",
-                  "cover": "https://i0.hdslb.com/bfs/archive/2468401c79bb798ea32b0531e5c5917b7607c84d.jpg",
-                  "durationSeconds": 217,
-                  "upName": "暗月寺自娴",
-                  "publishedAt": "2024-11-21T02:31:29Z",
-                  "aid": 113518586107683,
-                  "upMid": 1581336367
+                  "title": "【草原佳音】格格金曲专场｜火苗·万树繁花 央视舞台合集",
+                  "bvid": "BV11EyozaEot",
+                  "cover": "https://i1.hdslb.com/bfs/archive/d3bdd088a34caa03f46dec1f972e31f0bb0803de.jpg",
+                  "durationSeconds": 1073,
+                  "upName": "LIUHAN2009",
+                  "publishedAt": "2026-11-24T07:35:18Z",
+                  "aid": 117670259202818,
+                  "upMid": 3493132853316388
                 },
                 {
                   "id": "vid_a013e404",
@@ -10041,16 +10107,64 @@
                   "upMid": 394075276
                 },
                 {
-                  "id": "vid_d5ae7fee",
+                  "id": "vid_3c823d26",
                   "kind": "video",
-                  "title": "《万树繁花》| 完整版+教学 |健身操舞",
-                  "bvid": "BV1F8TY67Eeq",
-                  "cover": "https://i1.hdslb.com/bfs/archive/eb7dba46a0092dd8c1efd93fea2fbad29f7b20b0.jpg",
-                  "durationSeconds": 629,
-                  "upName": "挣几两碎银归去",
-                  "publishedAt": "2026-07-01T09:50:00Z",
-                  "aid": 116843427726989,
-                  "upMid": 518031911
+                  "title": "【格格】MV合集",
+                  "bvid": "BV12x411W73N",
+                  "cover": "https://i2.hdslb.com/bfs/archive/4f78f95ffce9b9a37734cb91fed68b6b9f78f0bf.jpg",
+                  "durationSeconds": 5180,
+                  "upName": "乌里雅苏台将军",
+                  "publishedAt": "2017-07-30T07:38:17Z",
+                  "aid": 12748324,
+                  "upMid": 19580666
+                },
+                {
+                  "id": "vid_b43f2337",
+                  "kind": "video",
+                  "title": "车载U盘DJ歌曲精选《雪莲》《游牧情歌》《万树繁花》《火苗》等十首",
+                  "bvid": "BV1pe411C7Np",
+                  "cover": "https://i1.hdslb.com/bfs/archive/62e7d69eae3031d7f4c011dcf97811381d79ab5b.jpg",
+                  "durationSeconds": 3032,
+                  "upName": "小鹿音影-车载音乐",
+                  "publishedAt": "2023-12-19T23:30:00Z",
+                  "aid": 237492267,
+                  "upMid": 587241840
+                },
+                {
+                  "id": "vid_217ef81f",
+                  "kind": "video",
+                  "title": "格格《火苗》完整版",
+                  "bvid": "BV1Pe411i7NE",
+                  "cover": "https://i2.hdslb.com/bfs/archive/9c662c666f1a2687bd07865d888e028cfb4e1484.jpg",
+                  "durationSeconds": 209,
+                  "upName": "螳螂优悦",
+                  "publishedAt": "2024-01-04T20:17:17Z",
+                  "aid": 240754071,
+                  "upMid": 1411003878
+                },
+                {
+                  "id": "vid_1802ec74",
+                  "kind": "video",
+                  "title": "格格的一首《火苗》完整版，欢快歌声醉人心扉，百听不厌",
+                  "bvid": "BV1jUUmYxEQG",
+                  "cover": "https://i0.hdslb.com/bfs/archive/2468401c79bb798ea32b0531e5c5917b7607c84d.jpg",
+                  "durationSeconds": 217,
+                  "upName": "暗月寺自娴",
+                  "publishedAt": "2024-11-21T02:31:29Z",
+                  "aid": 113518586107683,
+                  "upMid": 1581336367
+                },
+                {
+                  "id": "vid_4affd561",
+                  "kind": "video",
+                  "title": "94-11精选抖音中文dj热歌，格格《 万树繁花》听一遍就会爱上-720P 准高清-AVC",
+                  "bvid": "BV1J2SeBXEQc",
+                  "cover": "https://i0.hdslb.com/bfs/archive/6159d8d449c39cdccd3ffa9b2b556d6df0a088c0.jpg",
+                  "durationSeconds": 1720,
+                  "upName": "我愿健身",
+                  "publishedAt": "2025-12-03T05:23:22Z",
+                  "aid": 115653956607538,
+                  "upMid": 315136261
                 }
               ],
               "cover": "asset://assets/music/cover-17ed74e8.jpg"
@@ -10062,52 +10176,16 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_026f8632",
+                  "id": "vid_74a8492c",
                   "kind": "video",
-                  "title": "【无损音质】精选龚琳娜最好听的30首歌曲 《微微》《小河淌水》《壁上观》",
-                  "bvid": "BV1uFnwz9Ebf",
-                  "cover": "https://i1.hdslb.com/bfs/archive/db9029e623afdb75c448f65787eb4fb944024b35.jpg",
-                  "durationSeconds": 7123,
-                  "upName": "怀旧无损金曲",
-                  "publishedAt": "2025-09-23T00:05:00Z",
-                  "aid": 115247864158958,
-                  "upMid": 3493276963310152
-                },
-                {
-                  "id": "vid_bf4802de",
-                  "kind": "video",
-                  "title": "首度担当制作人并提名年度最佳跨界专辑奖！龚琳娜《山海神话》音乐专辑【Hi-Res无损】- B站首发！",
-                  "bvid": "BV1RzEDzYEAJ",
-                  "cover": "https://i2.hdslb.com/bfs/archive/1ae972ef4116810ec8525810e5284b1d33a655bb.jpg",
-                  "durationSeconds": 2256,
-                  "upName": "随想音乐电台SMR",
-                  "publishedAt": "2025-05-23T09:00:00Z",
-                  "aid": 114532315828078,
-                  "upMid": 517732043
-                },
-                {
-                  "id": "vid_e6882c85",
-                  "kind": "video",
-                  "title": "【Hi-Res无损】完整版《壁上观》龚琳娜",
-                  "bvid": "BV1TayPYCEMi",
-                  "cover": "https://i0.hdslb.com/bfs/archive/e79af15eac461e7464e8d242c9c431d6d633d34c.jpg",
-                  "durationSeconds": 224,
-                  "upName": "洮纭",
-                  "publishedAt": "2024-10-17T11:16:34Z",
-                  "aid": 113322460450420,
-                  "upMid": 439137225
-                },
-                {
-                  "id": "vid_703dc00d",
-                  "kind": "video",
-                  "title": "【龚琳娜】声乐大师课，打开声乐的任督二脉合集",
-                  "bvid": "BV1eJ411m7gv",
-                  "cover": "https://i2.hdslb.com/bfs/archive/322107368e8619d1572a1930f177adc94b3e7a90.jpg",
-                  "durationSeconds": 1650,
-                  "upName": "锺楽和鸣",
-                  "publishedAt": "2019-11-18T17:09:51Z",
-                  "aid": 76207281,
-                  "upMid": 111678000
+                  "title": "《江声入旧年》-聲無哀樂&龚琳娜&杨宗勋 百万录音棚4K完整版 祝大家新年快乐",
+                  "bvid": "BV1sMZABoEKB",
+                  "cover": "https://i0.hdslb.com/bfs/archive/2ce52feaa75ef9cc5b5ef08348d1afafa3a919b2.jpg",
+                  "durationSeconds": 250,
+                  "upName": "可乐音乐电台",
+                  "publishedAt": "2026-02-15T17:34:06Z",
+                  "aid": 116075836478850,
+                  "upMid": 486586783
                 },
                 {
                   "id": "vid_8d835b39",
@@ -10122,6 +10200,18 @@
                   "upMid": 265675463
                 },
                 {
+                  "id": "vid_e6882c85",
+                  "kind": "video",
+                  "title": "【Hi-Res无损】完整版《壁上观》龚琳娜",
+                  "bvid": "BV1TayPYCEMi",
+                  "cover": "https://i0.hdslb.com/bfs/archive/e79af15eac461e7464e8d242c9c431d6d633d34c.jpg",
+                  "durationSeconds": 224,
+                  "upName": "洮纭",
+                  "publishedAt": "2024-10-17T11:16:34Z",
+                  "aid": 113322460450420,
+                  "upMid": 439137225
+                },
+                {
                   "id": "vid_7d7a6d7b",
                   "kind": "video",
                   "title": "【龚琳娜】精选龚琳娜30首热门好听的歌曲，有歌词，有字幕！",
@@ -10134,16 +10224,16 @@
                   "upMid": 1752712678
                 },
                 {
-                  "id": "vid_74a8492c",
+                  "id": "vid_703dc00d",
                   "kind": "video",
-                  "title": "《江声入旧年》-聲無哀樂&龚琳娜&杨宗勋 百万录音棚4K完整版 祝大家新年快乐",
-                  "bvid": "BV1sMZABoEKB",
-                  "cover": "https://i0.hdslb.com/bfs/archive/2ce52feaa75ef9cc5b5ef08348d1afafa3a919b2.jpg",
-                  "durationSeconds": 250,
-                  "upName": "可乐音乐电台",
-                  "publishedAt": "2026-02-15T17:34:06Z",
-                  "aid": 116075836478850,
-                  "upMid": 486586783
+                  "title": "【龚琳娜】声乐大师课，打开声乐的任督二脉合集",
+                  "bvid": "BV1eJ411m7gv",
+                  "cover": "https://i2.hdslb.com/bfs/archive/322107368e8619d1572a1930f177adc94b3e7a90.jpg",
+                  "durationSeconds": 1650,
+                  "upName": "锺楽和鸣",
+                  "publishedAt": "2019-11-18T17:09:51Z",
+                  "aid": 76207281,
+                  "upMid": 111678000
                 },
                 {
                   "id": "vid_02bc53c1",
@@ -10168,6 +10258,30 @@
                   "publishedAt": "2021-03-17T16:00:03Z",
                   "aid": 844730670,
                   "upMid": 326258472
+                },
+                {
+                  "id": "vid_026f8632",
+                  "kind": "video",
+                  "title": "【无损音质】精选龚琳娜最好听的30首歌曲 《微微》《小河淌水》《壁上观》",
+                  "bvid": "BV1uFnwz9Ebf",
+                  "cover": "https://i1.hdslb.com/bfs/archive/db9029e623afdb75c448f65787eb4fb944024b35.jpg",
+                  "durationSeconds": 7123,
+                  "upName": "怀旧无损金曲",
+                  "publishedAt": "2025-09-23T00:05:00Z",
+                  "aid": 115247864158958,
+                  "upMid": 3493276963310152
+                },
+                {
+                  "id": "vid_bf4802de",
+                  "kind": "video",
+                  "title": "首度担当制作人并提名年度最佳跨界专辑奖！龚琳娜《山海神话》音乐专辑【Hi-Res无损】- B站首发！",
+                  "bvid": "BV1RzEDzYEAJ",
+                  "cover": "https://i2.hdslb.com/bfs/archive/1ae972ef4116810ec8525810e5284b1d33a655bb.jpg",
+                  "durationSeconds": 2256,
+                  "upName": "随想音乐电台SMR",
+                  "publishedAt": "2025-05-23T09:00:00Z",
+                  "aid": 114532315828078,
+                  "upMid": 517732043
                 },
                 {
                   "id": "vid_179f647d",
@@ -10256,6 +10370,58 @@
               "albums": [],
               "items": [
                 {
+                  "bvid": "BV1f1QcBwECR",
+                  "aid": 116380259123894,
+                  "cid": 25995712605,
+                  "title": "《甘心情愿》-郭峰",
+                  "cover": "https://i0.hdslb.com/bfs/archive/780eb1f5f72fb267bb31557fffdbe2f1b53b5b3f.jpg",
+                  "durationSeconds": 840,
+                  "upName": "爱琪音悦阁",
+                  "upMid": 485124004,
+                  "publishedAt": "2026-04-10T11:55:26Z",
+                  "kind": "video",
+                  "id": "vid_c33bb094"
+                },
+                {
+                  "bvid": "BV1zsMtzEETL",
+                  "aid": 114687354080502,
+                  "cid": 30513300386,
+                  "title": "《乐享汇》 20180720 郭峰演唱会",
+                  "cover": "https://i1.hdslb.com/bfs/archive/3dde9eda689610bd9515b6fb5a421e84c8f1359a.jpg",
+                  "durationSeconds": 3524,
+                  "upName": "bili_61480152149",
+                  "upMid": 1174716030,
+                  "publishedAt": "2025-06-15T12:42:12Z",
+                  "kind": "video",
+                  "id": "vid_81c89df9"
+                },
+                {
+                  "bvid": "BV1LbpA68ESa",
+                  "aid": 117394978637464,
+                  "cid": 42520611327,
+                  "title": "【完整全场】郭峰『让世界充满爱·时代回响』2026北京站 嘉宾 韦唯",
+                  "cover": "https://i2.hdslb.com/bfs/archive/a06521b74fbd5088238f8ffd758926312d76515a.jpg",
+                  "durationSeconds": 10461,
+                  "upName": "之乎者也耶耶耶YYY",
+                  "upMid": 671476627,
+                  "publishedAt": "2026-10-07T00:30:00Z",
+                  "kind": "video",
+                  "id": "vid_fb6acf35"
+                },
+                {
+                  "bvid": "BV17WNZ66EZj",
+                  "aid": 116936088229559,
+                  "cid": 40049643372,
+                  "title": "【星光·真4K超清修复】心会跟爱一起走-陈洁仪&郭峰【Hi-Res无损音质】",
+                  "cover": "https://i1.hdslb.com/bfs/archive/798382be0b293c0842d2b0672bd8156c3a1a548c.jpg",
+                  "durationSeconds": 252,
+                  "upName": "小炳音乐",
+                  "upMid": 1812398188,
+                  "publishedAt": "2026-07-17T15:52:10Z",
+                  "kind": "video",
+                  "id": "vid_3800ad86"
+                },
+                {
                   "bvid": "BV1naUHBDE4s",
                   "aid": 115592417773855,
                   "cid": 34181481411,
@@ -10282,45 +10448,6 @@
                   "id": "vid_562b5c19"
                 },
                 {
-                  "bvid": "BV1zsMtzEETL",
-                  "aid": 114687354080502,
-                  "cid": 30513300386,
-                  "title": "《乐享汇》 20180720 郭峰演唱会",
-                  "cover": "https://i1.hdslb.com/bfs/archive/3dde9eda689610bd9515b6fb5a421e84c8f1359a.jpg",
-                  "durationSeconds": 3524,
-                  "upName": "bili_61480152149",
-                  "upMid": 1174716030,
-                  "publishedAt": "2025-06-15T12:42:12Z",
-                  "kind": "video",
-                  "id": "vid_81c89df9"
-                },
-                {
-                  "bvid": "BV17WNZ66EZj",
-                  "aid": 116936088229559,
-                  "cid": 40049643372,
-                  "title": "【星光·真4K超清修复】心会跟爱一起走-陈洁仪&郭峰【Hi-Res无损音质】",
-                  "cover": "https://i1.hdslb.com/bfs/archive/798382be0b293c0842d2b0672bd8156c3a1a548c.jpg",
-                  "durationSeconds": 252,
-                  "upName": "小炳音乐",
-                  "upMid": 1812398188,
-                  "publishedAt": "2026-07-17T15:52:10Z",
-                  "kind": "video",
-                  "id": "vid_3800ad86"
-                },
-                {
-                  "bvid": "BV1f1QcBwECR",
-                  "aid": 116380259123894,
-                  "cid": 25995712605,
-                  "title": "《甘心情愿》-郭峰",
-                  "cover": "https://i0.hdslb.com/bfs/archive/780eb1f5f72fb267bb31557fffdbe2f1b53b5b3f.jpg",
-                  "durationSeconds": 840,
-                  "upName": "爱琪音悦阁",
-                  "upMid": 485124004,
-                  "publishedAt": "2026-04-10T11:55:26Z",
-                  "kind": "video",
-                  "id": "vid_c33bb094"
-                },
-                {
                   "bvid": "BV1194y1E7GD",
                   "aid": 366651986,
                   "cid": 1351972855,
@@ -10332,19 +10459,6 @@
                   "publishedAt": "2023-12-02T14:09:13Z",
                   "kind": "video",
                   "id": "vid_898f9108"
-                },
-                {
-                  "bvid": "BV1LbpA68ESa",
-                  "aid": 117394978637464,
-                  "cid": 42520611327,
-                  "title": "【完整全场】郭峰『让世界充满爱·时代回响』2026北京站 嘉宾 韦唯",
-                  "cover": "https://i2.hdslb.com/bfs/archive/a06521b74fbd5088238f8ffd758926312d76515a.jpg",
-                  "durationSeconds": 10461,
-                  "upName": "之乎者也耶耶耶YYY",
-                  "upMid": 671476627,
-                  "publishedAt": "2026-10-07T00:30:00Z",
-                  "kind": "video",
-                  "id": "vid_fb6acf35"
                 }
               ],
               "circularCover": true,
@@ -10501,9 +10615,117 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/4d3ec55dc2efe8b26f163a8b9d42236a19f840e4.png",
                   "x-total": 5
+                },
+                {
+                  "id": "alb_a7b32697",
+                  "title": "【收藏 - 海来阿木】海来阿木伤感合集｜故事感拉满，大凉山的歌声，句句戳心",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/835c7832e6ef0ed9c7cab50d04e06a4c3fd00a3b.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1EXCKzVEJG",
+                    "title": "【收藏 - 海来阿木】海来阿木伤感合集｜故事感拉满，大凉山的歌声，句句戳心",
+                    "pages": 94,
+                    "updatedAt": "2026-12-09T10:01:08Z"
+                  }
+                },
+                {
+                  "id": "alb_ffd42642",
+                  "title": "海来阿木精选歌单MV合辑【收藏党福利】",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/36d709350df588a29a8eae1c3019dbd49bb2e710.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1M64y1S7uU",
+                    "title": "海来阿木精选歌单MV合辑【收藏党福利】",
+                    "pages": 23,
+                    "updatedAt": "2026-12-09T10:01:54Z"
+                  }
+                },
+                {
+                  "id": "alb_b7775566",
+                  "title": "海来阿木歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/70c99fe3333189ee00ff806ba20918f0efe25243.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1ui4y1s7VC",
+                    "title": "海来阿木歌曲合集",
+                    "pages": 85,
+                    "updatedAt": "2026-12-09T10:02:24Z"
+                  }
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV16b6RBpEi1",
+                  "aid": 115874124011261,
+                  "cid": 35312897967,
+                  "title": "海来阿木经典歌曲合集（无损音质）",
+                  "cover": "https://i1.hdslb.com/bfs/archive/b1c349bcdcacac30dd213465f6a7320b9b4ab484.jpg",
+                  "durationSeconds": 3499,
+                  "upName": "听听音乐玩玩游戏",
+                  "upMid": 3493144807082372,
+                  "publishedAt": "2026-01-12T05:26:00Z",
+                  "kind": "video",
+                  "id": "vid_dc5b0031"
+                },
+                {
+                  "bvid": "BV1JYVQ6UEdi",
+                  "aid": 116669733144504,
+                  "cid": 38751702932,
+                  "title": "海来阿木《你的万水千山》《不如见一面》《来跳舞》《西楼儿女》（“青春湘潭”演唱会2026.05.30）",
+                  "cover": "https://i1.hdslb.com/bfs/archive/0d791361365c7249a4b0c29878ed53210974e227.jpg",
+                  "durationSeconds": 1326,
+                  "upName": "老虎86",
+                  "upMid": 470470225,
+                  "publishedAt": "2026-05-31T15:10:02Z",
+                  "kind": "video",
+                  "id": "vid_fb81b37f"
+                },
+                {
+                  "bvid": "BV1t5411y7nf",
+                  "aid": 454144254,
+                  "cid": 1418950173,
+                  "title": "推荐海来阿木十首完整歌曲 好听至极",
+                  "cover": "https://i1.hdslb.com/bfs/archive/4166002fbacf8cf7d1739149f3d7301344e75696.jpg",
+                  "durationSeconds": 2527,
+                  "upName": "橙云乐影",
+                  "upMid": 1041302452,
+                  "publishedAt": "2024-01-25T10:48:29Z",
+                  "kind": "video",
+                  "id": "vid_c13cc7c8"
+                },
+                {
+                  "bvid": "BV1s6bw6RE9t",
+                  "aid": 117227223324768,
+                  "cid": 41651405631,
+                  "title": "【车载U盘】盘点海来阿木120首全网最全歌单合集",
+                  "cover": "https://i2.hdslb.com/bfs/archive/9fb66512efc04caaaefc9c02a4e104de33223356.jpg",
+                  "durationSeconds": 30511,
+                  "upName": "无损经典音乐合集",
+                  "upMid": 418392289,
+                  "publishedAt": "2026-09-07T02:43:45Z",
+                  "kind": "video",
+                  "id": "vid_10a4ddab"
+                },
+                {
+                  "bvid": "BV1We411u7p1",
+                  "aid": 260385287,
+                  "cid": 829239369,
+                  "title": "[2022央视中秋晚会]金晨 海来阿木《别知己》",
+                  "cover": "https://i1.hdslb.com/bfs/archive/f079b3f40ba651df325fe91ba791974ae82b9054.jpg",
+                  "durationSeconds": 221,
+                  "upName": "央视网快看",
+                  "upMid": 451320374,
+                  "publishedAt": "2022-09-10T13:15:24Z",
+                  "kind": "video",
+                  "id": "vid_16ffcd01"
+                }
+              ],
               "cover": "asset://assets/music/cover-0a08c4b8.jpg",
               "circularCover": true,
               "description": "歌手简介 生日：1997-03-01 简介：海来阿木，大陆华语男歌手，代表作《我最深爱的你》。"
@@ -10945,76 +11167,16 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_d8aa483b",
+                  "id": "vid_9e7ff195",
                   "kind": "video",
-                  "title": "精选【何洁】54首高品质音乐合集/带歌词",
-                  "bvid": "BV1DD421K7YP",
-                  "cover": "https://i1.hdslb.com/bfs/archive/7615d43193ff51f0532f49b69211a2bcd977c782.png",
-                  "durationSeconds": 12746,
-                  "upName": "爱音乐的金鱼姬",
-                  "publishedAt": "2024-05-07T16:15:42Z",
-                  "aid": 1504156179,
-                  "upMid": 409330556
-                },
-                {
-                  "id": "vid_fffc8331",
-                  "kind": "video",
-                  "title": "【何洁】别说她没作品 这七首歌总有你听过的 官方MV代表作合集",
-                  "bvid": "BV1gt411y7Zs",
-                  "cover": "https://i1.hdslb.com/bfs/archive/8d608cc19ca9937715175946dbf068efbc4c9caa.jpg",
-                  "durationSeconds": 2123,
-                  "upName": "何洁哔哩资讯站",
-                  "publishedAt": "2018-11-22T19:34:50Z",
-                  "aid": 36545091,
-                  "upMid": 26974027
-                },
-                {
-                  "id": "vid_1778e75b",
-                  "kind": "video",
-                  "title": "十首歌 十种“生命力”精神！何洁2022《桔梗》专辑【Hi-Res无损】- B站首发！",
-                  "bvid": "BV1dBEDzPEGG",
-                  "cover": "https://i1.hdslb.com/bfs/archive/cb3c295c3adc68273b21522a7162760c0e7a8b88.jpg",
-                  "durationSeconds": 2285,
-                  "upName": "随想音乐电台SMR",
-                  "publishedAt": "2025-05-23T09:00:00Z",
-                  "aid": 114532332602807,
-                  "upMid": 517732043
-                },
-                {
-                  "id": "vid_bc02deb6",
-                  "kind": "video",
-                  "title": "何洁【歌曲音乐大全】",
-                  "bvid": "BV1jD4y1o7KS",
-                  "cover": "https://i0.hdslb.com/bfs/archive/92ee62959d1e4e1ffc6e682f6118c7cec678cffb.jpg",
-                  "durationSeconds": 9561,
-                  "upName": "马到成功12345",
-                  "publishedAt": "2020-09-09T12:04:05Z",
-                  "aid": 712104207,
-                  "upMid": 516315514
-                },
-                {
-                  "id": "vid_9ff95c7f",
-                  "kind": "video",
-                  "title": "【何洁】十二年老盒饭入坑曲目大全，谁又能想到十二年后这个女孩儿能把情歌唱得如此深入人心？",
-                  "bvid": "BV11x41177aK",
-                  "cover": "https://i1.hdslb.com/bfs/archive/7f9e82cf9eabede2324f40d8364d7f03e7e58dd8.jpg",
-                  "durationSeconds": 1504,
-                  "upName": "何洁哔哩资讯站",
-                  "publishedAt": "2017-10-27T10:33:27Z",
-                  "aid": 15772079,
-                  "upMid": 26974027
-                },
-                {
-                  "id": "vid_bf12c3f0",
-                  "kind": "video",
-                  "title": "何洁MTV歌曲大全",
-                  "bvid": "BV1Gf4y1R7uz",
-                  "cover": "https://i1.hdslb.com/bfs/archive/f9b047b7a82d19b1fb452087a173905154a3ebad.jpg",
-                  "durationSeconds": 6043,
-                  "upName": "马到成功12345",
-                  "publishedAt": "2020-07-15T04:49:30Z",
-                  "aid": 286300867,
-                  "upMid": 516315514
+                  "title": "「无损音质」你一定要幸福 - 何洁",
+                  "bvid": "BV1wT411L7nD",
+                  "cover": "https://i0.hdslb.com/bfs/archive/76797722dec2c53a7ae72beaca1bf8952155d40a.jpg",
+                  "durationSeconds": 316,
+                  "upName": "唯声音乐",
+                  "publishedAt": "2022-08-07T10:27:54Z",
+                  "aid": 471652114,
+                  "upMid": 485059984
                 },
                 {
                   "id": "vid_691159f0",
@@ -11029,6 +11191,18 @@
                   "upMid": 1158387559
                 },
                 {
+                  "id": "vid_fffc8331",
+                  "kind": "video",
+                  "title": "【何洁】别说她没作品 这七首歌总有你听过的 官方MV代表作合集",
+                  "bvid": "BV1gt411y7Zs",
+                  "cover": "https://i1.hdslb.com/bfs/archive/8d608cc19ca9937715175946dbf068efbc4c9caa.jpg",
+                  "durationSeconds": 2123,
+                  "upName": "何洁哔哩资讯站",
+                  "publishedAt": "2018-11-22T19:34:50Z",
+                  "aid": 36545091,
+                  "upMid": 26974027
+                },
+                {
                   "id": "vid_1bb5f2fb",
                   "kind": "video",
                   "title": "【何洁】精选何洁30首热门好听的歌曲，有歌词，有字幕！",
@@ -11041,16 +11215,16 @@
                   "upMid": 1752712678
                 },
                 {
-                  "id": "vid_9e7ff195",
+                  "id": "vid_9ff95c7f",
                   "kind": "video",
-                  "title": "「无损音质」你一定要幸福 - 何洁",
-                  "bvid": "BV1wT411L7nD",
-                  "cover": "https://i0.hdslb.com/bfs/archive/76797722dec2c53a7ae72beaca1bf8952155d40a.jpg",
-                  "durationSeconds": 316,
-                  "upName": "唯声音乐",
-                  "publishedAt": "2022-08-07T10:27:54Z",
-                  "aid": 471652114,
-                  "upMid": 485059984
+                  "title": "【何洁】十二年老盒饭入坑曲目大全，谁又能想到十二年后这个女孩儿能把情歌唱得如此深入人心？",
+                  "bvid": "BV11x41177aK",
+                  "cover": "https://i1.hdslb.com/bfs/archive/7f9e82cf9eabede2324f40d8364d7f03e7e58dd8.jpg",
+                  "durationSeconds": 1504,
+                  "upName": "何洁哔哩资讯站",
+                  "publishedAt": "2017-10-27T10:33:27Z",
+                  "aid": 15772079,
+                  "upMid": 26974027
                 },
                 {
                   "id": "vid_8f18a6b0",
@@ -11063,6 +11237,54 @@
                   "publishedAt": "2026-10-17T13:43:45Z",
                   "aid": 117456517532077,
                   "upMid": 26974027
+                },
+                {
+                  "id": "vid_bc02deb6",
+                  "kind": "video",
+                  "title": "何洁【歌曲音乐大全】",
+                  "bvid": "BV1jD4y1o7KS",
+                  "cover": "https://i0.hdslb.com/bfs/archive/92ee62959d1e4e1ffc6e682f6118c7cec678cffb.jpg",
+                  "durationSeconds": 9561,
+                  "upName": "马到成功12345",
+                  "publishedAt": "2020-09-09T12:04:05Z",
+                  "aid": 712104207,
+                  "upMid": 516315514
+                },
+                {
+                  "id": "vid_bf12c3f0",
+                  "kind": "video",
+                  "title": "何洁MTV歌曲大全",
+                  "bvid": "BV1Gf4y1R7uz",
+                  "cover": "https://i1.hdslb.com/bfs/archive/f9b047b7a82d19b1fb452087a173905154a3ebad.jpg",
+                  "durationSeconds": 6043,
+                  "upName": "马到成功12345",
+                  "publishedAt": "2020-07-15T04:49:30Z",
+                  "aid": 286300867,
+                  "upMid": 516315514
+                },
+                {
+                  "id": "vid_d8aa483b",
+                  "kind": "video",
+                  "title": "精选【何洁】54首高品质音乐合集/带歌词",
+                  "bvid": "BV1DD421K7YP",
+                  "cover": "https://i1.hdslb.com/bfs/archive/7615d43193ff51f0532f49b69211a2bcd977c782.png",
+                  "durationSeconds": 12746,
+                  "upName": "爱音乐的金鱼姬",
+                  "publishedAt": "2024-05-07T16:15:42Z",
+                  "aid": 1504156179,
+                  "upMid": 409330556
+                },
+                {
+                  "id": "vid_1778e75b",
+                  "kind": "video",
+                  "title": "十首歌 十种“生命力”精神！何洁2022《桔梗》专辑【Hi-Res无损】- B站首发！",
+                  "bvid": "BV1dBEDzPEGG",
+                  "cover": "https://i1.hdslb.com/bfs/archive/cb3c295c3adc68273b21522a7162760c0e7a8b88.jpg",
+                  "durationSeconds": 2285,
+                  "upName": "随想音乐电台SMR",
+                  "publishedAt": "2025-05-23T09:00:00Z",
+                  "aid": 114532332602807,
+                  "upMid": 517732043
                 }
               ],
               "cover": "asset://assets/music/cover-fe40e315.jpg"
@@ -12007,9 +12229,129 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/3b5720c67dfc70c55d0f3244520c88b1c9354426.jpg",
                   "x-total": 4
+                },
+                {
+                  "id": "alb_4df51fae",
+                  "title": "[大张伟]花儿乐队歌曲MV合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/8f996b2c94364f4bf72999fdf115d4a46ad699e2.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1R7411M79k",
+                    "title": "[大张伟]花儿乐队歌曲MV合集",
+                    "pages": 33,
+                    "updatedAt": "2026-12-09T10:06:40Z"
+                  }
+                },
+                {
+                  "id": "alb_6e6e9d34",
+                  "title": "【音乐】花儿乐队歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/b29ffc3017b50562fa030d474227e313a00a3dcb.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1bt4y1D7eQ",
+                    "title": "【音乐】花儿乐队歌曲合集",
+                    "pages": 133,
+                    "updatedAt": "2026-12-09T10:07:11Z"
+                  }
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1bxJHzCERV",
+                  "aid": 114551357965860,
+                  "cid": 30093149694,
+                  "title": "【花儿乐队】最好听的10首歌、高音质，双语歌词（提醒评论区点击时间快速切歌）",
+                  "cover": "https://i0.hdslb.com/bfs/archive/25469bf2e7104ba05c6585ab8c37d81ff75caebf.jpg",
+                  "durationSeconds": 2176,
+                  "upName": "畅听音乐",
+                  "upMid": 3546622612999035,
+                  "publishedAt": "2025-05-23T08:19:06Z",
+                  "kind": "video",
+                  "id": "vid_c627c971"
+                },
+                {
+                  "bvid": "BV1u34y1u7ri",
+                  "aid": 832491828,
+                  "cid": 1307742634,
+                  "title": "花儿乐队 / 大张伟 - 90首经典好听的歌曲合集 【无损高音质】",
+                  "cover": "https://i2.hdslb.com/bfs/archive/cbb0113e45e673db87e2dd0593b3535716390199.jpg",
+                  "durationSeconds": 17543,
+                  "upName": "是月半啊o",
+                  "upMid": 238839744,
+                  "publishedAt": "2023-10-23T13:10:00Z",
+                  "kind": "video",
+                  "id": "vid_1012665c"
+                },
+                {
+                  "bvid": "BV1rq4y1L7qN",
+                  "aid": 546224926,
+                  "cid": 354368321,
+                  "title": "花儿乐队《嘻唰唰》(MV版)",
+                  "cover": "https://i1.hdslb.com/bfs/archive/c0f5ea82b74dd54260d8f7be589736819080a820.jpg",
+                  "durationSeconds": 207,
+                  "upName": "曾庆波家庭版KTV",
+                  "upMid": 351790575,
+                  "publishedAt": "2021-06-14T16:01:11Z",
+                  "kind": "video",
+                  "id": "vid_4d65ad81"
+                },
+                {
+                  "bvid": "BV1KC4A6REiR",
+                  "aid": 117547416492056,
+                  "cid": 43270932345,
+                  "title": "【极品高清4K】花儿乐队《穷开心》MV Hi-Res无损音频超清修复",
+                  "cover": "https://i2.hdslb.com/bfs/archive/de3d575c24f4e4b4182a899413adbcad583df1d4.jpg",
+                  "durationSeconds": 195,
+                  "upName": "时光唱片行",
+                  "upMid": 1158387559,
+                  "publishedAt": "2026-11-02T14:58:52Z",
+                  "kind": "video",
+                  "id": "vid_b8f41622"
+                },
+                {
+                  "bvid": "BV1d94y167R5",
+                  "aid": 362394811,
+                  "cid": 1239485856,
+                  "title": "[无损]花儿乐队.2007专辑 《花龄盛会》【EMI百代】【WAV+CUE】",
+                  "cover": "https://i2.hdslb.com/bfs/archive/a1e7e0d4ebd69edf6d645f8c497f637057a60fc5.jpg",
+                  "durationSeconds": 2249,
+                  "upName": "玖零音乐分享",
+                  "upMid": 666971647,
+                  "publishedAt": "2023-08-19T06:06:11Z",
+                  "kind": "video",
+                  "id": "vid_a69a5b2f"
+                },
+                {
+                  "bvid": "BV1q14y1i7Tv",
+                  "aid": 787479739,
+                  "cid": 1239483542,
+                  "title": "[无损]花儿乐队.2006专辑 《花天囍世》【步升大风】【WAV+CUE】",
+                  "cover": "https://i1.hdslb.com/bfs/archive/50e064fa0e232fd08712a44b6265933409acf99c.jpg",
+                  "durationSeconds": 2219,
+                  "upName": "玖零音乐分享",
+                  "upMid": 666971647,
+                  "publishedAt": "2023-08-19T06:03:08Z",
+                  "kind": "video",
+                  "id": "vid_cca4f4b7"
+                },
+                {
+                  "bvid": "BV1ip4y1J7us",
+                  "aid": 957443357,
+                  "cid": 1239479263,
+                  "title": "[无损]花儿乐队.2005专辑 《花季王朝》【步升大风】【WAV+CUE】",
+                  "cover": "https://i1.hdslb.com/bfs/archive/4041661661af9877f41255703c091156d090e08f.jpg",
+                  "durationSeconds": 2431,
+                  "upName": "玖零音乐分享",
+                  "upMid": 666971647,
+                  "publishedAt": "2023-08-19T05:59:34Z",
+                  "kind": "video",
+                  "id": "vid_fe2e2e44"
+                }
+              ],
               "cover": "asset://assets/music/cover-75bb8416.jpg",
               "circularCover": true,
               "description": "花儿乐队成立于1998年，成员有主唱大张伟，鼓手王文博，贝司手郭阳，后又加入吉他手石醒宇。1999年发行第一张专辑《幸福的旁边》。2009年6月21日花儿乐队正式解散。当三位成员组建乐队的时候，曾经取过很多名字，但是都被他们自己否定了，直到第一次正式演出前，大张伟才决定用他们的一首歌的名字来命名自己的乐队。而且王文博认为既然老一辈总是把少年们称作“祖国的花朵”，那么用“花儿”这个名字来定义这支乐队"
@@ -12800,42 +13142,6 @@
               "albums": [],
               "items": [
                 {
-                  "id": "vid_98b750de",
-                  "kind": "video",
-                  "title": "吉克隽逸歌曲合集：《一生所爱》《彩色的黑》《即刻出发》《谢谢你再见》《任花落》《珍珠》《爱情发的光》《月到天心处》《Letting Go》《千年》",
-                  "bvid": "BV1i9E16BEUx",
-                  "cover": "https://i1.hdslb.com/bfs/archive/905644ddbd2eea8c54564b6924a02991f796809b.jpg",
-                  "durationSeconds": 2481,
-                  "upName": "音悦世界Music",
-                  "publishedAt": "2026-06-12T12:00:00Z",
-                  "aid": 116736238032360,
-                  "upMid": 496365896
-                },
-                {
-                  "id": "vid_98fc8d2c",
-                  "kind": "video",
-                  "title": "【凶悍猛男】吉克隽逸性转男声歌曲合集",
-                  "bvid": "BV1kt4y1m7Vo",
-                  "cover": "https://i0.hdslb.com/bfs/archive/776acd2ad1822ecc647b1b569e5bf603beb3cec4.jpg",
-                  "durationSeconds": 13326,
-                  "upName": "凌道羲的室友-",
-                  "publishedAt": "2020-04-05T04:52:33Z",
-                  "aid": 625048054,
-                  "upMid": 412824952
-                },
-                {
-                  "id": "vid_a8865b5a",
-                  "kind": "video",
-                  "title": "吉克隽逸精选歌曲Top 10   错的人  千年",
-                  "bvid": "BV1XTPheVEmz",
-                  "cover": "https://i1.hdslb.com/bfs/archive/cf77dfc5144430be0ff8c15dc718cbb2db328cf3.jpg",
-                  "durationSeconds": 2281,
-                  "upName": "碧海静流",
-                  "publishedAt": "2025-02-25T01:54:17Z",
-                  "aid": 114061983353517,
-                  "upMid": 34871143
-                },
-                {
                   "id": "vid_361d0e1f",
                   "kind": "video",
                   "title": "【4K】吉克隽逸《5D》官方MV",
@@ -12858,6 +13164,18 @@
                   "publishedAt": "2022-06-13T09:22:35Z",
                   "aid": 642393356,
                   "upMid": 603051972
+                },
+                {
+                  "id": "vid_98fc8d2c",
+                  "kind": "video",
+                  "title": "【凶悍猛男】吉克隽逸性转男声歌曲合集",
+                  "bvid": "BV1kt4y1m7Vo",
+                  "cover": "https://i0.hdslb.com/bfs/archive/776acd2ad1822ecc647b1b569e5bf603beb3cec4.jpg",
+                  "durationSeconds": 13326,
+                  "upName": "凌道羲的室友-",
+                  "publishedAt": "2020-04-05T04:52:33Z",
+                  "aid": 625048054,
+                  "upMid": 412824952
                 },
                 {
                   "id": "vid_92830270",
@@ -12884,16 +13202,28 @@
                   "upMid": 543246122
                 },
                 {
-                  "id": "vid_815e7d64",
+                  "id": "vid_98b750de",
                   "kind": "video",
-                  "title": "中国好声音1：吉克隽逸《I Feel Good》完整版",
-                  "bvid": "BV13a346xE4j",
-                  "cover": "https://i0.hdslb.com/bfs/archive/304e8e97118b6fd6b9bc57493122d436389d82a8.jpg",
-                  "durationSeconds": 1412,
-                  "upName": "Harris-小页",
-                  "publishedAt": "2026-07-30T10:55:10Z",
-                  "aid": 117008532248323,
-                  "upMid": 316935156
+                  "title": "吉克隽逸歌曲合集：《一生所爱》《彩色的黑》《即刻出发》《谢谢你再见》《任花落》《珍珠》《爱情发的光》《月到天心处》《Letting Go》《千年》",
+                  "bvid": "BV1i9E16BEUx",
+                  "cover": "https://i1.hdslb.com/bfs/archive/905644ddbd2eea8c54564b6924a02991f796809b.jpg",
+                  "durationSeconds": 2481,
+                  "upName": "音悦世界Music",
+                  "publishedAt": "2026-06-12T12:00:00Z",
+                  "aid": 116736238032360,
+                  "upMid": 496365896
+                },
+                {
+                  "id": "vid_a8865b5a",
+                  "kind": "video",
+                  "title": "吉克隽逸精选歌曲Top 10   错的人  千年",
+                  "bvid": "BV1XTPheVEmz",
+                  "cover": "https://i1.hdslb.com/bfs/archive/cf77dfc5144430be0ff8c15dc718cbb2db328cf3.jpg",
+                  "durationSeconds": 2281,
+                  "upName": "碧海静流",
+                  "publishedAt": "2025-02-25T01:54:17Z",
+                  "aid": 114061983353517,
+                  "upMid": 34871143
                 },
                 {
                   "id": "vid_36f41c19",
@@ -12918,6 +13248,18 @@
                   "publishedAt": "2026-09-21T07:22:54Z",
                   "aid": 117307804288975,
                   "upMid": 543246122
+                },
+                {
+                  "id": "vid_815e7d64",
+                  "kind": "video",
+                  "title": "中国好声音1：吉克隽逸《I Feel Good》完整版",
+                  "bvid": "BV13a346xE4j",
+                  "cover": "https://i0.hdslb.com/bfs/archive/304e8e97118b6fd6b9bc57493122d436389d82a8.jpg",
+                  "durationSeconds": 1412,
+                  "upName": "Harris-小页",
+                  "publishedAt": "2026-07-30T10:55:10Z",
+                  "aid": 117008532248323,
+                  "upMid": 316935156
                 }
               ],
               "cover": "asset://assets/music/cover-2d7c3119.jpg"
@@ -14144,7 +14486,21 @@
                   "x-total": 36
                 }
               ],
-              "items": [],
+              "items": [
+                {
+                  "bvid": "BV1HN4y157Y1",
+                  "aid": 899302043,
+                  "cid": 798517556,
+                  "title": "雷婷-春天里",
+                  "cover": "https://i1.hdslb.com/bfs/archive/40878f373f123cfb8b6409238e294eddd95d894a.jpg",
+                  "durationSeconds": 322,
+                  "upName": "海口老头",
+                  "upMid": 365193849,
+                  "publishedAt": "2022-08-09T12:37:07Z",
+                  "kind": "video",
+                  "id": "vid_c5500e81"
+                }
+              ],
               "cover": "asset://assets/music/cover-4fccb8e7.jpg",
               "circularCover": true,
               "description": "雷婷 （只是网名），生于1987年8月6日，网络歌手，现居云南省昆明市。其代表作品有：《你的选择》、《挪威森林》、《不是因为寂寞才想你》等。"
@@ -16272,6 +16628,22 @@
                   },
                   "cover": "https://s1.hdslb.com/bfs/templar/york-static/viedeo_material_default.png",
                   "x-total": 5
+                },
+                {
+                  "id": "alb_534a7f70",
+                  "title": "那英巡回演唱会官方Live合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 2447113,
+                    "title": "那英巡回演唱会官方Live合集",
+                    "url": "https://space.bilibili.com/2447113/channel/collectiondetail?sid=9219548&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:11:39Z",
+                    "seasonId": 9219548
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ddfbbae6af74836014a3fe44ddc85edd23287b38.jpg",
+                  "x-total": 6
                 }
               ],
               "items": [
@@ -39410,20 +39782,6 @@
               "title": "五月天",
               "albums": [
                 {
-                  "id": "alb_0120f5f6",
-                  "title": "【Hi-Res无损音质】五月天歌曲音乐合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/d1f09ecf21af68b755331ec7c75597448c82ac10.jpg",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1AunpzMEFo",
-                    "title": "【Hi-Res无损音质】五月天歌曲音乐合集",
-                    "pages": 95,
-                    "updatedAt": "2026-11-25T18:46:20Z"
-                  }
-                },
-                {
                   "id": "alb_e5df0231",
                   "title": "（分P)【五月天】青春回忆录：这些歌里藏着你没说出口的倔强与温柔！（100首）《",
                   "albums": [],
@@ -39435,6 +39793,20 @@
                     "title": "（分P)【五月天】青春回忆录：这些歌里藏着你没说出口的倔强与温柔！（100首）《倔强》《温柔》《后来的我们》《私奔到月球》《离开地球表面》《突然好想你》",
                     "pages": 100,
                     "updatedAt": "2026-11-25T18:46:21Z"
+                  }
+                },
+                {
+                  "id": "alb_0120f5f6",
+                  "title": "【Hi-Res无损音质】五月天歌曲音乐合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/d1f09ecf21af68b755331ec7c75597448c82ac10.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1AunpzMEFo",
+                    "title": "【Hi-Res无损音质】五月天歌曲音乐合集",
+                    "pages": 95,
+                    "updatedAt": "2026-11-25T18:46:20Z"
                   }
                 },
                 {
@@ -39464,6 +39836,22 @@
                     "pages": 150,
                     "updatedAt": "2026-11-25T18:46:21Z"
                   }
+                },
+                {
+                  "id": "alb_69ebca54",
+                  "title": "五月天 4K修复",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 329725181,
+                    "title": "五月天 4K修复",
+                    "url": "https://space.bilibili.com/329725181/channel/collectiondetail?sid=303046&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:18:37Z",
+                    "seasonId": 303046
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/177376c790a278e479a6ccc84a0901226dbfbb44.jpg",
+                  "x-total": 15
                 }
               ],
               "items": [
@@ -44960,91 +45348,17 @@
                   }
                 },
                 {
-                  "id": "alb_4fec9e2d",
-                  "title": "周杰伦歌曲合集",
+                  "id": "alb_fa320a34",
+                  "title": "【Hi-Res无损音质】周杰伦歌曲音乐合集",
                   "albums": [],
                   "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 385339128,
-                    "seasonId": 9103255,
-                    "title": "周杰伦歌曲合集",
-                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=9103255&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:56:29Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/d28123b7d6666ff31baf6e5aa7147343b23f5f3c.jpg",
-                  "x-total": 35
-                },
-                {
-                  "id": "alb_b7f0880c",
-                  "title": "周杰伦原版高清4K修复合集",
-                  "albums": [],
-                  "items": [],
-                  "source": {
-                    "kind": "collection",
-                    "mid": 3546377378334805,
-                    "seasonId": 6450801,
-                    "title": "周杰伦原版高清4K修复合集",
-                    "url": "https://space.bilibili.com/3546377378334805/channel/collectiondetail?sid=6450801&spm_id_from=333.788.0.0",
-                    "updatedAt": "2026-11-25T18:56:30Z"
-                  },
-                  "cover": "https://archive.biliimg.com/bfs/archive/01f3910ea8918e4bd052fb0e1c2ba371182a1235.jpg",
-                  "x-total": 10
-                },
-                {
-                  "id": "alb_c2aa3576",
-                  "title": "周杰伦专辑MV142首合集",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i2.hdslb.com/bfs/archive/2d8cfaa340ebaeaa95ff2e266d3ffc50f6899e14.jpg",
+                  "cover": "https://i1.hdslb.com/bfs/archive/2b318f3f4e6008f87382a75925fe76f4d65d5acd.jpg",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV1k5AUeBEKU",
-                    "title": "周杰伦专辑MV142首合集",
-                    "pages": 141,
-                    "updatedAt": "2026-11-25T18:56:30Z"
-                  }
-                },
-                {
-                  "id": "alb_7696515a",
-                  "title": "MV-周杰伦-MV系列(1/3)",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/4124c035dc5cdbf07b51dd7475eb9eac36130839.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1n34y1x7tK",
-                    "title": "MV-周杰伦-MV系列(1/3)",
-                    "pages": 85,
-                    "updatedAt": "2026-11-25T18:56:31Z"
-                  }
-                },
-                {
-                  "id": "alb_0859716c",
-                  "title": "MV-周杰伦-MV系列(2/3)",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/4124c035dc5cdbf07b51dd7475eb9eac36130839.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV1AS4y1P7gH",
-                    "title": "MV-周杰伦-MV系列(2/3)",
-                    "pages": 90,
-                    "updatedAt": "2026-11-25T18:56:32Z"
-                  }
-                },
-                {
-                  "id": "alb_ce88c6ae",
-                  "title": "MV-周杰伦-MV系列(3/3)",
-                  "albums": [],
-                  "items": [],
-                  "cover": "https://i0.hdslb.com/bfs/archive/4124c035dc5cdbf07b51dd7475eb9eac36130839.png",
-                  "source": {
-                    "kind": "videoGroup",
-                    "bvid": "BV15S4y1P7tG",
-                    "title": "MV-周杰伦-MV系列(3/3)",
-                    "pages": 86,
-                    "updatedAt": "2026-11-25T18:56:32Z"
+                    "bvid": "BV1GSLC6XE2F",
+                    "title": "【Hi-Res无损音质】周杰伦歌曲音乐合集",
+                    "pages": 190,
+                    "updatedAt": "2026-11-25T18:56:34Z"
                   }
                 },
                 {
@@ -45104,17 +45418,107 @@
                   }
                 },
                 {
-                  "id": "alb_fa320a34",
-                  "title": "【Hi-Res无损音质】周杰伦歌曲音乐合集",
+                  "id": "alb_7696515a",
+                  "title": "MV-周杰伦-MV系列(1/3)",
                   "albums": [],
                   "items": [],
-                  "cover": "https://i1.hdslb.com/bfs/archive/2b318f3f4e6008f87382a75925fe76f4d65d5acd.jpg",
+                  "cover": "https://i0.hdslb.com/bfs/archive/4124c035dc5cdbf07b51dd7475eb9eac36130839.png",
                   "source": {
                     "kind": "videoGroup",
-                    "bvid": "BV1GSLC6XE2F",
-                    "title": "【Hi-Res无损音质】周杰伦歌曲音乐合集",
-                    "pages": 190,
-                    "updatedAt": "2026-11-25T18:56:34Z"
+                    "bvid": "BV1n34y1x7tK",
+                    "title": "MV-周杰伦-MV系列(1/3)",
+                    "pages": 85,
+                    "updatedAt": "2026-11-25T18:56:31Z"
+                  }
+                },
+                {
+                  "id": "alb_0859716c",
+                  "title": "MV-周杰伦-MV系列(2/3)",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/4124c035dc5cdbf07b51dd7475eb9eac36130839.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1AS4y1P7gH",
+                    "title": "MV-周杰伦-MV系列(2/3)",
+                    "pages": 90,
+                    "updatedAt": "2026-11-25T18:56:32Z"
+                  }
+                },
+                {
+                  "id": "alb_ce88c6ae",
+                  "title": "MV-周杰伦-MV系列(3/3)",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/4124c035dc5cdbf07b51dd7475eb9eac36130839.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV15S4y1P7tG",
+                    "title": "MV-周杰伦-MV系列(3/3)",
+                    "pages": 86,
+                    "updatedAt": "2026-11-25T18:56:32Z"
+                  }
+                },
+                {
+                  "id": "alb_ba54c9e2",
+                  "title": "周杰伦MV...LIVE...4K修复全集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 329725181,
+                    "title": "周杰伦MV...LIVE...4K修复全集",
+                    "url": "https://space.bilibili.com/329725181/channel/collectiondetail?sid=8269601&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:17:46Z",
+                    "seasonId": 8269601
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/9d9569733c24c29510be641f4f223f3a5b464821.jpg",
+                  "x-total": 239
+                },
+                {
+                  "id": "alb_4fec9e2d",
+                  "title": "周杰伦歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 385339128,
+                    "seasonId": 9103255,
+                    "title": "周杰伦歌曲合集",
+                    "url": "https://space.bilibili.com/385339128/channel/collectiondetail?sid=9103255&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-25T18:56:29Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/d28123b7d6666ff31baf6e5aa7147343b23f5f3c.jpg",
+                  "x-total": 35
+                },
+                {
+                  "id": "alb_b7f0880c",
+                  "title": "周杰伦原版高清4K修复合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 3546377378334805,
+                    "seasonId": 6450801,
+                    "title": "周杰伦原版高清4K修复合集",
+                    "url": "https://space.bilibili.com/3546377378334805/channel/collectiondetail?sid=6450801&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-11-25T18:56:30Z"
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/01f3910ea8918e4bd052fb0e1c2ba371182a1235.jpg",
+                  "x-total": 10
+                },
+                {
+                  "id": "alb_c2aa3576",
+                  "title": "周杰伦专辑MV142首合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/2d8cfaa340ebaeaa95ff2e266d3ffc50f6899e14.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1k5AUeBEKU",
+                    "title": "周杰伦专辑MV142首合集",
+                    "pages": 141,
+                    "updatedAt": "2026-11-25T18:56:30Z"
                   }
                 }
               ],
@@ -49376,6 +49780,22 @@
                     "pages": 99,
                     "updatedAt": "2026-11-25T18:59:06Z"
                   }
+                },
+                {
+                  "id": "alb_c3a43769",
+                  "title": "王力宏MV&Liive.4K修复合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 329725181,
+                    "title": "王力宏MV&Liive.4K修复合集",
+                    "url": "https://space.bilibili.com/329725181/channel/collectiondetail?sid=8078038&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:16:12Z",
+                    "seasonId": 8078038
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/2f51e2fc941a1a01077ce196a561a523e0d0ac88.jpg",
+                  "x-total": 17
                 }
               ],
               "items": [
@@ -53699,6 +54119,22 @@
                   "x-total": 63
                 },
                 {
+                  "id": "alb_b227563b",
+                  "title": "电影类官方MV合辑",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 2447113,
+                    "title": "电影类官方MV合辑",
+                    "url": "https://space.bilibili.com/2447113/channel/collectiondetail?sid=9416397&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:10:00Z",
+                    "seasonId": 9416397
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/5ea12600ddfca5a1372e1a1be6265a2977d8c474.jpg",
+                  "x-total": 140
+                },
+                {
                   "id": "alb_c32962d1",
                   "title": "国语歌曲",
                   "albums": [],
@@ -53743,6 +54179,22 @@
                     "pages": 120,
                     "updatedAt": "2026-11-25T18:59:42Z"
                   }
+                },
+                {
+                  "id": "alb_7c1dcabd",
+                  "title": "经典MV&LIVE...4K修复合集",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 329725181,
+                    "title": "经典MV&LIVE...4K修复合集",
+                    "url": "https://space.bilibili.com/329725181/channel/collectiondetail?sid=8401698&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:16:58Z",
+                    "seasonId": 8401698
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/21bd3baae20d46b4a30a7c9da4ebc4cd7c70bf41.jpg",
+                  "x-total": 89
                 },
                 {
                   "id": "alb_ac840b0b",
@@ -53807,6 +54259,22 @@
                   },
                   "cover": "https://archive.biliimg.com/bfs/archive/16c468a75813236b65b3934ffc70ec3117157434.jpg",
                   "x-total": 28
+                },
+                {
+                  "id": "alb_15ae443a",
+                  "title": "4K官方修复",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 2447113,
+                    "title": "4K官方修复",
+                    "url": "https://space.bilibili.com/2447113/channel/collectiondetail?sid=7228404&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:08:46Z",
+                    "seasonId": 7228404
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/ec69771ce845f34fe204c0cc3ae4b175cef88bce.jpg",
+                  "x-total": 242
                 }
               ],
               "items": []
@@ -56031,6 +56499,525 @@
                 }
               ],
               "items": []
+            },
+            {
+              "id": "alb_a45735ed",
+              "title": "粤语歌曲",
+              "albums": [
+                {
+                  "id": "alb_342a3353",
+                  "title": "【时长3小时】世界上最好听的50粤语歌曲，值得你单曲循环的50首经典粤语歌曲合集",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/c72f44ead4037291965c48761c46ddfd58fa1310.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1tv4y127ZC",
+                    "title": "【时长3小时】世界上最好听的50粤语歌曲，值得你单曲循环的50首经典粤语歌曲合集！",
+                    "pages": 50,
+                    "updatedAt": "2026-12-09T09:26:33Z"
+                  }
+                },
+                {
+                  "id": "alb_b396306b",
+                  "title": "【粤语歌曲100首】70-80年代十大中文金曲·粤语经典珍藏！",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/02f1733dfeb52f47711f64b792c6542eb3b0962c.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1aoKg6iEsV",
+                    "title": "【粤语歌曲100首】70-80年代十大中文金曲·粤语经典珍藏！",
+                    "pages": 100,
+                    "updatedAt": "2026-12-09T09:27:50Z"
+                  }
+                },
+                {
+                  "id": "alb_2b940cd8",
+                  "title": "【粤语金曲精选】精选粤语老歌100首 无损音质 世界上最好听的100首粤语歌曲",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i1.hdslb.com/bfs/archive/3e868615e7951c32a8e69551b11dae78c28d4469.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1dY41167yu",
+                    "title": "【粤语金曲精选】精选粤语老歌100首 无损音质 世界上最好听的100首粤语歌曲 首首好听经典 值得收藏",
+                    "pages": 99,
+                    "updatedAt": "2026-12-09T09:25:37Z"
+                  }
+                },
+                {
+                  "id": "alb_c384ca12",
+                  "title": "【粤语经典】  好听到骨子里的经典粤语歌曲",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i2.hdslb.com/bfs/archive/6c8eb393a10242338b2c8e8d8fd362f3e81bd6b2.png",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1PH4y1G75q",
+                    "title": "【粤语经典】  好听到骨子里的经典粤语歌曲",
+                    "pages": 179,
+                    "updatedAt": "2026-12-09T09:26:21Z"
+                  }
+                },
+                {
+                  "id": "alb_647a7b49",
+                  "title": "hires无损【 一人一首代表作】100首经典粤语虐曲！",
+                  "albums": [],
+                  "items": [],
+                  "cover": "https://i0.hdslb.com/bfs/archive/25619736950f40299071ad2e15b70b1803535c75.jpg",
+                  "source": {
+                    "kind": "videoGroup",
+                    "bvid": "BV1wVtiztEEM",
+                    "title": "hires无损【 一人一首代表作】100首经典粤语虐曲！",
+                    "pages": 100,
+                    "updatedAt": "2026-12-09T09:28:01Z"
+                  }
+                },
+                {
+                  "id": "alb_ad4f6732",
+                  "title": "粤语经典歌曲",
+                  "albums": [],
+                  "items": [],
+                  "source": {
+                    "kind": "collection",
+                    "mid": 367922378,
+                    "title": "粤语经典歌曲",
+                    "url": "https://space.bilibili.com/367922378/channel/collectiondetail?sid=563644&spm_id_from=333.788.0.0",
+                    "updatedAt": "2026-12-09T09:24:21Z",
+                    "seasonId": 563644
+                  },
+                  "cover": "https://archive.biliimg.com/bfs/archive/7ce061115ce0691ad1830927c589c73d6939bf9b.jpg",
+                  "x-total": 10
+                },
+                {
+                  "id": "alb_115cb105",
+                  "title": "听歌向",
+                  "albums": [
+                    {
+                      "id": "alb_711db8c6",
+                      "title": "【热榜的歌单 第1期】让你听听粤语巅峰时代的歌曲，八十年代火遍大街小巷的金曲，首",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/316d011464ae38cc10935e39c03ae6a8f3938283.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1MC1izUEya",
+                        "title": "【热榜的歌单 第1期】让你听听粤语巅峰时代的歌曲，八十年代火遍大街小巷的金曲，首首动听！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:30:50Z"
+                      }
+                    },
+                    {
+                      "id": "alb_abdba1f0",
+                      "title": "【听歌向 第5期】盘点2025年超动听的经典粤语歌曲100首合集（只选播放量最高",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/7482b4619c1233efbea5dd492aa6f30df170875f.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV19XVZzuE9m",
+                        "title": "【听歌向 第5期】盘点2025年超动听的经典粤语歌曲100首合集（只选播放量最高的TOP100）",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:35:30Z"
+                      }
+                    },
+                    {
+                      "id": "alb_4c2f55b6",
+                      "title": "【听歌向 第19期】2025年流行粤语热歌100首合集，这100首有你喜欢的吗？",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/77b735db12d1d52a437ebe493666a05e5fa48134.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1tNjpzKESH",
+                        "title": "【听歌向 第19期】2025年流行粤语热歌100首合集，这100首有你喜欢的吗？",
+                        "pages": 98,
+                        "updatedAt": "2026-12-09T09:35:17Z"
+                      }
+                    },
+                    {
+                      "id": "alb_9c5ee773",
+                      "title": "【听歌向 第32期】整理了好久的100首经典粤语歌曲合集，会唱一半你就是广东最帅",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/d00f8a55a0d1c1e2efba9bc88ad557d4187c84d8.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1bqT4ztEHz",
+                        "title": "【听歌向 第32期】整理了好久的100首经典粤语歌曲合集，会唱一半你就是广东最帅的靓仔了！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:35:05Z"
+                      }
+                    },
+                    {
+                      "id": "alb_c167efc4",
+                      "title": "【听歌向 第68期】整理了好久的100首港台经典粤语歌曲，学会前3首，来广东都变",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/bb87e19638c9d82a2300e53f329591628807aa24.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV11HubzPEfR",
+                        "title": "【听歌向 第68期】整理了好久的100首港台经典粤语歌曲，学会前3首，来广东都变靓仔靓女！",
+                        "pages": 98,
+                        "updatedAt": "2026-12-09T09:34:51Z"
+                      }
+                    },
+                    {
+                      "id": "alb_215c84f7",
+                      "title": "【听歌向 第130期】整理了好久的经典粤语歌曲合集，学会一半来广东你就是最帅的男",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/2233499941a59e95f9bc0fcc3b8bb61e3fccd628.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1eanPzzEDd",
+                        "title": "【听歌向 第130期】整理了好久的经典粤语歌曲合集，学会一半来广东你就是最帅的男孩子！",
+                        "pages": 95,
+                        "updatedAt": "2026-12-09T09:34:38Z"
+                      }
+                    },
+                    {
+                      "id": "alb_60694e91",
+                      "title": "【听歌向 第148期】本期整理了2025年火爆全网的经典粤语歌曲，前奏响起，你听",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/70f744d8e63e9f4e049ae723375a2819ff620ffa.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV14Q43zhE5e",
+                        "title": "【听歌向 第148期】本期整理了2025年火爆全网的经典粤语歌曲，前奏响起，你听过多少首？",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:34:24Z"
+                      }
+                    },
+                    {
+                      "id": "alb_f40c3404",
+                      "title": "【听歌向 第181期】重温当年的经典之声，百首怀旧粤语歌曲，每一首都是八九十年代",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/07e34d0f5d49ef657e22532e92fbb5ee148374e6.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1JPyGB5EeA",
+                        "title": "【听歌向 第181期】重温当年的经典之声，百首怀旧粤语歌曲，每一首都是八九十年代经典！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:34:15Z"
+                      }
+                    },
+                    {
+                      "id": "alb_1fc465ff",
+                      "title": "【听歌向 第231期】整理了好久的十年前超火的经典粤语歌曲，当年的歌曲，现在依旧",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/2af74c4c0988204abfa3b37ba3c88370665a7b25.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1EEiGBxEQh",
+                        "title": "【听歌向 第231期】整理了好久的十年前超火的经典粤语歌曲，当年的歌曲，现在依旧火遍全网！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:34:06Z"
+                      }
+                    },
+                    {
+                      "id": "alb_e378dab4",
+                      "title": "【听歌向 第241期】整理了好久的经典粤语歌曲合集，无法被超越的100首华语传承",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/0dfb55cde3bc7551c1c97f86258e0314b8c66674.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1MXrKBiEHf",
+                        "title": "【听歌向 第241期】整理了好久的经典粤语歌曲合集，无法被超越的100首华语传承，每一首都是回忆！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:33:57Z"
+                      }
+                    },
+                    {
+                      "id": "alb_a75b6620",
+                      "title": "【听歌向 第259期】盘点粤语老歌100首精选，港台华语金曲纯享版，8090最喜",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/5293a24039978cb954fbb61ec6e351dec368f60d.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV19w6wBcEDu",
+                        "title": "【听歌向 第259期】盘点粤语老歌100首精选，港台华语金曲纯享版，8090最喜欢的那个音乐年代！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:33:47Z"
+                      }
+                    },
+                    {
+                      "id": "alb_4f306398",
+                      "title": "【听歌向 第276期】华语乐坛之粤语金曲合集，特有的音乐旋律，喜欢听粤语歌曲最爱",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/f4d51fb4d7c108521f7679099f99f035a08a0f4b.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1zicezSEXK",
+                        "title": "【听歌向 第276期】华语乐坛之粤语金曲合集，特有的音乐旋律，喜欢听粤语歌曲最爱的歌单！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:33:34Z"
+                      }
+                    },
+                    {
+                      "id": "alb_ceca06fd",
+                      "title": "【听歌向 第293期】盘点2026年必听的粤语歌单，那些好听到骨子里的经典粤语歌",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/f75c808e0a6e0f40d614b5b679eb1d74601fdbe9.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1KSPyzaEWJ",
+                        "title": "【听歌向 第293期】盘点2026年必听的粤语歌单，那些好听到骨子里的经典粤语歌曲，你听过多少首？",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:33:15Z"
+                      }
+                    },
+                    {
+                      "id": "alb_c28f1cd4",
+                      "title": "【听歌向 第311期】盘点B站点击率超高的100首粤语歌曲，经典怀旧的旋律，每一",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/693277e6c4de85383ef7fb4ab57c0d9fab5b9e5d.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1UJA5z2EDv",
+                        "title": "【听歌向 第311期】盘点B站点击率超高的100首粤语歌曲，经典怀旧的旋律，每一首都超好听！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:33:07Z"
+                      }
+                    },
+                    {
+                      "id": "alb_5fd0f77b",
+                      "title": "【听歌向 第325期】整理了很久的百首粤语歌曲合集，热门的华语音乐，你最喜欢哪一",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/d4d5af34c00aa7093ff63869d0378179d383c6f9.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1cRXfBKEV9",
+                        "title": "【听歌向 第325期】整理了很久的百首粤语歌曲合集，热门的华语音乐，你最喜欢哪一首？",
+                        "pages": 99,
+                        "updatedAt": "2026-12-09T09:32:58Z"
+                      }
+                    },
+                    {
+                      "id": "alb_258d5b49",
+                      "title": "【听歌向 第326期】整理了很久的百首粤语DJ合集，hi-res高音质歌单，开车",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/1c07a78d1147502b00c167cf7a294ffc9a61f691.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1Ln9MBJEVq",
+                        "title": "【听歌向 第326期】整理了很久的百首粤语DJ合集，hi-res高音质歌单，开车学习提神必备合集！",
+                        "pages": 99,
+                        "updatedAt": "2026-12-09T09:32:50Z"
+                      }
+                    },
+                    {
+                      "id": "alb_f783639d",
+                      "title": "【听歌向 第363期】盘点百首热门粤语金曲集，粤语独有的旋律魅力，每一首都超好听",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/700ac08049c94c486cedd77bb980f3d9246da8d3.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1rbRmBgEPn",
+                        "title": "【听歌向 第363期】盘点百首热门粤语金曲集，粤语独有的旋律魅力，每一首都超好听的！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:32:35Z"
+                      }
+                    },
+                    {
+                      "id": "alb_89602e72",
+                      "title": "【听歌向 第382期】谁说粤语歌曲不好听的！盘点2026年爆火的经典粤语金曲，首",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/5642c990a40fe7da2044086df49bb7af8f0e6e19.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1tiGH6GEnq",
+                        "title": "【听歌向 第382期】谁说粤语歌曲不好听的！盘点2026年爆火的经典粤语金曲，首首王炸！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:32:22Z"
+                      }
+                    },
+                    {
+                      "id": "alb_7a523cf1",
+                      "title": "【听歌向 第398期】整理了好久的经典粤语歌曲100首合集，曾经火遍全国的怀旧歌",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/1e94c195df75deb87abdc1fea45771e96aaaa00f.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1kAkZYLEhW",
+                        "title": "【听歌向 第398期】整理了好久的经典粤语歌曲100首合集，曾经火遍全国的怀旧歌曲，你听过多少首？",
+                        "pages": 94,
+                        "updatedAt": "2026-12-09T09:36:18Z"
+                      }
+                    },
+                    {
+                      "id": "alb_8fe32e0d",
+                      "title": "【听歌向 第412期】整理B站点击率超爆的热门粤语歌曲100首，广东人都收藏的歌",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/d2a4c5fca0378056c2d29e270ce0e19b0c5d643b.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1JBj664E8J",
+                        "title": "【听歌向 第412期】整理B站点击率超爆的热门粤语歌曲100首，广东人都收藏的歌单，你听过多少首？",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:32:13Z"
+                      }
+                    },
+                    {
+                      "id": "alb_a2033232",
+                      "title": "【听歌向 第423期】整理了好久的无法超越100首粤语歌曲|“每一首都堪称经典”",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/53fe386451e2b33362eed2111f1aa57f1cb84f4a.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1a2frYfEHh",
+                        "title": "【听歌向 第423期】整理了好久的无法超越100首粤语歌曲|“每一首都堪称经典”",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:36:05Z"
+                      }
+                    },
+                    {
+                      "id": "alb_d39c6b17",
+                      "title": "【听歌向 第438期】整理了好久的100首流行粤语歌曲（粤语歌才是经典啊）",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/197ca30ef417875b689c5509a0aecc42448cf0b0.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1gvKgeHEA1",
+                        "title": "【听歌向 第438期】整理了好久的100首流行粤语歌曲（粤语歌才是经典啊）",
+                        "pages": 99,
+                        "updatedAt": "2026-12-09T09:35:53Z"
+                      }
+                    },
+                    {
+                      "id": "alb_fe8b8901",
+                      "title": "【听歌向 第440期】盘点经典粤语金曲集，100首带你聆听记忆中的回忆旋律，B站",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i2.hdslb.com/bfs/archive/0793b605ccc37e03e3d0d0bfe93067d67a534dbf.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1VnK56mEWf",
+                        "title": "【听歌向 第440期】盘点经典粤语金曲集，100首带你聆听记忆中的回忆旋律，B站霸榜经典歌单！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:32:06Z"
+                      }
+                    },
+                    {
+                      "id": "alb_f958e6e3",
+                      "title": "【听歌向 第449期】整理了好久的好听到爆的粤语金曲|“想学粤语，先学听粤语歌！",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/b8f234eaba2858bf65bab4a2b64e258e83f94f4e.png",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1249AY8EST",
+                        "title": "【听歌向 第449期】整理了好久的好听到爆的粤语金曲|“想学粤语，先学听粤语歌！”",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:35:41Z"
+                      }
+                    },
+                    {
+                      "id": "alb_a9a48eb4",
+                      "title": "【听歌向 第478期】整理了好久的粤语老歌合集，重温当年那些经典旋律，很难想象以",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/f36d7a18ee293b190516d0f524ac0e87f2420398.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV15nbi6iEzp",
+                        "title": "【听歌向 第478期】整理了好久的粤语老歌合集，重温当年那些经典旋律，很难想象以前粤语歌有多火！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:31:56Z"
+                      }
+                    },
+                    {
+                      "id": "alb_0f2c99fb",
+                      "title": "【听歌向 第510期】盘点张敬轩100首热门歌曲推荐，独特的粤语旋律唱功，每一首",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/3fb68be693f6259a41af3dc63b62a04d428446fe.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1aFYq6CEX9",
+                        "title": "【听歌向 第510期】盘点张敬轩100首热门歌曲推荐，独特的粤语旋律唱功，每一首都曾霸榜热歌榜顶峰！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:31:35Z"
+                      }
+                    },
+                    {
+                      "id": "alb_614e203b",
+                      "title": "【听歌向 第528期】整理了好久的周柏豪精选歌曲集，帅气唱歌又好听的男歌手，喜欢",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i0.hdslb.com/bfs/archive/1fc328483281a7d5114cd2025957a546f0083ec4.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1ESau6kEWh",
+                        "title": "【听歌向 第528期】整理了好久的周柏豪精选歌曲集，帅气唱歌又好听的男歌手，喜欢粤语歌单的朋友值得收藏！",
+                        "pages": 100,
+                        "updatedAt": "2026-12-09T09:31:26Z"
+                      }
+                    },
+                    {
+                      "id": "alb_bab05c8d",
+                      "title": "【听歌向 第593期】那些好听到爆炸的热门粤语歌曲，100首不够听？那就安排能听",
+                      "albums": [],
+                      "items": [],
+                      "cover": "https://i1.hdslb.com/bfs/archive/d1bfe2621ccf224341e8624e7d508dd44b90fceb.jpg",
+                      "source": {
+                        "kind": "videoGroup",
+                        "bvid": "BV1gssr6eE2F",
+                        "title": "【听歌向 第593期】那些好听到爆炸的热门粤语歌曲，100首不够听？那就安排能听一天的200首的大合集！",
+                        "pages": 200,
+                        "updatedAt": "2026-12-09T09:31:11Z"
+                      }
+                    }
+                  ],
+                  "items": []
+                }
+              ],
+              "items": [
+                {
+                  "bvid": "BV1mwUwBzE6z",
+                  "aid": 115596628854239,
+                  "cid": 34196294303,
+                  "title": "粤语【HiFi 试音碟皇第4期】极致纯净人声无损母带级音质｜极致声场(建议佩戴耳机或使用专业音响)",
+                  "cover": "https://i1.hdslb.com/bfs/archive/b9bdf05446b1df168424a6c19a5d40823ba1496d.jpg",
+                  "durationSeconds": 32224,
+                  "upName": "音乐可滴答",
+                  "upMid": 211515019,
+                  "publishedAt": "2025-11-23T03:18:19Z",
+                  "kind": "video",
+                  "id": "vid_dd042209"
+                },
+                {
+                  "bvid": "BV11i421y7dF",
+                  "aid": 1453590063,
+                  "cid": 1516333206,
+                  "title": "粤语老歌 - 30首寶麗金經典粵語歌曲",
+                  "cover": "https://i2.hdslb.com/bfs/archive/fb8b77d719099bb2808f295b04b578e26b875ae9.jpg",
+                  "durationSeconds": 7233,
+                  "upName": "永恒金曲",
+                  "upMid": 398335234,
+                  "publishedAt": "2024-04-22T13:59:40Z",
+                  "kind": "video",
+                  "id": "vid_de5f1bd0"
+                }
+              ]
             }
           ],
           "items": [],
